@@ -6,28 +6,26 @@
   <title>Essay</title>
   <style>
     body { font-family: Georgia, serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
-    pre { background: #f5f5f5; padding: .8rem; overflow-x: auto; }
-    code { background: #f5f5f5; padding: 0 .2rem; }
-    pre code { padding: 0; }
-    table { border-collapse: collapse; }
-    td, th { border: 1px solid #ccc; padding: .3rem .6rem; }
-    blockquote { border-left: 4px solid #ddd; margin-left: 0; padding-left: 1rem; color: #555; }
-    img { max-width: 100%; }
+    nav { margin-bottom: 1.5rem; }
     nav a { color: #0b5cad; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <nav><a href="index.html">← All essays</a></nav>
   <main id="content">Loading…</main>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="manifest.js"></script>
-  <script>
+  <script type="module">
+    import * as md2 from 'https://md2.cognotik.com/lib/markdown2.js';
+
     const file = new URLSearchParams(location.search).get('file');
     const target = document.getElementById('content');
     if (!file) {
       target.textContent = 'No file specified.';
     } else {
-      EssayManifest.renderMarkdown(file, target).then((title) => { if (title) document.title = title; });
+      EssayManifest.renderMarkdown(file, target, md2).then((title) => {
+        if (title) document.title = title;
+      });
     }
   </script>
 </body>

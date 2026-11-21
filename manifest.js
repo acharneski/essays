@@ -48,20 +48,28 @@
       ? 'viewer.html?file=' + encodeURIComponent(entry.file)
       : encodeURI(entry.file).replace(/#/g, '%23').replace(/\?/g, '%3F');
 
-  // Fetches a markdown file and renders it into `target` using marked.js (must be loaded).
-  async function renderMarkdown(file, target) {
+  // Fetches a markdown file and renders it into `target` using markdown2.js.
+  async function renderMarkdown(file, target, md2) {
     if (!ESSAYS.some((e) => e.file === file)) {
       target.textContent = 'Unknown page: ' + file;
       return null;
     }
-    const res = await fetch(encodeURI(file).replace(/#/g, '%23').replace(/\?/g, '%3F'));
+    const encodedFile = encodeURI(file).replace(/#/g, '%23').replace(/\?/g, '%3F');
+    const res = await fetch(encodedFile);
     if (!res.ok) {
       target.textContent = 'Failed to load ' + file + ' (' + res.status + ')';
       return null;
     }
     const text = await res.text();
-    target.innerHTML = global.marked.parse(text);
-    const h1 = target.querySelector('h1');
+    const { mount, sandboxHandlers, defaultConsent } =
+      md2 || (await import('https://md2.cognotik.com/lib/markdown2.js'));
+    const view = mount(target, text, {
+      handlers: sandboxHandlers(),
+      consent: (request) => defaultConsent(request),
+      baseUrl: new URL(encodedFile, global.location.href).href,
+    });
+    await view.ready;
+    const h1 = view.surface.querySelector('h1');
     return h1 ? h1.textContent : file;
   }
 
