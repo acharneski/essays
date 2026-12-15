@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — The Right to Be Recomputed</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>The Right to Be Recomputed</h1>
+      <p class="subtitle">Reputation, Records, and the Algebra of Who You Are Allowed to Become</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "right-to-be-recomputed",
+  "title": "The Right to Be Recomputed",
+  "subtitle": "Reputation, Records, and the Algebra of Who You Are Allowed to Become",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "extracted",
+    "generated_at": "2026-12-18T22:45:21.530Z"
+  },
+  "thesis": {
+    "statement": "The engineering invariants of aggregated database indexes expose structural moral failures in how institutions summarize living people, implying that institutions must choose explicit and ideally invertible or windowed aggregation algebras, reconcile stale records automatically, fall back to present-tense evidence for consequential decisions, and let living subjects inspect and contest their own summaries.",
+    "epistemic_status": "model",
+    "qualifiers": [
+      "Offered as a lens, not a doctrine; where the database analogy claims too much, its limits are stated explicitly.",
+      "Applies to institutions that must judge people at scale using cached summaries rather than full-history scans.",
+      "Does not eliminate legitimate cases where persistent summaries (even MAX) are retained deliberately for the protection of victims or communities, provided retention has explicit reasons and a review date."
+    ],
+    "underlying_assumptions": [
+      "No large institution can function without summaries; the moral question is how summaries are constructed and maintained, not whether they exist.",
+      "A living person is continuously capable of change—a write in progress whose history is not yet committed.",
+      "Correctness in judgment should take precedence over institutional speed when stakes are high."
+    ]
+  },
+  "limits": {
+    "paragraphs": [
+      "A lens that never fails should not be trusted. Here are the leaks.",
+      "**Some summaries must persist, for the sake of others.** The right to be recomputed collides directly with the right of the injured to be remembered. A person who was harmed has a legitimate interest in the harm staying visible. A community has a legitimate interest in knowing who has repeatedly endangered children. The MAX monoid is not always a bug. Sometimes it is the only honest summary of an ongoing danger. The model does not resolve this tension. What it can do is make the tension explicit: *which* events stay in the aggregate, under *which* algebra, for *whose* protection, and reviewed *how often*. A stale cache kept on purpose, with reasons and a review date, is a policy; one kept by default is negligence. [normative:C32]",
+      "**Recomputing is not forgiving.** *The Conservation of Blame* argues that forgiveness is the one operation that truly removes blame, and that only the injured can perform it. Vacuuming a record is not forgiveness. It is housekeeping. [interpretation:C33] It makes the summary accurate, and it does not make anyone whole. An institution that automatically clears records has done something valuable, but it has not done the thing only a victim can do, and it should never claim that it has.",
+      "**People are not rows.** A row has no inner life and does not experience being summarized. A person does, and being judged by a stale aggregate changes the person, through despair, through exclusion, through the self-fulfilling pressure of being treated as your worst moment. [interpretation:C34] In an index, a stale total does not alter the leaves. In a human life, it does. This makes the human version of the bug strictly worse than the database version, and it means the analogy understates the problem.",
+      "**A falsifiable claim.** Systems that summarize people with invertible or windowed algebras, reconcile automatically, and let people inspect their own summaries show better long-run outcomes than systems that aggregate under MAX, never vacuum, and keep summaries hidden. [hypothesis:C35] That holds for reoffense, employment, and the conduct that summaries are supposed to predict. If careful comparisons show the opposite, that permanent hidden summaries produce better outcomes for everyone including the summarized, then this essay was wrong, and the stale cache was doing work it was not given credit for."
+    ],
+    "rival_accounts": [],
+    "falsifiers": []
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Every failure mode the aggregated B-tree guards against has a human counterpart in how institutions summarize people",
+      "status": "model",
+      "basis": "Analogy between index maintenance and record-keeping",
+      "check": "Look for a failure mode with no counterpart",
+      "section": "Introduction",
+      "quote": "This essay takes a design document seriously as a moral document. *The Aggregated B-Tree* in this collection describes how to embed partial summaries inside an index so that a database can answer questions about millions of rows without touching them.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C2",
+      "claim": "No institution can function without summaries",
+      "status": "interpretation",
+      "basis": "Scale of the records institutions must judge",
+      "check": "Find a large institution that operates without summaries",
+      "section": "I. Everyone Is Stored in an Index",
+      "quote": "Start with a concession, in the spirit of *The Conservation of Blame*'s Third Law: no institution can function without summaries. A bank cannot interview your entire financial life before every transaction. A court cannot relive a marriage.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C3",
+      "claim": "Human institutions rarely choose how they summarize people deliberately or openly",
+      "status": "guess",
+      "status_note": "thin support",
+      "basis": "Author's observation",
+      "check": "Survey the published record-keeping policies of institutions",
+      "section": "I. Everyone Is Stored in an Index",
+      "quote": "The `abtree` document answers each of these carefully for rows in a table. Human institutions answer them too, almost never deliberately and almost never out loud.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C4",
+      "claim": "Most negative items in United States credit reports age off after about seven years",
+      "status": "fact",
+      "basis": "Fair Credit Reporting Act [@fcra1970]",
+      "check": "Read Section 1681c of the Act",
+      "section": "II. Which Monoid Are You Stored In",
+      "quote": "**Windowed SUM.** Only events inside a moving window count. Credit reporting in the United States works roughly this way, with most negative items aging off after about seven years [@fcra1970]. The past is not forgiven.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C5",
+      "claim": "Registries, permanent labels, viral videos, and \"high conflict\" court files act as MAX aggregates of a person",
+      "status": "interpretation",
+      "basis": "Reading of how such records persist",
+      "check": "Test whether later conduct changes how these records are used",
+      "section": "II. Which Monoid Are You Stored In",
+      "quote": "**MAX.** You are your worst moment. The aggregate of your life is the single most severe thing anyone ever recorded about you, and nothing that comes afterward can lower it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C6",
+      "claim": "No element combined with a maximum under MAX can lower it",
+      "status": "derived",
+      "basis": "Definition of a maximum: the result is never less than the original value",
+      "check": "Check the definition of the max operation",
+      "section": "II. Which Monoid Are You Stored In",
+      "quote": "The algebra contains an observation that the moral vocabulary hides. The `abtree` document notes that MAX is *non-invertible*. There is no element you can combine with a maximum to bring it down.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C7",
+      "claim": "Under the MAX monoid, redemption is not expressible",
+      "status": "model",
+      "basis": "Follows from C6 applied to a person's history as a lens",
+      "check": "Find a MAX-based system that registers later conduct",
+      "section": "II. Which Monoid Are You Stored In",
+      "quote": "Put plainly: under the MAX monoid, redemption is not merely discouraged but not expressible. No sequence of later good acts can be written that changes the output. The system is not cruel to the reformed person. It is structurally incapable of noticing them.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C8",
+      "claim": "Arguments about second chances often stall because the sides use different algebras of history",
+      "status": "guess",
+      "basis": "Author's observation",
+      "check": "Code real debates by the implicit aggregation rule each side uses",
+      "section": "II. Which Monoid Are You Stored In",
+      "quote": "This is why arguments about second chances so often go nowhere. One side argues about whether a particular person has changed. The other side is running a data structure in which change has no representation. They are not disagreeing about the person.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C9",
+      "claim": "Institutions should choose, publish, and defend the monoid used to summarize people",
+      "status": "normative",
+      "basis": "Moral weight of the choice",
+      "check": "Not empirically checkable; argue the premises",
+      "section": "II. Which Monoid Are You Stored In",
+      "quote": "A design principle follows, not a law of nature: the monoid an institution uses to summarize people should be chosen explicitly, published, and defended, the same way a database administrator must declare `monoid_operator = 'sum'` when creating the index.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C10",
+      "claim": "The `INCLUDE` clause decides which parts of a person appear, as membership decides who appears",
+      "status": "model",
+      "basis": "Analogy to the membership argument in a sibling essay",
+      "check": "Compare with the sibling essay's argument",
+      "section": "III. Choosing the Payload Column",
+      "quote": "*Who Decides Who Counts* argues that the most consequential operation in any system of judgment is the membership function, which decides who appears on the ledger at all. The `INCLUDE` clause is the same operation one level down. It decides which *parts* of a person appear.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C11",
+      "claim": "US child support enforcement tracks payments to the cent and enforces arrears through license suspension and passport denial",
+      "status": "fact",
+      "basis": "Federal and state enforcement rules",
+      "check": "Read federal and state child support statutes",
+      "section": "III. Choosing the Payload Column",
+      "quote": "Consider a child support enforcement system of the kind used in the United States. The aggregated column is payments. It is tracked to the cent, propagated upward, and enforced by license suspension and passport denial.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C12",
+      "claim": "What is not in the payload is invisible at every level above the leaves",
+      "status": "derived",
+      "basis": "Internal nodes store only the aggregated column",
+      "check": "Read the design document's node layout",
+      "section": "III. Choosing the Payload Column",
+      "quote": "This produces a quiet law worth naming: what is not in the payload is not merely undervalued but invisible at every level above the leaves. And since almost every decision about a person is made at a level above the leaves, invisible at those levels means invisible, full stop.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C13",
+      "claim": "Records are copied into broker files, caches, screening vendors, and archives that are not linked back to the source",
+      "status": "interpretation",
+      "basis": "Reading of data broker and archive practice",
+      "check": "Trace one record across vendors after a correction",
+      "section": "IV. The Stale Aggregate",
+      "quote": "Begin with the last point, because modern life has made it nearly impossible. In the `abtree`, the ancestors of a leaf are known. They were recorded in a path vector during descent, and the correction knows exactly where to go.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C14",
+      "claim": "The Conservation Invariant is permanently violated for records with unlinked replicas",
+      "status": "model",
+      "basis": "Analogy between replicas and stale internal nodes",
+      "check": "Check whether corrections reach replicas",
+      "section": "IV. The Stale Aggregate",
+      "quote": "Begin with the last point, because modern life has made it nearly impossible. In the `abtree`, the ancestors of a leaf are known. They were recorded in a path vector during descent, and the correction knows exactly where to go.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C15",
+      "claim": "Michigan expungement recipients reoffended at low rates and gained wages, and few eligible people applied",
+      "status": "fact",
+      "basis": "[@prescott2020]",
+      "check": "Read the study",
+      "section": "IV. The Stale Aggregate",
+      "quote": "The first point is worse. Most people are never vacuumed at all. A widely cited study of Michigan's expungement law found that people who received expungements reoffended at low rates and saw meaningful wage gains afterward, and that only a small fraction of e...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C16",
+      "claim": "Automatic reconciliation of records should be the default",
+      "status": "normative",
+      "basis": "Correctness argument from the index analogy",
+      "check": "Not empirically checkable; argue the premises",
+      "section": "IV. The Stale Aggregate",
+      "quote": "The response here is not sentimental. It is correctness: automatic reconciliation should be the default, and staleness should be treated as a bug, not as a feature of justice.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C17",
+      "claim": "Pennsylvania and other jurisdictions have begun automatic record clearance",
+      "status": "fact",
+      "basis": "Pennsylvania Clean Slate Act (2018) and later state laws",
+      "check": "Read the state statutes",
+      "section": "IV. The Stale Aggregate",
+      "quote": "The response here is not sentimental. It is correctness: automatic reconciliation should be the default, and staleness should be treated as a bug, not as a feature of justice.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C18",
+      "claim": "A living person is never frozen",
+      "status": "model",
+      "basis": "Premise of the lens: lives remain open to change",
+      "check": "Not applicable to a lens; test the conclusions instead",
+      "section": "V. The Visibility Map, or: Only the Finished May Be Summarized",
+      "quote": "A living person is never frozen. Every page of a living person is still open to modification, and somewhere a transaction is in flight: a habit being broken, a belief being revised, a relationship being repaired. A person is not a committed history.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C19",
+      "claim": "Only the dead can be fully and safely judged by a cached summary",
+      "status": "derived",
+      "status_note": "conditional on C18",
+      "basis": "Follows from the Visibility Map rule and C18",
+      "check": "Check the derivation from C18",
+      "section": "V. The Visibility Map, or: Only the Finished May Be Summarized",
+      "quote": "It follows, by the same logic that governs the index, that the only people it is fully safe to judge by their summary are the dead. Only for them is the Visibility Map entirely set and the history entirely frozen.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C20",
+      "claim": "Herodotus reports Solon telling Croesus to call no man happy until he is dead",
+      "status": "secondhand",
+      "basis": "Herodotus, *Histories*, Book 1",
+      "check": "Read the passage",
+      "section": "V. The Visibility Map, or: Only the Finished May Be Summarized",
+      "quote": "This gives a precise meaning to an old intuition. Many traditions hold that a life cannot be judged until it is over, and Herodotus reports Solon telling Croesus: call no man happy until he is dead. It is usually read as a remark about fortune.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C21",
+      "claim": "Solon's remark is, read through the Visibility Map, a remark about concurrency control",
+      "status": "interpretation",
+      "basis": "Author's reading",
+      "check": "Compare with other readings of the passage",
+      "section": "V. The Visibility Map, or: Only the Finished May Be Summarized",
+      "quote": "This gives a precise meaning to an old intuition. Many traditions hold that a life cannot be judged until it is over, and Herodotus reports Solon telling Croesus: call no man happy until he is dead. It is usually read as a remark about fortune.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C22",
+      "claim": "When a decision about a person matters, decision makers should consult recent evidence and not only the cached total",
+      "status": "normative",
+      "basis": "Fallback rule from the design document",
+      "check": "Not empirically checkable; argue the premises",
+      "section": "V. The Visibility Map, or: Only the Finished May Be Summarized",
+      "quote": "The practical rule is gentler than the theoretical one, since institutions cannot wait for everyone to die. The design document offers it as well: when the fast path is unsafe, fall back to the leaves.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C23",
+      "claim": "Institutions should be required to match the design's guarantee of losing speed and never correctness",
+      "status": "normative",
+      "basis": "Guarantee stated in the design document",
+      "check": "Not empirically checkable; argue the premises",
+      "section": "V. The Visibility Map, or: Only the Finished May Be Summarized",
+      "quote": "The document also makes a guarantee: under maximum churn, the system \"never performs worse\" than an honest scan. It loses speed and never correctness. Institutions should be required to match that guarantee. Human systems usually reverse this priority.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C24",
+      "claim": "Human systems usually keep speed and give up correctness",
+      "status": "guess",
+      "basis": "Author's observation",
+      "check": "Audit error rates against turnaround times in screening systems",
+      "section": "V. The Visibility Map, or: Only the Finished May Be Summarized",
+      "quote": "The document also makes a guarantee: under maximum churn, the system \"never performs worse\" than an honest scan. It loses speed and never correctness. Institutions should be required to match that guarantee. Human systems usually reverse this priority.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C25",
+      "claim": "A divorce is a page split, and courts run something like the Split Invariant",
+      "status": "model",
+      "basis": "Analogy between asset partition and page split",
+      "check": "Compare with how divorce property rules work",
+      "section": "VI. The Split Invariant and the Child Who Cannot Be Partitioned",
+      "quote": "A divorce is a page split, and courts run something very like the Split Invariant. Assets are partitioned and debts are partitioned. The marital total equals the sum of the two new households' totals, and the ledger balances.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C26",
+      "claim": "The child is the one entry a clean-partition algorithm was not designed for",
+      "status": "model",
+      "basis": "Analogy to a tuple that must live on exactly one page",
+      "check": "Compare with joint-custody arrangements",
+      "section": "VI. The Split Invariant and the Child Who Cannot Be Partitioned",
+      "quote": "*The Conservation of Blame* observes that the child absorbs blame no one speaks aloud. The split view adds a structural reason: the child is the one entry the partition algorithm was not designed for. Every other row fits.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C27",
+      "claim": "Family law was built as a tree, not a graph",
+      "status": "model",
+      "basis": "Analogy to single-parent entries per page",
+      "check": "Compare with legal treatment of two-parent custody",
+      "section": "VI. The Split Invariant and the Child Who Cannot Be Partitioned",
+      "quote": "A better design would not be a cleverer schedule. It would be a different data structure, one in which an entry can have two parents. Computer science has those: they are called graphs, not trees. Family law was built as a tree.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C28",
+      "claim": "No summary of a living person should be hidden from the person it summarizes",
+      "status": "normative",
+      "basis": "Dialogue in Section VII",
+      "check": "Not empirically checkable; argue the premises",
+      "section": "VII. Interlude: The Philosopher Asks for the Schema",
+      "quote": "I take Socrates' rule as my own: no summary of a living person should be hidden from the person it summarizes.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C29",
+      "claim": "The current state of a physical system is a sufficient statistic for its future",
+      "status": "model",
+      "basis": "Idealization from classical dynamics",
+      "check": "Compare with physical systems that show memory effects",
+      "section": "VIII. The Database With No Internal Nodes",
+      "quote": "Physics does not consult your reputation. A falling apple is not judged on its history. Gravity acts on its present mass, position, and velocity, and on nothing else.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C30",
+      "claim": "Microscopic physics preserves information",
+      "status": "contested",
+      "status_note": "Hawking 1976 vs. unitarity view",
+      "basis": "Black hole information debate",
+      "check": "Review the literature on the black hole information paradox",
+      "section": "VIII. The Database With No Internal Nodes",
+      "quote": "A caveat is needed here, in the honest style of the earlier essays. At the microscopic level, physics preserves information: in principle the past is never truly destroyed, only scattered into the environment, thermalized beyond reading.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C31",
+      "claim": "The most just ledger lets the present state carry the past only as far as the past is still present in it",
+      "status": "normative",
+      "basis": "Reframe drawn from the physics contrast",
+      "check": "Not empirically checkable; argue the premises",
+      "section": "VIII. The Database With No Internal Nodes",
+      "quote": "That suggests a quiet reframe of what we mean by justice. The most just ledger is neither the one that remembers most nor the one that forgets most.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C32",
+      "claim": "A stale cache kept on purpose, with reasons and a review date, is a policy, and one kept by default is negligence",
+      "status": "normative",
+      "basis": "Distinction between deliberate and default retention",
+      "check": "Not empirically checkable; argue the premises",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C33",
+      "claim": "Vacuuming a record is housekeeping and not forgiveness",
+      "status": "interpretation",
+      "basis": "Link to forgiveness argument in a sibling essay",
+      "check": "Compare with the forgiveness argument in the sibling essay",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C34",
+      "claim": "Being judged by a stale aggregate changes the person judged",
+      "status": "interpretation",
+      "basis": "Reading of exclusion and labeling effects",
+      "check": "Study the effect of labels on later conduct",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C35",
+      "claim": "Systems with invertible or windowed algebras, automatic reconciliation, and visible summaries produce better long-run outcomes than MAX, never-vacuumed, hidden systems",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Prediction of the model",
+      "check": "Compare outcomes across jurisdictions with different record policies",
+      "inline_occurrences": 0
+    }
+  ],
+  "references": [
+    {
+      "key": "fcra1970",
+      "citation": "Fair Credit Reporting Act, 15 U.S.C. Section 1681c, 1970."
+    },
+    {
+      "key": "prescott2020",
+      "citation": "Prescott, J. J., and Sonja B. Starr. \"Expungement of Criminal Convictions: An Empirical Study.\" *Harvard Law Review* 133 (2020)."
+    }
+  ],
+  "stats": {
+    "total_claims": 35,
+    "by_status": {
+      "model": 9,
+      "interpretation": 6,
+      "guess": 3,
+      "fact": 4,
+      "derived": 3,
+      "normative": 7,
+      "secondhand": 1,
+      "contested": 1,
+      "hypothesis": 1
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

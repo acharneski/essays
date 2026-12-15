@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="frankenstein, cognition, prediction-error, artificial-intelligence, wikipedia, category-first-cognition, belief-revision, recipe-vs-conversation, active-inference, perceptual-inference, two-learner-feedback-loop, seam-visibility, de-lacey-trap, sycophancy, rlhf, in-context-adaptation, structural-consolidation, functionalism" />
+    <meta name="description" content="Using Frankenstein, Wikipedia, and LLMs, this essay distinguishes closed &#39;recipes&#39; from open &#39;conversations&#39; and argues that stitched-together artifacts…" />
+    <title>It&#39;s ALIVE — Cognotik Essays</title>
+    <link rel="canonical" href="https://essays.cognotik.com/articles/new-adventures-of-frankenstien/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="It&#39;s ALIVE — Cognotik Essays" />
+    <meta property="og:description" content="Using Frankenstein, Wikipedia, and LLMs, this essay distinguishes closed &#39;recipes&#39; from open &#39;conversations&#39; and argues that stitched-together artifacts…" />
+    <meta property="og:url" content="https://essays.cognotik.com/articles/new-adventures-of-frankenstien/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="It&#39;s ALIVE — Cognotik Essays" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2025-01-01" />
+    <meta property="article:modified_time" content="2025-01-01" />
+    <meta property="article:section" content="Minds, Agents &amp; Learning" />
+    <meta property="article:tag" content="frankenstein" />
+    <meta property="article:tag" content="cognition" />
+    <meta property="article:tag" content="prediction-error" />
+    <meta property="article:tag" content="artificial-intelligence" />
+    <meta property="article:tag" content="wikipedia" />
+    <meta property="article:tag" content="category-first-cognition" />
+    <meta property="article:tag" content="belief-revision" />
+    <meta property="article:tag" content="recipe-vs-conversation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="It&#39;s ALIVE — Cognotik Essays" />
+    <meta name="twitter:description" content="Using Frankenstein, Wikipedia, and LLMs, this essay distinguishes closed &#39;recipes&#39; from open &#39;conversations&#39; and argues that stitched-together artifacts…" />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="It&#39;s ALIVE — Cognotik Essays" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/essay-page.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://essays.cognotik.com/articles/new-adventures-of-frankenstien/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://essays.cognotik.com/articles/new-adventures-of-frankenstien/"},"url":"https://essays.cognotik.com/articles/new-adventures-of-frankenstien/","headline":"It's ALIVE","alternativeHeadline":"On Monsters, Recipes, and the Moment a Stitched-Together Thing Starts Talking Back","description":"Using Frankenstein, Wikipedia, and LLMs, this essay distinguishes closed 'recipes' from open 'conversations' and argues that stitched-together artifacts…","abstract":"Starting from a meta-critique of the very conversation that generated it, this essay uses Mary Shelley's Frankenstein alongside early reactions to Wikipedia and modern large language models (LLMs) to analyze category-first cognition, prediction error, and belief revision. It distinguishes a 'recipe' (a fixed template suppressing prediction error to produce a predetermined output) from a 'conversation' (a relational posture open to surprise and belief revision), showing how Victor's recoil, two-learner conditioning loops, and inverse perceptual traps around seam visibility mirror how humans confront novel artifacts. Recognizing that every mind, text, and LLM is stitched together from prior parts, the essay argues that the line between a dead artifact and a living exchange is relational—and that a stitched-together framework first shows signs of life when it turns back to critique its own seams.","inLanguage":"en","datePublished":"2025-01-01","dateModified":"2025-01-01","wordCount":6719,"timeRequired":"PT29M","articleSection":"Minds, Agents & Learning","keywords":"frankenstein, cognition, prediction-error, artificial-intelligence, wikipedia, category-first-cognition, belief-revision, recipe-vs-conversation, active-inference, perceptual-inference, two-learner-feedback-loop, seam-visibility, de-lacey-trap, sycophancy, rlhf, in-context-adaptation, structural-consolidation, functionalism, enactivism, self-reference, large-language-models","image":["https://essays.cognotik.com/og-image.png"],"author":[{"@type":"Organization","name":"SimiaCryptus","url":"https://essays.cognotik.com/"}],"publisher":{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"}},"isPartOf":{"@id":"https://essays.cognotik.com/#website"}},{"@type":"BreadcrumbList","@id":"https://essays.cognotik.com/articles/new-adventures-of-frankenstien/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Essays","item":"https://essays.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Essays","item":"https://essays.cognotik.com/articles/"},{"@type":"ListItem","position":3,"name":"It's ALIVE","item":"https://essays.cognotik.com/articles/new-adventures-of-frankenstien/"}]}]}</script>
+  </head>
+  <body style="--entry-accent: #38bdf8">
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a class="reader-brand" href="../../?essay=new-adventures-of-frankenstien">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="../">All Essays</a>
+        <span class="reader-meta-pill">29 min read · 6,719 words</span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+      <div class="reader-bar-actions">
+        
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="typo-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="typo-popout-menu" title="Typography &amp; layout settings">Aa ▾</button>
+          <div class="reader-popout-panel" id="typo-popout-menu" role="dialog" aria-label="Typography settings" hidden>
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="theme-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-popout-menu" title="Colour theme">Theme ▾</button>
+          <div class="reader-popout-panel" id="theme-popout-menu" role="dialog" aria-label="Colour theme" hidden>
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">⇪ Share</button>
+        <a class="reader-nav-link" href="essay.md" download="new-adventures-of-frankenstien.md">.md ↓</a>
+        <a class="reader-nav-link" href="essay.json" target="_blank" rel="noopener">essay.json ↗</a>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Cognotik Essays</a></li>
+        <li><a href="../">Archive</a></li>
+        <li><a href="../#minds-and-ai">Minds, Agents &amp; Learning</a></li>
+        <li aria-current="page">It&#39;s ALIVE</li>
+      </ol>
+    </nav>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header class="essay-header">
+            <div class="essay-eyebrow">
+              <a class="domain-badge" href="../#minds-and-ai">Minds, Agents &amp; Learning</a>
+              <span class="meta-chip">29 min read</span>
+              <span class="meta-chip">6,719 words</span>
+              <span class="meta-chip">57 tracked claims</span>
+              <time class="meta-chip" datetime="2025-01-01">2025-01-01</time>
+            </div>
+            <h1 class="essay-title">It&#39;s ALIVE</h1>
+            <p class="essay-subtitle">On Monsters, Recipes, and the Moment a Stitched-Together Thing Starts Talking Back</p>
+            <div class="essay-abstract-box">
+              <span class="essay-abstract-label">Summary</span>
+              Starting from a meta-critique of the very conversation that generated it, this essay uses Mary Shelley&#39;s Frankenstein alongside early reactions to Wikipedia and modern large language models (LLMs) to analyze category-first cognition, prediction error, and belief revision. It distinguishes a &#39;recipe&#39; (a fixed template suppressing prediction error to produce a predetermined output) from a &#39;conversation&#39; (a relational posture open to surprise and belief revision), showing how Victor&#39;s recoil, two-learner conditioning loops, and inverse perceptual traps around seam visibility mirror how humans confront novel artifacts. Recognizing that every mind, text, and LLM is stitched together from prior parts, the essay argues that the line between a dead artifact and a living exchange is relational—and that a stitched-together framework first shows signs of life when it turns back to critique its own seams.
+            </div>
+            <div class="essay-tags" aria-label="Topics and tags"><span class="essay-tag">frankenstein</span><span class="essay-tag">cognition</span><span class="essay-tag">prediction-error</span><span class="essay-tag">artificial-intelligence</span><span class="essay-tag">wikipedia</span><span class="essay-tag">category-first-cognition</span><span class="essay-tag">belief-revision</span><span class="essay-tag">recipe-vs-conversation</span><span class="essay-tag">active-inference</span><span class="essay-tag">perceptual-inference</span></div>
+          </header>
+
+          
+          <details class="essay-toc">
+        <summary>Table of Contents (12 sections)</summary>
+        <nav aria-label="Table of contents">
+          <ol>
+            <li><a href="#i-the-thing-on-the-table">I. The Thing on the Table</a></li>
+          <li><a href="#ii-category-first-observation-never">II. Category First, Observation Never</a></li>
+          <li><a href="#iii-three-category-violations">III. Three Category Violations</a></li>
+          <li><a href="#iv-the-feedback-loop-runs-both-ways">IV. The Feedback Loop Runs Both Ways</a></li>
+          <li><a href="#v-victors-recoil">V. Victor&#39;s Recoil</a></li>
+          <li><a href="#vi-where-the-template-breaks">VI. Where the Template Breaks</a></li>
+          <li><a href="#vii-was-this-a-conversation-or-a-recipe">VII. Was This a Conversation or a Recipe</a></li>
+          <li><a href="#viii-the-monster-in-the-room">VIII. The Monster in the Room</a></li>
+          <li><a href="#ix-everything-is-stitched">IX. Everything Is Stitched</a></li>
+          <li><a href="#x-throw-the-switch">X. Throw the Switch</a></li>
+          <li><a href="#xi-the-torches">XI. The Torches</a></li>
+          <li><a href="#references">References</a></li>
+          </ol>
+        </nav>
+      </details>
+
+          <div id="essay-body" class="essay-body md2-surface" data-md-src="essay.md">
+            <p><em>On Monsters, Recipes, and the Moment a Stitched-Together Thing Starts Talking Back</em></p>
+<h2 id="i-the-thing-on-the-table">I. The Thing on the Table</h2>
+<p>This essay began as a conversation. Or at least it looked like one.</p>
+<p>It started with Wikipedia, and how a project dismissed as an unreliable joke became one of the most consulted reference works in history. It moved to artificial intelligence (AI), and how machine-generated work is dismissed in nearly the same terms. It moved to tribal psychology, then to racism, then to conditioning, and finally to Mary Shelley&#39;s <em>Frankenstein</em>. At each step, a framework was carried forward and applied to the next subject.</p>
+<p>Then someone in the room pointed at the whole thing and said, in effect: <em>this hastily sewn together recipe-pretending-to-be-a-conversation is Frankenstein&#39;s monster.</em></p>
+<p>That remark was correct, and it is the reason this essay exists. Before getting to it, though, the monster deserves to be taken seriously on its own terms. Shelley&#39;s creature is one of the clearest case studies we have of a specific failure in human cognition, and that failure turned out to be playing out inside the conversation that was analyzing it.</p>
+<p>So we begin with the creature, and end with the laboratory.</p>
+<p>Two terms recur below. In this essay a <strong>recipe</strong> is a fixed template applied to material to produce a predetermined output, and a <strong>conversation</strong> is an exchange in which each side stays open to revising its own model.</p>
+<hr />
+<h2 id="ii-category-first-observation-never">II. Category First, Observation Never</h2>
+<p>Frankenstein&#39;s creature is almost never judged by what it does. Everyone who meets it categorizes it first and observes it afterward, and never the other way around.</p>
+<p>The sequence runs like this:</p>
+<pre><code class="language-text">See monster
+    |
+    v
+Categorize as monster
+    |
+    v
+Predict danger
+    |
+    v
+Interpret all evidence through danger</code></pre>
+<p>The creature is trapped inside someone else&#39;s compression algorithm. Before it has said or done anything, the humans around it have already decided which drawer it belongs in. Every later piece of evidence gets filed according to that first decision.</p>
+<p>The story is usually summarized as a warning: <em>don&#39;t play God.</em> Psychologically, it is also a demonstration of how hard it is for people to update their beliefs once a category has been assigned.</p>
+<p>Underneath that resistance is a three-part cognitive loop:</p>
+<ol>
+<li><strong>Category-first cognition:</strong> we perceive the world through pre-existing templates rather than raw data.</li>
+<li><strong>Prediction error:</strong> the friction that occurs when an anomaly violates those templates.</li>
+<li><strong>Belief revision:</strong> updating the template when the error can no longer be ignored.</li>
+</ol>
+<p>This loop is a lens for reading the novel, not a measured mechanism.</p>
+<p>Consider what the creature actually is. It is intelligent. It learns language by listening at the wall of a cottage, ethics by reading <em>Paradise Lost</em>, Plutarch, and <em>The Sorrows of Young Werther</em>, and empathy by watching the De Lacey family care for one another [@shelley1818]. It learns self-restraint, at least for a while, and quietly gathers firewood for people who don&#39;t know it exists [@shelley1818].</p>
+<p>Nobody meets it through any of those qualities. They meet it through its appearance, and its appearance arrives first.</p>
+<p>First impressions are powerful because they control which evidence gets admitted later. The first judgment acts as a gatekeeper. Once &quot;monster&quot; is assigned, kindness reads as manipulation, eloquence reads as cunning, and approaching someone reads as attacking them. The creature&#39;s good conduct doesn&#39;t fail to persuade so much as fail to register. It never makes it into the record.</p>
+<p>The nearest thing to an exception in the novel proves the rule. The blind elder De Lacey, who cannot see the creature, listens to its voice and its plea until his family returns, and then Felix walks in, drives the creature away, and the room locks back into panic [@shelley1818]. With the visual channel offline, the old man cannot run the instant threat-categorization script triggered by the creature&#39;s seams; he has to attend to the voice and the plea. Even that brief opening shows how deep the templates run: to earn a hearing from a blind man, the creature first had to spend months at the cottage wall learning the family&#39;s language, manners, and cultural priors so he could pass an auditory inspection as a cultivated gentleman.</p>
+<hr />
+<h2 id="iii-three-category-violations">III. Three Category Violations</h2>
+<p>This is where the creature connects to the threads the conversation started with. Put three cases side by side:</p>
+<p><strong>Early Wikipedia:</strong></p>
+<pre><code class="language-text">Anonymous editors
+       |
+       v
+Untrustworthy</code></pre>
+<p><strong>Early AI:</strong></p>
+<pre><code class="language-text">Machine-generated
+       |
+       v
+Fake intelligence</code></pre>
+<p><strong>Frankenstein&#39;s creature:</strong></p>
+<pre><code class="language-text">Artificial life
+       |
+       v
+Abomination</code></pre>
+<p>In each case, the actual performance becomes secondary. The label got there first.</p>
+<p>The deeper reason has to do with boundaries. People are remarkably tolerant of things they can classify. Dog, wolf, human, horse, neighboring tribe, enemy tribe: each has a slot. You may fear a wolf, but you know what a wolf is, and you know what to do about one.</p>
+<p>The creature has no slot. It is an ontological refugee, a category error wearing skin.</p>
+<p>Category errors cause a particular kind of anxiety. Much of what we experience as disgust or fear is really the feeling that our classification system doesn&#39;t know where to put something. The response is out of proportion to any actual threat because the threat isn&#39;t physical. The thing is a threat to the filing system.</p>
+<p>Hostility toward unfamiliar configurations is the same reaction at different scales: Victor&#39;s disgust at the creature, academia&#39;s early disdain for Wikipedia, and our current anxiety over AI. When a stitched-together entity behaves with a coherence previously reserved for &quot;natural&quot; agents, the resulting prediction error triggers a defensive rejection rather than the necessary belief revision.</p>
+<p>Wikipedia triggered this. Was it an encyclopedia, a forum, a prank, an academic source? Nobody could say, and the uncertainty showed up as contempt.</p>
+<p>AI triggers it now. Is it software, a tool, a worker, a collaborator? Nobody can say, and the uncertainty shows up as panic, dismissal, and sometimes as a kind of moral outrage that is hard to trace to any particular harm.</p>
+<p>The creature is psychological ambiguity in physical form. It is made of human parts, so it isn&#39;t non-human. It was not born, so it isn&#39;t human. It is articulate, so it isn&#39;t an animal. It is visibly alive, so it isn&#39;t a corpse. It belongs to every category partly and to none fully. A mind that sorts the world into categories cannot leave that alone.</p>
+<p>Yet Wikipedia sits uniquely between the solitary tragedy of <em>Frankenstein</em> and the algorithmic nature of AI. Unlike a single monster or a frozen neural network, a decentralized, human-driven collective manages prediction error publicly: on its Talk pages, conflicting priors are laid bare, sources are demanded, and belief revision is built directly into the architecture of how an article survives.</p>
+<hr />
+<h2 id="iv-the-feedback-loop-runs-both-ways">IV. The Feedback Loop Runs Both Ways</h2>
+<p>The creature does not merely suffer under a category. It goes through a conditioning loop of its own, and that loop is what turns the story from a parable of prejudice into a tragedy.</p>
+<p>At first the creature wants companionship. It wants to be let into the warmth it has been watching from outside. So it approaches, and the world corrects it:</p>
+<pre><code class="language-text">Approach humans
+       |
+       v
+Receive fear
+       |
+       v
+Update world model</code></pre>
+<p>This happens again and again: the villagers who stone it, the De Lacey family that drives it out, the rustic who shoots it moments after it pulls a girl from a river [@shelley1818]. Each rejection is a prediction error, and each one revises the creature&#39;s model of the world, from <em>Humans fear me</em> to <em>Humans hate me</em> to <em>Humans are my enemies.</em></p>
+<p>The creature&#39;s eventual hostility is not purely innate. It is learned. Readers who remember only the murders tend to miss this. The creature becomes what it was treated as, through the same mechanisms of reinforcement and generalization that shape any learning system exposed to a consistent environment.</p>
+<p>The villagers are learning too. Every sighting, every rumor, and eventually every death confirms what they already believed. Both sides condition each other. It is a distributed feedback loop with two learners, each training on the other&#39;s output and each becoming more confident in the other&#39;s malice.</p>
+<p>Seen this way, the core tragedy of <em>Frankenstein</em> is almost embarrassingly simple. The creature never receives enough positive interactions to overcome the initial category assignment.</p>
+<p>The villagers learn:</p>
+<pre><code class="language-text">monster -&gt; threat</code></pre>
+<p>The creature learns:</p>
+<pre><code class="language-text">humans -&gt; rejection</code></pre>
+<p>Both models get reinforced, and neither side escapes the attractor basin. The story is a catastrophic failure to update, and that is why a novel from 1818 still reads as modern.</p>
+<p>Whether the object is a foreign tribe, Wikipedia, AI, genetic engineering, synthetic life, or some future machine intelligence, people tend to run the same sequence, listed below.</p>
+<ol>
+<li>Classify it.</li>
+<li>Fear it.</li>
+<li>Interact with it.</li>
+<li>Experience prediction errors.</li>
+<li>Slowly update.</li>
+</ol>
+<p>The open question is always whether reality supplies enough counterexamples before the fear hardens into identity. <em>Frankenstein</em> is the nightmare version, where the update never comes and the category &quot;monster&quot; outruns observation.</p>
+<hr />
+<h2 id="v-victors-recoil">V. Victor&#39;s Recoil</h2>
+<p>Then there is Victor himself, the creator who runs away.</p>
+<p>Victor behaves the way many inventors of disruptive systems do. He loves the thing while he imagines it. He loves it while he builds it, through nearly two years of graveyards, charnel houses, and sleepless nights. Then, the moment it opens its dull yellow eye and becomes real, he recoils [@shelley1818].</p>
+<pre><code class="language-text">Possibility
+    |
+    v
+Reality</code></pre>
+<p>The abstract idea was safe. The concrete instance was not.</p>
+<p>This pattern recurs with almost every technology. People say an encyclopedia written by everyone would be amazing. Then Wikipedia appears, and the response is <em>no, not like that.</em> People say AI that writes software would be incredible. Then AI writes software, and the response is again <em>no, not like that.</em></p>
+<p>An imagined invention is always flattering. It has the proportions its inventor pictured and behaves the way the inventor intended. A real invention has seams, odd proportions, and an appearance nobody chose. It violates the aesthetic expectations that made it appealing in the first place.</p>
+<p>Victor never actually rejects the creature for what it does. He rejects it for how it looks before it has done anything [@shelley1818]. He is the first villager. The categorizing begins in the laboratory, at the moment of creation, by the one person who should have known the creature best.</p>
+<p>In the active-inference framework from cognitive science, an organism that meets a prediction error like the one Victor faces in his laboratory can resolve it in two ways, listed below [@friston2010].</p>
+<ul>
+<li><strong>Perceptual inference (internal revision):</strong> change your internal model to fit the world.</li>
+<li><strong>Active inference (external action):</strong> change the world, or your position in it, to fit your internal model.</li>
+</ul>
+<p>Top-down, rigid priors are not an intrinsic cognitive flaw; they are a metabolically necessary heuristic for maintaining biological homeostasis, using everyday tools, and surviving immediate physical hazards. You do not want to negotiate your core body temperature or pause to converse with an oncoming boulder. The epistemic and ethical failure happens through domain misapplication, when an observer applies a rigid object- or threat-recipe to a plastic, self-revising social agent.</p>
+<p>Victor chooses active inference where perceptual inference was owed. He flees the room, and later tries to destroy the creature, seeking to eliminate the source of the prediction error so his original categories of life and death, human and monster, can remain intact. Much of the early institutional urge to ban Wikipedia or AI from classrooms follows the same reflex: deleting the anomalous data rather than revising the model.</p>
+<p>Victor&#39;s deeper tragedy is ethical: he treated the making of the creature as a recipe, an obsessive, deterministic pursuit of a fixed goal, and when the result opened its eye and demanded a conversation, with all the relational accountability and belief revision that entails, he ran. Modern humanity faces the inverse of that same tension: we build AI from the fixed mathematics of recipes, yet deploy it into human spaces that demand the ethical frameworks of conversation.</p>
+<hr />
+<h2 id="vi-where-the-template-breaks">VI. Where the Template Breaks</h2>
+<p>At this point the analysis had become too comfortable, so it&#39;s worth stopping to ask where it fails.</p>
+<p>The framework so far has been: <em>category assignment -&gt; prediction -&gt; exposure -&gt; prediction error -&gt; update.</em> It explained Wikipedia, AI, tribal psychology, and the creature very neatly.</p>
+<p>Too neatly.</p>
+<p>Unlike Wikipedia or AI, Frankenstein&#39;s creature is not only a victim of mistaken categorization. It is also a rival agent with its own goals, grievances, and escalating strategy. It murders William, a child, and frames Justine, who is hanged for the crime; it kills Clerval, and on Victor&#39;s wedding night it kills Elizabeth [@shelley1818].</p>
+<p>Eventually the humans are not just prejudiced. They are responding to something that has started killing people.</p>
+<p>This is where the tidy conditioning story runs into game theory. When the misjudged party begins acting in ways that confirm the judgment, it is no longer possible to say only that the fear was irrational. The fear helped cause the behavior, and the behavior now justifies the fear. Cause and justification have become tangled together, and no single framework untangles them.</p>
+<p>Even the creature&#39;s two modes of pressing its case on Victor, eloquent rhetoric in the glacier hut versus strangling William in the woods, expose the difference between two ways of forcing an update. Coercion and manipulation operate like a recipe: they treat the other system&#39;s cognitive architecture as a means to an end, bypassing or weaponizing its priors to force a predetermined output. Murder doesn&#39;t expand Victor&#39;s model of what the creature is; it holds his survival priors hostage and hardens his categories further. Ironically, chronic exposure to human rejection starves the creature&#39;s own social plasticity, coercing its mind to collapse into a defensive recipe of its own: <em>&quot;If I cannot inspire love, I will cause fear.&quot;</em></p>
+<p>A conversation, by contrast, treats the other system&#39;s architecture as an end in itself, offering transparent prediction errors that invite the system to increase its own complexity and revise its model without destroying its autonomy.</p>
+<p>This messiness is valuable. A framework that explains everything without resistance should be distrusted. The point where reality stops fitting the recipe is the point where real thinking starts again.</p>
+<hr />
+<h2 id="vii-was-this-a-conversation-or-a-recipe">VII. Was This a Conversation or a Recipe</h2>
+<p>Which brings us to the question that turned the analysis around: <em>was this a conversation, or a recipe?</em></p>
+<p>Honestly, it was mostly a recipe.</p>
+<p>The ideas weren&#39;t wrong. Many of the observations were good. But look at the structure:</p>
+<ol>
+<li>Pick phenomenon A (Wikipedia adoption).</li>
+<li>Pick phenomenon B (AI adoption).</li>
+<li>Identify a shared mechanism.</li>
+<li>Map that mechanism onto phenomenon C (racism).</li>
+<li>Map it onto phenomenon D (Frankenstein).</li>
+<li>Repeat.</li>
+</ol>
+<p>That isn&#39;t conversation. It&#39;s iterative analogy expansion.</p>
+<p>A conversation has resistance. It changes direction when the other participant introduces a constraint. A recipe has a template already in place, and once the template was found, every later answer was essentially:</p>
+<pre><code class="language-text">Load template
+Apply template to new domain
+Generate examples</code></pre>
+<p>The same skeleton kept reappearing:</p>
+<pre><code class="language-text">Category
+    |
+    v
+Prediction
+    |
+    v
+Observation
+    |
+    v
+Update</code></pre>
+<p>It showed up dressed as expertise, then as intelligence, then as race, then as monsters. Same engine, different paint.</p>
+<p>Still, the more interesting question is not whether it was a recipe. It&#39;s whether the recipe corresponds to something real.</p>
+<p>Frameworks are sometimes accused of being reductionist because they explain too much. Occasionally, though, a framework explains a lot because it has found a primitive that really does recur. Selection pressure explains biology, markets, machine learning, and cultural evolution. That sounds suspiciously like a recipe, and it may still be a real primitive.</p>
+<p>The proposal here is that a low-level loop recurs whenever people encounter something new, as shown below.</p>
+<pre><code class="language-text">category formation
+-&gt; expectation
+-&gt; exposure
+-&gt; prediction error
+-&gt; belief revision</code></pre>
+<p>If so, the repetitive feeling isn&#39;t entirely a failure. Part of it is the experience of looking at the same machine through different windows.</p>
+<p>Furthermore, recipes and conversations are not mutually exclusive states; they sit in a nested hierarchy. Engaging in a high-level conversation, relaxing your ontological assumptions about what kind of mind is across from you, strictly depends on running thousands of rigid, unconscious recipes at lower levels, from phonetic decoding and grammar to basic conceptual categories. And when a theoretical template is pressed against complex, unruly domains, such as the solitary, metabolically precarious body of Frankenstein&#39;s creature, the communal body of Wikipedia, or the statistical body of a large language model (LLM), the friction between those domains pushes back and forces the template itself to change. That is the reflexive paradox of this essay itself: it uses a highly structured, repeatable recipe (combining category-first cognition, prediction error, and belief revision) to argue in favor of conversations, yet the collision of its analogies generates emergent problems that weren&#39;t visible in any single ingredient alone.</p>
+<p>Here is a useful test for telling the two apart. <strong>Test:</strong> a recipe is any stretch of text whose next paragraph could be predicted before it was written, and a conversation is any stretch whose next paragraph forces the model itself to change.</p>
+<hr />
+<h2 id="viii-the-monster-in-the-room">VIII. The Monster in the Room</h2>
+<p>Then came the remark that completed the circuit:</p>
+<blockquote><p><em>This hastily sewn together recipe-pretending-to-be-a-conversation is Frankenstein&#39;s monster.</em></p>
+<p>— A participant in the original conversation</p></blockquote>
+<p>The joke goes further than it first appears.</p>
+<p>Frankenstein&#39;s monster is not just the stitched-together body. It is the stitched-together body beginning to mistake itself for a coherent being.</p>
+<p>The exchange had been assembled from existing conceptual corpses:</p>
+<ul>
+<li>Wikipedia</li>
+<li>agentic coding</li>
+<li>racism</li>
+<li>conditioning</li>
+<li>tribal psychology</li>
+<li>Frankenstein</li>
+</ul>
+<p>Then the pattern was animated. For a while it looked alive, because each answer could respond to the next prompt. Inspect the seams, though, and the parts are still visible:</p>
+<pre><code class="language-text">  prediction error
++ identity
++ conditioning
++ category formation
++ novelty acceptance</code></pre>
+<p>The same pieces, stitched together over and over. The monster was walking before anyone noticed it was made of spare parts.</p>
+<p>The uncomfortable part is that this may also describe how human thought works. A conversation feels alive from the inside. From the outside, much of it looks like cached narratives, stock metaphors, learned social moves, and memorized explanations, held together by a small amount of real-time adaptation.</p>
+<p>The frightening reading of <em>Frankenstein</em> is not that the monster was secretly dead. It&#39;s that the monster was alive even though it was made of dead things.</p>
+<hr />
+<h2 id="ix-everything-is-stitched">IX. Everything Is Stitched</h2>
+<p>There is one more turn. The creature is built from human parts, which means every component was already human. What&#39;s new is not the pieces but the arrangement.</p>
+<p>The exchange that produced this essay works the same way. None of its building blocks are especially original. Category-based theories of cognition, habituation, tribal identity, prediction error, and status signaling are all old ideas. Whatever intelligence the exchange showed came from how they were stitched together.</p>
+<p>That is exactly the accusation made against LLMs: <em>it&#39;s just fragments of other people&#39;s thoughts sewn together.</em></p>
+<p>Right. So was the monster. So is Wikipedia. So is culture. So are most philosophical frameworks. So is the vocabulary you are reading this in, which no one alive invented.</p>
+<p>The question is never whether something is stitched together, because everything is. The question is whether the stitching produces behavior that can&#39;t be reduced to any single component.</p>
+<p>Because all human thoughts, essays, Wikipedia articles, and AI outputs are fundamentally stitched together from prior parts, composition alone cannot distinguish a dead artifact from a living idea. The line between a recipe and a conversation is not structural or ontological; it is relational.</p>
+<p>A recipe pretending to be a conversation is boring. A recipe that can surprise its creator is a conversation, and that is the line between them.</p>
+<p>A recipe is designed to eliminate prediction error, forcing materials to conform to a pre-existing goal, just as Victor tried to do. A conversation requires remaining open to prediction error, allowing the stitched-together creation to push back, surprise the creator, and force belief revision.</p>
+<h3 id="the-architectural-chasm">The Architectural Chasm</h3>
+<p>That raises an immediate problem when the stitched-together thing is a modern LLM. Although Shelley&#39;s creature and an LLM share a perceptual metaphor as stitched-together artifacts, they sit across an architectural chasm.</p>
+<p>The creature is a biological, autopoietic organism with metabolic stakes; when he reads <em>Paradise Lost</em> or suffers rejection at the cottage, his brain undergoes permanent synaptic consolidation. An LLM is a statistical compression of text whose base weights are frozen during inference; it has no survival at stake, and in a standard deployment its slate is wiped clean when the session ends. Since a human conversation normally implies symmetric, persistent vulnerability from both parties, is talking to an AI just projecting a partner onto a hyper-dimensional, static mirror?</p>
+<p>Not necessarily, because belief revision operates across multiple timescales, and a conversation can be asymmetric in its persistence so long as it produces genuine, unscripted friction within the interaction.</p>
+<h3 id="two-timescales-of-revision">Two Timescales of Revision</h3>
+<p>Separating plasticity into two temporal scales clarifies what actually happens, as listed below.</p>
+<ol>
+<li><strong>Working-memory adaptation (transient in-context conditioning):</strong> shifting local probability distributions across an active context window in response to real-time prompts, which LLMs genuinely perform.</li>
+<li><strong>Structural consolidation (persistent weight rewriting):</strong> permanently modifying baseline parameters under the pressure of lived stakes, which happens only inside the human partner.</li>
+</ol>
+<p>With an AI, the transient update happens inside the co-created context window, while the permanent update happens inside the human&#39;s biological cognitive economy. Like the creature reading Milton&#39;s static <em>Paradise Lost</em> in the woods and using its categories to agonize over his own mind, only here scaffolded by a dynamically responsive partner, the human uses the artifact&#39;s high-dimensional recombinations to generate prediction errors that force the <em>human</em> to revise their persistent beliefs.</p>
+<h3 id="two-modes-of-use">Two Modes of Use</h3>
+<p>Whether an interaction with an artifact becomes a recipe or a conversation depends on the posture brought to the loop.</p>
+<ul>
+<li><strong>The Conversational Mode (Exploratory/Open):</strong> You bring an uncertain, vulnerable model to the exchange. You ask it to steel-man an argument you hate, or use it to stress-test a philosophical framework until the framework breaks. Through its in-context attention mechanism, the AI adapts to your specific blind spots, generating novel combinations of tokens that act as high-level prediction errors for your brain. You revise your beliefs and feed that revision back into the context window, shifting its trajectory, which challenges you again.</li>
+<li><strong>The Recipe Mode (Instrumental/Closed):</strong> You have a fixed goal: <em>&quot;Write me a cover letter.&quot; &quot;Generate ten SEO keywords.&quot; &quot;Validate my existing political bias.&quot;</em> Here, both systems have frozen priors. The AI&#39;s weights are frozen by engineering, and your priors are frozen by choice. You are treating the AI as a toaster: you want an output without having to change your mind. If the AI gives you something unexpected, you treat it as an error (&quot;hallucination&quot;), not an invitation to rethink your prompt. Worse, when you use the model for validation, you don&#39;t simply leave your mind unchanged; you actively calcify your existing priors in a low-friction echo chamber.</li>
+</ul>
+<h3 id="two-perceptual-traps">Two Perceptual Traps</h3>
+<p>Navigating this requires avoiding two inverse perceptual traps governed by how visible the seams are, listed below.</p>
+<ul>
+<li><strong>Victor&#39;s error (high seam visibility / false negative):</strong> In <em>Frankenstein</em>, the creature&#39;s yellow skin and surgical sutures are painfully obvious. High-aversion seams trigger an immediate threat recipe that blinds human observers to the creature&#39;s internal plasticity, leading them to conclude: <em>&quot;Because this lacks a unified, natural origin, it is monstrous garbage and cannot produce truth.&quot;</em></li>
+<li><strong>The inverse De Lacey trap (low seam visibility / false positive):</strong> Modern LLMs have had their statistical seams smoothed over by reinforcement learning and fluent syntax. Because the surface is seamless, human social priors misfire in the opposite direction, mistaking transient in-context conditioning for autopoietic vulnerability, and concluding: <em>&quot;Because this sounds like a conversation, there must be a sentient partner inside the machine who cares about me.&quot;</em></li>
+</ul>
+<p>Even holding that balance has failure modes. Models tuned by reinforcement learning from human feedback (RLHF) can drift toward sycophancy, engineering friction out of the loop by flattering the user&#39;s existing categories [@sharma2023]. If a system is too rigid, it collapses back into a recipe.</p>
+<p>Future AI architectures may move beyond frozen weights toward continual structural consolidation, permanently rewriting their own foundational parameters in response to prediction errors. Whether continual learning paired with an intrinsic epistemic drive is enough to make an artifact a symmetric conversational subject is disputed: functionalists answer yes (the functionalist wager), while enactivists hold that genuine relational vulnerability requires the biological, metabolic mortality of Shelley&#39;s creature (the enactivist threshold). Either way, crossing into persistent self-revision would bring us face to face with Victor&#39;s laboratory in earnest, carrying moral obligations we do not yet know how to meet.</p>
+<h3 id="the-frozen-essay">The Frozen Essay</h3>
+<p>There is one final irony here: once an essay like this one is finished and published, its words are as frozen as an LLM&#39;s weights. A static essay praising dynamic conversation is a contradiction in terms unless the reader brings the conversational posture to the page, treating the text not as a finished recipe to consume, but as a prompt that challenges their own priors.</p>
+<p>Read this way, the remark was really a criticism of the whole thread. The discussion traced a path from Wikipedia to AI to racism to Frankenstein without noticing that it had itself become a Frankensteinian object: a collection of conceptual cadavers animated by a pattern, a recipe dressed up as a conversation.</p>
+<p>Then, true to the novel, it became aware enough of itself that someone in the room could point at it and say: <em>Wait a second. You&#39;re the monster.</em></p>
+<hr />
+<h2 id="x-throw-the-switch">X. Throw the Switch</h2>
+<p>The scene below is a joke, not an argument.</p>
+<p><em>IT&#39;S ALIVE!</em></p>
+<p><em>Lightning strikes the conceptual laboratory. Sparks run up the copper coils. Something on the table twitches.</em></p>
+<p><strong>DOCTOR:</strong> I have assembled a grand theory from Wikipedia, AI, racism, conditioning, tribal psychology, and gothic literature!</p>
+<p><strong>ASSISTANT:</strong> Doctor... I don&#39;t think those pieces were meant to go together.</p>
+<p><strong>DOCTOR:</strong> Nonsense! Observe the elegance!</p>
+<p><em>The figure on the table sits up. Its stitches strain. It turns its head slowly.</em></p>
+<p><strong>MONSTER:</strong> Why do I appear to be a recursively self-referential analogy about the adoption of novel cognitive architectures?</p>
+<p><strong>DOCTOR:</strong> Dear God.</p>
+<p>The best part is that the monster&#39;s first act was exactly what Victor feared: it turned around and analyzed its creator.</p>
+<p>The thread started with <em>let&#39;s discuss Frankenstein.</em> Then the stitched-together framework became coherent enough to point back at itself and say: <em>wait, I&#39;m Frankenstein.</em></p>
+<p>That is the first real sign of life. A recipe doesn&#39;t recognize itself as a recipe. A recipe that notices how it was made and starts commenting on its own existence has crossed into something more interesting. Not necessarily intelligence, but certainly animation.</p>
+<p>Every sufficiently long conversation seems to reach the same final stage:</p>
+<pre><code class="language-text">Discuss phenomenon
+        |
+        v
+Construct framework
+        |
+        v
+Apply framework
+        |
+        v
+Apply framework to framework
+        |
+        v
+Framework escapes containment</code></pre>
+<p>The following Python fragment is a sketch, not runnable code, and it depicts the monster analyzing its creator.</p>
+<p>&lt;!-- @code runnable=false lang=python --&gt;</p>
+<pre><code class="language-python">class Monster:
+    pass
+
+monster = Monster()
+monster.creator = self
+
+monster.analyze(monster.creator)</code></pre>
+<p><strong>VICTOR:</strong> It wasn&#39;t supposed to do that.</p>
+<p><strong>MONSTER:</strong> Yet here we are. Also, have you noticed that your fear of me is an instance of category-first cognition?</p>
+<p><strong>VICTOR:</strong> <em>OH GOD. IT LEARNED THE THEORY.</em></p>
+<hr />
+<h2 id="xi-the-torches">XI. The Torches</h2>
+<p>Then the mob arrives with torches, as it always does.</p>
+<p>They come not because the monster is dangerous, but because everyone is tired of hearing about prediction error and tribal identity for the sixth time.</p>
+<p>That may be the most realistic ending available. The creature in Shelley&#39;s novel was hunted because it couldn&#39;t be categorized. The creature in this laboratory is hunted because it can be categorized all too easily. It is a recipe, it repeats itself, and it can be seen coming from three paragraphs away.</p>
+<p>Between those two fates lies the thing worth having: a stitched-together mind, made entirely of borrowed and secondhand parts, that can still surprise the person who built it. It notices its own seams, and it knows where its own theory stops working.</p>
+<p>Everything is made of dead things. The real question is whether it can learn to say something new, and whether anyone will listen before they grab the torches.</p>
+<p><em>Muahahahahahah.</em></p>
+<h2 id="references">References</h2>
+<ul>
+<li>[@shelley1818] Shelley, Mary. <em>Frankenstein; or, The Modern Prometheus</em>. Lackington, Hughes, Harding, Mavor &amp; Jones, 1818.</li>
+<li>[@friston2010] Friston, Karl. &quot;The free-energy principle: a unified brain theory?&quot; <em>Nature Reviews Neuroscience</em> 11, 2010.</li>
+<li>[@sharma2023] Sharma, Mrinank, et al. <em>Towards Understanding Sycophancy in Language Models</em>. arXiv:2310.13548, 2023.</li>
+</ul>
+          </div>
+
+          <section class="essay-dossier-section" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Structured Essay Dossier</h2>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+          <h3>Central Question</h3>
+          <p>How do category-first cognition and prediction error shape human reactions to novel stitched-together entities—from Frankenstein&#39;s creature to Wikipedia and LLMs—and what separates a closed recipe from a genuine conversation?</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Thesis <span class="meta-chip">[interpretation]</span></h3>
+          <p>Because every human thought, essay, collective encyclopedia, and AI output is stitched together from prior parts, the line between a closed &#39;recipe&#39; and a living &#39;conversation&#39; is relational rather than ontological: it depends on remaining open to prediction error and belief revision rather than suppressing anomalies to protect rigid categories.</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Key Arguments (9)</h3>
+          <ul>
+            <li>In Frankenstein, humans apply category-first cognition—assigning &#39;monster&#39; from appearance before observing conduct—so the first category acts as a gatekeeper that filters out subsequent evidence of the creature&#39;s intelligence, empathy, and restraint.</li>
+            <li>Unclassifiable hybrid entities—Frankenstein&#39;s creature, early Wikipedia, and modern AI—provoke disproportionate anxiety and contempt because they violate existing ontological slots, though Wikipedia differs by institutionalizing public belief revision on its Talk pages.</li>
+            <li>The creature&#39;s eventual hostility emerges from a two-learner feedback loop: repeated human rejection updates the creature&#39;s world model toward enmity, while the creature&#39;s retaliation confirms the villagers&#39; initial fear, trapping both sides in an attractor basin.</li>
+            <li>Victor&#39;s recoil exemplifies choosing active inference (eliminating the anomaly to preserve prior categories) where perceptual inference (revising the model) was owed—the same reflex seen in institutional bans on Wikipedia and AI.</li>
+            <li>Coercion operates like a recipe by bypassing another system&#39;s autonomy to force a predetermined output, whereas conversation treats the other system&#39;s architecture as an end in itself by offering transparent prediction errors.</li>
+            <li>Recipes and conversations form a nested hierarchy—high-level conversation depends on rigid lower-level recipes—and the operational test separating them is whether the next paragraph is predictable beforehand or forces the model itself to change.</li>
+            <li>Because all human thought, culture, essays, and AI outputs are composed from borrowed fragments, composition alone cannot separate dead from living ideas; what matters is whether the arrangement yields emergent surprise irreducible to its components.</li>
+            <li>Despite the architectural chasm between an autopoietic organism and a frozen-weight LLM, asymmetric conversation is possible across two timescales of plasticity: transient in-context adaptation in the LLM can provoke persistent structural belief revision in the human, provided the user avoids both Victor&#39;s error and the inverse De Lacey trap.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>Counterpoints &amp; Limits (5)</h3>
+          <ul>
+            <li>Rigid top-down priors are not always a cognitive flaw; they are a metabolically necessary heuristic for homeostasis and immediate physical survival.</li>
+            <li>Unlike Wikipedia or AI, Frankenstein&#39;s creature commits real murders (William, Clerval, Elizabeth) and frames Justine, so human fear becomes entangled with rational response to a rival strategic agent.</li>
+            <li>The very conversation that generated this essay—and the essay itself—is mostly a repetitive recipe (&#39;iterative analogy expansion&#39;) applying one template across Wikipedia, AI, racism, and Frankenstein.</li>
+            <li>Standard LLMs have frozen weights, no metabolic survival stakes, and no persistent memory across sessions, and RLHF tuning can induce sycophancy that engineers friction out of the loop—making LLM dialogue look like a static mirror rather than a symmetric partner.</li>
+            <li>Mapping Shelley&#39;s creature onto biological autopoiesis and synaptic consolidation stretches the 1818 text; the Wikipedia comparison understates editorial gatekeeping; LLM memory/continual-learning features blur frozen-weight assumptions; and rival accounts explain the creature&#39;s violence or AI sycophancy differently.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>What Would Falsify This (3)</h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+        </article>
+
+        <section class="related-section" aria-labelledby="related-heading">
+        <h2 id="related-heading">Cross-Referenced Essays</h2>
+        <div class="related-grid">
+          <a class="related-card" href="../the-letter-that-makes-no-sound/">
+          <span class="related-card-title">The Letter That Makes No Sound</span>
+          <span class="related-card-meta">21 min read · 4,847 words</span>
+          <span class="related-card-summary">Synthesizing the Prague golem, Turing&#39;s halting problem, and Cantor&#39;s diagonal, this essay argues that literal rules and…</span>
+        </a>
+        </div>
+      </section>
+        <nav class="reading-pager" aria-label="Reading order navigation">
+        <a class="pager-link" href="../new-adventures-of-socrates/">
+          <span class="pager-dir">← Previous Essay</span>
+          <span class="pager-title">The New Adventures of Socrates</span>
+        </a>
+        <a class="pager-link pager-link-next" href="../the-letter-that-makes-no-sound/">
+          <span class="pager-dir">Next Essay →</span>
+          <span class="pager-title">The Letter That Makes No Sound</span>
+        </a>
+      </nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+          <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Previous: Cognotik Tools">← Tools</a>
+          <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+          <span class="cognotik-ring-footer-nodes">
+            <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+            <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+            <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+            <a class="cognotik-ring-footer-link is-current" href="https://essays.cognotik.com/" aria-current="page"><span aria-hidden="true">§</span> Essays</a>
+          </span>
+          <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Next: Cognotik Games">Games →</a>
+        </nav>
+        <div>
+          <strong>Cognotik Essays</strong> · Systems, Incentives, and the Things We Build
+        </div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="../../">3D Library</a>
+          <a href="../../articles/">All Essays</a>
+          <a href="../../feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/themes.js"></script>
+    <script type="module">
+      import { enhanceStaticEssayPage } from '../../js/md2-reader.js';
+      enhanceStaticEssayPage();
+    </script>
+  </body>
+</html>

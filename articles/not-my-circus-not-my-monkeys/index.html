@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="computer-security, systems-architecture, ai-safety, formal-methods, capability-security, air-gap, causal-aperture, epistemic-burden, premise-elimination, trans-problem-encapsulation, object-capabilities, dual-llm, prompt-injection, assume-guarantee, attack-surface, deterrence-vs-encapsulation" />
+    <meta name="description" content="Good security architecture is premise elimination: structuring systems so invariants hold regardless of what untrusted subsystems do." />
+    <title>Not My Circus, Not My Monkeys — Cognotik Essays</title>
+    <link rel="canonical" href="https://essays.cognotik.com/articles/not-my-circus-not-my-monkeys/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="Not My Circus, Not My Monkeys — Cognotik Essays" />
+    <meta property="og:description" content="Good security architecture is premise elimination: structuring systems so invariants hold regardless of what untrusted subsystems do." />
+    <meta property="og:url" content="https://essays.cognotik.com/articles/not-my-circus-not-my-monkeys/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Not My Circus, Not My Monkeys — Cognotik Essays" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2026-12-19" />
+    <meta property="article:modified_time" content="2026-12-19" />
+    <meta property="article:section" content="Institutions &amp; Law" />
+    <meta property="article:tag" content="computer-security" />
+    <meta property="article:tag" content="systems-architecture" />
+    <meta property="article:tag" content="ai-safety" />
+    <meta property="article:tag" content="formal-methods" />
+    <meta property="article:tag" content="capability-security" />
+    <meta property="article:tag" content="air-gap" />
+    <meta property="article:tag" content="causal-aperture" />
+    <meta property="article:tag" content="epistemic-burden" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Not My Circus, Not My Monkeys — Cognotik Essays" />
+    <meta name="twitter:description" content="Good security architecture is premise elimination: structuring systems so invariants hold regardless of what untrusted subsystems do." />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Not My Circus, Not My Monkeys — Cognotik Essays" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/essay-page.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(window.renderMathInElement){renderMathInElement(document.getElementById('essay-body'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://essays.cognotik.com/articles/not-my-circus-not-my-monkeys/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://essays.cognotik.com/articles/not-my-circus-not-my-monkeys/"},"url":"https://essays.cognotik.com/articles/not-my-circus-not-my-monkeys/","headline":"Not My Circus, Not My Monkeys","alternativeHeadline":"An Essay on Monkeys, and on the Security Architecture of Not Caring What They Do","description":"Good security architecture is premise elimination: structuring systems so invariants hold regardless of what untrusted subsystems do.","abstract":"Reframes the Polish proverb 'not my circus, not my monkeys' as the foundational principle of computer security architecture: structural independence from untrusted subsystems rather than behavioral monitoring. The essay contrasts deterrence with encapsulation, replaces attack-surface counting with causal aperture and epistemic burden K(U | I), and shows how trans-problem encapsulation—air gaps, type-level unrepresentability, object capabilities, cryptography, and Dual-LLM control/data separation—eliminates premises from the security proof. It pairs this with an explicit boundary between accidental channels (to be collapsed to zero) and essential authority-bearing channels (to be bounded, audited, and governed by deterrence).","inLanguage":"en","datePublished":"2026-12-19","dateModified":"2026-12-19","wordCount":3639,"timeRequired":"PT16M","articleSection":"Institutions & Law","keywords":"computer-security, systems-architecture, ai-safety, formal-methods, capability-security, air-gap, causal-aperture, epistemic-burden, premise-elimination, trans-problem-encapsulation, object-capabilities, dual-llm, prompt-injection, assume-guarantee, attack-surface, deterrence-vs-encapsulation","image":["https://essays.cognotik.com/og-image.png"],"author":[{"@type":"Organization","name":"SimiaCryptus","url":"https://essays.cognotik.com/"}],"publisher":{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"}},"isPartOf":{"@id":"https://essays.cognotik.com/#website"}},{"@type":"BreadcrumbList","@id":"https://essays.cognotik.com/articles/not-my-circus-not-my-monkeys/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Essays","item":"https://essays.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Essays","item":"https://essays.cognotik.com/articles/"},{"@type":"ListItem","position":3,"name":"Not My Circus, Not My Monkeys","item":"https://essays.cognotik.com/articles/not-my-circus-not-my-monkeys/"}]}]}</script>
+  </head>
+  <body style="--entry-accent: #f59e0b">
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a class="reader-brand" href="../../?essay=not-my-circus-not-my-monkeys">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="../">All Essays</a>
+        <span class="reader-meta-pill">16 min read · 3,639 words</span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+      <div class="reader-bar-actions">
+        
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="typo-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="typo-popout-menu" title="Typography &amp; layout settings">Aa ▾</button>
+          <div class="reader-popout-panel" id="typo-popout-menu" role="dialog" aria-label="Typography settings" hidden>
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="theme-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-popout-menu" title="Colour theme">Theme ▾</button>
+          <div class="reader-popout-panel" id="theme-popout-menu" role="dialog" aria-label="Colour theme" hidden>
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">⇪ Share</button>
+        <a class="reader-nav-link" href="essay.md" download="not-my-circus-not-my-monkeys.md">.md ↓</a>
+        <a class="reader-nav-link" href="essay.json" target="_blank" rel="noopener">essay.json ↗</a>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Cognotik Essays</a></li>
+        <li><a href="../">Archive</a></li>
+        <li><a href="../#institutions">Institutions &amp; Law</a></li>
+        <li aria-current="page">Not My Circus, Not My Monkeys</li>
+      </ol>
+    </nav>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header class="essay-header">
+            <div class="essay-eyebrow">
+              <a class="domain-badge" href="../#institutions">Institutions &amp; Law</a>
+              <span class="meta-chip">16 min read</span>
+              <span class="meta-chip">3,639 words</span>
+              <span class="meta-chip">5 tracked claims</span>
+              <time class="meta-chip" datetime="2026-12-19">2026-12-19</time>
+            </div>
+            <h1 class="essay-title">Not My Circus, Not My Monkeys</h1>
+            <p class="essay-subtitle">An Essay on Monkeys, and on the Security Architecture of Not Caring What They Do</p>
+            <div class="essay-abstract-box">
+              <span class="essay-abstract-label">Summary</span>
+              Reframes the Polish proverb &#39;not my circus, not my monkeys&#39; as the foundational principle of computer security architecture: structural independence from untrusted subsystems rather than behavioral monitoring. The essay contrasts deterrence with encapsulation, replaces attack-surface counting with causal aperture and epistemic burden K(U | I), and shows how trans-problem encapsulation—air gaps, type-level unrepresentability, object capabilities, cryptography, and Dual-LLM control/data separation—eliminates premises from the security proof. It pairs this with an explicit boundary between accidental channels (to be collapsed to zero) and essential authority-bearing channels (to be bounded, audited, and governed by deterrence).
+            </div>
+            <div class="essay-tags" aria-label="Topics and tags"><span class="essay-tag">computer-security</span><span class="essay-tag">systems-architecture</span><span class="essay-tag">ai-safety</span><span class="essay-tag">formal-methods</span><span class="essay-tag">capability-security</span><span class="essay-tag">air-gap</span><span class="essay-tag">causal-aperture</span><span class="essay-tag">epistemic-burden</span><span class="essay-tag">premise-elimination</span><span class="essay-tag">trans-problem-encapsulation</span></div>
+          </header>
+
+          
+          <details class="essay-toc">
+        <summary>Table of Contents (11 sections)</summary>
+        <nav aria-label="Table of contents">
+          <ol>
+            <li><a href="#an-essay-on-monkeys-and-on-the-security-architecture-of-not-caring-what-they-do">An Essay on Monkeys, and on the Security Architecture of Not Caring What They Do</a></li>
+          <li><a href="#1-the-monkey-problem">1. The Monkey Problem</a></li>
+          <li><a href="#2-we-already-knew-the-trick">2. We Already Knew the Trick</a></li>
+          <li><a href="#3-consequences-prove-vulnerability">3. Consequences Prove Vulnerability</a></li>
+          <li><a href="#4-attack-surface-measures-the-wrong-thing">4. Attack Surface Measures the Wrong Thing</a></li>
+          <li><a href="#5-changing-the-problem-instead-of-guarding-it">5. Changing the Problem Instead of Guarding It</a></li>
+          <li><a href="#6-the-epistemic-burden-of-monkeys">6. The Epistemic Burden of Monkeys</a></li>
+          <li><a href="#7-the-telephone-game-of-agentic-security">7. The Telephone Game of Agentic Security</a></li>
+          <li><a href="#8-why-are-you-differentiating-monkeys">8. Why Are You Differentiating Monkeys?</a></li>
+          <li><a href="#9-security-architecture-as-premise-elimination">9. Security Architecture as Premise Elimination</a></li>
+          <li><a href="#10-conclusion-the-wisdom-of-the-shrug">10. Conclusion: The Wisdom of the Shrug</a></li>
+          </ol>
+        </nav>
+      </details>
+
+          <div id="essay-body" class="essay-body md2-surface" data-md-src="essay.md">
+            <h2 id="an-essay-on-monkeys-and-on-the-security-architecture-of-not-caring-what-they-do">An Essay on Monkeys, and on the Security Architecture of Not Caring What They Do</h2>
+<p>There is an old Polish proverb, <em>nie mój cyrk, nie moje małpy</em>: not my circus, not my monkeys. It is usually said with a shrug. Somebody else&#39;s chaos, somebody else&#39;s problem. The monkeys may be running up the tent poles, stealing hats, flinging things at the audience. It does not matter, because none of it can reach you.</p>
+<p>Most people hear the proverb as a statement about responsibility. This essay treats it as a statement about architecture. The speaker is not making a moral claim that the monkeys are good or bad, clever or stupid, loyal or treacherous. The claim is structural: whatever the monkeys do, it cannot touch what I care about. That is a rare and valuable property, and it turns out to be one of the deepest ideas in computer security. It is also one we keep forgetting.</p>
+<p>This is an essay about monkeys. More precisely, it is about how much we have to know about monkeys, and why the best answer is &quot;nothing at all.&quot;</p>
+<hr />
+<h2 id="1-the-monkey-problem">1. The Monkey Problem</h2>
+<p>Imagine you are responsible for something precious. Call it the protected state. It might be a database of medical records, the signing key for a software update, or the control loop of a power plant. Somewhere nearby there is a monkey. The monkey is any subsystem you do not control: a user, a third-party library, a networked peer, a language model reading arbitrary web pages, an insider with a grudge.</p>
+<p>The conventional instinct is to study the monkey. We ask questions about its behavior and build machinery to answer them:</p>
+<ul>
+<li><strong>Firewall:</strong> Which packets may cross from the monkey to me?</li>
+<li><strong>Intrusion detection:</strong> Was that packet malicious?</li>
+<li><strong>Authentication:</strong> Which monkey is sending the packet?</li>
+<li><strong>Anomaly detection:</strong> Is this monkey behaving like it usually does?</li>
+</ul>
+<p>Each of these is a reasonable question. But every one of them puts the monkey&#39;s behavior inside the security argument. The safety of the protected state now depends on our correctly classifying what the monkey is doing, and the monkey gets a vote in whether we succeed.</p>
+<p>Written a little more formally: let <em>P</em> be the protected state, <em>U</em> the untrusted subsystem, and <em>I(P)</em> the invariant we want to hold, such as &quot;the records are never disclosed&quot; or &quot;the key is never used without authorization.&quot; Conventional security labors to establish something shaped like this:</p>
+<blockquote><p><em>U behaves acceptably ⇒ I(P)</em></p></blockquote>
+<p>That is a conditional. It is only as strong as our confidence in its premise, and its premise is a claim about the monkey.</p>
+<p>The alternative we actually want is:</p>
+<blockquote><p><em>For all u ∈ Behavior(U), I(P)</em></p></blockquote>
+<p>For every possible thing the monkey could do, the invariant holds. At that point we have stopped caring what happens in <em>U</em>. We have not merely concluded that the attacker probably cannot win. We have removed facts about the attacker from the proof entirely.</p>
+<p>That is the proverb, stated in logic. Not my circus. Not my monkeys.</p>
+<hr />
+<h2 id="2-we-already-knew-the-trick">2. We Already Knew the Trick</h2>
+<p>None of this is new. It is one of the oldest ideas in the field, and it has had an explicit, standardized form for decades: the air gap.</p>
+<p>NIST defines an air gap as an interface between systems that are not physically connected, where any logical transfer is not automated and happens manually, under human control. Classified environments have long run disconnected &quot;high side&quot; and &quot;low side&quot; networks, and the terminology itself distinguishes them by classification level. The reason is not that disconnection is a particularly strong filter. It is that separation lets you reason about the two domains independently.</p>
+<p>Compare the air gap to the questions above:</p>
+<ul>
+<li><strong>Firewall:</strong> Which packets may cross?</li>
+<li><strong>IDS:</strong> Was that packet malicious?</li>
+<li><strong>Authentication:</strong> Who is sending the packet?</li>
+<li><strong>Air gap:</strong> <em>There is no packet path.</em></li>
+</ul>
+<p>The air gap does not answer the monkey question better. It makes the question meaningless. There is no packet to inspect, no sender to authenticate, no intent to classify. Whatever the monkeys on the low side are doing, and they may be doing a great deal, it has no channel through which to become relevant.</p>
+<p>This should be humbling for anyone designing modern systems, and especially for anyone building security around autonomous software agents. The trick was never to make the guard extremely smart. The trick was to remove the channel whose correctness required a smart guard.</p>
+<p>The air gap is not magic, of course. Removable media, physical access, insiders, acoustic and electromagnetic side channels: all of these reintroduce paths across the gap, and some famous attacks have used exactly those paths. But this supports the argument rather than weakening it. In an air-gapped architecture, every reintroduced channel is <em>identifiable</em>. It shows up as a specific new coupling that needs specific justification and analysis. That is a very different stance from treating a huge, continuously connected, semantically rich interface as acceptable by default and then trying to police what flows through it.</p>
+<p>The general principle can be put this way:</p>
+<blockquote><p>A secure architecture looks for domains whose independence can be established structurally. Every consequence-bearing channel between those domains is then an explicit concession of coupling, and each one must be justified.</p></blockquote>
+<p>This is more than &quot;least privilege&quot; and more than &quot;minimize the attack surface.&quot; The thing being minimized is <strong>unwanted causal relevance</strong>.</p>
+<hr />
+<h2 id="3-consequences-prove-vulnerability">3. Consequences Prove Vulnerability</h2>
+<p>Here is a statement that sounds like an exaggeration at first: <em>if your security relies on consequences, you are vulnerable.</em></p>
+<p>The precise version holds up. If security depends on consequences changing an actor&#39;s choice, then the forbidden transition is still technically reachable. Laws, contracts, audits, firing people, prosecuting them, banning accounts: these are deterrents. They change the odds. They act on the monkey&#39;s incentives. A deterrence-based system says, roughly:</p>
+<blockquote><p><em>P(good transition) ≫ P(bad transition)</em></p></blockquote>
+<p>An encapsulated architecture says something else:</p>
+<blockquote><p><em>S_bad ∩ R = ∅</em></p></blockquote>
+<p>where <em>R</em> is the set of reachable states and <em>S_bad</em> is the set of states that violate the invariant. The bad outcome is not unlikely. It is unreachable.</p>
+<p>This difference is categorical. It is not a matter of degree. Deterrence is legitimate and often necessary. Economics, game theory, and policing keep large systems stable, and we could not run a society without them. But deterrence is not encapsulation. A monkey that does not care about consequences, whether through desperation, ideology, ignorance, or simply being a process with no self-preservation instinct, passes straight through a deterrence-based defense. A monkey facing an unreachable state gets nowhere, whatever its psychology.</p>
+<p>The sharpest version of this is the argument &quot;they wouldn&#39;t do that, because it would destroy their own environment.&quot; If that is part of your defense, then the continued existence of the attacker&#39;s environment, and the attacker&#39;s attachment to it, are now part of your threat model. You have started reasoning about monkey motivation. You are back in the circus.</p>
+<hr />
+<h2 id="4-attack-surface-measures-the-wrong-thing">4. Attack Surface Measures the Wrong Thing</h2>
+<p>Security people like to talk about attack surface: how many interfaces, endpoints, parsers, and ports a system exposes. Smaller is better. That is true as far as it goes, but it measures size, not shape.</p>
+<p>Consider two systems:</p>
+<ul>
+<li><strong>System A</strong> exposes ten interfaces. None of them operates on any representation capable of violating the invariant. A compromised interface can produce garbage, crash, or misbehave, but it cannot reach the protected state.</li>
+<li><strong>System B</strong> exposes one beautifully designed, carefully audited API. If that API is ever subverted, the attacker owns everything.</li>
+</ul>
+<p>By attack-surface accounting, System B wins easily. Architecturally, it is far worse. Its whole security story depends on one interface never failing, and interfaces fail.</p>
+<p>What we want to measure next to attack surface is something like <strong>causal aperture</strong>, or a relevance surface:</p>
+<blockquote><p>How many paths exist by which behavior in domain A can become consequential to invariant B?</p></blockquote>
+<p>Good security architecture pushes causal aperture toward zero. An interface that the monkey can bang on all day without affecting anything that matters adds no aperture, however exposed it is. A single narrow interface that carries authority is a wide aperture, however small it looks.</p>
+<p>Through this lens, the monkey in System A is loud and close and entirely irrelevant. The monkey in System B is quiet, far away, and holds the keys. Of course, this immediately collides with a hard reality: the utility–aperture paradox. Systems exist <em>specifically</em> to allow external actors—monkeys—to affect internal states. A bank that eliminates the channel for customers to initiate wire transfers, or an AI assistant air-gapped from reading emails and updating calendars, achieves zero causal aperture and zero utility. At the semantic layer, a fraudulent wire transfer and a legitimate one are type-identical. The resolution is not to pretend that every channel can be closed, but to draw a sharp boundary between <strong>accidental aperture</strong> and <strong>essential aperture</strong>:</p>
+<ul>
+<li><strong>Regime 1: Eliminate accidental and unprivileged channels.</strong> Where an untrusted component does not strictly need authority to fulfill the system&#39;s purpose, collapse the causal aperture to zero.</li>
+<li><strong>Regime 2: Bound and audit essential, authority-bearing channels.</strong> Where a channel must carry real-world consequences to be useful, stop pretending a clever classifier will make it safe, and instead structurally limit the rate and magnitude of what can pass through it.</li>
+</ul>
+<hr />
+<h2 id="5-changing-the-problem-instead-of-guarding-it">5. Changing the Problem Instead of Guarding It</h2>
+<p>How do you get causal aperture to zero when the system really does need to interact with untrusted things? Building walls is often not enough. The more powerful move is to reformulate the problem.</p>
+<p>Sometimes the original problem <em>Π</em> simply cannot be made safe while keeping its current form. Some operation in it is dangerous, and every version of that operation needs a guard. So we transform it:</p>
+<blockquote><p><em>Π →(T) Π′</em></p></blockquote>
+<p>We choose the transformation <em>T</em> so that the dangerous operation in <em>Π</em> does one of three things:</p>
+<ol>
+<li>It does not exist in <em>Π′</em>.</li>
+<li>It has no interpretation that carries authority in <em>Π</em>.</li>
+<li>It produces outputs whose influence on <em>Π</em> is structurally bounded.</li>
+</ol>
+<p>Call this <strong>trans-problem encapsulation</strong>. It is more than sandboxing. A sandbox puts the monkey in a cage and hopes the bars hold. Trans-problem encapsulation changes the world so that nothing the monkey can do means anything to you.</p>
+<p>Programmers know a local version of this idea under the slogan <em>make invalid states unrepresentable</em>. If a type system makes it impossible to build a malformed value, you never need to check for one. Generalized across trust boundaries, the slogan becomes:</p>
+<blockquote><p><strong>Make security-relevant interactions unrepresentable.</strong></p></blockquote>
+<p>In everyday systems engineering, this means enforcing <em>parse, don&#39;t validate</em> and object-capability (ocap) discipline. Instead of scattering ad-hoc regex blacklists across ambient-authority database credentials, a secure boundary ingests raw bytes through strict, memory-safe parsers that emit strongly typed data structures holding zero execution authority, while tying state mutations directly to scoped, cryptographic user capabilities. An untrusted component that can only emit values from a type with no authority-bearing members cannot forge authority, however clever it is. A reader that receives only rendered pixels cannot inject commands into a parser that does not exist. A monkey given a crayon and a sheet of paper can do many things, but none of them is signing a wire transfer.</p>
+<p>And when a human or agent <em>must</em> be given the ability to sign transfers—when we cross into Regime 2 and cannot eliminate the operation—we apply the third rule: <strong>bounded consequence</strong>. Rather than relying on a smart guard to spot a malicious transfer, we structurally cap the channel&#39;s velocity and blast radius. We use hardware-enforced rate limits (preventing even a database administrator from querying more than <em>N</em> records per minute), virtual payment cards with hard dollar ceilings, and multi-party quorum signing (<em>M</em>-of-<em>N</em> keys) for existential actions. Even if the monkey goes berserk, the physics of the channel limit how much of the tent it can pull down.</p>
+<hr />
+<h2 id="6-the-epistemic-burden-of-monkeys">6. The Epistemic Burden of Monkeys</h2>
+<p>The cleanest way to compare security architectures may be to ask how much you need to know about the monkey in order to say you are safe.</p>
+<p>Call this the epistemic burden, written informally as <em>K(U | I)</em>: the knowledge about the untrusted subsystem <em>U</em> that is required to establish the invariant <em>I</em>.</p>
+<p>A fragile architecture carries a very large epistemic burden. To claim safety, you need to know:</p>
+<ul>
+<li>what software the monkey is running,</li>
+<li>whether it has been compromised,</li>
+<li>what its messages actually mean,</li>
+<li>what it intends,</li>
+<li>which vulnerabilities currently affect it,</li>
+<li>whether its credentials have leaked and when they were last rotated,</li>
+<li>whether its current behavior is anomalous,</li>
+<li>whether it has been patched,</li>
+<li>and how it will behave in situations nobody has seen before.</li>
+</ul>
+<p>Every item on that list is a premise in the security proof, and every premise is a place where the proof can fail.</p>
+<p>Perfect encapsulation aims for:</p>
+<blockquote><p><em>K(U | I) → 0</em></p></blockquote>
+<p>Under this metric, the sentence &quot;I have no idea what those idiots are doing over there&quot; stops being an admission of negligence and becomes a <em>positive security property</em>. You do not know, and you do not need to know. Not knowing is the evidence that the architecture works.</p>
+<p>This may be the most rigorous reading of the proverb. Not my circus, not my monkeys means: my safety has zero epistemic dependence on the monkeys. Notice the ethical dividend hidden inside this metric. Internally, pushing <em>K(U | I) → 0</em> is deeply humane: if an employee structurally cannot exfiltrate sensitive records or accidentally drop a production table, the organization does not need to subject its workforce to panoptic surveillance, and security failures cannot be lazily blamed on &quot;human error.&quot; Yet the proverb carries a corresponding moral hazard if turned outward. Elevating &quot;not my circus, not my monkeys&quot; into a general corporate alibi risks weaponized plausible deniability. If a platform architect designs a system to be structurally blind to how bad actors use the platform to harm third parties—through fraud, abuse, or laundering—architectural isolation degenerates into willful negligence and forensic blindness. Epistemic independence is a virtue for protecting your own state from untrusted inputs; it is not an excuse for building a blind catapult that flings monkeys into someone else&#39;s yard.</p>
+<hr />
+<h2 id="7-the-telephone-game-of-agentic-security">7. The Telephone Game of Agentic Security</h2>
+<p>This explains a particular discomfort with many current proposals for securing systems built from autonomous AI agents. The issue is not that agents are uniquely dangerous. The issue is the shape of the security argument.</p>
+<p>A common pattern looks like this: agent A evaluates the output of agent B, which interprets content fetched by agent C, which has been &quot;sanitized&quot; by a filter before reaching agent D, who has the authority to act. Every link depends on one entity correctly understanding another entity&#39;s meaning. The security claim is only as strong as the weakest act of interpretation in the chain.</p>
+<p>That is a telephone game. Semantic correctness has to propagate through the entire architecture, and natural-language semantics is exactly where adversarial inputs do best. Each hop adds epistemic burden. Each guard is another monkey whose behavior we must now trust.</p>
+<p>The alternative is almost deliberately unsophisticated:</p>
+<blockquote><p>Don&#39;t try to understand the adversary better. Arrange things so that understanding the adversary gains you nothing.</p></blockquote>
+<p>This is cryptography at its best. A good cipher is not secure because a very clever guard spots people trying to decrypt messages. It is secure because holding the wrong information is mathematically insufficient. The ciphertext can sit in public, and the monkeys can examine it as closely as they like. Their intelligence, their tools, and their intentions do not enter the proof. Applied to AI agents, this means abandoning semantic guardrails and &quot;LLM-as-a-Judge&quot; classifiers as primary security boundaries, and instead separating control flow from data flow. In a Dual-LLM (or CaMeL-style) architecture, a <em>Privileged Orchestrator</em>—which never touches untrusted data—compiles a deterministic execution graph, while a <em>Quarantined Reader</em> model—which holds zero tool authority—extracts untrusted content into rigid, non-executable schemas like enums and integers. By breaking the &quot;lethal trifecta&quot; so that no single agent context simultaneously holds private data, untrusted input, and external network egress, prompt injection loses its teeth. For high-consequence transitions that cannot be reduced to fixed schemas, the architecture drops down to a true human-in-the-loop air gap via a deterministic UI outside the model&#39;s control.</p>
+<hr />
+<h2 id="8-why-are-you-differentiating-monkeys">8. Why Are You Differentiating Monkeys?</h2>
+<p>Security culture likes to sort people by hat color. White hats are the good hackers, black hats the bad ones, gray hats somewhere in between. Socially and legally, the distinction is real. Intent matters in courts, in hiring, and in ethics.</p>
+<p>Technically, it should not appear anywhere.</p>
+<p>If the invariant depends on the attacker&#39;s disposition,</p>
+<blockquote><p><em>I = f(attacker disposition)</em></p></blockquote>
+<p>then the architecture already has a dependency on disposition, and dispositions change. Employees get disgruntled. Accounts get stolen. Trusted vendors get compromised. Yesterday&#39;s white hat is today&#39;s black hat, or more often today&#39;s unwitting proxy for one.</p>
+<p>The ideal is:</p>
+<blockquote><p><em>∂I / ∂disposition = 0</em></p></blockquote>
+<p>The invariant is completely insensitive to the intentions of whoever is on the other side.</p>
+<p>White monkey. Black monkey. Friendly monkey. Drunk monkey. Monkey with a grudge. Monkey that is actually a very well-funded intelligence agency wearing a monkey suit.</p>
+<p>Why are you differentiating monkeys?</p>
+<p>If your architecture needs you to tell them apart, it has already admitted that some monkey, somewhere, can hurt you. Here again, the boundary between our two regimes keeps us honest. In every critical system, <em>someone</em> must eventually hold legitimate authority to mutate the protected state—a doctor accessing medical records, a CFO signing off on a ledger, an engineer maintaining the underlying Trusted Computing Base. You cannot encapsulate a system against an authorized actor without revoking their ability to do their job. Once legitimate authority is explicitly granted across an essential channel, technical encapsulation reaches its mathematical limit. At that boundary—and <em>only</em> at that boundary—intent classification (<em>mens rea</em>), bounded consequence, and legal or social deterrence take over. The error of conventional security is not that it uses deterrence and disposition analysis for authorized insiders, but that it lazily applies them to unprivileged, accidental channels where disposition shouldn&#39;t matter at all.</p>
+<hr />
+<h2 id="9-security-architecture-as-premise-elimination">9. Security Architecture as Premise Elimination</h2>
+<p>This leads to a design review that is easy to describe and hard to pass. Do not start by asking, &quot;What attacks have we anticipated?&quot; That question invites an endless list of defenses, each one a new premise, each one a new thing to get wrong. Ask instead:</p>
+<blockquote><p><strong>What facts about the untrusted domain must stay true for us to be safe?</strong></p></blockquote>
+<p>Then attack every answer.</p>
+<ul>
+<li><em>&quot;We need it not to forge X.&quot;</em> Why can its output ever constitute X in the first place?</li>
+<li><em>&quot;We need it not to exfiltrate Y.&quot;</em> Why can it observe Y at all?</li>
+<li><em>&quot;We need it not to contact Z.&quot;</em> Why does a causal path to Z exist?</li>
+<li><em>&quot;We&#39;ll detect attempts.&quot;</em> Then attempts are representable. Why?</li>
+<li><em>&quot;They wouldn&#39;t do that, because it would destroy their own environment.&quot;</em> Then their environment, and their attachment to it, is now part of your threat model.</li>
+</ul>
+<p>At every step, the goal is to <em>delete a premise</em> from the security proof, not to <em>add a defense</em>. Each successful deletion removes a whole category of monkey behavior from the list of things you have to worry about.</p>
+<p>This is the central idea:</p>
+<blockquote><p><strong>Security architecture is premise elimination.</strong></p></blockquote>
+<p>Trans-problem encapsulation is the technique of changing the problem until whole categories of assumptions disappear. The air gap is its oldest and plainest example. Type-level unrepresentability is its programming-language form. Cryptography is its mathematical form. In formal threat modeling, we can express this through Assume-Guarantee reasoning, writing a security contract as a pair <em>⟨A, G⟩</em>: if the environment satisfies assumptions <em>A</em>, the system guarantees invariant <em>G</em>. Premise elimination is the discipline of driving the assumption set toward zero (<em>|A| → 0</em>) for every external interface and unprivileged component, reserving behavioral monitoring strictly for the irreducible assumptions that remain inside the Trusted Computing Base and authorized business workflows. In practice, this also means confronting an economic tension between capital expenditure (CapEx) and operational expenditure (OpEx). Structural encapsulation demands high upfront CapEx, disciplined systems engineering, and sometimes slower initial integration, whereas monitoring-based security—SIEMs, WAFs, semantic guardrails—buys rapid time-to-market at the cost of crushing, permanent OpEx in alert triage and SOC payroll. Worse, compliance frameworks like SOC 2, HIPAA, and PCI-DSS often penalize &quot;not knowing what the attacker is doing,&quot; forcing teams to maintain high-<em>K(U | I)</em> logging regardless of isolation. The pragmatic move for engineering leaders is to use one to starve the other: audit the noisiest alerts in your Security Operations Center, ask <em>&quot;Why does a causal path for this alert exist at all?&quot;</em>, and systematically reallocate OpEx from detection engineering into CapEx for premise deletion.</p>
+<hr />
+<h2 id="10-conclusion-the-wisdom-of-the-shrug">10. Conclusion: The Wisdom of the Shrug</h2>
+<p>Monkeys are clever, curious, unpredictable, and occasionally destructive. People have spent a long time trying to understand them, train them, cage them, and guess what they will do next. Security engineering has repeated this effort with its own monkeys: attackers, untrusted code, compromised peers, and now autonomous agents. We keep building smarter and smarter guards to watch them.</p>
+<p>The proverb offers another way. The person who says <em>not my circus, not my monkeys</em> has not out-thought the monkeys. They have not built a better cage, a better classifier, or a better theory of monkey psychology. They have arranged their life so that monkey behavior does not reach them. Their safety rests on structure, not vigilance.</p>
+<p>That is the goal. It is not always fully achievable. Real systems need channels, and every channel is a place where monkeys can matter again. But each channel should be an explicit, justified, carefully analyzed concession, not an unexamined default. The question to ask about every interface, every agent, and every integration is not &quot;how do we watch the monkeys more closely?&quot; but &quot;why can the monkeys affect us at all?&quot;</p>
+<p>The best security architecture does not know what the monkeys are doing.</p>
+<p>It does not need to.</p>
+          </div>
+
+          <section class="essay-dossier-section" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Structured Essay Dossier</h2>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+          <h3>Central Question</h3>
+          <p>How should security architectures minimize dependence on the behavior, intentions, and semantics of untrusted components, especially autonomous AI agents?</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Thesis <span class="meta-chip">[normative]</span></h3>
+          <p>Robust security architecture achieves safety by eliminating premises about untrusted subsystems from the security proof—collapsing accidental causal aperture to zero and structurally bounding essential channels—rather than trying to monitor, classify, or deter adversarial behavior.</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Key Arguments (7)</h3>
+          <ul>
+            <li>Conventional security mechanisms (firewalls, IDS, authentication, anomaly detection) make safety conditional on untrusted behavior, whereas structural encapsulation seeks invariants that hold universally over all possible monkey behaviors.</li>
+            <li>Deterrence merely makes bad transitions improbable given rational incentives, whereas encapsulation makes invariant-violating states unreachable regardless of the actor&#39;s psychology.</li>
+            <li>Attack surface measures interface count rather than causal aperture; systems must distinguish accidental aperture (to collapse to zero) from essential authority-bearing aperture (to bound in rate and blast radius).</li>
+            <li>Trans-problem encapsulation transforms the problem so dangerous operations do not exist, lack authority-bearing interpretation, or are structurally bounded via parse-don&#39;t-validate, object capabilities, and hard quotas.</li>
+            <li>Epistemic burden K(U | I) measures how much must be known about an untrusted subsystem to prove safety; pushing it toward zero eliminates surveillance overhead internally while requiring care not to create outward plausible deniability.</li>
+            <li>Multi-agent semantic guardrails form a fragile telephone game; agentic security requires separating control flow from data flow (Dual-LLM / CaMeL-style orchestration) so untrusted text never holds execution authority.</li>
+            <li>Design reviews should practice premise elimination—driving Assume-Guarantee assumptions |A| -&gt; 0 on external interfaces and reallocating SOC monitoring OpEx into structural encapsulation CapEx.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>Counterpoints &amp; Limits (4)</h3>
+          <ul>
+            <li>Real air gaps are breached by removable media, insiders, and acoustic or electromagnetic side channels.</li>
+            <li>Systems exist to let external actors affect internal states; zero causal aperture yields zero utility (the utility-aperture paradox).</li>
+            <li>Elevating &#39;not my circus, not my monkeys&#39; into a corporate posture can manufacture willful blindness and plausible deniability toward third-party harms.</li>
+            <li>Authorized actors (doctors, CFOs, TCB engineers) must hold legitimate authority to mutate protected state, where technical encapsulation reaches its mathematical limit.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>What Would Falsify This (2)</h3>
+          <ul>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+        </article>
+
+        
+        <nav class="reading-pager" aria-label="Reading order navigation">
+        <a class="pager-link" href="../markdown2-a-specification-for-typed-recursively-composable-markdown/">
+          <span class="pager-dir">← Previous Essay</span>
+          <span class="pager-title">Markdown2: A Specification for Typed, Recursively Composable Markdown</span>
+        </a>
+        <a class="pager-link pager-link-next" href="../on-war-crime-and-the-singularity/">
+          <span class="pager-dir">Next Essay →</span>
+          <span class="pager-title">On War, Crime, and the Singularity</span>
+        </a>
+      </nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+          <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Previous: Cognotik Tools">← Tools</a>
+          <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+          <span class="cognotik-ring-footer-nodes">
+            <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+            <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+            <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+            <a class="cognotik-ring-footer-link is-current" href="https://essays.cognotik.com/" aria-current="page"><span aria-hidden="true">§</span> Essays</a>
+          </span>
+          <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Next: Cognotik Games">Games →</a>
+        </nav>
+        <div>
+          <strong>Cognotik Essays</strong> · Systems, Incentives, and the Things We Build
+        </div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="../../">3D Library</a>
+          <a href="../../articles/">All Essays</a>
+          <a href="../../feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/themes.js"></script>
+    <script type="module">
+      import { enhanceStaticEssayPage } from '../../js/md2-reader.js';
+      enhanceStaticEssayPage();
+    </script>
+  </body>
+</html>

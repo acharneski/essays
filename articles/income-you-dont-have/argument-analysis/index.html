@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — Income You Don&#39;t Have</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>Income You Don&#39;t Have</h1>
+      <p class="subtitle">Imputed income, arrears that cannot be forgiven, and a debt built to grow</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "income-you-dont-have",
+  "title": "Income You Don't Have",
+  "subtitle": "Imputed income, arrears that cannot be forgiven, and a debt built to grow",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-18T22:46:30Z"
+  },
+  "thesis": {
+    "statement": "When a child support order rests on imputed income a parent does not actually have, the combination of slow, parent-initiated modification and the federal bar on retroactive arrears reduction turns estimation errors into permanent debt that grows fastest among the lowest-income parents, triggers enforcement tools that shrink earning capacity further, and often delivers little to the children it was meant to support.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "Does not claim that parents should be excused from supporting their children or that imputing income is never appropriate.",
+      "Does not claim that most parents who owe arrears are blameless; acknowledges that some parents hide income or quit work to avoid support.",
+      "Preserves full enforcement—wage withholding, tax intercepts, and contempt—against parents who have the ability to pay and willfully refuse.",
+      "Applies specifically to the structural dynamics of inaccurate or outdated income estimates under Ohio's ORC Chapter 3119 and the federal Title IV-D child support framework."
+    ],
+    "underlying_assumptions": [
+      "A child support order functions as a forecast of what a parent can pay, and its legitimacy depends on tracking real or genuinely available earning capacity.",
+      "Procedural systems that place the burden of timely modification filings on people in acute crisis (job loss, hospitalization, incarceration) will fail predictably.",
+      "Pursuing uncollectible debt in ways that drive a parent out of formal employment and out of their child's life harms the child more than the uncollectible balance is worth.",
+      "Existing statutory safeguards and administrative review options in Ohio do not sufficiently offset the lag between income loss and order adjustment."
+    ]
+  },
+  "limits": {
+    "summary": "This structural critique rests on a review-stage draft whose Ohio-specific statutory references and arrears base rates remain pending verification; it relies on stylized failure scenarios rather than measured effect sizes, and its automatic-review remedy faces legal friction with federal non-retroactivity rules.",
+    "paragraphs": [
+      "Unverified statutory details and missing Ohio base rates. The essay itself is marked as a review draft whose citations live inside HTML comments flagging verification needs rather than in a public reference list—covering post-2019 H.B. 366 numbering in ORC Chapter 3119, the ORC 3119.79 change-of-circumstances threshold, Ohio's relation-back authority, and the current status of the 2016 federal incarceration rule. More importantly, the argument supplies no Ohio-specific data on how often support orders use imputed income, how frequently those estimates prove inaccurate, or what share of Ohio arrears is held by low-income obligors. Its sole empirical anchor for uncollectible arrears is a national Urban Institute study from 2007 and unspecified OCSE data, neither cited in the rendered prose.",
+      "Stylized failure modes and missing empirical effect sizes. The causal chain—sticky imputation, self-defeating license suspension, contempt jail, and avoidance of both formal work and children—is argued through three stylized scenarios (job loss, pending disability, incarceration) without quantifying how often these mechanisms dominate in practice. Against obligors with unreported cash or gig income, aggressive enforcement may act as a functional screening device that uncovers real funds; the essay acknowledges that group in principle but cannot estimate its size relative to genuinely destitute obligors. It also gives limited attention to existing safety valves such as administrative mistake-of-fact reviews, hardship adjustments, or minimum-order provisions that may already dampen the ratchet in some Ohio counties.",
+      "Institutional trade-offs and federal legal constraints in the proposed remedies. Making modification relate back to an underlying event (job loss, hospitalization, incarceration) rather than a filing date risks colliding with the federal Bradley Amendment (42 U.S.C. § 666(a)(9)) unless Congress amends federal law or Ohio constructs complex automated filing proxies. Likewise, mandating written local-labor-market findings for every imputation and prior ability-to-pay hearings before administrative license suspensions imposes substantial evidentiary and staffing costs on county CSEAs, courts, and custodial parents—potentially slowing support establishment or weakening deterrence against strategic nonpayers."
+    ],
+    "rival_accounts": [
+      "Unreported cash and off-the-books earnings explain a substantial share of apparent inability to pay, making imputed income and coercive enforcement rational screening tools rather than systematic estimation errors.",
+      "Slow downward modifications and sticky arrears stem primarily from ordinary administrative capacity limits—court backlogs, CSEA staffing shortages, and poor interagency data sharing—rather than from an intrinsic flaw in petition-initiated review.",
+      "Persistent uncollectible balances and limited pass-through reflect federal Title IV-D fiscal incentives and public-assistance cost-recovery rules more than erroneous local imputation decisions."
+    ],
+    "falsifiers": [
+      "Public Ohio JFS/CSEA data showing that only a negligible share of Ohio arrears originates from imputed-income orders or is owed by genuinely low- or zero-income obligors (excluding unreported earners), and that the bulk of arrears balances is realistically collectible.",
+      "Empirical studies showing that applying driver's license suspension or civil contempt incarceration without prior ability-to-pay findings produces higher net formal-economy employment and child support collections among low-income obligors than ability-to-pay screening.",
+      "A county pilot anchoring support modification review dates to external event triggers (UI claims, incarceration, hospitalization) that yields negligible reductions in uncollectible arrears or measurable increases in strategic income suppression relative to petition-initiated review."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Under Ohio's guidelines in ORC Chapter 3119, courts calculate each parent's income through a statutory schedule to arrive at a monthly child support obligation.",
+      "status": "fact",
+      "status_note": "general framework; post-2019 H.B. 366 subsection numbering pending verification",
+      "basis": "ORC Chapter 3119 statutory guideline framework.",
+      "check": "Consult the current text of ORC Chapter 3119 for guideline calculation procedures.",
+      "section": "I. The Number on the Order",
+      "quote": "Under Ohio's guidelines in ORC Chapter 3119, the court calculates each parent's income, runs the figures through a statutory schedule, and arrives at a monthly obligation."
+    },
+    {
+      "id": "C2",
+      "claim": "When a parent's income is unclear, Ohio courts may find the parent voluntarily unemployed or underemployed and impute 'potential income' based on work history, education, health, and local job availability.",
+      "status": "needs-source",
+      "status_note": "draft comment explicitly flags post-2019 H.B. 366 (132nd GA) subsection numbering for verification",
+      "basis": "HTML comment references ORC 3119.01 and ORC 3119.05 pending subsection verification.",
+      "check": "Verify current definitions and factors for 'potential income' in ORC 3119.01 and ORC 3119.05 after H.B. 366.",
+      "section": "I. The Number on the Order",
+      "quote": "When it is not clear, the court may find that a parent is \"voluntarily unemployed or underemployed\" and add \"potential income\" to the calculation."
+    },
+    {
+      "id": "C3",
+      "claim": "Once entered, an imputed support obligation accrues monthly as an enforceable debt whether or not the assumed income ever arrives.",
+      "status": "derived",
+      "basis": "Follows from treating the calculated monthly order as legally binding regardless of realized earnings.",
+      "check": "Check Ohio enforcement statutes (ORC Chapters 3121 and 3123) for whether accrual automatically pauses if imputed income fails to materialize.",
+      "section": "I. The Number on the Order",
+      "quote": "From that point, the number on the order is a fact for the purposes of enforcement. It accrues monthly, whether or not the income it assumed ever arrives."
+    },
+    {
+      "id": "C4",
+      "claim": "Without income imputation, a parent could quit a well-paying job, take cash work off the books, or decline to work to avoid support, shifting the cost onto the child.",
+      "status": "interpretation",
+      "basis": "Standard policy rationale for voluntary unemployment and underemployment doctrines.",
+      "check": "Compare jurisdictions or historical periods without imputation rules for evidence of strategic income suppression.",
+      "section": "II. What Imputation Is For",
+      "quote": "Without it, a parent could quit a well-paying job the week before a support hearing, take cash work off the books, or simply decline to work, and the child would bear the cost."
+    },
+    {
+      "id": "C5",
+      "claim": "Applying the same imputation tool across willful avoidance, layoffs, untreated health problems, criminal records, and weak local labor markets turns an estimate fair for strategic nonpayers into fiction for others.",
+      "status": "interpretation",
+      "basis": "Structural reading of how a single legal doctrine operates across heterogeneous causes of low earnings.",
+      "check": "Review Ohio appellate decisions examining imputation findings involving layoffs, health issues, criminal records, or local job scarcity.",
+      "section": "II. What Imputation Is For",
+      "quote": "An estimate that is fair for the first can be fiction for the rest."
+    },
+    {
+      "id": "C6",
+      "claim": "Three legal features—non-retroactivity of arrears, parent-initiated modification, and low filing capacity during crises—combine into a one-way ratchet that turns upward easily and downward hardly at all.",
+      "status": "model",
+      "status_note": "structural lens summarizing interaction of three rules",
+      "basis": "Synthesis of federal non-retroactivity, petition-triggered review, and crisis friction.",
+      "check": "Measure Ohio upward vs. downward modification grant rates, filing lags after income shocks, and arrears accrued during delays.",
+      "section": "III. The Ratchet",
+      "quote": "Three features of the law, each defensible on its own, combine into a ratchet that turns upward easily and downward hardly at all."
+    },
+    {
+      "id": "C7",
+      "claim": "Federal law requires every state to treat each missed support payment as a judgment that cannot be retroactively modified, allowing Ohio courts to make modifications effective back at most to the filing date of the modification request.",
+      "status": "fact",
+      "status_note": "federal statute named in HTML comment; specific Ohio relation-back authority pending citation",
+      "basis": "42 U.S.C. § 666(a)(9) (the Bradley Amendment) and Ohio modification law.",
+      "check": "Verify 42 U.S.C. § 666(a)(9)(C) text and cite controlling Ohio statutory or case authority on relation back to the filing date.",
+      "section": "III. The Ratchet",
+      "quote": "Federal law requires every state to treat each missed support payment as a judgment that cannot be retroactively modified."
+    },
+    {
+      "id": "C8",
+      "claim": "Ohio child support orders do not adjust automatically when income falls; a parent must request a review through the county CSEA or court and show a substantial change of circumstances.",
+      "status": "needs-source",
+      "status_note": "draft comment flags ORC 3119.79 deviation threshold and ORC 3119.60 et seq. CSEA review process for verification",
+      "basis": "HTML comment references ORC 3119.79 (10 percent deviation) and ORC 3119.60 et seq. pending verification.",
+      "check": "Verify the current ORC 3119.79 change-of-circumstances threshold and ORC 3119.60 et seq. administrative review procedure.",
+      "section": "III. The Ratchet",
+      "quote": "An order does not adjust itself when income falls. The parent has to ask for a review, through the county child support enforcement agency or the court, and show a change of circumstances large enough to qualify."
+    },
+    {
+      "id": "C9",
+      "claim": "Parents who have just lost a job, been hospitalized, or been jailed are least equipped to file modification paperwork promptly, and many do not know they have to.",
+      "status": "needs-source",
+      "status_note": "plausible behavioral claim stated without empirical citation",
+      "basis": "General institutional reasoning; no survey or administrative filing-delay study is cited in the essay.",
+      "check": "Consult child support agency evaluations or legal-aid studies measuring obligor awareness of modification rules and filing delays after income shocks.",
+      "section": "III. The Ratchet",
+      "quote": "A parent who has just lost a job, been hospitalized, or been jailed is not in a good position to file paperwork promptly, and many do not know they have to."
+    },
+    {
+      "id": "C10",
+      "claim": "The combination of a high estimated order, petition-only review, and non-retroactive arrears converts a temporary setback into permanent debt.",
+      "status": "derived",
+      "basis": "Follows from premises C3, C7, C8, and C9.",
+      "check": "Check whether any Ohio exceptions (such as agreed waivers or arrears-compromise programs) permit extinguishing pre-filing arrears.",
+      "section": "III. The Ratchet",
+      "quote": "Put together: the obligation can be set high on an estimate, it stays high until the parent successfully petitions, and nothing that accrued in the meantime can be undone. A temporary setback becomes a permanent debt."
+    },
+    {
+      "id": "C11",
+      "claim": "After job loss, a support order continues running at the prior salary until a modification is filed and granted, and courts may continue imputing income near the old salary.",
+      "status": "interpretation",
+      "basis": "Stylized structural scenario illustrating sticky imputation under petition-only review.",
+      "check": "Audit a sample of Ohio post-layoff modification orders to measure how often courts impute prior wages versus current or minimum wage.",
+      "section": "IV. When the Estimate Meets Reality",
+      "quote": "If the court then imputes income near the old salary anyway, on the theory that the parent should be able to find similar work, the gap persists."
+    },
+    {
+      "id": "C12",
+      "claim": "A parent who cannot work due to illness or disability may be treated as able to work while awaiting a formal disability determination, which takes months or longer.",
+      "status": "needs-source",
+      "status_note": "disability determination wait times and interim imputation frequency are unsourced in the essay",
+      "basis": "No Social Security Administration processing-time data or Ohio case survey is cited.",
+      "check": "Check current SSA initial disability determination wait times and Ohio court practice on imputing income while a disability application is pending.",
+      "section": "IV. When the Estimate Meets Reality",
+      "quote": "A parent who cannot work, but has not yet been formally found disabled, may be treated as able to work in the meantime. Disability determinations take months or longer."
+    },
+    {
+      "id": "C13",
+      "claim": "For years, many states treated imprisonment as voluntary unemployment, causing support to keep accruing at pre-incarceration rates.",
+      "status": "secondhand",
+      "status_note": "historical multi-state pattern stated without citation in the essay prose",
+      "basis": "Widely reported background to the 2016 federal rulemaking, though no primary survey is cited directly.",
+      "check": "Verify pre-2016 state classifications of incarceration in the preamble to 81 Fed. Reg. 93492 (Dec. 20, 2016).",
+      "section": "IV. When the Estimate Meets Reality",
+      "quote": "For years, many states treated imprisonment as voluntary unemployment, on the reasoning that the parent chose the conduct that led to prison."
+    },
+    {
+      "id": "C14",
+      "claim": "A 2016 federal rule bars state IV-D programs from treating incarceration as voluntary unemployment when setting or modifying orders, though pre-rule arrears and unreviewed orders may still reflect the old approach.",
+      "status": "needs-source",
+      "status_note": "draft comment explicitly flags current status of the federal rule and Ohio implementing provisions for verification",
+      "basis": "HTML comment cites 81 Fed. Reg. 93492 (Dec. 20, 2016) and 45 C.F.R. § 302.56(c)(3) pending verification.",
+      "check": "Verify the current text and status of 45 C.F.R. § 302.56(c)(3) and Ohio's implementing statutes on incarceration.",
+      "section": "IV. When the Estimate Meets Reality",
+      "quote": "A 2016 federal rule now bars state IV-D programs from treating incarceration as voluntary unemployment for purposes of setting or modifying orders."
+    },
+    {
+      "id": "C15",
+      "claim": "Ohio's enforcement toolkit includes wage withholding, tax-refund intercepts, license suspension, passport denial, civil contempt, and criminal nonsupport charges under ORC § 2919.21, which work as intended against parents who have money and refuse to pay.",
+      "status": "fact",
+      "status_note": "core authorities named in HTML comment; full list cross-referenced to companion essay",
+      "basis": "ORC Chapter 3123, ORC Chapter 2705, ORC § 2919.21, and 42 U.S.C. § 652(k).",
+      "check": "Verify each enforcement authority in the current Ohio Revised Code and federal Title IV-D statutes.",
+      "section": "V. Enforcement That Undercuts Itself",
+      "quote": "wage withholding, tax-refund intercepts, license suspension, passport denial, contempt, and criminal nonsupport charges under ORC § 2919.21."
+    },
+    {
+      "id": "C16",
+      "claim": "Against a parent without money, driver's license suspension, professional license suspension, and jail for contempt can lower actual earning capacity while the imputed figure stays fixed, widening the arrears gap.",
+      "status": "interpretation",
+      "basis": "Causal structural analysis of enforcement feedback loops; no empirical effect size cited.",
+      "check": "Test against empirical studies measuring post-suspension and post-contempt-jail formal employment and support payments.",
+      "section": "V. Enforcement That Undercuts Itself",
+      "quote": "Each step can lower the parent's actual income while the imputed figure stays where it was, widening the gap the enforcement was meant to close."
+    },
+    {
+      "id": "C17",
+      "claim": "In Turner v. Rogers (2011), the U.S. Supreme Court held that a parent facing jail for civil contempt over unpaid support is not automatically entitled to a lawyer, but due process requires safeguards ensuring the court determines ability to pay.",
+      "status": "fact",
+      "basis": "Turner v. Rogers, 564 U.S. 431 (2011), cited in HTML comment.",
+      "check": "Read Turner v. Rogers, 564 U.S. 431 (2011), and check Ohio's implementation of ability-to-pay safeguards in support contempt.",
+      "section": "V. Enforcement That Undercuts Itself",
+      "quote": "It held that a parent facing jail for civil contempt over unpaid support is not automatically entitled to a lawyer, but that due process requires safeguards to ensure the court actually decides whether the parent is able to pay."
+    },
+    {
+      "id": "C18",
+      "claim": "Administrative enforcement tools like license suspension often turn on the amount owed rather than on any finding about ability to pay.",
+      "status": "needs-source",
+      "status_note": "specific ORC Chapter 3123 trigger thresholds and pre-suspension hearing rights are not cited",
+      "basis": "Structural characterization of administrative enforcement triggers without statutory pinpoint citation.",
+      "check": "Check ORC Chapter 3123 provisions on default triggers, mistake-of-fact hearings, and hardship defenses for license suspension.",
+      "section": "V. Enforcement That Undercuts Itself",
+      "quote": "Administrative tools like license suspension often turn on the amount owed rather than on any finding about ability to pay."
+    },
+    {
+      "id": "C19",
+      "claim": "Failure to pay child support, including arrears, is a statutory best-interest factor in Ohio custody proceedings, allowing imputed-income arrears to count against a parent's claim to parenting time.",
+      "status": "needs-source",
+      "status_note": "cross-referenced to companion essay 'Two Sets of Books' without naming the exact ORC subsection here",
+      "basis": "Cross-reference to companion essay; pinpoint statutory citation omitted in this draft.",
+      "check": "Verify the exact statutory language of ORC § 3109.04(F)(1) concerning failure to make required support payments.",
+      "section": "V. Enforcement That Undercuts Itself",
+      "quote": "Failure to pay support, including arrears, is a statutory best-interest factor. Arrears built on imputed income can therefore count against a parent's claim to time with the child."
+    },
+    {
+      "id": "C20",
+      "claim": "Some child support owed to families that received public assistance is assigned to the state to reimburse those benefits rather than paid to the child's household.",
+      "status": "fact",
+      "basis": "42 U.S.C. § 657 (distribution and assignment rules, cited in HTML comment).",
+      "check": "Verify 42 U.S.C. § 657 and Ohio's current TANF pass-through and assignment rules.",
+      "section": "VI. Who Gets the Money",
+      "quote": "First, some support owed to families that received public assistance is assigned to the state to reimburse those benefits, rather than paid to the child's household."
+    },
+    {
+      "id": "C21",
+      "claim": "A large share of child support arrears nationally is owed by parents with little or no reported income, and much of it is unlikely ever to be collected.",
+      "status": "needs-source",
+      "status_note": "draft cites Urban Institute (2007) and OCSE data only in an HTML comment and lacks Ohio-specific figures",
+      "basis": "HTML comment flags Sorensen, Sousa & Schaner (2007) and OCSE arrears data pending verification.",
+      "check": "Retrieve current federal OCSE/OCSS arrears collectibility reports and Ohio JFS arrears data by obligor income band.",
+      "section": "VI. Who Gets the Money",
+      "quote": "Second, a large share of arrears nationally is owed by parents with little or no reported income, and much of it is unlikely ever to be collected."
+    },
+    {
+      "id": "C22",
+      "claim": "Because child support programs are rewarded for collections and enforcement activity, they have little reason to measure how much of their caseload chases uncollectible debt or drives parents out of the formal economy.",
+      "status": "interpretation",
+      "basis": "Institutional incentive analysis cross-referenced to companion essay 'The Church of CYA'.",
+      "check": "Inspect federal Title IV-D incentive-payment formulas (45 C.F.R. Part 305) to evaluate whether arrears collection metrics ignore collectibility.",
+      "section": "VI. Who Gets the Money",
+      "quote": "A program measured by dollars collected has little reason to measure how much of its caseload is chasing money that does not exist, or how many parents drop out of the formal economy, and out of their children's lives, under debt they cannot pay."
+    },
+    {
+      "id": "C23",
+      "claim": "A parent buried in arrears may avoid the court, the agency, and the child's household because every contact carries enforcement risk.",
+      "status": "hypothesis",
+      "status_note": "plausible behavioral mechanism, testable empirically but not substantiated with data in this essay",
+      "basis": "Institutional risk-management reasoning cross-referenced to companion essays.",
+      "check": "Test with longitudinal administrative and survey data comparing visitation and formal-economy participation before and after arrears accumulation or debt-compromise programs.",
+      "section": "VI. Who Gets the Money",
+      "quote": "A parent buried in arrears may avoid the court, the agency, and sometimes the child's household, because every contact carries a risk of enforcement."
+    },
+    {
+      "id": "C24",
+      "claim": "Treating uncollectible arrears built on nonexistent income as real debt can drive the paying parent out of formal work and out of the child's life, costing the child more than the uncollectible balance is worth.",
+      "status": "interpretation",
+      "basis": "Comparative welfare judgment weighing near-zero expected collection against loss of formal work and parent-child contact.",
+      "check": "Evaluate empirical outcomes from state arrears-compromise pilots on formal earnings, current support compliance, and parent-child contact.",
+      "section": "VII. The Strongest Objections",
+      "quote": "Treating it as real can drive the paying parent out of formal work and out of the child's life, which costs the child more than the uncollectible balance is worth."
+    },
+    {
+      "id": "C25",
+      "claim": "Automatic review triggers would not change who owes support; they would only change how fast the order reflects actual income.",
+      "status": "interpretation",
+      "status_note": "slightly overstates neutrality if faster downward adjustment lowers total assessed support during temporary dips",
+      "basis": "Procedural framing distinguishing substantive support duties from adjustment latency.",
+      "check": "Compare total support assessed and collected under event-triggered versus petition-only review rules.",
+      "section": "VII. The Strongest Objections",
+      "quote": "Automatic review triggers would not change who owes support. They would change how fast the order reflects the truth."
+    },
+    {
+      "id": "C26",
+      "claim": "A finding of voluntary unemployment or underemployment should state in writing the evidence, the income figure, and the basis for believing that income is actually available to that parent in the local labor market.",
+      "status": "normative",
+      "basis": "Policy proposal aimed at curbing arbitrary or formulaic imputation.",
+      "check": "Evaluate whether Ohio statutory amendments could mandate written labor-market findings and assess trial-court workload impacts.",
+      "section": "VIII. What Would Fix It",
+      "quote": "A finding of voluntary unemployment or underemployment should state the evidence, the income figure, and the basis for believing that income is actually available to this parent in this labor market."
+    },
+    {
+      "id": "C27",
+      "claim": "Notice of job loss, incarceration, hospitalization, or a disability application should start an automatic review so that the modification relation-back date is set by the event rather than delayed paperwork.",
+      "status": "normative",
+      "basis": "Policy proposal targeting the Bradley Amendment delay penalty.",
+      "check": "Check legal compatibility with 42 U.S.C. § 666(a)(9) and administrative feasibility of UI, corrections, and SSA data triggers.",
+      "section": "VIII. What Would Fix It",
+      "quote": "Notice of job loss, incarceration, hospitalization, or a disability application should start a review without waiting for the parent to file, so that the date a modification can relate back to is set by the event, not the paperwork."
+    },
+    {
+      "id": "C28",
+      "claim": "License suspension, contempt, and criminal referral should require a finding that the parent can pay, consistent with Turner v. Rogers, reserving tools that remove earning capacity as a last resort.",
+      "status": "normative",
+      "basis": "Policy proposal extending Turner-style safeguards beyond civil contempt jail to administrative and criminal enforcement.",
+      "check": "Evaluate due-process mechanics, administrative burden, and collection rates in jurisdictions requiring ability-to-pay findings before license suspension.",
+      "section": "VIII. What Would Fix It",
+      "quote": "License suspension, contempt, and criminal referral should require a finding that the parent can pay, consistent with *Turner v. Rogers*."
+    },
+    {
+      "id": "C29",
+      "claim": "Ohio should pass through as much state-assigned support as federal rules allow, enforce parenting time administratively alongside support, and publicly report arrears by obligor income band, imputation frequency, downward modification rate, and realistic collectibility.",
+      "status": "normative",
+      "basis": "Combined reform prescriptions covering child-first distribution, parenting-time parity, and outcome transparency.",
+      "check": "Estimate fiscal impact of full federal pass-through under 42 U.S.C. § 657 and assess Ohio JFS/CSEA data-reporting readiness.",
+      "section": "VIII. What Would Fix It",
+      "quote": "Where support is assigned to the state, Ohio should pass through as much as federal rules allow to the child's household."
+    }
+  ],
+  "references": [],
+  "stats": {
+    "total_claims": 29,
+    "by_status": {
+      "fact": 5,
+      "needs-source": 8,
+      "derived": 2,
+      "interpretation": 7,
+      "model": 1,
+      "secondhand": 1,
+      "hypothesis": 1,
+      "normative": 4
+    },
+    "needs_source_count": 8,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

@@ -1,32 +1,216 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Essay</title>
-  <style>
-    body { font-family: Georgia, serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
-    nav { margin-bottom: 1.5rem; }
-    nav a { color: #0b5cad; text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-  </style>
-</head>
-<body>
-  <nav><a href="index.html">← All essays</a></nav>
-  <main id="content">Loading…</main>
-  <script src="manifest.js"></script>
-  <script type="module">
-    import * as md2 from 'https://md2.cognotik.com/lib/markdown2.js';
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta
+      name="description"
+      content="Interactive Markdown2 essay reader for Cognotik Essays powered by md2.cognotik.com/lib/."
+    />
+    <title>Essay — Cognotik Essays</title>
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/essay-page.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
 
-    const file = new URLSearchParams(location.search).get('file');
-    const target = document.getElementById('content');
-    if (!file) {
-      target.textContent = 'No file specified.';
-    } else {
-      EssayManifest.renderMarkdown(file, target, md2).then((title) => {
-        if (title) document.title = title;
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a id="back-link" class="reader-brand" href="index.html">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="articles/">All Essays</a>
+        <span class="reader-meta-pill" id="reader-meta"></span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+
+      <div class="reader-bar-actions">
+        <a id="presentation-bar-link" class="reader-pill-cta" href="#" hidden>◫ Presentation ↗</a>
+
+        <!-- Typography Popout -->
+        <div class="reader-popout">
+          <button
+            type="button"
+            class="reader-btn"
+            id="typo-toggle"
+            data-popout-toggle
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="typo-popout-menu"
+            title="Typography & layout settings"
+          >
+            Aa ▾
+          </button>
+          <div
+            class="reader-popout-panel"
+            id="typo-popout-menu"
+            role="dialog"
+            aria-label="Typography settings"
+            hidden
+          >
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Theme Popout -->
+        <div class="reader-popout">
+          <button
+            type="button"
+            class="reader-btn"
+            id="theme-toggle"
+            data-popout-toggle
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="theme-popout-menu"
+            title="Colour theme"
+          >
+            Theme ▾
+          </button>
+          <div
+            class="reader-popout-panel"
+            id="theme-popout-menu"
+            role="dialog"
+            aria-label="Colour theme"
+            hidden
+          >
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">
+          ⇪ Share
+        </button>
+        <a id="download-md-link" class="reader-nav-link" href="#" download hidden>.md ↓</a>
+        <a id="static-edition-link" class="reader-nav-link" href="#" hidden>Static</a>
+        <a id="manifest-link" class="reader-nav-link" href="manifest.json" target="_blank" rel="noopener" hidden>essay.json ↗</a>
+      </div>
+    </header>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header id="essay-header" class="essay-header" hidden></header>
+
+          <section id="companion-media" class="companion-card" aria-label="Companion presentation and video" hidden>
+            <div class="companion-row">
+              <div>
+                <div class="companion-eyebrow" id="companion-eyebrow">Companion Media</div>
+                <div class="companion-copy" id="companion-copy"></div>
+              </div>
+              <div class="companion-actions">
+                <a id="companion-presentation-link" class="companion-btn-primary" href="#" hidden>◫ Open Presentation ↗</a>
+                <button id="companion-video-toggle" type="button" class="companion-btn-secondary" hidden>▶ Watch Video</button>
+              </div>
+            </div>
+            <div id="companion-video-wrap" hidden>
+              <video id="companion-video-player" class="companion-video-player" controls playsinline preload="metadata"></video>
+            </div>
+          </section>
+
+          <div id="essay-body" class="essay-body md2-surface">Loading essay…</div>
+
+          <section id="essay-dossier" class="essay-dossier-section" aria-label="Structured Essay Dossier" hidden></section>
+        </article>
+
+        <section id="related-essays" class="related-section" aria-label="Cross-Referenced Essays" hidden></section>
+        <nav id="reading-pager" class="reading-pager" aria-label="Reading order navigation" hidden></nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div><strong>Cognotik Essays</strong> · Powered by <a href="https://md2.cognotik.com/lib/" target="_blank" rel="noopener">Markdown2</a></div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="index.html">3D Library</a>
+          <a href="articles/">All Essays</a>
+          <a href="feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="js/themes.js"></script>
+    <script type="module">
+      import { bootViewerPage } from './js/md2-reader.js';
+      bootViewerPage().catch((err) => {
+        const el = document.getElementById('essay-body');
+        if (el) el.textContent = `Error loading essay: ${err.message}`;
       });
-    }
-  </script>
-</body>
+    </script>
+  </body>
 </html>

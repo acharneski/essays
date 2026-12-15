@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — Markdown2: A Specification for Typed, Recursively Composable Markdown</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>Markdown2: A Specification for Typed, Recursively Composable Markdown</h1>
+      <p class="subtitle">Working draft 0.2</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "markdown2-a-specification-for-typed-recursively-composable-markdown",
+  "title": "Markdown2: A Specification for Typed, Recursively Composable Markdown",
+  "subtitle": "Working draft 0.2",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T00:55:00Z"
+  },
+  "thesis": {
+    "statement": "Adding a single heredoc-delimited, explicitly typed and encoded opaque resource primitive to CommonMark unifies attachments, frontmatter, diagrams, remote assets, nested documents, and multi-key encrypted sections while guaranteeing streaming parser determinism and fail-closed security—provided readers enforce strict no-sniffing type authority, incremental resource quotas, and per-node capability gates.",
+    "epistemic_status": "normative",
+    "qualifiers": [
+      "Viewers, handler registries, and specific encryption/compression decoder profiles are deliberately out of scope as companion specifications.",
+      "Inline base64 and encrypted payloads degrade git diffs and bloat repositories; repository workflows are advised to use policy-gated `encoding=\"uri\"` references.",
+      "Encrypted resources conceal content but cannot conceal existence, declared outer type, title, or byte length without profile-level padding."
+    ],
+    "underlying_assumptions": [
+      "Implementers can integrate resource-block recognition into the block-start phase of a CommonMark 0.31.2 parser rather than using regex pre-passes.",
+      "Authors will choose exact heredoc terminator tokens that do not appear bare (modulo trailing horizontal whitespace) inside payloads.",
+      "Independent implementations can agree on a minimal baseline of `rel` tokens and media types without Markdown2 becoming a media-type registry or layout platform."
+    ]
+  },
+  "limits": {
+    "summary": "As Working Draft 0.2, Markdown2's claims of independent multi-language implementability, CommonMark parity, and ecosystem adoption remain untested against independent implementations, and its strict no-sniffing and HTML-comment wrapper rules carry real authoring friction.",
+    "paragraphs": [
+      "First, the specification's primary design goal—that a developer in any language can implement Markdown2 correctly from this document alone without consulting the reference PWA—is an untested hypothesis. Edge-case interactions between CommonMark 0.31.2 block-start rules (lazy continuation, nested list-item indentation, blockquote markers) and Markdown2's `<!--` compatibility wrapper or committed `<<<TOKEN` blocks could still harbor ambiguities until multiple independent parsers pass Categories A–H.",
+      "Second, several key companion pieces—the Markdown2 Viewer API, Decoder Profiles (`age`, `gpg`, `zstd`, `br`), and `uri` scheme policies—are intentionally deferred out of scope. Until those companion specs exist, portable encrypted or non-gzip compressed documents depend on unstandardized external conventions, and readers may diverge on UX for batch capability grants and fallback stubs.",
+      "Third, the strictness of no-sniffing (`image/jpg` never routed to `image/jpeg`) and the fragility of the HTML-comment wrapper (which breaks in legacy CommonMark viewers if a textual payload contains `-->`, and requires authors to remember to wrap binary payloads) create real authoring friction. Conversely, inline base64 and non-deterministic encryption conflict directly with git-based version control, forcing repository users back onto `encoding=\"uri\"` where `uri` is locked by default."
+    ],
+    "rival_accounts": [
+      "Sidecar-directory / bundle format account (e.g., TextBundle, EPUB, ZIP-wrapped Markdown): Packaging Markdown alongside external binary assets in a container archive avoids inline base64 bloat and git-diff noise while keeping plain Markdown untouched.",
+      "MDX / custom-directive extension account: Using AST-aware fenced directives or JSX/component syntax integrates tightly with web toolchains rather than relying on opaque heredoc blocks.",
+      "Strict MIME-sniffing / permissive-alias reader account: Real-world viewers that normalize common author typos (like `image/jpg` -> `image/jpeg`) reduce author friction at minimal security cost if restricted to safe image decoders."
+    ],
+    "falsifiers": [
+      "Two independent implementers working solely from Draft 0.2 produce divergent parse trees or decode states on inputs in Compatibility Test Suite Categories A–E, G, or H.",
+      "A conforming CommonMark 0.31.2 block parser cannot integrate Markdown2's `<!--` wrapper lookahead and container-prefix stripping without breaking existing CommonMark suite fixtures.",
+      "In practice, authors overwhelmingly bypass strict `<<<TOKEN` syntax or strict no-sniffing in favor of permissive fence aliases, leaving the core primitive unused."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Embedding opaque resources that declare their type and encoding—and can nest recursively—subsumes attachments, embedded images, compressed assets, diagrams, remote resources, frontmatter, and encrypted sections under one primitive.",
+      "status": "interpretation",
+      "basis": "Unified data-model design reducing eight document features to Resource + Node + recursive `text/markdown` handler.",
+      "check": "Verify that all eight listed features map cleanly to Resource/Node combinations in §§3–7.",
+      "section": "1. Summary",
+      "quote": "Many apparent features fall out of this one primitive rather than being added as new syntax"
+    },
+    {
+      "id": "C2",
+      "claim": "Draft 0.2's goal is a specification small enough that someone can implement it correctly in any language from the spec alone without the reference implementation.",
+      "status": "hypothesis",
+      "basis": "Stated design goal; not yet validated by independent third-party implementations.",
+      "check": "Test whether independent implementers in Rust, Swift, or Java pass Categories A–H using only Draft 0.2.",
+      "section": "1. Summary",
+      "quote": "The design goal is a spec small enough that someone can implement it correctly from this document alone, in any language, without the reference implementation."
+    },
+    {
+      "id": "C3",
+      "claim": "A self-chosen, exact heredoc terminator lets authors paste arbitrary serializations unchanged, lets parsers slice payloads without copying, and eliminates parser disagreement on resource boundaries.",
+      "status": "derived",
+      "basis": "Follows from uninterpreted byte-exact line scanning for the declared terminator token.",
+      "check": "Verify against §4.1 Terminator rules and §8 ABNF grammar.",
+      "section": "2. Design Principles",
+      "quote": "A self-chosen, exact terminator gives three guarantees: authors can paste any existing serialisation in unchanged; parsers can slice payloads without copying; two parsers have no room to disagree about where a resource ends"
+    },
+    {
+      "id": "C4",
+      "claim": "Keeping `rel` on the parent-child Node rather than on the Resource avoids inventing custom MIME types like `application/x-markdown2-frontmatter+yaml`.",
+      "status": "interpretation",
+      "basis": "Separation of object identity (`type`) from document role (`rel`).",
+      "check": "Verify how `application/yaml` and `application/json` serve both `metadata` and `inline` roles via `Node.rel`.",
+      "section": "3.2 Node",
+      "quote": "Keeping rel off the resource avoids the classic MIME mistake of inventing semantic types such as application/x-markdown2-frontmatter+yaml."
+    },
+    {
+      "id": "C5",
+      "claim": "Committing the parser on `<<<TOKEN` (even when attributes are malformed) prevents a typo from turning an opaque payload back into Markdown.",
+      "status": "derived",
+      "basis": "Syntactic commitment rule ensures malformed openers emit `failed` nodes with opaque payloads.",
+      "check": "Verify Test Suite B.1–B.3 against §4.1 Commitment rules.",
+      "section": "4.1 Resource Blocks",
+      "quote": "Without this rule, a typo in an attribute would turn an opaque payload back into Markdown. That is exactly the failure the terminator exists to prevent."
+    },
+    {
+      "id": "C6",
+      "claim": "Draft 0.1's `x-` attribute reservation is withdrawn in favor of `vendor-name` extension attributes, following RFC 6648.",
+      "status": "fact",
+      "basis": "RFC 6648 explicitly deprecates `x-` parameter prefixes in application protocols.",
+      "check": "Verify RFC 6648 recommendations against `x-` prefixes.",
+      "section": "4.1 Resource Blocks",
+      "quote": "This follows the advice of RFC 6648 against x- prefixes, and draft 0.1's reservation of x- is withdrawn."
+    },
+    {
+      "id": "C7",
+      "claim": "Falling back to ordinary Markdown prose on an unterminated block makes parsers non-streaming and fails open by leaking raw ciphertext, private data, or attacker HTML into the prose renderer.",
+      "status": "derived",
+      "basis": "Backtracking requires whole-file buffering and reinterprets unclosed payloads as Markdown.",
+      "check": "Compare streaming state machines under backtracking vs. fail-closed `unterminated-resource` nodes.",
+      "section": "4.1 Resource Blocks",
+      "quote": "It made parsers non-streaming... It failed open. A mistyped or truncated closer dumped raw ciphertext, private data or attacker-chosen HTML straight into the prose renderer."
+    },
+    {
+      "id": "C8",
+      "claim": "Draft 0.1's top-level-only resource restriction combined with nesting `text/markdown` deadlocked inside list items, because the nested document inherited the same top-level restriction.",
+      "status": "derived",
+      "basis": "Logical consequence of applying top-level-only recognition recursively inside list containers.",
+      "check": "Verify that top-level-only recognition cannot place a resource inside a list item even via nesting.",
+      "section": "4.1 Resource Blocks",
+      "quote": "The nested document applies the same top-level restriction, so no resource could ever sit inside a list item."
+    },
+    {
+      "id": "C9",
+      "claim": "Recognizing resource blocks requires tracking open fenced code blocks, HTML blocks, and containers, so a regex pre-pass at column 0 cannot parse Markdown2.",
+      "status": "derived",
+      "basis": "CommonMark block-nesting context determines whether `<<<TOKEN` is literal code or a block opener.",
+      "check": "Test a regex pre-pass against `<<<TOKEN` inside a fenced code block.",
+      "section": "4.1 Resource Blocks",
+      "quote": "It therefore cannot be done by a regular-expression pre-pass that looks for <<< at column 0."
+    },
+    {
+      "id": "C10",
+      "claim": "YAML metadata handlers MUST use a safe-loading schema and MUST NOT instantiate application objects or resolve language-specific tags.",
+      "status": "normative",
+      "basis": "Prevents remote code execution via YAML deserialization gadgets (e.g., `!!python/object`).",
+      "check": "Verify Test Suite H.3 and safe-load behavior in standard YAML parsers.",
+      "section": "4.2 Frontmatter Shorthand",
+      "quote": "Handlers for application/yaml metadata MUST use a safe-loading schema, such as the YAML core or JSON schema. They MUST NOT instantiate application objects or resolve language-specific tags."
+    },
+    {
+      "id": "C11",
+      "claim": "Compressing secret data together with adversary-influenced data before encryption leaks plaintext information through ciphertext length (CRIME/BREACH).",
+      "status": "fact",
+      "basis": "Established cryptographic side-channel attack class (CRIME/BREACH).",
+      "check": "Verify CRIME/BREACH compression-oracle literature.",
+      "section": "5.3 Compression",
+      "quote": "Compressing secret data together with data an adversary can influence, then encrypting the result, leaks information through the ciphertext length. This is the CRIME/BREACH class of attack."
+    },
+    {
+      "id": "C12",
+      "claim": "Encryption decoder profiles MUST specify authenticated encryption (AEAD) so tampered ciphertext cannot decode into attacker-chosen bytes under a trusted type.",
+      "status": "normative",
+      "basis": "Unauthenticated encryption permits ciphertext malleability and type-handler exploitation.",
+      "check": "Verify RFC 5116 AEAD guarantees against chosen-ciphertext tampering.",
+      "section": "5.4 Encryption Decoders",
+      "quote": "Encryption decoder profiles MUST specify authenticated encryption (AEAD). A decoder that cannot detect tampering would pass modified bytes to a handler, under a type the author never vouched for."
+    },
+    {
+      "id": "C13",
+      "claim": "Permitting `file:` URI resolution by default exposes local files (such as `/etc/passwd`) and leaks credentials via UNC paths (`file://attacker/share`).",
+      "status": "fact",
+      "basis": "Known local-file-inclusion and SMB/NTLM credential-relay vulnerabilities.",
+      "check": "Verify security advisories on `file://` SSRF and SMB credential leakage.",
+      "section": "5.5 Capability Boundary and Decoder States",
+      "quote": "\"Local\" resolution is how documents read files they should not, such as file:///etc/passwd. It is also how they leak credentials, for example a file://attacker/share reference that triggers SMB authentication."
+    },
+    {
+      "id": "C14",
+      "claim": "Enforcing byte quotas only after a decoder finishes fails to stop decompression bombs, where a few kilobytes of gzip can expand to gigabytes mid-stream.",
+      "status": "fact",
+      "basis": "Standard DEFLATE/gzip expansion ratio (~1000:1+).",
+      "check": "Verify incremental streaming byte-counting against a gzip bomb (Test Suite H.1).",
+      "section": "6.3 Recursion Limits",
+      "quote": "Checking after decoding is too late: a few kilobytes of gzip can expand to gigabytes before such a check runs."
+    },
+    {
+      "id": "C15",
+      "claim": "Base64 payloads never contain `-->`, making the HTML comment compatibility wrapper safe for base64-encoded resources in legacy CommonMark viewers.",
+      "status": "derived",
+      "basis": "RFC 4648 base64 character set excludes `-` and `>`.",
+      "check": "Verify RFC 4648 base64 alphabet.",
+      "section": "7.1 Old Reader, New Document",
+      "quote": "This works only if the payload does not contain -->. Base64 never does."
+    },
+    {
+      "id": "C16",
+      "claim": "Inline base64 and non-deterministic encrypted payloads bloat repositories and defeat `git diff` review, so repository workflows should prefer `encoding=\"uri\"` with user-configured project trust.",
+      "status": "normative",
+      "basis": "Practical tradeoff between self-contained portability and line-oriented version control.",
+      "check": "Evaluate git repository diff/bloat behavior with inline base64 vs. `encoding=\"uri\"`.",
+      "section": "7.4 Authoring in Version Control (Informative)",
+      "quote": "In repositories, prefer encoding=\"uri\" with a relative reference to a separately tracked file, or to large-file storage. This keeps the prose diffable."
+    },
+    {
+      "id": "C17",
+      "claim": "Concealing an encrypted resource's true type with `type=\"application/octet-stream\"` fails under no-sniffing because the unlocked reader has no type to dispatch a handler on.",
+      "status": "derived",
+      "basis": "Consequence of authoritative typing (§6.1) without content sniffing.",
+      "check": "Trace unlocking an `application/octet-stream` resource under §5.5 and §6.1.",
+      "section": "11. Security Considerations",
+      "quote": "Draft 0.1 suggested application/octet-stream for this purpose. That advice is withdrawn: once such a resource is unlocked, the no-sniffing rule leaves the reader nothing to render."
+    },
+    {
+      "id": "C18",
+      "claim": "Every new feature proposal for Markdown2 should be rejected if a standalone developer could no longer implement it correctly from the spec alone.",
+      "status": "normative",
+      "basis": "Core minimalism criterion protecting spec self-containment.",
+      "check": "Apply the criterion to deferred features such as same-document references (§7.4) and registries (§10).",
+      "section": "10. Non-Goals",
+      "quote": "Each new feature proposal should be tested against one question: Can someone still implement this correctly from the spec alone?"
+    }
+  ],
+  "references": [
+    {
+      "key": "commonmark0312",
+      "citation": "CommonMark Spec, version 0.31.2."
+    },
+    {
+      "key": "rfc2119",
+      "citation": "Bradner, S. (1997). *Key words for use in RFCs to Indicate Requirement Levels*. BCP 14, RFC 2119 / RFC 8174."
+    },
+    {
+      "key": "rfc4648",
+      "citation": "Josefsson, S. (2006). *The Base16, Base32, and Base64 Data Encodings*. RFC 4648."
+    },
+    {
+      "key": "rfc6648",
+      "citation": "Saint-Andre, P., Crocker, D., & Nottingham, M. (2012). *Deprecating the \"X-\" Prefix and Similar Constructs in Application Protocols*. RFC 6648."
+    },
+    {
+      "key": "rfc7763",
+      "citation": "Leonard, S. (2016). *The text/markdown Media Type*. RFC 7763."
+    }
+  ],
+  "stats": {
+    "total_claims": 18,
+    "by_status": {
+      "interpretation": 2,
+      "hypothesis": 1,
+      "derived": 7,
+      "fact": 4,
+      "normative": 4
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

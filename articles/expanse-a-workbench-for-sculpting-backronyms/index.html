@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="human-computer-interaction, information-retrieval, combinatorial-search, word-embeddings, software-architecture, backronyms, pwa, fasttext, beam-search, a-star, maximal-marginal-relevance, rocchio-feedback, all-but-the-top, offline-first, webassembly, explainable-ai" />
+    <meta name="description" content="A local-first PWA architecture for backronym design where exhaustive lexicons define membership, embeddings define rank order, humans cull the shortlist…" />
+    <title>Expanse: A Workbench for Sculpting Backronyms — Cognotik Essays</title>
+    <link rel="canonical" href="https://essays.cognotik.com/articles/expanse-a-workbench-for-sculpting-backronyms/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="Expanse: A Workbench for Sculpting Backronyms — Cognotik Essays" />
+    <meta property="og:description" content="A local-first PWA architecture for backronym design where exhaustive lexicons define membership, embeddings define rank order, humans cull the shortlist…" />
+    <meta property="og:url" content="https://essays.cognotik.com/articles/expanse-a-workbench-for-sculpting-backronyms/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Expanse: A Workbench for Sculpting Backronyms — Cognotik Essays" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2026-12-19" />
+    <meta property="article:modified_time" content="2026-12-19" />
+    <meta property="article:section" content="Physics &amp; Computation" />
+    <meta property="article:tag" content="human-computer-interaction" />
+    <meta property="article:tag" content="information-retrieval" />
+    <meta property="article:tag" content="combinatorial-search" />
+    <meta property="article:tag" content="word-embeddings" />
+    <meta property="article:tag" content="software-architecture" />
+    <meta property="article:tag" content="backronyms" />
+    <meta property="article:tag" content="pwa" />
+    <meta property="article:tag" content="fasttext" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Expanse: A Workbench for Sculpting Backronyms — Cognotik Essays" />
+    <meta name="twitter:description" content="A local-first PWA architecture for backronym design where exhaustive lexicons define membership, embeddings define rank order, humans cull the shortlist…" />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Expanse: A Workbench for Sculpting Backronyms — Cognotik Essays" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/essay-page.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(window.renderMathInElement){renderMathInElement(document.getElementById('essay-body'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","@id":"https://essays.cognotik.com/articles/expanse-a-workbench-for-sculpting-backronyms/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://essays.cognotik.com/articles/expanse-a-workbench-for-sculpting-backronyms/"},"url":"https://essays.cognotik.com/articles/expanse-a-workbench-for-sculpting-backronyms/","headline":"Expanse: A Workbench for Sculpting Backronyms","alternativeHeadline":"Design document — product, interaction, data, algorithms, and system shape","description":"A local-first PWA architecture for backronym design where exhaustive lexicons define membership, embeddings define rank order, humans cull the shortlist…","abstract":"Expanse is a design document for an offline-capable progressive web application that reframes backronym creation from black-box LLM slot-machine generation into interactive semantic search over an exhaustive orthographic lexicon. Every acronym letter position exposes a complete, sharded candidate vocabulary ranked—never filtered—by positive and negative semantic guide embeddings, lexical priors, and Rocchio relevance feedback. Through fast keyboard-driven Lightroom-style culling, a human collapses an intractable Cartesian space into a bounded shortlist before a left-to-right finite-state beam/A* solver (and an optional, validated LLM) searches combinations with transparent scoring explanations.","inLanguage":"en","datePublished":"2026-12-19","dateModified":"2026-12-19","wordCount":9566,"timeRequired":"PT42M","articleSection":"Physics & Computation","keywords":"human-computer-interaction, information-retrieval, combinatorial-search, word-embeddings, software-architecture, backronyms, pwa, fasttext, beam-search, a-star, maximal-marginal-relevance, rocchio-feedback, all-but-the-top, offline-first, webassembly, explainable-ai","image":["https://essays.cognotik.com/og-image.png"],"author":[{"@type":"Organization","name":"SimiaCryptus","url":"https://essays.cognotik.com/"}],"publisher":{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"}},"isPartOf":{"@id":"https://essays.cognotik.com/#website"}},{"@type":"BreadcrumbList","@id":"https://essays.cognotik.com/articles/expanse-a-workbench-for-sculpting-backronyms/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Essays","item":"https://essays.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Essays","item":"https://essays.cognotik.com/articles/"},{"@type":"ListItem","position":3,"name":"Expanse: A Workbench for Sculpting Backronyms","item":"https://essays.cognotik.com/articles/expanse-a-workbench-for-sculpting-backronyms/"}]}]}</script>
+  </head>
+  <body style="--entry-accent: #a78bfa">
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a class="reader-brand" href="../../?essay=expanse-a-workbench-for-sculpting-backronyms">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="../">All Essays</a>
+        <span class="reader-meta-pill">42 min read · 9,566 words</span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+      <div class="reader-bar-actions">
+        
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="typo-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="typo-popout-menu" title="Typography &amp; layout settings">Aa ▾</button>
+          <div class="reader-popout-panel" id="typo-popout-menu" role="dialog" aria-label="Typography settings" hidden>
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="theme-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-popout-menu" title="Colour theme">Theme ▾</button>
+          <div class="reader-popout-panel" id="theme-popout-menu" role="dialog" aria-label="Colour theme" hidden>
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">⇪ Share</button>
+        <a class="reader-nav-link" href="essay.md" download="expanse-a-workbench-for-sculpting-backronyms.md">.md ↓</a>
+        <a class="reader-nav-link" href="essay.json" target="_blank" rel="noopener">essay.json ↗</a>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Cognotik Essays</a></li>
+        <li><a href="../">Archive</a></li>
+        <li><a href="../#physics-and-cs">Physics &amp; Computation</a></li>
+        <li aria-current="page">Expanse: A Workbench for Sculpting Backronyms</li>
+      </ol>
+    </nav>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header class="essay-header">
+            <div class="essay-eyebrow">
+              <a class="domain-badge" href="../#physics-and-cs">Physics &amp; Computation</a>
+              <span class="meta-chip">42 min read</span>
+              <span class="meta-chip">9,566 words</span>
+              <span class="meta-chip">6 tracked claims</span>
+              <time class="meta-chip" datetime="2026-12-19">2026-12-19</time>
+            </div>
+            <h1 class="essay-title">Expanse: A Workbench for Sculpting Backronyms</h1>
+            <p class="essay-subtitle">Design document — product, interaction, data, algorithms, and system shape</p>
+            <div class="essay-abstract-box">
+              <span class="essay-abstract-label">Summary</span>
+              Expanse is a design document for an offline-capable progressive web application that reframes backronym creation from black-box LLM slot-machine generation into interactive semantic search over an exhaustive orthographic lexicon. Every acronym letter position exposes a complete, sharded candidate vocabulary ranked—never filtered—by positive and negative semantic guide embeddings, lexical priors, and Rocchio relevance feedback. Through fast keyboard-driven Lightroom-style culling, a human collapses an intractable Cartesian space into a bounded shortlist before a left-to-right finite-state beam/A* solver (and an optional, validated LLM) searches combinations with transparent scoring explanations.
+            </div>
+            <div class="essay-tags" aria-label="Topics and tags"><span class="essay-tag">human-computer-interaction</span><span class="essay-tag">information-retrieval</span><span class="essay-tag">combinatorial-search</span><span class="essay-tag">word-embeddings</span><span class="essay-tag">software-architecture</span><span class="essay-tag">backronyms</span><span class="essay-tag">pwa</span><span class="essay-tag">fasttext</span><span class="essay-tag">beam-search</span><span class="essay-tag">a-star</span></div>
+          </header>
+
+          
+          <details class="essay-toc">
+        <summary>Table of Contents (13 sections)</summary>
+        <nav aria-label="Table of contents">
+          <ol>
+            <li><a href="#1-the-idea-in-one-sentence">1. The Idea in One Sentence</a></li>
+          <li><a href="#2-landscape-and-positioning">2. Landscape and Positioning</a></li>
+          <li><a href="#3-domain-model">3. Domain Model</a></li>
+          <li><a href="#4-data">4. Data</a></li>
+          <li><a href="#5-ranking-mathematics">5. Ranking Mathematics</a></li>
+          <li><a href="#6-combinatorial-search-over-the-curated-space">6. Combinatorial Search Over the Curated Space</a></li>
+          <li><a href="#7-the-llms-role">7. The LLM&#39;s Role</a></li>
+          <li><a href="#8-explanations">8. Explanations</a></li>
+          <li><a href="#9-user-experience">9. User Experience</a></li>
+          <li><a href="#10-high-level-architecture">10. High-Level Architecture</a></li>
+          <li><a href="#11-mvp-and-phasing">11. MVP and Phasing</a></li>
+          <li><a href="#12-risks-and-open-questions">12. Risks and Open Questions</a></li>
+          <li><a href="#13-summary">13. Summary</a></li>
+          </ol>
+        </nav>
+      </details>
+
+          <div id="essay-body" class="essay-body md2-surface" data-md-src="essay.md">
+            <p><em>Design document — product, interaction, data, algorithms, and system shape. Delivery target: a modern, offline-capable web PWA. No implementation code is specified here.</em></p>
+<hr />
+<h2 id="1-the-idea-in-one-sentence">1. The Idea in One Sentence</h2>
+<p><strong>An exhaustive lexicon decides which words are possible. Embeddings decide the order you see them in. A human decides what survives. Only then does a solver or an LLM search the combinations.</strong></p>
+<p>Most &quot;acronym generators&quot; work like a slot machine: you type <code>MAYHEM</code> and a theme, and it returns twenty expansions. The model supplies the vocabulary, so you get the same obvious Y-words every time (<em>your, yet, yield</em>), and you can never tell what was left out.</p>
+<p>Expanse inverts that. Every position in the acronym is a sorted, browsable list of <em>every</em> candidate word beginning with that letter. Semantic guidance changes the sort order and never changes what is in the list. You cull these lists Lightroom-style, starring, marking &quot;maybe&quot;, or hiding. Over a few hundred quick decisions you turn an astronomically large space into a few million coherent combinations. That is a space a beam search or an LLM can explore well, because it is now doing <strong>compositional search</strong> (its strength) instead of <strong>lexical recall</strong> (its weakness).</p>
+<p>Everything up to that last step runs on the user&#39;s device, offline, with nothing sent anywhere. The LLM is an optional guest, not the engine.</p>
+<p>The working analogy: <strong>OneLook × constraint solver × Lightroom culling × LLM.</strong></p>
+<hr />
+<h2 id="2-landscape-and-positioning">2. Landscape and Positioning</h2>
+<p>Several existing tools cover parts of this design. None covers the whole pipeline.</p>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Who has it</th></tr></thead><tbody><tr><td>Starting-letter constraint + semantic ordering</td><td>OneLook (<code>bl*:snow</code>; filter by first letter, order by similarity, popularity, modernness, formality)</td></tr>
+<tr><td>&quot;Phrases that spell out&quot; an acronym</td><td>OneLook <code>expand:nasa</code></td></tr>
+<tr><td>Meaning + spelling constraints as an API</td><td>Datamuse (e.g., <em>words related to duck that start with b</em>)</td></tr>
+<tr><td>Themes, word-type styles, per-letter pinning, regenerate one slot</td><td>MiniWebtool, NameAcronym, Webuify, Musely</td></tr>
+<tr><td>AI-generated expansions with tone/industry</td><td>Musely and many others</td></tr></tbody></table></div>
+<p>These tools do not offer:</p>
+<ul>
+<li>A <strong>persistent, exhaustive candidate list per acronym position</strong>.</li>
+<li><strong>Global and per-slot guide words</strong> acting as embedding poles, both positive and negative.</li>
+<li>Ranking that <strong>preserves the entire lexical set</strong> and only reorders it.</li>
+<li><strong>Four-state curation</strong> (unreviewed / ★ / ? / ×) per positional vocabulary.</li>
+<li>Treating the curated vocabularies as an explicit <strong>Cartesian search space</strong> with a visible size.</li>
+<li>Handing that bounded space to a solver or LLM, with <strong>validation and provenance</strong>.</li>
+<li>An <strong>explanation layer</strong> for why each word and each expansion holds together.</li>
+<li><strong>Fully local operation.</strong> Nothing about a confidential project name or its guide words leaves the device unless the user explicitly invokes an LLM.</li>
+</ul>
+<p>The differentiator is the middle layer: interactive semantic sculpting over an exhaustive lexical state space. That positioning matters most to the users who care about it most: enterprise, defense, and academic teams naming unannounced work. For them, &quot;not an opaque LLM wrapper, works offline, and can show its arithmetic&quot; is the product. The core invariant:</p>
+<blockquote><p><strong>Semantic similarity changes ordering, never membership.</strong></p></blockquote>
+<p>The invariant pays off in three ways at once:</p>
+<ul>
+<li><strong>Architecturally</strong>, each slot&#39;s candidate set is static and read-only for the life of a project. Re-ranking is a pure permutation over a fixed array: no reallocation, no re-indexing, no network.</li>
+<li><strong>Psychologically</strong>, it removes the failure mode of black-box generators, which is mode collapse and the nagging fear of missing out. If a better Y-word exists, it is in the column. The human is the taste-maker, and recall is guaranteed.</li>
+<li><strong>In the interaction</strong>, pairing the invariant with frozen sort stability (§5.6) and a keyboard culling loop (§9.3) turns a space of <span class="math-inline">$10^{19}$</span> combinations into a fast, deterministic workflow.</li>
+</ul>
+<p>The invariant also needs an honest caveat. In a 50,000-word column where people realistically inspect the top 300–500 ranks, <strong>ranking is de facto membership</strong>. A word at rank 31,000 is technically present and practically invisible. Exhaustiveness is therefore a promise the design has to keep actively, not a property it gets for free. The serendipity row (§9.3), reversible top-N view windows instead of destructive cuts (§5.7, §9.3), visible pass markers, and the two-tier safety taxonomy (§4.1) all exist so that the long tail stays reachable and the ordering&#39;s biases stay visible. The caveat reaches one step further, into curation itself. Stars and hides land on words the user has seen, and the words a user sees are the top of the ranking. Over a session, the ordering therefore shapes which words end up starred. A star in an 8,000-word column is the strongest membership decision the product has. This is true of any ordered list, including alphabetical or frequency order, so it is not a flaw peculiar to embeddings. It does mean the invariant has to be stated precisely: <strong>no automated process ever consults the ranking to add, remove, or hide a candidate; the ranking influences curation only through what the human is shown.</strong> A tempting feature such as &quot;hide everything off-theme&quot; is therefore built as a reversible view fold (collapsed, still searchable, still available to the solver), never as a filter. It also means the instruments that keep the long tail visible matter more, not less. The caveat reaches one step further, into curation itself. Stars and hides land on words the user has seen, and the words a user sees are the top of the ranking. Over a session, the ordering therefore shapes which words end up starred. A star in an 8,000-word column is the strongest membership decision the product has. This is true of any ordered list, including alphabetical or frequency order, so it is not a flaw peculiar to embeddings. It does mean the invariant has to be stated precisely: <strong>no automated process ever consults the ranking to add, remove, or hide a candidate; the ranking influences curation only through what the human is shown.</strong> A tempting feature such as &quot;hide everything off-theme&quot; is therefore built as a reversible view fold (collapsed, still searchable, still available to the solver), never as a filter. It also means the instruments that keep the long tail visible matter more, not less.</p>
+<hr />
+<h2 id="3-domain-model">3. Domain Model</h2>
+<h3 id="31-entities">3.1 Entities</h3>
+<p><strong>Project</strong></p>
+<ul>
+<li><code>acronym</code>: the target string, e.g. <code>MAYHEM</code>. Case and punctuation are normalized. Repeated letters are separate slots (M₁, M₂).</li>
+<li><code>global guides</code>: the semantic field for the whole work, e.g. <em>email, classification, relevance, professional, filtering</em>.</li>
+<li><code>concept brief</code>: a free-text description of what the acronym names. The LLM uses it; ranking never does.</li>
+<li><code>style constraints</code>: register, allowed templates, banned categories.</li>
+<li><code>slots[]</code>, <code>expansions[]</code>, <code>event log</code>.</li>
+</ul>
+<p><strong>Slot</strong> (one per letter position)</p>
+<ul>
+<li><code>letter</code>, <code>index</code>.</li>
+<li><code>slot guides</code>: local poles, e.g. Y: <em>+result +extract +produce −agriculture −finance</em>.</li>
+<li><code>lock</code>: an optional fixed word, e.g. H = <em>Heuristic</em> 🔒.</li>
+<li><code>recursive</code>: whether the acronym itself is allowed here (M₁ = <em>MAYHEM</em>).</li>
+<li><code>POS allowance</code>: which parts of speech fit this position, usually inferred from the selected template.</li>
+<li><code>ranking weights</code>: an optional override of the global α/β/γ/δ.</li>
+</ul>
+<p><strong>Lexical Entry</strong> (shared across projects)</p>
+<ul>
+<li><code>surface form</code>, <code>lemma</code>, <code>inflection</code> (e.g., <em>yielding</em> → <em>yield</em> + <em>-ing</em>).</li>
+<li><code>derivational root</code>: the stem shared across derivations (<em>mail</em> / <em>email</em>, <em>compute</em> / <em>computational</em>). The torture index uses it to catch disguised repetition that lemma identity misses.</li>
+<li><code>POS set</code>: an explicit fine-grained tag set per <strong>surface form</strong>, not per lemma, so the solver can tell <em>yields</em> as a verb (third-person singular) from <em>yields</em> as a plural noun.</li>
+<li><code>frequency</code> (log-scaled), <code>register</code> (formal / neutral / informal / slang / archaic / technical), <code>modernness</code>.</li>
+<li><code>flags</code>: proper noun, abbreviation, obscure, malformed, coined, user-added, plus a <strong>two-tier safety flag</strong> (<code>slur/hate</code> or <code>sensitive/contextual</code>; §4.1).</li>
+<li><code>atom type</code>: single word, or <strong>multiword atom</strong> (<em>high relevance</em>, <em>machine learning</em>). Single-slot atoms fill one slot with their first letter and count as one acronym letter. They are <strong>off by default</strong>, because filling H with <em>High relevance</em> quietly smuggles an R into <code>M A Y H(R) E M</code> and confuses boundary grammar and adjacency scoring. <strong>Spanning collocations</strong>, where one atom covers several letters (<em>Electronic Mail</em> for E+M), are the more honest form and are covered in §6.6.</li>
+<li><code>sense hints</code>: short glosses used in the inspector and for sense disambiguation.</li>
+</ul>
+<p><strong>Candidate State</strong> (per project × slot × entry)</p>
+<ul>
+<li><code>unreviewed</code> (default), <code>★ preferred</code>, <code>? maybe</code>, <code>× hidden</code>.</li>
+<li>A star means &quot;actively promising&quot;, not merely &quot;not eliminated&quot;. <em>Maybe</em> exists so the star tier stays meaningful during passes over thousands of words.</li>
+<li>Hidden words are never deleted. They remain searchable and restorable.</li>
+<li>These states are <strong>strictly project-scoped</strong>. A word hidden in one project carries no weight in the next.</li>
+</ul>
+<p><strong>Banish List</strong> (per user, across projects)</p>
+<ul>
+<li>A small, explicit user-level blocklist for entries the user never wants to see again in any project: OCR junk, malformed forms, personally objectionable words. Banishing is a separate, deliberate action (§9.3), never a side effect of hiding. Banished entries remain recoverable from a settings view.</li>
+</ul>
+<p><strong>Guide</strong></p>
+<ul>
+<li><code>term</code> (a word or phrase), <code>polarity</code> (+/−), <code>weight</code> (default 1), <code>scope</code> (global or a specific slot).</li>
+<li><code>resolved vector</code>, including the method used if the term was out of vocabulary (subword composition or phrase averaging).</li>
+<li><code>sense check</code>: the term&#39;s nearest neighbors, shown so the user can confirm the intended sense.</li>
+</ul>
+<p><strong>Expansion</strong></p>
+<ul>
+<li>An ordered tuple of entries, one per slot, plus the template it matched and its score breakdown.</li>
+<li><code>origin</code>: manual composer, local search, or LLM.</li>
+<li><code>validity</code>: whether every token is in the current ★ (or ★+?) set, with any violations listed.</li>
+<li><code>state</code>: candidate / pinned / rejected, plus user notes.</li>
+</ul>
+<p><strong>Event Log</strong></p>
+<ul>
+<li>An append-only record of every curation action, guide edit, search run, and LLM call. It is the source of undo/redo, provenance (&quot;starred at 14:02 during Y pass, rank 37, under guides v3&quot;), and sharing.</li>
+<li>Each curation event records both the entry&#39;s identifier <strong>and its surface string</strong>. That lets a project survive a lexicon upgrade (§10.2).</li>
+</ul>
+<h3 id="32-state-boundaries">3.2 State Boundaries</h3>
+<ul>
+<li><strong>Source of truth:</strong> lexicon (read-only, versioned) + project document + event log.</li>
+<li><strong>Derived and disposable:</strong> rankings, search results, explanation caches.</li>
+<li><strong>Advisory only:</strong> LLM output. It never mutates curation state without an explicit human action.</li>
+</ul>
+<hr />
+<h2 id="4-data">4. Data</h2>
+<h3 id="41-lexicon-construction">4.1 Lexicon Construction</h3>
+<p>The lexicon must be <em>lexically exhaustive</em> for reasonable professional and creative use:</p>
+<p>A lock and a slot with exactly one star look identical today but behave differently later. A lock keeps the slot closed when a lexicon upgrade or a relaxed filter adds new H-words. Stars leave room for newcomers to appear, unreviewed, in the column. The stored action records intent, not just the current set.</p>
+<ol>
+<li><strong>Base word list.</strong> A large open English word list, merged with frequency data from a broad corpus.</li>
+<li><strong>Inflections.</strong> Generated or attested forms (<em>yield, yields, yielded, yielding</em>). They are grouped under their lemma in the UI so one decision can apply to the family or to a single form. Each surface form carries its own POS tags. Generated forms are checked against attestation, because a morphology rule that invents <em>yieldeds</em> or misses <em>yeses</em> erodes trust in &quot;exhaustive&quot; from both directions. Initial-letter rules are explicit as well. Hyphenated and variant spellings (<em>e-mail</em> / <em>email</em>, <em>X-ray</em>) are listed under every letter they can plausibly fill, the rule is shown in the inspector, and a word can be moved to another slot by hand. A silent rule that files a word under the wrong letter removes it as surely as a missing entry.</li>
+<li><strong>Technical vocabulary.</strong> Computing, science, business, and legal terms. Domain packs can be toggled per project.</li>
+<li><strong>Abbreviations and proper nouns.</strong> Included but flagged, and hidden-by-default filters (not removed) in professional register. Every default filter shows a per-slot count with one click to inspect (&quot;Y: 214 proper nouns hidden · show&quot;). A filter the user never chose is still a decision about what they see, so it has to be visible.</li>
+<li><strong>Multiword atoms.</strong> High-PMI collocations from corpus n-grams (<em>yield curve</em>, <em>high relevance</em>, <em>email management</em>), filtered to two or three tokens and gated by PMI and frequency thresholds so they do not swamp the single-word columns. Single-slot use is an opt-in per project. Spanning use (§6.6) is indexed by initialism signature.</li>
+<li><strong>User vocabulary.</strong> Words added by hand, including coinages, product names, and jargon. They are first-class entries with a <code>user-added</code> flag.</li>
+<li><strong>Safety layer.</strong> A single binary &quot;offensive&quot; flag fails in both directions. It lets real harm through, and it produces Scunthorpe-style false positives on legitimate technical vocabulary (<em>execution</em>, <em>master/slave</em> in older engineering texts, reclaimed identity terms such as <em>queer</em> or <em>dyke</em>). The lexicon therefore uses two tiers: - <strong><code>slur/hate</code></strong>: excluded from the default view, from sense previews, and from LLM payloads unless the user explicitly opts in. Still never deleted. - <strong><code>sensitive/contextual</code></strong>: visible, with a badge explaining why, and down-ranked only when the project register is &quot;Professional&quot;.</li>
+</ol>
+<p>The solver adds a <strong>bigram blocklist</strong> on top of this (§6.3), because two individually benign words can combine into something they were never meant to say.</p>
+<p><strong>Licensing shapes the supply chain.</strong> A client-side PWA that downloads its data shards is <em>redistributing</em> that data publicly, and that excludes several sources that are common in research. Frequency lists derived from SUBTLEX (as bundled in some popular frequency packages) and COCA are non-commercial or proprietary, so they are out. Meta&#39;s pretrained FastText vectors and Wiktionary-derived dictionaries (e.g. Kaikki extracts) are CC-BY-SA. They can be used, but data shards must be kept strictly separate from application code, and the app must display attribution. The cleaner long-term option is to train custom embeddings on permissively licensed corpora (Apache 2.0 or ODC-BY collections such as Dolma or FineWeb), with open frequency sources like Google Books n-grams and WordNet for senses.</p>
+<p>Realistic slot sizes: a common letter (S, C, P) has 30–60k entries including inflections and atoms. A rare letter (X, Y, Z) has a few thousand. The Y slot in the running example has about 8,400 entries, ending around <em>yttriferous</em>. These sizes also set the solver&#39;s cost (§6.4), so the build pipeline reports actual per-letter and per-POS counts rather than assuming them.</p>
+<h3 id="42-annotations-per-entry">4.2 Annotations Per Entry</h3>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Use</th></tr></thead><tbody><tr><td>POS tags (per surface form)</td><td>template matching, slot compatibility</td></tr>
+<tr><td>derivational root</td><td>torture index (disguised repetition)</td></tr>
+<tr><td>log frequency</td><td>lexical prior, obscurity filtering</td></tr>
+<tr><td>register / formality</td><td>professional-tone constraint</td></tr>
+<tr><td>modernness</td><td>penalize archaic forms</td></tr>
+<tr><td>safety tier</td><td>default views, LLM payloads, register penalties</td></tr>
+<tr><td>concreteness (optional)</td><td>stylistic control</td></tr>
+<tr><td>syllables, length</td><td>memorability and rhythm scoring</td></tr>
+<tr><td>gloss / senses</td><td>inspector, sense disambiguation</td></tr></tbody></table></div>
+<h3 id="43-embedding-index">4.3 Embedding Index</h3>
+<ul>
+<li><strong>Primary vectors: FastText-style subword embeddings, with subwords used carefully.</strong> Subwords give vectors to rare, derived, technical, and coined words, which Word2Vec&#39;s word-type vocabulary cannot. A user&#39;s coinage like <em>yieldify</em> still gets a sensible position.</li>
+<li><strong>The orthographic trap.</strong> Inside a single letter column, character n-grams are actively harmful. Every candidate shares its opening letters by construction, so a guide like <em>+yawn</em> would lift <em>yawl</em>, <em>yarrow</em>, and <em>yawp</em> only because they share the subwords for &quot;ya&quot; and &quot;yaw&quot;. In-vocabulary lexicon vectors are therefore built with character n-grams <strong>stripped or heavily down-weighted</strong>. Subword composition is reserved strictly for out-of-vocabulary guides and coinages, where spelling is the only evidence available.</li>
+<li><strong>Multiword atoms:</strong> use a native phrase vector if one exists. Otherwise use a weighted average of component vectors (SIF weighting, which down-weights frequent tokens).</li>
+<li><strong>Post-processing before quantization.</strong> Raw embedding spaces are dominated by a few frequency-correlated directions, which create &quot;hub&quot; words that sit near everything and amplify corpus biases around gender, race, and frequency. Before dimensionality reduction and int8 quantization, the build applies <strong>&quot;All-but-the-Top&quot; post-processing</strong>, which removes the top two or three principal components. Plain PCA would compress the space while keeping those distortions.</li>
+<li><strong>Build-time sense splitting.</strong> For roughly the 5,000 most polysemous words, the build emits <strong>two or three sense-specific vectors</strong> derived from WordNet synsets (<em>yield</em> as output, <em>yield</em> as traffic, <em>yield</em> as finance). Runtime sense steering (§5.2) works much better when the senses are already separated.</li>
+<li><strong>Normalization:</strong> every vector is L2-normalized at build time, so cosine similarity reduces to a dot product.</li>
+<li><strong>Optional second space:</strong> a contextual sentence-embedding model applied to <em>glosses</em>. This gives sense-aware similarity and is used as a re-ranking feature, not as the main index.</li>
+</ul>
+<h3 id="44-size-budget-and-storage-for-a-pwa">4.4 Size Budget and Storage for a PWA</h3>
+<p>Assume 250k entries:</p>
+<ul>
+<li>300-d float32 vectors ≈ 300 MB. This is not acceptable.</li>
+<li>128-d int8 after post-processing, PCA, and scalar quantization ≈ <strong>32 MB</strong> total.</li>
+<li>Vectors are <strong>sharded by first letter</strong>. A project downloads only its letters. <code>MAYHEM</code> needs M, A, Y, H, E: roughly 5–9 MB for vectors and a few MB for annotations.</li>
+</ul>
+<p>Letter sharding solves the candidate side, but two kinds of data cross letters and need their own artifacts:</p>
+<p><strong>Cross-shard guide resolution.</strong> Guides do not respect the acronym&#39;s letters. If the acronym is <code>MAYHEM</code> and the user adds <em>+filtering</em>, the F shard has never been downloaded, and the §9.4 sense preview (&quot;8 nearest neighbors in the full lexicon&quot;) cannot scan all 26 shards on a phone. The app shell therefore ships a <strong>global guide index</strong> of about 6 MB compressed. It holds the top ~50k words and ~30k pruned morphological subwords, so any guide or out-of-vocabulary coinage resolves locally and instantly. Each entry&#39;s top-8 nearest-neighbor IDs are <strong>precomputed at build time</strong>, so sense previews cost a lookup instead of a scan.</p>
+<p><strong>Adjacency scoring.</strong> The phrase score (§6.3) needs bigram PMI between neighbors. A naive sparse PMI matrix over 250k words is 100–500 MB, and it cannot be sharded by starting letter because transitions run between arbitrary slot letters (M → A → Y). The design compresses adjacency into a single global artifact of about <strong>4.5 MB</strong>: the top ~2.5 million positive-PMI <em>lemma</em> bigrams, stored in a static minimal perfect hash or 8-bit XOR filter with 8-bit quantized PMI values, plus a small 16 × 16 POS-transition table for grammatical plausibility when a specific pair is absent. An alternative, if lookup quality disappoints, is asymmetric low-rank (32-d int8) &quot;left&quot; and &quot;right&quot; collocation vectors stored inside each letter shard, so the PMI of any pair is approximated by a dot product.</p>
+<p><strong>Storage format.</strong> Shards are compact binary buffers, not JSON. Each shard has a contiguous block of int8 vectors, column-oriented typed metadata (frequency, register, POS tags, flags), and a single string buffer. They are aligned so a worker can use them in place without parsing. Shards are stored in IndexedDB or the origin-private file system, and the app requests <strong>persistent storage</strong> so mobile browsers, iOS Safari in particular, do not evict a user&#39;s offline lexicon under storage pressure.</p>
+<p>A full <code>MAYHEM</code> working set is therefore about 20 MB: letter shards, the global guide index, and the adjacency artifact.</p>
+<p>Ranking cost: scoring a 50k-entry slot against a handful of guides takes about 50k × 128 × |G| multiply-adds. With int8 SIMD dot products in a WebAssembly worker, plus single-pass (Welford) z-normalization and an in-worker index sort, a full re-rank takes about <strong>5 ms</strong>, well inside the 20 ms budget. Re-ranking is effectively instant.</p>
+<hr />
+<h2 id="5-ranking-mathematics">5. Ranking Mathematics</h2>
+<h3 id="51-composite-rank">5.1 Composite Rank</h3>
+<p>For entry <span class="math-inline">$w$</span> in slot <span class="math-inline">$i$</span>:</p>
+<p><span class="math-display">$$R_i(w) = \alpha\, \hat S(w, G_{\text{global}}) + \beta\, \hat S(w, G_i) + \gamma\, P(w) + \delta\, U_i(w)$$</span></p>
+<ul>
+<li><span class="math-inline">$S$</span>: guide similarity (§5.2).</li>
+<li><span class="math-inline">$P$</span>: lexical prior (§5.4).</li>
+<li><span class="math-inline">$U_i$</span>: user-feedback term (§5.5).</li>
+<li>Hats denote <strong>per-slot z-normalization</strong> (§5.3).</li>
+</ul>
+<p>Default weights: <span class="math-inline">$\alpha=0.35,\ \beta=0.45,\ \gamma=0.15,\ \delta=0.05$</span>. When a slot has no local guides, <span class="math-inline">$\beta$</span>&#39;s weight moves to <span class="math-inline">$\alpha$</span>.</p>
+<h3 id="52-guide-similarity-with-positive-and-negative-poles">5.2 Guide Similarity With Positive and Negative Poles</h3>
+<p>Let <span class="math-inline">$G^+$</span> and <span class="math-inline">$G^-$</span> be the positive and negative guides, with weights <span class="math-inline">$\lambda_g$</span> and <span class="math-inline">$\mu_g$</span>. Let <span class="math-inline">$c(w,g)=\cos(\mathbf w,\mathbf g)$</span>.</p>
+<p><strong>Positive aggregation: soft-max, not mean.</strong> A word should rank highly if it is close to <em>any</em> guide, not only to the centroid. The centroid of <em>result, extract, produce</em> can land somewhere generic.</p>
+<p><span class="math-display">$$S^+(w) = \tau \log \sum_{g \in G^+} \lambda_g\, e^{c(w,g)/\tau}$$</span></p>
+<p>The temperature <span class="math-inline">$\tau$</span> moves this between the mean (large <span class="math-inline">$\tau$</span>) and the max (small <span class="math-inline">$\tau$</span>). A default of <span class="math-inline">$\tau = 0.1$</span> behaves like a forgiving max. The UI exposes this as <strong>&quot;Match: any guide ↔ all guides&quot;</strong>.</p>
+<p><strong>Negative aggregation: hard max.</strong> One strongly matching negative pole should be enough to push a word down.</p>
+<p><span class="math-display">$$S^-(w) = \max_{g \in G^-} \mu_g\, \max(0, c(w,g) - \theta)$$</span></p>
+<p>The threshold <span class="math-inline">$\theta$</span> (≈ 0.2) keeps negatives from penalizing words that are only faintly related.</p>
+<p><span class="math-display">$$S(w,G) = S^+(w) - \eta\, S^-(w)$$</span></p>
+<p><strong>Sense steering (optional &quot;project out&quot; mode).</strong> For polysemous guides, the user can subtract a sense direction from the guide itself instead of penalizing candidates: <span class="math-display">$$\mathbf g&#39; = \frac{\mathbf g - \sum_{n\in G^-} \kappa_n (\mathbf g\cdot\mathbf n)\,\mathbf n}{\|\cdot\|}$$</span> With <em>+yield −agriculture −finance</em>, this keeps the output/result sense of <em>yield</em> as the guide while removing the crop and interest-rate senses from the neighborhood. With this, <em>yield</em> itself ranks well in the Y slot while <em>yam</em>, <em>yeoman</em>, and <em>yen</em> sink.</p>
+<p>Linear subtraction has a known limit. When one sense dominates a word&#39;s corpus usage (say 95% of occurrences), the minority sense is not cleanly recoverable from a single static vector, and projection leaves residual noise. Where a guide has build-time sense vectors (§4.3), the sense preview offers them directly (&quot;yield — <em>output</em>&quot;, &quot;yield — <em>finance</em>&quot;), and projection becomes a fine-tuning tool rather than the only remedy.</p>
+<h3 id="53-per-slot-normalization">5.3 Per-Slot Normalization</h3>
+<p>Raw cosine distributions differ by letter: rare letters have heavy tails of obscure forms. Unnormalized scores would let one term dominate inconsistently across slots. Each similarity component is therefore z-scored over the slot&#39;s full candidate set: <span class="math-display">$$\hat S = \frac{S - \mu_{\text{slot}}}{\sigma_{\text{slot}}}$$</span> With this, the weights mean the same thing in every column, and &quot;rank 40 in Y&quot; and &quot;rank 40 in M&quot; are comparable in percentile terms.</p>
+<h3 id="54-lexical-prior">5.4 Lexical Prior</h3>
+<p><span class="math-display">$$P(w) = a\,\widehat{\log f(w)} + b\,\text{register}(w) + c\,\text{modern}(w) - d\,\text{flags}(w) - e\,\max(0, \text{len}(w) - L)$$</span></p>
+<p>The prior keeps <em>yttriferous</em> at the bottom without removing it. Register is matched against the project&#39;s register setting. &quot;Professional&quot; rewards formal and technical entries, penalizes slang, and applies the down-rank for <code>sensitive/contextual</code> entries.</p>
+<h3 id="55-feedback-from-culling-relevance-feedback">5.5 Feedback From Culling (Relevance Feedback)</h3>
+<p>Curation is a signal. Following Rocchio-style relevance feedback, starred and hidden words in a slot define implicit poles: <span class="math-display">$$\mathbf u_i = \frac{1}{|\star_i|}\sum_{w\in\star_i}\mathbf w \;-\; \rho\,\frac{1}{|\times_i|}\sum_{w\in\times_i}\mathbf w$$</span> <span class="math-display">$$U_i(w) = \cos(\mathbf w, \mathbf u_i)$$</span></p>
+<p>The two sums are maintained as running totals, so starring or hiding a word is a constant-cost vector update. Nothing rescans the starred set.</p>
+<p>This is also why hiding is not neutral. <strong>Passing</strong> over a word (moving on without a decision) teaches the ranker nothing. <strong>Hiding</strong> a word repels its neighbors. The cull UI labels the two actions accordingly (§9.3).</p>
+<p>Guardrails:</p>
+<ul>
+<li><span class="math-inline">$\delta$</span> is small by default, and feedback is <strong>off until 5+ stars</strong> in that slot.</li>
+<li>The feature is always visible as a chip (&quot;Learning from your stars: on&quot;) and can be switched off.</li>
+<li>Global feedback is optional: stars from every slot can form an extra soft global pole that captures the &quot;vibe&quot; of the project.</li>
+</ul>
+<h3 id="56-sort-stability">5.6 Sort Stability</h3>
+<p>Re-ranking while someone is culling makes the list jump under the cursor, which destroys flow. Rules:</p>
+<ul>
+<li>The visible order is <strong>frozen</strong> during a culling pass.</li>
+<li>Guide edits and feedback build a <em>pending</em> ranking. The UI shows &quot;Ranking changed · 212 words moved · Apply&quot; with a diff preview: which words rose and which fell.</li>
+<li>Applying keeps the <strong>viewport anchored at the current numeric rank and pass marker</strong>. If you were at rank 46, you are still at rank 46 in the new ordering, so the pass continues where your attention stopped. You are not thrown to wherever your last word moved. That word gets a quiet hint (&quot;<em>yardstick</em> moved to rank 1,204 · jump&quot;) in case you want to follow it.</li>
+</ul>
+<p>Internally, each slot keeps an active order and a pending order, each with an inverse rank lookup, plus a compact per-entry curation state. Diffs, rank lookups, and &quot;rank X of N&quot; announcements are therefore constant-time.</p>
+<h3 id="57-the-search-space-meter">5.7 The Search Space Meter</h3>
+<p>With <span class="math-inline">$k_i$</span> = the number of starred candidates in slot <span class="math-inline">$i$</span> (locked slots count as 1): <span class="math-display">$$|\Omega_\star| = \prod_i k_i$$</span></p>
+<p>A slot with no stars yet counts as <strong>1</strong>. Its rank-1 unhidden word acts as a provisional stand-in, shown in muted italics wherever it appears. Without this rule, a brand-new project&#39;s meter reads 0 and every live preview is empty, which is exactly the moment the user most needs to see the idea working.</p>
+<p>Running example:</p>
+<div class="table-wrap"><table><thead><tr><th>Slot</th><th>M₁</th><th>A</th><th>Y</th><th>H</th><th>E</th><th>M₂</th></tr></thead><tbody><tr><td>★</td><td>14</td><td>31</td><td>18</td><td>1 🔒</td><td>22</td><td>27</td></tr></tbody></table></div>
+<p><span class="math-inline">$14 \times 31 \times 18 \times 1 \times 22 \times 27 = 4{,}640{,}328$</span> expansions, reached after the human has judged only about 110 individual words.</p>
+<p>For comparison, the uncurated space at around 2,000 viable words per slot is <span class="math-inline">$2000^6 = 6.4\times10^{19}$</span>. Culling has collapsed it by roughly 13 orders of magnitude. It is worth being precise about what that collapse buys. The search in §6 can be exact over whatever it is given, so a smaller space does not buy correctness. It buys two other things. The first is compute, because search cost grows with the product of neighboring slot sizes. The second is a narrower objective: every star is a piece of taste the scoring function could not have known. The arithmetic is also lopsided. Hiding one word from an 8,000-word column moves the log bar by about a ten-thousandth of an order of magnitude. Starring 18 words, locking one, or narrowing a view window moves it by several orders. The meter therefore shows a per-slot breakdown next to the total, so a hide in a 40-word star list reads as meaningful and a hide in a full column does not pretend to be.</p>
+<p>The meter shows three numbers: ★ only, ★ + ?, and <strong>active pool</strong>. The active pool is the product of each slot&#39;s current top-N view window (e.g. &quot;top 500&quot;), minus hidden words. An earlier draft showed the count of all unhidden words. Because Expanse forbids destructive bulk hiding, that number stays near <span class="math-inline">$10^{18}$</span> forever and tells the user nothing. The active pool reflects the part of each column the user has actually chosen to work in. It moves when they narrow or widen a window, and it never deletes anything.</p>
+<p>The meter uses a log-scale bar with tractability bands:</p>
+<ul>
+<li><strong>&lt; 10⁴:</strong> exhaustively enumerable and scorable locally, instantly.</li>
+<li><strong>10⁴–10⁸:</strong> local beam / branch-and-bound search; LLM search over a sample.</li>
+<li><strong>&gt; 10⁸:</strong> keep culling. The meter shows which slot dominates, i.e., where one more pass would shrink the space most.</li>
+</ul>
+<hr />
+<h2 id="6-combinatorial-search-over-the-curated-space">6. Combinatorial Search Over the Curated Space</h2>
+<h3 id="61-principle">6.1 Principle</h3>
+<blockquote><p><strong>The model proposes neighborhoods; the solver owns the search.</strong></p></blockquote>
+<p>Even when &quot;exhaustive&quot; in principle, the search never materializes the full Cartesian product. It walks the slots left to right and prunes each branch as soon as grammar, adjacency, register, or semantics fail.</p>
+<h3 id="62-syntactic-templates">6.2 Syntactic Templates</h3>
+<p>Templates are POS sequences with optional function words. Function words sit <em>between</em> acronym letters and do not consume them:</p>
+<ul>
+<li><code>[Adj|N] [N] [N] Heuristic for [N] [N]</code> → <em>Mail Analysis Yield Heuristic for Email Management</em></li>
+<li><code>[N] [N] [N] [N] [N] [N]</code> (noun stack, common in technical names)</li>
+<li><code>[V-ing] [Adj] [N] …</code> (gerund-led)</li>
+<li>Recursive: <code>MAYHEM [N] [N] [N] [N] [N]</code> when M₁ is set to recursive.</li>
+</ul>
+<p>Each template compiles to a small finite-state automaton over POS tags. A partial expansion is a state in that automaton, so slot candidates with incompatible POS are pruned at the slot, before any scoring. Because tags live on surface forms, <em>yields</em> survives as a plural noun in a noun stack and as a verb in a verb-led template, each for the right reason. The POS-transition table from §4.4 gives a soft plausibility score to transitions that the template allows but the corpus rarely shows. The connector &quot;for&quot;, &quot;of&quot;, &quot;and&quot;, or &quot;via&quot; is chosen per template and is editable. Users can enable a template library, and later write their own in a simple pattern notation in the UI. Connectors are modelled as labels on the transition between two letter slots, not as slots of their own. The search state is still &quot;the previous content word&quot;, so the adjacency between <em>Heuristic</em> and <em>Email</em> is scored across &quot;for&quot; instead of being lost behind it, and the solver stays as cheap as it would be without connectors. Templates may also carry a leading or trailing connector (<em>The …</em>). Connectors come from a small closed class, so allowing them costs a constant factor, not a new dimension. Because a template removes words by part of speech, each column shows how many entries the active template excludes (&quot;template hides 3,412 · inspect&quot;). A tagging error should be something the user can find.</p>
+<h3 id="63-phrase-score">6.3 Phrase Score</h3>
+<p>For expansion <span class="math-inline">$x = (w_1,\dots,w_n)$</span> under template <span class="math-inline">$t$</span>:</p>
+<p><span class="math-display">$$\Phi(x) = \underbrace{\textstyle\sum_i R_i(w_i)}_{\text{word quality}} + \omega_1\underbrace{\textstyle\sum_i \text{PMI}(w_i, w_{i+1})}_{\text{adjacency naturalness}} + \omega_2\, \underbrace{\cos(\bar{\mathbf x}, \mathbf G_{\text{global}})}_{\text{whole-phrase fit}} + \omega_3\, \text{Coh}(x) - \omega_4\, \text{Torture}(x) + \omega_5\, \text{Rhythm}(x)$$</span></p>
+<ul>
+<li><strong>Adjacency:</strong> smoothed lemma-bigram PMI between neighbors, read from the compact adjacency artifact (§4.4). <em>Yield heuristic</em> is a recognized compound and is rewarded. Missing bigrams fall back to the POS-transition prior with a mild penalty, not a veto.</li>
+<li><strong>Coherence:</strong> mean pairwise similarity of the content words, so the phrase reads as being about one thing. It is maintained incrementally as each word is added.</li>
+<li><strong>Torture:</strong> the &quot;acronym torture&quot; index. It rises with obscure words in key positions, forced function-word stacking, very long words, filler words chosen only for their letter (<em>Yonder</em>), and repeated <strong>roots</strong>. Root comparison uses derivational stems, not lemma identity, so <em>Mail … Email</em> and <em>Compute … Computational</em> are caught.</li>
+<li><strong>Rhythm:</strong> syllable balance and stress patterning, including the connector&#39;s syllable, which is often where a phrase&#39;s rhythm is made or broken. Words missing from the pronunciation data get a default stress and are flagged in the explanation instead of being silently mis-scored. Light weight; mostly a tiebreaker.</li>
+</ul>
+<p>A <strong>bigram blocklist</strong> runs alongside scoring. Any adjacent pair, or pair across a connector, that forms a slur or unfortunate phrase is vetoed outright, even when both words are individually benign.</p>
+<h3 id="64-search-algorithms">6.4 Search Algorithms</h3>
+<ul>
+<li><strong>Exhaustive</strong> when <span class="math-inline">$|\Omega| &lt; 10^4$</span>: score everything and sort.</li>
+<li><strong>Beam search</strong> (width 200–2,000), <strong>strictly left to right</strong>, carrying automaton state. Expanding in template order keeps POS transitions, adjacency PMI, and incremental coherence exact at every step. An earlier draft proposed expanding the most constrained slot first. That heuristic is incompatible with this scoring model, because the adjacency and grammar terms of an out-of-order slot cannot be evaluated until its neighbors exist. Locks still help, since a locked slot&#39;s transitions become constants, but they do not change the walk order.</li>
+<li>*<em>A\</em> / branch-and-bound<strong> for top-K exact results. The admissible bound comes from a </strong>backward dynamic-programming (Viterbi) pass** over the Markovian terms, word quality plus neighbor adjacency, computed once per search from right to left. Each partial expansion&#39;s bound is its current score plus the best achievable completion from its slot onward. That bound is cheap and much tighter than summing independent per-slot maxima.</li>
+<li><strong>Final rerank:</strong> the top ~2,000 surviving paths are rescored with the full <span class="math-inline">$\Phi(x)$</span>, including the non-Markovian whole-phrase, coherence, and torture terms.</li>
+</ul>
+<p>Two clarifications keep the solver honest.</p>
+<p><strong>&quot;Exact&quot; means optimal under Φ, not best.</strong> Φ&#39;s weights are hand-set defaults, and its Markovian core scores neighbors, not whether the whole phrase means something. Every results list states its mode (exhaustive, A\* exact, or beam), and an exact list is labelled &quot;exact under current weights&quot;. The header also lists which active terms are embedding-derived. An <strong>embedding-free</strong> toggle sets those terms to zero, leaving the lexical prior, adjacency counts, grammar, and rhythm, so the user can see how much of a result comes from the embedding model at all. Whenever those terms carry weight, swapping the embedding model changes the results, exact search or not. The toggle makes that dependence visible instead of pretending it away.</p>
+<p><strong>Cost scales with neighboring slot sizes.</strong> Search work grows with the product of adjacent slots&#39; sizes, so locks and star sets shrink it sharply and individual hides barely touch it. After a change in one slot, only the forward and backward messages that cross that slot are recomputed. Phase 0 measures real latency on full columns before any shortcut is adopted, such as approximate nearest-neighbor lookups inside the solver or low-rank adjacency. Each shortcut would be one more place where a good phrase could silently fall out of reach.</p>
+<h3 id="65-diversity">6.5 Diversity</h3>
+<p>Phrases that differ only in their connector (&quot;for&quot; versus &quot;via&quot;) are first collapsed into one result with a connector toggle. Even then, the top 50 by raw score are often near-duplicates (the same phrase with <em>Analysis</em> swapped for <em>Assessment</em>). Results are re-ranked with <strong>Maximal Marginal Relevance</strong>: <span class="math-display">$$\text{MMR}(x) = \lambda\,\Phi(x) - (1-\lambda)\max_{y \in \text{selected}} \text{overlap}(x,y)$$</span> where overlap counts shared tokens and their embedding similarity. Results are then grouped into clusters (&quot;Yield-family&quot;, &quot;Yardstick-family&quot;) so the user can browse distinct ideas. Diversification reorders and groups. It never puts a phrase out of reach, and &quot;show more&quot; always continues past the displayed window.</p>
+<h3 id="66-special-modes">6.6 Special Modes</h3>
+<ul>
+<li><strong>Locks</strong> reduce a slot to one entry, and their adjacency terms become constants.</li>
+<li><strong>Recursive slot:</strong> the acronym itself is a candidate. Self-reference is scored only for grammatical fit.</li>
+<li><strong>Spanning collocations:</strong> a two-word atom covers <em>two</em> letters (<em>Electronic Mail</em> for E+M). Each collocation is indexed by its initialism signature (&quot;EM&quot;) inside its first letter&#39;s shard, so the E shard alone knows every E+M candidate. This turns the slot sequence into a segmentation lattice. Search runs over lattice paths, and the meter counts all segmentations. Spanning collocations are the preferred form of multiword atom, because they respect the acronym instead of hiding letters inside a slot.</li>
+<li><strong>Single-slot multiword atoms:</strong> available as a late opt-in for users who want them, off by default (§3.1).</li>
+<li><strong>Partial acronyms:</strong> allow skipped letters or function words that contribute letters (<em>Mail Analysis <strong>Y</strong>ield…</em>). This is off by default; purists can keep it off.</li>
+</ul>
+<hr />
+<h2 id="7-the-llms-role">7. The LLM&#39;s Role</h2>
+<h3 id="71-contract">7.1 Contract</h3>
+<p>The LLM is a <strong>search assistant operating over human-inspectable state</strong>, never the source of truth. It receives:</p>
+<ul>
+<li>The acronym, slot structure, locks, and templates.</li>
+<li>Only the <strong>★ (optionally ★+?) lexicons</strong> per slot. Hidden words, banished words, and by default flagged words are excluded. <code>slur/hate</code> entries are never sent without explicit opt-in.</li>
+<li>The concept brief and register, plus explicit avoidances (e.g., &quot;relates to distinguishing useful email from noise; do not mention spam/ham directly&quot;).</li>
+<li>Optionally, the top local-search results as seeds to diversify away from.</li>
+</ul>
+<p>It returns structured expansions, following a fixed response schema, with a short rationale for each. Because the payload is a few hundred starred words and a brief, the connector is small and stateless. That is why it can ship alongside the local solver rather than after it (§11).</p>
+<h3 id="72-validation">7.2 Validation</h3>
+<ul>
+<li><strong>Valid:</strong> every token is in the provided sets. Scored with Φ and merged into results.</li>
+<li><strong>Off-list:</strong> it uses a word the human never starred. Shown in a separate &quot;Proposals&quot; lane with the offending word highlighted. The user can promote the word, which stars it in the slot with provenance &quot;suggested by LLM, run #4&quot;, or discard it. It never silently enters the shortlist.</li>
+<li><strong>Malformed:</strong> wrong letter or wrong slot count. Dropped and counted (&quot;3 invalid suggestions discarded&quot;).</li>
+</ul>
+<p>Validation guarantees membership and structure, not quality. A fluent but dull phrase built entirely from starred words passes. So do the LLM&#39;s biases <em>within</em> the shortlist, chiefly a pull toward the most common words. Each run therefore carries a small bias report: the average frequency of its picks against the shortlist average, how much its choices track list order across shuffles, and how much it overlaps with the local solver&#39;s top results.</p>
+<h3 id="73-other-llm-duties-all-optional">7.3 Other LLM Duties (All Optional)</h3>
+<ul>
+<li><strong>Judge:</strong> rate the top ~200 locally found expansions for naturalness and professional tone. This is cheap because the input is small. The judgment appears as a <strong>secondary badge beside Φ</strong>. It never overwrites the mathematical score, so results remain explainable and reproducible with the LLM switched off.</li>
+<li><strong>Explain:</strong> turn the feature breakdown into prose.</li>
+<li><strong>Guide suggester:</strong> propose guide words from the concept brief. The human accepts or rejects each chip.</li>
+<li><strong>Sense disambiguation:</strong> for a guide like <em>yield</em>, list its senses and suggest negative poles.</li>
+</ul>
+<p>Connector options: a user-provided API key, a local in-browser or local-network model endpoint, or none. Everything except LLM features works fully offline.</p>
+<hr />
+<h2 id="8-explanations">8. Explanations</h2>
+<p>The explanation layer is arguably the product. It shows that the result is a constructed structure, not a lucky output.</p>
+<p><strong>Word-level (&quot;Why is this here?&quot;)</strong></p>
+<pre><code>YIELD   rank 3 of 8,421 in Y
++ close to slot guide &quot;result&quot; (0.61) and &quot;produce&quot; (0.58)
++ global field &quot;filtering/relevance&quot; (0.34)
++ recognized compound &quot;yield heuristic&quot; (PMI high)
++ formal/technical register, common (top 5% frequency)
+− near negative pole &quot;finance&quot; (0.41), partially suppressed</code></pre>
+<p><strong>Expansion-level</strong></p>
+<pre><code>Mail Analysis Yield Heuristic for Email Management
++ all six tokens on shortlist; template N N N N for N N
++ implies useful output from noisy input (coherence 0.72)
++ strong adjacencies: &quot;mail analysis&quot;, &quot;yield heuristic&quot;, &quot;email management&quot;
+− slightly academic tone (&quot;yield heuristic&quot;)
+− &quot;Mail&quot; / &quot;Email&quot; shared root (torture +0.1)
+origin: beam search run #2 · pinned by you</code></pre>
+<p>All numbers come from the scoring decomposition, so they are always reproducible. LLM prose and LLM judge badges are labelled as LLM output.</p>
+<hr />
+<h2 id="9-user-experience">9. User Experience</h2>
+<h3 id="91-primary-workflow">9.1 Primary Workflow</h3>
+<ol>
+<li><strong>Define:</strong> type the acronym, write a one-line concept brief, add global guides.</li>
+<li><strong>Shape:</strong> add slot guides and locks. Check guide senses in the neighbor preview.</li>
+<li><strong>Glimpse:</strong> as soon as guides exist, <strong>Live Drafts</strong> appear: the top ~50 beam-search results over the <em>uncurated</em> rank-1 regions of each column. They are rough on purpose. Their job is to show within seconds what a finished backronym looks like and to make the case for culling.</li>
+<li><strong>Cull:</strong> do fast passes per slot: star, maybe, hide.</li>
+<li><strong>Watch the meter:</strong> keep culling until the space is tractable.</li>
+<li><strong>Compose / Search:</strong> assemble by hand, run local search, call the LLM.</li>
+<li><strong>Decide:</strong> pin, compare, annotate, export.</li>
+</ol>
+<p>These are not wizard steps. The interface is a workbench, and users loop freely: an interesting expansion often sends them back to add a guide or un-hide a word.</p>
+<h3 id="92-layout-the-board-desktop">9.2 Layout: The Board (Desktop)</h3>
+<pre><code>┌──────────────────────────────────────────────────────────────────────┐
+│ M A Y H E M   &quot;Distinguishing wanted mail from noise&quot;     [Search ▸] │
+│ Global: +email +classification +relevance +filtering  −finance  [+]  │
+│ Space: ★ 4.6M ▕████████░░░░▏  ★+? 61M   pool (top 500) 3.1×10¹³      │
+├──────────┬──────────┬──────────┬──────────┬──────────┬───────────────┤
+│ M₁       │ A        │ Y        │ H 🔒     │ E        │ M₂            │
+│ +message │ +analysis│ +result  │ Heuristic│ +email   │ +management   │
+│ ★14 ?9   │ ★31 ?12  │ ★18 ?6   │          │ ★22 ?4   │ ★27 ?10       │
+│ 1 ★ mail │ 1 ★ anal…│ 1 ★ yield│          │ 1 ★ email│ 1 ★ management│
+│ 2 ★ mess…│ 2 ? asse…│ 2 ★ yard…│          │ 2   elec…│ 2 ★ model     │
+│ 3   mess…│ 3 ★ adap…│ 3   yiel…│          │ 3 ★ eval…│ 3   matrix    │
+│ …        │ …        │ …        │          │ …        │ …             │
+│ 31,204   │ 28,977   │ 8,421    │          │ 19,630   │ 31,204        │
+└──────────┴──────────┴──────────┴──────────┴──────────┴───────────────┘</code></pre>
+<ul>
+<li>Each column is a <strong>virtualized list of the full slot</strong>. Scrolling all the way down is possible and honest. The footer shows the total.</li>
+<li>Rank numbers are visible. State is shown with glyphs (★ ? ×) <strong>and</strong> shape, never color alone. <code>sensitive/contextual</code> entries carry a small badge that explains itself on hover.</li>
+<li>Inflection families collapse under their lemma, with a disclosure arrow.</li>
+<li>Column filters: All / Unreviewed / ★ / ? / Hidden, a top-N view window (which feeds the meter&#39;s active pool), and a text filter (<code>yie*</code>, <code>*ics</code>).</li>
+<li>Clicking a word opens the <strong>Inspector</strong> side panel: glosses, POS, register, frequency, nearest neighbors within the slot, the &quot;why here&quot; breakdown, and its curation history.</li>
+<li>A Live Drafts strip sits under the board until the user has enough stars for real searches to take over.</li>
+</ul>
+<h3 id="93-cull-mode-lightroom-style-focus">9.3 Cull Mode (Lightroom-Style Focus)</h3>
+<p>For one slot, full screen, keyboard-first:</p>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td>J / K or ↓ / ↑</td><td><strong>pass</strong> (neutral, teaches nothing) / previous</td></tr>
+<tr><td>S</td><td>star</td></tr>
+<tr><td>M</td><td>maybe</td></tr>
+<tr><td>X</td><td><strong>hide &amp; repel</strong> (also pushes similar words down via feedback)</td></tr>
+<tr><td>Shift+S / Shift+M / Shift+X</td><td>apply to whole lemma family</td></tr>
+<tr><td>B</td><td>banish globally (user-level list, confirms on first use)</td></tr>
+<tr><td>Backspace</td><td>reset to unreviewed</td></tr>
+<tr><td>Space</td><td>toggle inspector</td></tr>
+<tr><td>Shift+range</td><td>batch apply</td></tr>
+<tr><td>Z / Shift+Z</td><td>undo / redo</td></tr>
+<tr><td>R</td><td>apply pending re-rank</td></tr>
+<tr><td>] / [</td><td>next / previous slot</td></tr></tbody></table></div>
+<p>State-changing keys sit under the left hand and navigation under the right. The reset action is deliberately kept away from J/K, so a slip while moving fast cannot silently erase a decision.</p>
+<p>Design rules:</p>
+<ul>
+<li><strong>Auto-advance</strong> after each decision. Throughput is the goal: hundreds of judgments in minutes.</li>
+<li><strong>Context strip:</strong> while culling a slot, the current word appears inside a live example expansion built from the top ★ word in each other slot (&quot;Mail Analysis <strong>Yardstick</strong> Heuristic for Email Management&quot;). If a slot has no stars yet, its rank-1 unhidden word stands in, in muted italics. Words are judged <em>in situ</em>, not in a vacuum, from the very first keystroke.</li>
+<li><strong>Serendipity row (optional):</strong> every so often, a word sampled from deep in the column or orthogonal to the current guides is shown, clearly labelled. It is a small, deliberate leak out of the embedding&#39;s filter bubble, and the practical way to honor the long tail when ranking is de facto membership.</li>
+<li><strong>Pass markers:</strong> &quot;Reviewed to rank 400 of 8,421&quot;. A faint line marks how far each pass reached, so users know where their attention stopped.</li>
+<li><strong>No destructive bulk hide.</strong> There is no &quot;hide everything below rank N&quot;, because that would quietly break exhaustiveness. The equivalent is a <em>view</em> window (&quot;show top 500&quot;). It is reversible, clearly labelled, and drives the meter&#39;s active-pool figure, so narrowing focus still shrinks the visible search space.</li>
+</ul>
+<h3 id="94-guide-editing">9.4 Guide Editing</h3>
+<ul>
+<li>Guides are chips with a polarity toggle (+/−) and a weight control (drag or scroll on the chip).</li>
+<li>Adding a guide shows a <strong>sense preview</strong>: its 8 nearest neighbors in the full lexicon. These are precomputed and resolved from the global guide index (§4.4), so a guide&#39;s letter shard does not need to be downloaded. If <em>yield</em> shows <em>harvest, crop, bushel</em>, the UI suggests &quot;Add −agriculture?&quot;, and where build-time sense vectors exist it offers the senses as alternative chips. <code>slur/hate</code> entries never appear in previews unless opted in.</li>
+<li>Out-of-vocabulary guides are accepted. A subtle badge shows how the vector was built (&quot;composed from subwords&quot; or &quot;phrase average&quot;).</li>
+<li>Every guide edit shows its effect as a pending rerank diff: &quot;↑ yardstick +212, ↓ yam −1,040&quot;.</li>
+<li><strong>Guide sets are versioned.</strong> Users can flip between &quot;v2 (technical)&quot; and &quot;v3 (playful)&quot; and compare rankings side by side.</li>
+</ul>
+<h3 id="95-composer">9.5 Composer</h3>
+<p>A row of six drop-downs, each holding the slot&#39;s ★ list sorted by rank, with the live phrase score Φ and explanation underneath. Interactions:</p>
+<ul>
+<li>Cycle one slot while the others stay fixed. Adjacency scores update live.</li>
+<li>&quot;Best fill for this slot given the others&quot; asks the solver to optimize one position.</li>
+<li>Pin to the shortlist of expansions.</li>
+</ul>
+<h3 id="96-search-results">9.6 Search Results</h3>
+<ul>
+<li>Results are grouped into diversity clusters, each with a representative and a count.</li>
+<li>Columns: expansion, Φ, LLM judge badge (if run), origin (local / LLM / manual), template, flags.</li>
+<li>Facets: by template, by word in a given slot (&quot;all results using <em>Yield</em>&quot;), by origin.</li>
+<li>The <strong>Proposals lane</strong> holds off-list LLM suggestions, each with a one-click promote of the offending word.</li>
+<li>Comparison view: two to four pinned expansions side by side with their explanation breakdowns.</li>
+</ul>
+<h3 id="97-mobile-and-touch-pwa">9.7 Mobile and Touch (PWA)</h3>
+<p>The desktop workbench comes first. Mobile culling follows in a later phase, designed for throughput rather than novelty.</p>
+<ul>
+<li>A Tinder-style swipe stack is fun for twenty words and punishing for four hundred: repetitive drag gestures strain the thumb, and path-based gestures as the only input fail WCAG 2.1 SC 2.5.1 (Pointer Gestures). Each slot is therefore a card or compact list view with a <strong>sticky bottom thumb-bar</strong>: <code>[ × ]</code> <code>[ ? ]</code> <code>[ ★ ]</code> <code>[ ↓ Pass ]</code>. The thumb stays in one place and taps. Swipes remain available as an optional secondary input.</li>
+<li>Tap a word for the inspector.</li>
+<li>The meter stays in a sticky header.</li>
+<li>The composer becomes a vertical stack of wheel pickers.</li>
+<li>Search runs on-device for small spaces. LLM calls are queued when offline.</li>
+</ul>
+<h3 id="98-onboarding-and-empty-states">9.8 Onboarding and Empty States</h3>
+<ul>
+<li>A bundled <strong>MAYHEM demo project</strong> comes pre-curated, so the meter, explanations, and search can be seen within the first minute.</li>
+<li>An empty slot shows its full alphabetical list with a nudge: &quot;Add a guide to sort these 8,421 words by meaning&quot;.</li>
+<li>The moment guides exist, Live Drafts and the rank-1 context strip show complete (if rough) backronyms. No user has to cull 500 words before seeing the point.</li>
+<li>First-run tips teach the core concept: &quot;Hiding never deletes. Sorting never removes.&quot;</li>
+</ul>
+<h3 id="99-accessibility">9.9 Accessibility</h3>
+<ul>
+<li>Full keyboard operation. Glyph + shape + text for state. Honors reduced motion, so rerank transitions become instant.</li>
+<li>The Board behaves as a grid with a single roving focus, so arrow keys move between columns and rows without tabbing through thousands of items.</li>
+<li>Screen-reader-friendly list semantics, with a &quot;rank X of N&quot; announcement.</li>
+<li><strong>High-speed announcement mode</strong> for Cull: announcements lead with the <em>next</em> word, which is what the user needs (&quot;Starred. Yarrow, rank 4&quot;). Meter updates are suppressed during rapid keystrokes and announced once the user pauses.</li>
+</ul>
+<hr />
+<h2 id="10-high-level-architecture">10. High-Level Architecture</h2>
+<h3 id="101-shape">10.1 Shape</h3>
+<p>A <strong>modern, offline-first web PWA</strong>. All core functions (lexicon, embeddings, ranking, curation, local search) run on the client. A server is needed only to host static, versioned data shards and, optionally, to relay LLM calls.</p>
+<pre><code>┌──────────── Client (PWA) ─────────────────────────────────────────┐
+│  UI layer: Board · Cull · Composer · Results · Inspector          │
+│      │                                                            │
+│  Project store (document + append-only event log)                 │
+│      │                          ▲                                 │
+│  ┌───▼──────────┐   ┌───────────┴─────────┐   ┌────────────────┐  │
+│  │ Ranking      │   │ Search worker       │   │ LLM connector  │  │
+│  │ worker       │   │ beam/B&amp;B/MMR        │   │ (optional)     │  │
+│  └───▲──────────┘   └───────────▲─────────┘   └──────┬─────────┘  │
+│      │                          │                    │ validate   │
+│  Lexicon + vector shards (per letter, versioned, cached offline)  │
+└───────────────────────────────────────────────────────────────────┘
+         ▲ static shard CDN                ▲ user key / local model</code></pre>
+<p>Alongside the per-letter shards, the data layer holds two global artifacts that ship with the app shell: the <strong>global guide index</strong> (guide resolution, OOV coinages, precomputed sense-preview neighbors) and the <strong>adjacency artifact</strong> (compressed lemma-bigram PMI plus the POS-transition table). Both are used by the ranking and search workers.</p>
+<h3 id="102-key-decisions">10.2 Key Decisions</h3>
+<ul>
+<li><strong>Letter sharding</strong> keeps the first load small and makes the app&#39;s working set proportional to the acronym. The two global artifacts cover the data that crosses letters.</li>
+<li><strong>Binary, persistent storage.</strong> Shards are aligned binary buffers used in place by workers, kept in IndexedDB or the origin-private file system under a persistent-storage grant, so offline lexicons survive browser storage cleanup.</li>
+<li><strong>Workers</strong> for ranking and search keep the UI at 60 fps during culling. The ranking worker does its dot products, normalization, and sorting inside a single SIMD-capable WebAssembly module, so a re-rank never round-trips data through the main thread.</li>
+<li><strong>Event-sourced projects:</strong> undo/redo, provenance, and &quot;replay to see how we got here&quot; fall out naturally.</li>
+<li><strong>Privacy-safe sharing.</strong> Exports and shareable links default to a <strong>clean snapshot</strong>: active guides, ★ and ? words, and pinned results. The full timestamped event log and the list of rejected words often say more than the user intends, for example which names a team considered and dropped. They are included only with an explicit toggle.</li>
+<li><strong>Privacy:</strong> nothing leaves the device unless the user invokes an LLM feature. The exact payload is viewable before sending.</li>
+</ul>
+<h3 id="103-performance-targets">10.3 Performance Targets</h3>
+<div class="table-wrap"><table><thead><tr><th>Operation</th><th>Target</th></tr></thead><tbody><tr><td>First load (app shell + global artifacts)</td><td>&lt; 1.5 s shell on mid-tier mobile; global artifacts streamed and cached after</td></tr>
+<tr><td>Load a 6-letter project&#39;s shards (cold)</td><td>&lt; 5 s on broadband</td></tr>
+<tr><td>Re-rank one slot (50k entries)</td><td>&lt; 20 ms (≈ 5 ms expected)</td></tr>
+<tr><td>Cull keystroke → next word</td><td>&lt; 16 ms</td></tr>
+<tr><td>Exhaustive scoring, 10⁴ expansions</td><td>&lt; 200 ms</td></tr>
+<tr><td>Beam search, 10⁷-space, top-100</td><td>&lt; 3 s</td></tr></tbody></table></div>
+<hr />
+<h2 id="11-mvp-and-phasing">11. MVP and Phasing</h2>
+<p>An earlier plan used the public Datamuse API (<code>ml=&lt;guide&gt;&amp;sp=y*</code> per slot) as a Phase 0 backend. It looks like a shortcut but tests the wrong product:</p>
+<ul>
+<li>It <strong>violates the invariant</strong>. Datamuse returns at most about 1,000 words, already filtered by relevance. That hides the long tail, which is exactly where culling fatigue and the value of exhaustiveness show up.</li>
+<li>It adds 100–300 ms of network latency to every guide edit, which hides the near-instant re-rank that makes the culling loop feel right.</li>
+<li>Its terms do not permit caching its OneLook-backed index into an offline lexicon, so nothing built on it carries forward.</li>
+<li>It sends users&#39; project codenames and guide words to a third party over the network, contradicting the privacy promise.</li>
+</ul>
+<p>Phase 0 therefore builds a thin but <em>real</em> slice instead.</p>
+<p><strong>Phase 0: Single-acronym vertical slice (2–3 weeks)</strong></p>
+<ul>
+<li>Pre-compiled binary shards for just six letters (enough for <code>MAYHEM</code> and <code>SPACE</code>: M, A, Y, H, E, S, P, C), plus the global guide index, built from clean open sources with post-processed, quantized vectors.</li>
+<li>The real ranking worker, frozen sort with pending re-rank diffs, the desktop Board, keyboard Cull mode, and the meter.</li>
+<li><strong>Lexicon versions without lock-in.</strong> A project records the lexicon version it was curated against, so rankings stay reproducible. The CDN does not keep every 32 MB version forever, though. Because the event log stores surface strings next to entry IDs, upgrading re-maps curation states by surface string. The upgrade is an explicit, diffed action (&quot;312 new M-words; 0 removed; 2 states could not be re-mapped&quot;). Locks survive upgrades: if a locked word disappears from the new lexicon, it is carried forward as a user-added entry instead of leaving the slot empty. The same candidate diff appears whenever a default filter, tagger, or morphology rule changes, so no column ever changes membership without a visible, logged event.</li>
+<li>A bare, embedding-free left-to-right solver over those letters. It has no polish; its job is to measure real column sizes and search latency before any interface decision depends on them.</li>
+<li>Goal: validate the sub-20 ms re-rank feel, sense steering, culling ergonomics, and interactive search cost on full 30–50k-word columns, offline, with nothing leaving the device.</li>
+</ul>
+<p><strong>Phase 1: Core desktop workbench (6–8 weeks)</strong></p>
+<ul>
+<li>The full 26-letter lexicon pipeline: per-surface-form POS tags, derivational roots, build-time sense splitting for the top ~5k polysemous words, the two-tier safety taxonomy, register and modernness priors, and license-clean sources.</li>
+<li>Global and slot guides with ± poles, soft-max aggregation, z-normalization, prior, and sense projection.</li>
+<li>Four-state curation, frozen sort with viewport-anchored apply, event log, banish list, clean-snapshot export/import.</li>
+<li>Left-to-right beam / A\* search using the adjacency artifact and POS transitions, exact Φ rerank of the top paths, a small template library, MMR diversity, bigram blocklist, and Live Drafts for cold start.</li>
+<li>Composer with live Φ; explainability inspector with the Φ decomposition and torture index.</li>
+<li>The <strong>BYO-key / local-model LLM connector</strong> with Proposals-lane validation and judge badges. It is small enough to ship now. Including it answers the reasonable objection that an LLM alone could compose phrases from 20 starred words per slot, and still keeps the deterministic, offline solver as the differentiator.</li>
+<li>PWA install, persistent offline storage.</li>
+</ul>
+<p><strong>Phase 2: Mobile, spanning, and intelligence (4–6 weeks)</strong></p>
+<ul>
+<li>Mobile culling with the sticky thumb-bar and a responsive composer.</li>
+<li>Two-word spanning collocations (E+M = <em>Electronic Mail</em>) over the segmentation lattice.</li>
+<li>Relevance feedback from stars, gloss-embedding rerank, prose explanations, guide-set versions and side-by-side comparison, the serendipity row.</li>
+<li>An exportable &quot;naming rationale&quot; document (PDF/Markdown) for teams that must defend a name to a committee, and domain vocabulary packs.</li>
+</ul>
+<p><strong>Phase 3: Depth</strong></p>
+<ul>
+<li>Recursive and partial acronyms, opt-in single-slot multiword atoms.</li>
+<li>Custom template editor, collaborative projects (shared logs, per-person votes).</li>
+</ul>
+<hr />
+<h2 id="12-risks-and-open-questions">12. Risks and Open Questions</h2>
+<ul>
+<li><strong>Lexicon quality decides everything.</strong> Malformed inflections and junk tokens erode trust in &quot;exhaustive&quot;. This needs a curated build pipeline, a &quot;report bad entry&quot; action, and the per-user banish list as a pressure valve.</li>
+<li><strong>The cross-letter data hiding in plain sight.</strong> Vectors shard neatly by letter. Adjacency and guide resolution do not. Without the dedicated adjacency artifact and global guide index (§4.4), the phrase scorer and sense preview silently assume hundreds of megabytes the client does not have.</li>
+<li><strong>Polysemy.</strong> Static vectors blur senses, and linear sense subtraction cannot recover a minority sense well. Build-time sense vectors, negative poles, projection, and gloss embeddings mitigate this but do not solve it. The sense preview UI is essential.</li>
+<li><strong>Orthographic contamination.</strong> Subword vectors make same-letter words look related because they share spelling. In-vocabulary vectors must keep subword influence low, or ranking within a column becomes a spelling exercise.</li>
+<li><strong>Embedding bias.</strong> An earlier draft argued that bias is low-harm because it &quot;affects ordering only&quot;. In a column where users inspect the top few hundred ranks, ordering <em>is</em> exposure. Mitigations are layered: All-but-the-Top post-processing before quantization, the two-tier safety taxonomy instead of a blunt list, the serendipity row, and explanations that make the ranking legible enough to question.</li>
+<li><strong>Multiword atom explosion.</strong> Atom inclusion needs PMI and frequency thresholds, a per-project toggle, and a default that favors spanning collocations over single-slot atoms.</li>
+<li><strong>Licensing.</strong> Word lists, frequency corpora, and pretrained vectors must all permit redistribution in a client bundle. That rules out SUBTLEX- and COCA-derived data, imposes share-alike and attribution duties for CC-BY-SA sources, and may justify training custom vectors on permissive corpora.</li>
+<li><strong>Cognitive load.</strong> Thousands of words can feel daunting. Pass markers, the in-situ context strip, Live Drafts, the active-pool meter, and its &quot;most impactful slot&quot; hint exist to make progress visible.</li>
+<li><strong>Resolved: cross-project taste.</strong> Should culling decisions carry over between projects as a personal taste profile? That is attractive, but it quietly biases new projects. The design keeps ★, ?, and × strictly project-scoped and offers one explicit, user-level exception: the <strong>banish</strong> list for words the user never wants to see anywhere. A richer opt-in taste profile remains a possible future feature.</li>
+</ul>
+<hr />
+<h2 id="13-summary">13. Summary</h2>
+<ul>
+<li><strong>Exactness mistaken for quality.</strong> Exact search is the design&#39;s most attractive property and the easiest to over-read. A good backronym usually depends on the whole phrase meaning something, and a neighbor-based score can only approximate that. The test is a blind preference comparison between the solver&#39;s top 10, an LLM&#39;s top 10 from the same shortlist, and human-written expansions, all on the same acronyms. The outcome is committed to in advance: if the LLM consistently wins on coherence, the solver&#39;s role becomes the fast, validated enumerator and explainable baseline underneath it. That would be an acceptable result, not a failure.</li>
+<li><strong>The central bet is untested.</strong> That culling full columns beats picking from a suggestion list is the product&#39;s thesis, not a finding. Two studies decide it.</li>
+<li><em>Attention.</em> Deep-ranked words are spliced into the visible window at randomized positions alongside top-ranked words, and acceptance is compared at the same displayed position. If deep words are starred at a meaningful fraction of the top-word rate, the ranking is hiding acceptable words and the serendipity row has to grow.</li>
+<li><em>Workflow.</em> All arms receive the same solver output. The arms are full columns with culling, columns with browse-and-lock only, and a ranked suggestion list. They are judged on blind next-day satisfaction with the final name, and a tie counts against the workbench. If the suggestion list ties, it becomes the default view and the Board becomes the expert view.</li>
+<li><strong>What the slot model cannot express.</strong> One content word per letter, plus connectors, covers a lot but not everything: words that cover non-adjacent letters, reordered letters, and letters split inside a word all fall outside it. Coverage is measured against backronyms collected from people who have never used the tool, because examples gathered inside it would already be shaped by it. Missing words and inexpressible structures are reported separately, since they call for different fixes.</li>
+</ul>
+<p>Expanse treats backronym creation as <strong>interactive semantic search over an exhaustive orthographic space</strong>. The lexicon guarantees completeness. Embeddings, driven by human-chosen positive and negative guides and cleaned of their worst distortions, give that space a meaningful order, and never decide on their own what is in it. Fast culling turns that order into taste expressed as constraints: a personal, bounded search space whose size is always visible, from the first guide word onward. Only then do a left-to-right solver and an optional LLM look for structure among the survivors, all on the user&#39;s own device. Every result states how it was found and can explain itself. The wordlist finds possibilities, the embeddings find relatives, the human finds taste, and the constraint graph shows why the final phrase holds together.</p>
+<ul>
+<li>A lock and a slot with exactly one star look identical today but behave differently later. A lock keeps the slot closed when a lexicon upgrade or a relaxed filter adds new H-words. Stars leave room for newcomers to appear, unreviewed, in the column. The stored action records intent, not just the current set.</li>
+</ul>
+<p>A log bar rewards locks with the most satisfying drop on the screen, and an early lock is a greedy commitment. To keep the meter from encouraging premature decisions, unlocking is one keystroke. The results view also offers a &quot;search without locks&quot; preview, diffed against the current results, so the user can see what a lock is costing before keeping it.</p>
+<ul>
+<li>Each slot&#39;s list in a random order, reshuffled on every call, so the model&#39;s habit of favoring early list positions does not quietly reintroduce the ranking.</li>
+</ul>
+<p>Each returned expansion goes through the same template-aware validator as the solver&#39;s own output. The validator parses the phrase against the active templates and assigns each token either to a letter slot or to a connector. A word like <em>in</em> or <em>a</em> that lands in a letter slot is judged as a content word and must itself be on the shortlist. Nothing is stripped ad hoc. Each expansion then falls into one of three outcomes:</p>
+<ul>
+<li>A results header states how the list was made: search mode, active embedding-derived terms, lexicon version, and how many results lie past the displayed window.</li>
+<li>Opt-in, on-device evaluation hooks for the studies in §12 (rank-at-star logging, position-randomized serendipity splices). They are off by default and never transmitted without explicit consent.</li>
+</ul>
+          </div>
+
+          <section class="essay-dossier-section" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Structured Essay Dossier</h2>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+          <h3>Central Question</h3>
+          <p>How can an interactive tool combine exhaustive lexical recall, semantic embedding guidance, human taste curation, and combinatorial search offline without black-box mode collapse?</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Thesis <span class="meta-chip">[normative]</span></h3>
+          <p>Backronym generation is better architected as human-in-the-loop semantic culling over an exhaustive, offline-first lexical state space followed by deterministic combinatorial search—using an optional LLM strictly as a validated compositional guest—than as opaque end-to-end LLM prompting.</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Key Arguments (7)</h3>
+          <ul>
+            <li>Semantic similarity must change candidate ordering, never membership, so that recall is guaranteed, re-ranking is a pure permutation over static shards, and no automated filter silently hides words.</li>
+            <li>A ~20 MB client working set (per-letter 128-d int8 FastText shards with All-but-the-Top post-processing and stripped in-vocabulary subwords, plus a 6 MB global guide index and 4.5 MB bigram-PMI artifact) enables sub-20 ms local re-ranking.</li>
+            <li>Composite per-slot ranking combines z-normalized soft-max positive / hard-max negative guide similarity, sense-projection steering, lexical priors, and Rocchio culling feedback while keeping the visible list frozen during a pass.</li>
+            <li>A few hundred fast keyboard culling decisions collapse an uncurated 10^19 space by ~13 orders of magnitude into a tractable Cartesian space, tracked by a live search-space meter.</li>
+            <li>Strictly left-to-right beam search and backward-DP-bounded A* search over POS-template automata optimize phrase score Φ(x) (word quality, bigram PMI, whole-phrase fit, coherence, torture index, rhythm) and diversify results with MMR.</li>
+            <li>The LLM is an optional, stateless assistant restricted to human-starred shortlists, with template-aware validation segregating off-list words into a Proposals lane and reporting frequency/order bias.</li>
+            <li>Two-tier safety flags (slur/hate vs. sensitive/contextual), a bigram blocklist, WCAG-compliant mobile thumb-bar controls, and transparent word/phrase explanations prevent silent filtering and Scunthorpe false positives.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>Counterpoints &amp; Limits (4)</h3>
+          <ul>
+            <li>In a 50,000-word column where users realistically inspect the top 300-500 ranks, ranking is de facto membership and embeddings still bias what gets starred.</li>
+            <li>Using the public Datamuse API as a Phase 0 shortcut would be faster to build than compiling local binary shards.</li>
+            <li>Expanding the most-constrained slot first in search is a standard heuristic that might seem faster than left-to-right search.</li>
+            <li>Users may prefer picking from a ranked suggestion list rather than culling full columns, and an LLM may consistently beat Φ(x) on whole-phrase coherence.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>What Would Falsify This (3)</h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+        </article>
+
+        
+        <nav class="reading-pager" aria-label="Reading order navigation">
+        <a class="pager-link" href="../every-word-an-exhibit/">
+          <span class="pager-dir">← Previous Essay</span>
+          <span class="pager-title">Every Word an Exhibit</span>
+        </a>
+        <a class="pager-link pager-link-next" href="../fish-people-becoming-gods/">
+          <span class="pager-dir">Next Essay →</span>
+          <span class="pager-title">Fish People Becoming Gods</span>
+        </a>
+      </nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+          <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Previous: Cognotik Tools">← Tools</a>
+          <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+          <span class="cognotik-ring-footer-nodes">
+            <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+            <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+            <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+            <a class="cognotik-ring-footer-link is-current" href="https://essays.cognotik.com/" aria-current="page"><span aria-hidden="true">§</span> Essays</a>
+          </span>
+          <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Next: Cognotik Games">Games →</a>
+        </nav>
+        <div>
+          <strong>Cognotik Essays</strong> · Systems, Incentives, and the Things We Build
+        </div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="../../">3D Library</a>
+          <a href="../../articles/">All Essays</a>
+          <a href="../../feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/themes.js"></script>
+    <script type="module">
+      import { enhanceStaticEssayPage } from '../../js/md2-reader.js';
+      enhanceStaticEssayPage();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — Every Word an Exhibit</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>Every Word an Exhibit</h1>
+      <p class="subtitle">Court-ordered co-parenting apps, and a record built for one kind of evidence</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "every-word-an-exhibit",
+  "title": "Every Word an Exhibit",
+  "subtitle": "Court-ordered co-parenting apps, and a record built for one kind of evidence",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-18T22:46:00Z"
+  },
+  "thesis": {
+    "statement": "When a family court orders two parents to communicate exclusively through a paid co-parenting app, it constructs an evidentiary record that captures words and tone while missing offline conduct, tending to favor whichever parent writes less and acts offline; the structural defect is the court order, not the software.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "Evaluative statements about structure, incentives, and judicial reform represent the author's opinion and are commentary, not legal advice.",
+      "Descriptions of co-parenting app features, pricing, fee-assistance programs, and professional access are generalized to the product category and have not been independently verified against any specific vendor, version, or plan.",
+      "Does not claim bad faith, misrepresentation, data mishandling, or intentional harm by OurFamilyWizard or any other software provider.",
+      "Does not oppose voluntary parental use of co-parenting apps or court-ordered no-contact channels where threats, harassment, or abuse have been shown.",
+      "Does not survey Ohio domestic-relations orders or local rules and makes no claim about how frequently any particular product is ordered in any county."
+    ],
+    "underlying_assumptions": [
+      "Family-court evidentiary records should reflect actual parenting conduct and compliance with court orders, not merely written communication volume or composure.",
+      "Credibility in custody disputes should follow verifiable evidence rather than message tone or delivery.",
+      "When courts mandate a private product as an official litigation channel, the court bears institutional responsibility for access costs, evidentiary completeness, and outcome measurement.",
+      "A significant share of denied parenting time and schedule noncompliance occurs offline in ways that message-logging software cannot independently verify."
+    ]
+  },
+  "limits": {
+    "summary": "The essay presents a coherent structural critique of court-mandated communication records, but it rests almost entirely on unverified category generalizations and lacks empirical evidence on Ohio court orders, vendor practices, tone-filter behavior, or case outcomes.",
+    "paragraphs": [
+      "The most prominent vulnerability is empirical thinness. By its own candid disclaimers, the essay has not surveyed Ohio domestic-relations orders or local rules, has not reviewed current vendor pricing, fee-waiver policies, or professional-access terms, and has not tested how any actual tone-checking filter scores charged factual statements. Its core claim about how courts read app exports—that forceful protest routinely produces 'high conflict' labels—is asserted as institutional pattern ('In our view') without caseload data, appellate opinions, or observational studies. As a result, the piece functions better as a structural hypothesis about incentives than as an established description of Ohio practice.",
+      "The argument also relies heavily on a stylized contrast between a conscientious, objecting parent who writes frequently and a noncompliant parent who acts offline in silence. In real high-conflict custody disputes, the correlation between message volume and reasonableness can run in the opposite direction: persistent harassment, boundary-testing, or repetitive late-night messaging can generate a thick file precisely because one parent is engaging in conflict rather than documenting legitimate grievances. The essay acknowledges that writing carefully is good advice, but does not examine how courts are expected to distinguish justified repetition from harassing volume without exercising the same discretionary judgment it distrusts.",
+      "Finally, the essay's proposed remedies introduce institutional trade-offs it leaves unexamined. Connecting co-parenting apps directly to court-ordered schedules and automated missed-exchange alerts would require substantial judicial IT infrastructure, standardized dispute-resolution rules for contested exchanges (e.g., illness, traffic, or child safety), and new privacy safeguards around location and schedule data. Requiring courts to accept any 'free channel meeting defined record-keeping standards' could also fragment recordkeeping, undermine tamper-resistance, or shift verification costs onto magistrates and guardians ad litem. (As an editorial note on the source file, the first bullet of Section III—'One writes constantly.'—appears displaced at line 154 after Disclosures in essay.md.)"
+    ],
+    "rival_accounts": [
+      "Conflict-scaffolding account: Courts order co-parenting apps primarily to slow down impulsive communication, reduce 2 a.m. texting wars, and provide survivors of harassment with a structured, no-contact channel—benefits that may justify the order even if the app does not solve offline enforcement.",
+      "Litigation-baseline account: Evidentiary asymmetry against less articulate or more reactive parents predates co-parenting apps and pervades text messages, emails, and courtroom testimony; the app may actually standardize and preserve context better than selective screenshots.",
+      "Institutional-division account: Courts rely on separate mechanisms—contempt motions, police reports, parenting coordinators, and guardian ad litem interviews—to evaluate offline conduct, and deliberately keep messaging apps narrow so software vendors do not become quasi-enforcement agencies.",
+      "Market-differentiation account: Features like tamper-proof logs, calendars, and tone prompts reflect consumer and attorney demand for lower-stress documentation and admissible records rather than indifference to families caused by split-payer procurement."
+    ],
+    "falsifiers": [
+      "Independent empirical evaluation of Ohio domestic-relations courts showing that court-ordered co-parenting apps measurably reduce conflict and relitigation rates without disproportionately penalizing parents who document missed parenting time.",
+      "A representative audit of Ohio custody rulings and GAL reports demonstrating that courts routinely discount message tone in favor of verified schedule compliance and rarely rely on app-message excerpts alone to assign 'high conflict' labels.",
+      "A market and order survey showing that Ohio courts predominantly order function rather than brand, routinely waive subscription costs for indigent parents by default, or frequently utilize integrated exchange-compliance tools.",
+      "Empirical testing of major co-parenting apps' tone-checking features showing that calm, factual reports of missed exchanges are not flagged as charged language, or that flagged prompts are never exported to courts."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "When a court orders parents to communicate exclusively through a paid app, the resulting word-focused record tends to favor whichever parent writes less and acts offline.",
+      "status": "interpretation",
+      "basis": "Core structural thesis stated at the opening of the essay.",
+      "check": "Compare custody outcomes and judicial findings across cases using word-only app records versus cases with independent exchange-compliance logs.",
+      "section": "Thesis and Scope",
+      "quote": "A record that captures every word, and very little of what a parent does or fails to do, tends to favor whichever parent writes less and acts offline."
+    },
+    {
+      "id": "C2",
+      "claim": "Some family-court orders mandate exclusive communication through a specific named co-parenting app such as OurFamilyWizard, while others specify required functions or leave the choice to parents.",
+      "status": "secondhand",
+      "status_note": "Author explicitly notes they have not surveyed Ohio orders or local rules and make no claim about frequency.",
+      "basis": "General familiarity with family-court communication orders described in Section I.",
+      "check": "Survey standard parenting-time and temporary-order templates across Ohio county domestic-relations courts.",
+      "section": "I. The Order",
+      "quote": "Some orders name a specific product, and OurFamilyWizard is one widely recognized example. Others describe the required function, or leave the choice to the parents."
+    },
+    {
+      "id": "C3",
+      "claim": "Consolidating communication into a single structured co-parenting channel prevents parents from credibly denying a message was sent or quietly deleting past messages.",
+      "status": "interpretation",
+      "basis": "Functional description of why courts find exclusive-channel orders attractive.",
+      "check": "Verify tamper-resistance and deletion policies across standard co-parenting apps and compare against ordinary SMS/email.",
+      "section": "I. The Order",
+      "quote": "Nobody can claim a message was never sent. Nobody can quietly delete what they said at midnight."
+    },
+    {
+      "id": "C4",
+      "claim": "Judges who order co-parenting apps and guardians ad litem who recommend them do not pay for parent subscriptions, while parents generally pay for their own access and may not switch without returning to court.",
+      "status": "secondhand",
+      "status_note": "Category-level description; essay does not audit county-specific fee-shifting orders or indigent waivers.",
+      "basis": "General structure of court-ordered subscription mandates described in Section I.",
+      "check": "Review a sample of Ohio court orders mandating co-parenting apps to measure how often parents bear 100% of subscription costs.",
+      "section": "I. The Order",
+      "quote": "The judge who orders the app does not pay for the parents' subscriptions. Neither does the guardian ad litem who recommends it."
+    },
+    {
+      "id": "C5",
+      "claim": "Some co-parenting app providers offer accounts for attorneys, mediators, or guardians ad litem on different terms than parent accounts, sometimes at reduced or no cost.",
+      "status": "secondhand",
+      "status_note": "Author explicitly notes they have not reviewed any particular provider's current terms.",
+      "basis": "Author's general understanding of the co-parenting app category.",
+      "check": "Inspect published pricing and professional-access pages for major court-ordered co-parenting platforms.",
+      "section": "I. The Order",
+      "quote": "Some providers in this category offer accounts for attorneys, mediators, or GALs on different terms than parent accounts, sometimes at reduced or no cost."
+    },
+    {
+      "id": "C6",
+      "claim": "Some providers offer fee assistance for qualifying parents, though requiring an application still leaves a cost and procedural step between the parent and the mandated channel.",
+      "status": "secondhand",
+      "status_note": "Fee-assistance availability is generalized; procedural friction is an analytical reading.",
+      "basis": "Author's general understanding of vendor assistance programs combined with access-cost analysis.",
+      "check": "Review eligibility criteria, approval rates, and turnaround times for fee-waiver programs at major co-parenting app vendors.",
+      "section": "I. The Order",
+      "quote": "Some providers also offer fee assistance for parents who qualify, and that is to their credit. But assistance a parent must apply for still leaves a cost, and a step, between that parent and the channel the court requires."
+    },
+    {
+      "id": "C7",
+      "claim": "Court-mandated paid apps create a split-payer market in which the people who choose the product do not pay for it, and the people who pay for it do not choose it.",
+      "status": "interpretation",
+      "basis": "Economic/institutional characterization of court-ordered procurement in Section I.",
+      "check": "Assess whether courts solicit competitive bids, evaluate parent price sensitivity, or allow low-cost substitutes.",
+      "section": "I. The Order",
+      "quote": "When this happens, the people who choose the product don't pay for it, and the people who pay for it don't choose it."
+    },
+    {
+      "id": "C8",
+      "claim": "Typical features across the co-parenting app category include uneditable messages, timestamps (sometimes including first-viewed receipts), shared calendars, expense tracking, and exportable court reports.",
+      "status": "secondhand",
+      "status_note": "Generalized to the product category; not independently verified against any specific vendor, plan, or version.",
+      "basis": "Author's general description of the category in Section II.",
+      "check": "Audit current feature documentation of major co-parenting apps.",
+      "section": "II. A Record Built for Words",
+      "quote": "Products in this category are commonly presented as record-keeping systems as much as messaging systems."
+    },
+    {
+      "id": "C9",
+      "claim": "Co-parenting apps log written messages thoroughly but capture offline parenting conduct only when someone writes about it.",
+      "status": "interpretation",
+      "basis": "Structural comparison of digital messaging logs against real-world exchange events.",
+      "check": "Compare what an exported app report records against verified offline parenting-time compliance events.",
+      "section": "II. A Record Built for Words",
+      "quote": "Words are logged thoroughly. Conduct is logged only when someone writes about it."
+    },
+    {
+      "id": "C10",
+      "claim": "Even where an app lets a parent log their location at an exchange, that check-in does not establish whether the other parent produced the children.",
+      "status": "model",
+      "basis": "Stylized driveway exchange scenario illustrating the evidentiary limit of single-party geolocation.",
+      "check": "Inspect whether location check-in features in major apps verify child transfer or only one parent's arrival.",
+      "section": "II. A Record Built for Words",
+      "quote": "But a record of where one person was standing is still not a record of whether the other person produced the children."
+    },
+    {
+      "id": "C11",
+      "claim": "Permanent, exportable messaging shifts communication in high-conflict cases from speaking to the other parent toward writing theatrically for a judge or magistrate.",
+      "status": "hypothesis",
+      "status_note": "Plausible behavioral effect of permanent surveillance, stated without empirical citations.",
+      "basis": "Author's reasoning about incentives created by permanent litigation records.",
+      "check": "Compare message length, formality, and strategic framing before and after court-ordered app adoption using anonymized corpora or surveys.",
+      "section": "III. Every Word an Exhibit",
+      "quote": "A parent who knows that every message may be printed, highlighted, and handed to a magistrate stops writing to the other parent and starts writing to the judge."
+    },
+    {
+      "id": "C12",
+      "claim": "When one parent writes frequently to object while the other writes rarely and acts offline, the thick file looks like the conflict and the thin file looks like calm because of what the instrument measures.",
+      "status": "interpretation",
+      "basis": "Structural asymmetry between word-generating objection and silence/offline action (note: the first bullet of this pair is displaced to line 154 in essay.md).",
+      "check": "Audit custody files to test whether high message volume correlates more strongly with being the complainant or with being the primary instigator of conflict.",
+      "section": "III. Every Word an Exhibit",
+      "quote": "When the file reaches court, the thick side looks like the conflict. The thin side looks like calm. Neither impression is necessarily about the parents. It is about what the instrument measures."
+    },
+    {
+      "id": "C13",
+      "claim": "Read-receipt timestamps sharpen evidentiary asymmetry because silence is ambiguous while every reply creates quotable evidence, leaving the parent with the most to say with the most to lose by saying it.",
+      "status": "interpretation",
+      "basis": "Analysis of evidentiary risk between viewed-unanswered messages and written replies.",
+      "check": "Evaluate how family-court judges and GALs weigh unanswered read receipts versus frustrated follow-up replies.",
+      "section": "III. Every Word an Exhibit",
+      "quote": "But silence is not evidence of anything in particular, while a reply is evidence of whatever it says."
+    },
+    {
+      "id": "C14",
+      "claim": "Some co-parenting apps include an optional advisory tone-checking feature that flags potentially charged language before a draft message is sent.",
+      "status": "secondhand",
+      "status_note": "Author explicitly notes they have not examined how any particular feature works, defaults, or export behavior.",
+      "basis": "General description of category features in Section IV.",
+      "check": "Test or inspect documentation for tone-checking tools across major co-parenting platforms, including default settings and export logs.",
+      "section": "IV. Tone Is Measurable. Truth Is Not.",
+      "quote": "Some co-parenting apps include an optional tone-checking feature that flags potentially charged language in a draft message before it is sent."
+    },
+    {
+      "id": "C15",
+      "claim": "Automated software can easily measure message tone but cannot easily measure factual truth, encouraging participants to treat how a message sounds as a proxy for its quality or validity.",
+      "status": "interpretation",
+      "basis": "Technical asymmetry between sentiment/tone detection and real-world fact verification.",
+      "check": "Test how tone-analysis features score factually accurate but emotionally charged statements about missed parenting time.",
+      "section": "IV. Tone Is Measurable. Truth Is Not.",
+      "quote": "Tone is the one thing in a co-parenting dispute that is easy to measure automatically. Truth is not."
+    },
+    {
+      "id": "C16",
+      "claim": "Ohio's statutory best-interest factors ask which parent is more likely to honor and facilitate court-approved parenting time.",
+      "status": "fact",
+      "status_note": "Corresponds to Ohio Revised Code § 3109.04(F)(1)(f), listed in front matter as ORC 3109.04.",
+      "basis": "Ohio statutory law referenced in Section IV and front matter.",
+      "check": "Read ORC § 3109.04(F)(1)(f) in the official Ohio Revised Code.",
+      "section": "IV. Tone Is Measurable. Truth Is Not.",
+      "quote": "Ohio's best-interest factors ask which parent is more likely to honor and facilitate court-approved parenting time."
+    },
+    {
+      "id": "C17",
+      "claim": "Family courts too often treat forceful parental objection as temperament and describe the protesting parent as 'high conflict'.",
+      "status": "needs-source",
+      "status_note": "Presented as the author's opinion ('In our view') without empirical caseload data, studies, or appellate citations.",
+      "basis": "Author's institutional critique of family-court labeling practices in Section IV.",
+      "check": "Examine a representative sample of Ohio GAL reports and custody orders to measure how often 'high conflict' labels cite message tone versus substantiated noncompliance.",
+      "section": "IV. Tone Is Measurable. Truth Is Not.",
+      "quote": "In our view, family courts too often treat objection as temperament. ... In practice, a parent who protests forcefully can end up described as \"high conflict\""
+    },
+    {
+      "id": "C18",
+      "claim": "Unpaid child support is detected by a state agency and delivered to custody hearings as an official printout, whereas denied parenting time is detected by no agency and arrives only as a parent's word.",
+      "status": "interpretation",
+      "basis": "Institutional contrast drawn in Section V and companion essay Two Sets of Books.",
+      "check": "Compare Ohio Child Support Enforcement Agency (CSEA) automated arrears reporting with county domestic-relations tracking of missed parenting time.",
+      "section": "V. What the Record Can't See",
+      "quote": "Unpaid support is detected by a state agency and arrives at a custody hearing as an official printout. Denied parenting time is detected by no one, and arrives, if at all, as a parent's word."
+    },
+    {
+      "id": "C19",
+      "claim": "Co-parenting apps are generally not connected to court-ordered schedules or enforcement processes, so recorded requests and refusals generate no agency notice and no missed-time balance.",
+      "status": "needs-source",
+      "status_note": "Qualified as 'As we understand the category'; not verified against specific vendor integrations or court pilots.",
+      "basis": "Author's general understanding of co-parenting app architecture.",
+      "check": "Survey major co-parenting apps and Ohio court pilots for any automated schedule-enforcement integration or missed-time ledgering.",
+      "section": "V. What the Record Can't See",
+      "quote": "They are not typically connected to the terms of the court order or to any enforcement process. The app records a request and a refusal, or a request and no answer, and then nothing happens."
+    },
+    {
+      "id": "C20",
+      "claim": "By mandating a system that makes every word permanent while leaving every missed exchange to private litigation, courts instrument cheap verbal evidence and leave expensive conduct evidence to the parent least able to pay for it.",
+      "status": "interpretation",
+      "basis": "Synthesis of evidentiary cost and enforcement asymmetry in Section V.",
+      "check": "Compare average parent litigation costs to prove a pattern of denied exchanges against the cost of printing exported message logs.",
+      "section": "V. What the Record Can't See",
+      "quote": "A court that orders a system making every word permanent, while leaving every missed exchange to private litigation, has instrumented the cheap evidence."
+    },
+    {
+      "id": "C21",
+      "claim": "No co-parenting app is built to alert the court repeatedly when a scheduled exchange fails, and courts have not asked vendors for that capability.",
+      "status": "needs-source",
+      "status_note": "Qualified as 'We are not aware' and 'As far as we know'; no vendor or court procurement survey cited.",
+      "basis": "Author's observation of category features and judicial demand.",
+      "check": "Review RFPs, local rules, and vendor feature roadmaps for automated court alerts on missed parenting exchanges.",
+      "section": "VI. The Customer Is the Court",
+      "quote": "We are not aware of an app built to alert the court every time a scheduled exchange fails to happen, and to keep alerting it until someone acts. As far as we know, courts have not asked for one either."
+    },
+    {
+      "id": "C22",
+      "claim": "Ohio courts have not independently measured whether court-ordered co-parenting apps reduce conflict or improve outcomes for children.",
+      "status": "needs-source",
+      "status_note": "Qualified as 'to our knowledge'; author notes vendor user surveys have not been evaluated.",
+      "basis": "Absence of known independent Ohio judicial evaluations.",
+      "check": "Search Supreme Court of Ohio reports, county court annual statistics, and peer-reviewed family-law literature for Ohio outcome evaluations.",
+      "section": "VI. The Customer Is the Court",
+      "quote": "Whether any of this reduces conflict, or improves outcomes for children, is something Ohio courts have not, to our knowledge, measured."
+    },
+    {
+      "id": "C23",
+      "claim": "Ohio law provides emergency protection remedies against threats, harassment, or abuse under ORC § 3113.31.",
+      "status": "fact",
+      "basis": "Ohio domestic-violence civil protection order statute cited in the protections callout.",
+      "check": "Verify statutory scope and remedies under ORC § 3113.31 in the official Ohio Revised Code.",
+      "section": "VII. The Strongest Objections",
+      "quote": "That includes no-contact communication channels and emergency protection under ORC § 3113.31."
+    },
+    {
+      "id": "C24",
+      "claim": "Applying identical software rules to both parents does not produce neutrality when the instrument measures only words and misses offline conduct.",
+      "status": "interpretation",
+      "basis": "Rebuttal to the procedural-neutrality objection in Section VII.",
+      "check": "Assess whether equal logging rules yield unequal error rates when one party's alleged breach is verbal and the other's is behavioral.",
+      "section": "VII. The Strongest Objections",
+      "quote": "Identical treatment of unequal positions is not neutrality."
+    },
+    {
+      "id": "C25",
+      "claim": "A legal system whose evidence depends on which parent writes better for a judge measures literacy, composure, and legal coaching rather than parenting.",
+      "status": "interpretation",
+      "basis": "Rebuttal to the 'just write carefully' objection in Section VII.",
+      "check": "Examine whether parents with legal representation, higher education, or native English fluency receive systematically more favorable readings of app exports.",
+      "section": "VII. The Strongest Objections",
+      "quote": "But a system whose evidence depends on which parent is better at writing for a judge is measuring literacy, composure, and legal coaching. It is not measuring parenting."
+    },
+    {
+      "id": "C26",
+      "claim": "Courts requiring a paid co-parenting app should waive fees by default below a stated income or accept free channels meeting defined standards, and should order required functions rather than a named brand unless cause is shown.",
+      "status": "normative",
+      "basis": "Access-to-justice and procurement-neutrality reform proposals in Section VIII.",
+      "check": "Evaluate administrative feasibility, fee-waiver thresholds, and evidentiary reliability of free standards-compliant alternatives.",
+      "section": "VIII. What Would Fix It",
+      "quote": "If a court requires a specific paid product, the cost should be waived by default for parents below a stated income. ... Orders should specify what the channel must do, such as permanence, time stamps, and export, rather than naming one product, unless a party shows a reason."
+    },
+    {
+      "id": "C27",
+      "claim": "Any court-ordered communication system should let parents log missed or refused exchanges against the court-ordered schedule, and courts should track those records as routinely as missed child support.",
+      "status": "normative",
+      "basis": "Conduct-visibility reform proposal in Section VIII.",
+      "check": "Pilot schedule-linked exchange logging with due-process safeguards for contested misses and evaluate administrative burden and compliance rates.",
+      "section": "VIII. What Would Fix It",
+      "quote": "Any court-ordered system should let a parent log a missed or refused exchange against the schedule in the order. Courts should track those records as routinely as they track missed support"
+    },
+    {
+      "id": "C28",
+      "claim": "Excerpts from co-parenting app records should not be used to characterize a parent as 'high conflict' without full context and independent findings.",
+      "status": "normative",
+      "basis": "Whole-record review standard proposed in Section VIII.",
+      "check": "Compare accuracy and fairness of GAL/judicial findings with and without a mandatory full-context review rule.",
+      "section": "VIII. What Would Fix It",
+      "quote": "Excerpts from app records should not be used to characterize a parent as \"high conflict\" without the full context and independent findings"
+    },
+    {
+      "id": "C29",
+      "claim": "Professionals recommending a specific product should disclose on the record any special access or provider arrangement, and courts should report how often apps are ordered, at whose expense, and how those cases turn out.",
+      "status": "normative",
+      "basis": "Transparency and outcome-measurement proposals in Section VIII.",
+      "check": "Assess whether disclosure rules and court reporting dashboards can be integrated into existing Supreme Court of Ohio reporting frameworks.",
+      "section": "VIII. What Would Fix It",
+      "quote": "A professional who recommends a specific product may have special access to it or another arrangement with its provider. Disclosing that on the record would match the transparency expected of other appointment-related arrangements"
+    }
+  ],
+  "references": [
+    {
+      "key": "orc-3109-04",
+      "citation": "Ohio Revised Code § 3109.04 — Allocation of parental rights and responsibilities for care of children; best-interest factors (cited in front matter and Section IV)."
+    },
+    {
+      "key": "orc-3109-051",
+      "citation": "Ohio Revised Code § 3109.051 — Parenting time, companionship, or visitation rights (listed in front matter)."
+    },
+    {
+      "key": "orc-3113-31",
+      "citation": "Ohio Revised Code § 3113.31 — Domestic violence civil protection orders (cited in front matter and Section VII protections callout)."
+    },
+    {
+      "key": "ohio-supr-48",
+      "citation": "Ohio Rules of Superintendence for the Courts of Ohio, Rule 48 — Guardians ad litem (listed in front matter)."
+    }
+  ],
+  "stats": {
+    "total_claims": 29,
+    "by_status": {
+      "interpretation": 11,
+      "secondhand": 6,
+      "model": 1,
+      "hypothesis": 1,
+      "fact": 2,
+      "needs-source": 4,
+      "normative": 4
+    },
+    "needs_source_count": 4,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

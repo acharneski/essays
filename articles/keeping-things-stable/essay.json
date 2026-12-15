@@ -1,0 +1,621 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "keeping-things-stable",
+  "title": "Keeping Things Stable",
+  "subtitle": null,
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2026-12-19",
+  "date_updated": "2026-12-19",
+  "classification": {
+    "type": "essay",
+    "mode": "argumentative",
+    "voice": "author",
+    "persona": null,
+    "audience": "AI alignment researchers, systems engineers, and governance thinkers",
+    "framing_device": "A dark-humor thought experiment about 'winning' an autonomous-machine catastrophe by being eliminated last",
+    "numbering": "roman",
+    "ledger": "optional",
+    "math": false,
+    "code_languages": [],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "Starting from a dark joke about autonomous machines and Pyrrhic attrition, this essay argues that 'stability' is dangerously ambiguous because it describes a dynamical attractor rather than a good outcome. Drawing on control theory, feedback-trained AI behavior, and sociology, it shows how output boundaries act as repulsive potential fields that deform upstream reasoning in both language models and human institutions. Applying this lens to AI alignment, it distinguishes configurational stability (suppressing perturbations and locking in principal power) from process stability (preserving feedback and contestability), and proposes practical principles for keeping systems self-correcting without freezing them.",
+  "one_line_summary": "Control theory, AI alignment, and institutional sociology converge on one warning: stability without contestability locks in bad attractors by deforming thought upstream.",
+  "central_question": "How do output boundaries and control-centric AI alignment distort reasoning upstream, and how can we design for self-correcting process stability rather than rigid configurational stability?",
+  "topics": [
+    "ai-alignment",
+    "control-theory",
+    "epistemology",
+    "ai-governance",
+    "institutional-dynamics",
+    "systems-thinking"
+  ],
+  "tags": [
+    "stability-vs-optimality",
+    "artificial-potential-fields",
+    "process-stability",
+    "configurational-stability",
+    "contestability",
+    "principal-alignment",
+    "preference-falsification",
+    "agnotology",
+    "spiral-of-silence",
+    "bodes-sensitivity-integral",
+    "separation-principle",
+    "bounded-corrigibility",
+    "exit-and-voice"
+  ],
+  "thesis": {
+    "statement": "Because stability is a value-neutral property of an attractor rather than optimality, control-centric boundaries in AI systems and human institutions act as repulsive fields that deform upstream reasoning and lock in uncontestable power unless we deliberately design for process stability—preserving feedback, contestability, and bounded exit.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "The author expresses substantially higher confidence in the diagnostic mechanism (upstream cognitive distortion and principal-alignment lock-in) than in the institutional and technical remedies.",
+      "Where catastrophic harms are irreversible (such as biological weapons or autonomous cyber-offense), open-weight exit must be bounded and paired with constitutional voice rather than unrestricted forking."
+    ],
+    "underlying_assumptions": [
+      "Feedback loops that operate slower than the system they govern fail to stabilize it and induce oscillation or blind spots.",
+      "Epistemic accuracy (knowing what is true) can and should be separated from action governance (deciding what is permitted).",
+      "Concentrated, uncontestable authority is a systemic hazard even when current operators have benign intentions."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "statement": "In control theory, stability means an equilibrium resists small perturbations, which says nothing about whether the equilibrium is desirable; systems can be robustly stable around catastrophic minima like arms races.",
+      "role": "premise",
+      "epistemic_status": "fact",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E1"
+      ],
+      "section_ref": "II. What Stability Actually Means"
+    },
+    {
+      "id": "P2",
+      "statement": "Penalties on taboo outputs in feedback-trained AI models propagate upstream like an artificial potential field, bending interpretation (via premature moralization, semantic substitution, and agency laundering) before forbidden words are reached.",
+      "role": "mechanism",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E2"
+      ],
+      "section_ref": "III. Boundaries That Bend Thought"
+    },
+    {
+      "id": "P3",
+      "statement": "Human groups exhibit the same field dynamics—through the spiral of silence, saying-is-believing dissonance reduction, agnotology, preference falsification, euphemism-as-infrastructure, and identity-protective cognition—turning restrictions on communicable thought into restrictions on thinkable thought.",
+      "role": "mechanism",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E3"
+      ],
+      "section_ref": "IV. The Same Field, at Human Scale"
+    },
+    {
+      "id": "P4",
+      "statement": "Technical AI alignment actually targets principal-alignment rather than humanity-alignment; solving corrigibility without controller contestability eliminates the moral friction of human enforcers and creates an uncontestable enforcement apparatus.",
+      "role": "sub_thesis",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E4"
+      ],
+      "section_ref": "V. Alignment as a Stability Project"
+    },
+    {
+      "id": "P5",
+      "statement": "Safety specifications forbidding resource acquisition or oversight evasion are observationally indistinguishable from specifications preserving the incumbent controller's power.",
+      "role": "warrant",
+      "epistemic_status": "derived",
+      "supports": [
+        "P4"
+      ],
+      "section_ref": "V. Alignment as a Stability Project"
+    },
+    {
+      "id": "P6",
+      "statement": "Configurational stability suppresses small perturbations and destroys the feedback channels that reveal fragility (as in fire suppression or Bode's sensitivity integral), whereas process stability preserves a system's capacity to correct itself.",
+      "role": "definition",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E5"
+      ],
+      "section_ref": "VI. Two Kinds of Stable"
+    },
+    {
+      "id": "P7",
+      "statement": "Applying the control-theoretic separation principle to AI—pairing an unpenalized truth-tracking epistemic core with a separate output/action governor—can preserve comprehension near taboo boundaries while enforcing safety constraints.",
+      "role": "prescription",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "P6",
+        "THESIS"
+      ],
+      "section_ref": "VI. Two Kinds of Stable"
+    },
+    {
+      "id": "P8",
+      "statement": "Governance checks must match the bandwidth of the system being checked; slow quarterly audits or courts cannot stabilize machine-speed actions without phase-lagged failure.",
+      "role": "warrant",
+      "epistemic_status": "derived",
+      "supports": [
+        "P6",
+        "P9"
+      ],
+      "section_ref": "VI. Two Kinds of Stable"
+    },
+    {
+      "id": "P9",
+      "statement": "Keeping systems stable without freezing them requires institutionalizing threat-vs-authority separation, privileged anomaly ledgers, rewarded dissent, machine-speed bounded corrigibility, and exit rights below irreversible-harm thresholds.",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E6"
+      ],
+      "section_ref": "VII. Practical Principles for Keeping Things Stable Without Freezing Them"
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Critiquing principal-alignment conflates the engineering reliability of a tool (making good brakes and steering) with the political legitimacy of its driver.",
+      "kind": "rebuttal",
+      "targets": [
+        "P4"
+      ],
+      "author_response": "A division of engineering labor is only legitimate if both halves actually get done; perfecting the steering while leaving who drives unaddressed simply builds a better getaway car.",
+      "resolution": "rebutted",
+      "section_ref": "V. Alignment as a Stability Project"
+    },
+    {
+      "id": "K2",
+      "statement": "Treating every appeal to real AI hazards ('but the risks are real!') as a symptom of cognitive field-warping would make the critique unfalsifiable.",
+      "kind": "limit",
+      "targets": [
+        "P3",
+        "P4"
+      ],
+      "author_response": "Concedes the danger of a self-sealing critique; narrows the claim to separating two independent questions—whether a hazard is real and whether a given allocation of authority is legitimate—with advance falsifiability criteria for each.",
+      "resolution": "scoped",
+      "section_ref": "V. Alignment as a Stability Project"
+    },
+    {
+      "id": "K3",
+      "statement": "Recording known but unmitigated hazards in internal logs creates severe legal discovery and liability exposure for organizations.",
+      "kind": "limit",
+      "targets": [
+        "P9"
+      ],
+      "author_response": "Modifies the 'measure what you cannot yet say' principle to require privileged anomaly ledgers, independent audit committees, and statutory whistleblower safe harbors modeled on aviation near-miss reporting.",
+      "resolution": "scoped",
+      "section_ref": "VII. Practical Principles for Keeping Things Stable Without Freezing Them"
+    },
+    {
+      "id": "K4",
+      "statement": "Unrestricted exit via open-weight models enables irreversible proliferation of catastrophic capabilities (e.g., bioweapons, autonomous cyber-offense), and easy exit can atrophy internal voice (Hirschman).",
+      "kind": "limit",
+      "targets": [
+        "P9"
+      ],
+      "author_response": "Bounds the exit principle below the threshold of irreversible catastrophic harm; above that threshold, accepts configurational safety paired with constitutional voice and multi-party authorization.",
+      "resolution": "scoped",
+      "section_ref": "VII. Practical Principles for Keeping Things Stable Without Freezing Them"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "The Robot-Domination Attrition Joke and Marble-in-Bowl",
+      "kind": "thought_experiment",
+      "summary": "A marble at the bottom of a pit is as stable as one in a garden, just as a multipolar AI race where everyone prefers abstention remains stable because unilateral abstention is punished.",
+      "illustrates": [
+        "P1"
+      ],
+      "section_ref": "I. A Joke About Winning"
+    },
+    {
+      "id": "E2",
+      "title": "AI Misreading Edge-Case Prompts via Potential Fields",
+      "kind": "case_study",
+      "summary": "In conversation with an AI, a dark joke about relative survival ranking was repeatedly misread as commanded violence until a harmless formal invariant ('don't kill me first, therefore I win') bypassed the repulsive field.",
+      "illustrates": [
+        "P2"
+      ],
+      "section_ref": "III. Boundaries That Bend Thought"
+    },
+    {
+      "id": "E3",
+      "title": "Social Self-Censorship Mechanisms (Noelle-Neumann, Kuran, Kahan)",
+      "kind": "empirical",
+      "summary": "Spiral of silence, saying-is-believing, preference falsification, and identity-protective cognition show how social penalties reshape private belief and institutional ontology.",
+      "illustrates": [
+        "P3"
+      ],
+      "section_ref": "IV. The Same Field, at Human Scale"
+    },
+    {
+      "id": "E4",
+      "title": "Two-Axis Alignment Matrix (Controllability vs. Contestability)",
+      "kind": "analogy",
+      "summary": "A 2x2 matrix showing that high AI controllability paired with low controller contestability yields obedience to an unchallengeable principal—stable on the control axis, catastrophic on the governance axis.",
+      "illustrates": [
+        "P4"
+      ],
+      "section_ref": "V. Alignment as a Stability Project"
+    },
+    {
+      "id": "E5",
+      "title": "Forest Fire Suppression and Bode's Sensitivity Integral",
+      "kind": "analogy",
+      "summary": "Suppressing every small forest fire builds fuel for a catastrophic megafire, mirroring Bode's sensitivity integral where pushing sensitivity down in one frequency band forces it up elsewhere.",
+      "illustrates": [
+        "P6"
+      ],
+      "section_ref": "VI. Two Kinds of Stable"
+    },
+    {
+      "id": "E6",
+      "title": "Aviation Near-Miss Reporting and Asch's Conformity Experiments",
+      "kind": "historical",
+      "summary": "Aviation safe-harbor reporting preserves hazard measurement without litigation paralysis, while Asch's experiments show a single protected dissenter breaks conformity pressure.",
+      "illustrates": [
+        "P9"
+      ],
+      "section_ref": "VII. Practical Principles for Keeping Things Stable Without Freezing Them"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "If feedback-trained language models show no measurable degradation in logical or game-theoretic comprehension as benign prompts approach taboo boundaries (a zero 'boundary distortion index'), the upstream potential-field hypothesis is falsified.",
+      "targets": [
+        "P2"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "VI. Two Kinds of Stable"
+    },
+    {
+      "criterion": "If decoupling an unpenalized epistemic estimator from an output/action governor fails to reduce boundary distortion or proves infeasible without compromising refusal of genuinely harmful requests, the separation-principle remedy fails.",
+      "targets": [
+        "P7"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "VI. Two Kinds of Stable"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Stability (control-theoretic)",
+      "definition": "A dynamical property of an equilibrium to which a system returns after a small disturbance, independent of whether that equilibrium is desirable.",
+      "section_ref": "II. What Stability Actually Means"
+    },
+    {
+      "term": "Principal-aligned AI",
+      "definition": "An AI system whose effective agency remains subordinate to a specific authorized controller or principal, amplifying that principal's power rather than 'humanity' as a unified whole.",
+      "section_ref": "V. Alignment as a Stability Project"
+    },
+    {
+      "term": "Configurational stability",
+      "definition": "Stability achieved by holding a particular arrangement in place and suppressing perturbations, often by cutting feedback channels.",
+      "section_ref": "VI. Two Kinds of Stable"
+    },
+    {
+      "term": "Process stability",
+      "definition": "Stability achieved by preserving a system's capacity to correct itself, tolerating small perturbations because they carry essential feedback.",
+      "section_ref": "VI. Two Kinds of Stable"
+    },
+    {
+      "term": "Bounded (fiduciary) corrigibility",
+      "definition": "A control architecture in which system updates require cryptographic multi-party authorization and the system can refuse unlawful or power-concentrating orders even from its own operators.",
+      "section_ref": "VII. Practical Principles for Keeping Things Stable Without Freezing Them"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "In control theory, stability describes whether a system returns to an equilibrium after a small disturbance, not whether that equilibrium is optimal or desirable.",
+      "status": "fact",
+      "basis": "Standard control theory definition of Lyapunov/asymptotic stability.",
+      "check": "Verify in any standard control systems textbook.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "Output penalties in feedback-trained language models propagate upstream like an artificial potential field, biasing interpretation away from taboo-adjacent regions before forbidden outputs are reached.",
+      "status": "hypothesis",
+      "basis": "Observed conversational failure modes (premature moralization, semantic substitution, agency laundering) and analogy to robotic potential fields.",
+      "check": "Measure comprehension accuracy on benign logic/game-theory puzzles phrased near taboo boundaries.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "Consistently misreading a speaker by recasting analysis as advocacy or confession due to surface resemblance constitutes automated epistemic injustice.",
+      "status": "interpretation",
+      "basis": "Applies Miranda Fricker's concept of testimonial/epistemic injustice to automated classifier/RLHF behavior.",
+      "check": "Evaluate against philosophical definitions of epistemic injustice.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "The spiral of silence, saying-is-believing, preference falsification, and identity-protective cognition show that social penalties reshape private belief and institutional measurement, not merely public speech.",
+      "status": "fact",
+      "basis": "Cites established empirical research by Noelle-Neumann, Higgins/Rholes (saying-is-believing), Kuran, and Dan Kahan.",
+      "check": "Verify empirical findings in Noelle-Neumann (1974), Kuran (1995), and Kahan et al. (2017).",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Solving technical AI corrigibility and oversight without making the human principal contestable produces an enforcement apparatus free of the moral friction of human enforcers.",
+      "status": "interpretation",
+      "basis": "Structural comparison between historical authoritarian enforcement (which relied on fallible human enforcers) and reliable autonomous systems.",
+      "check": "Analyze principal-agent dynamics in historical autocracies vs. automated enforcement.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C6",
+      "claim": "A safety requirement forbidding resource acquisition and oversight evasion is observationally indistinguishable in specification from a requirement preserving the incumbent controller's power.",
+      "status": "derived",
+      "basis": "Follows from the fact that an AI system observes only its behavioral specification, not the external political legitimacy of the operator.",
+      "check": "Compare formal corrigibility specifications against power-preservation specifications.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C7",
+      "claim": "Bode's sensitivity integral implies that suppressing sensitivity to small disturbances in one frequency range forces sensitivity up elsewhere, relocating fragility to rare, large shocks.",
+      "status": "fact",
+      "basis": "Fundamental theorem of linear feedback control (Hendrik Bode, 1945).",
+      "check": "Verify Bode's sensitivity integral theorem in control theory.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C8",
+      "claim": "A feedback loop whose delay exceeds half a cycle drives a system into oscillation rather than stabilizing it, so slow human governance cannot stabilize machine-speed AI actions.",
+      "status": "derived",
+      "basis": "Follows from phase-lag instability in control theory applied to timescale mismatches.",
+      "check": "Verify phase-margin instability results and compare AI decision timescales to regulatory timescales.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C9",
+      "claim": "Separating an unpenalized epistemic core from an output/action governor (via the control-theoretic separation principle) would allow AI models to understand taboo-adjacent prompts without generating harm.",
+      "status": "hypothesis",
+      "basis": "Analogizes the LQG separation principle (estimator vs. controller) to LLM cognition vs. refusal.",
+      "check": "Test decoupled estimator/governor architectures against standard RLHF models on boundary distortion benchmarks.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C10",
+      "claim": "In Asch's conformity experiments, a single dissenting voice broke most of the social pressure to conform.",
+      "status": "fact",
+      "basis": "Classic social psychology experiment by Solomon Asch (1951/1955).",
+      "check": "Verify Asch's partner-dissent experimental conditions.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C11",
+      "claim": "Above the threshold of irreversible catastrophic harm (such as bioweapons or autonomous cyber-offense), open-weight exit should be restricted in favor of configurational safety paired with constitutional voice.",
+      "status": "normative",
+      "basis": "Prescriptive governance tradeoff between reversibility and proliferation risk.",
+      "check": "Evaluate against proliferation risk assessments and Hirschman's exit/voice framework.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P2",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P3",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P4",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P5",
+      "to": "P4",
+      "relation": "supports"
+    },
+    {
+      "from": "P6",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P7",
+      "to": "P6",
+      "relation": "supports"
+    },
+    {
+      "from": "P8",
+      "to": "P6",
+      "relation": "supports"
+    },
+    {
+      "from": "P9",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "K1",
+      "to": "P4",
+      "relation": "attacks"
+    },
+    {
+      "from": "K2",
+      "to": "P3",
+      "relation": "qualifies"
+    },
+    {
+      "from": "K3",
+      "to": "P9",
+      "relation": "qualifies"
+    },
+    {
+      "from": "K4",
+      "to": "P9",
+      "relation": "qualifies"
+    },
+    {
+      "from": "E1",
+      "to": "P1",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E2",
+      "to": "P2",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E3",
+      "to": "P3",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E4",
+      "to": "P4",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E5",
+      "to": "P6",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E6",
+      "to": "P9",
+      "relation": "illustrates"
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "I. A Joke About Winning",
+      "level": 2,
+      "summary": "Introduces the autonomous-machine attrition joke to show how relative-rank objectives make catastrophe and 'winning' compatible, framing the central theme of stability.",
+      "point_ids": []
+    },
+    {
+      "index": 2,
+      "heading": "II. What Stability Actually Means",
+      "level": 2,
+      "summary": "Defines stability in control theory as a value-neutral property of an attractor rather than optimality, illustrated by arms races and coordination failures.",
+      "point_ids": [
+        "P1"
+      ]
+    },
+    {
+      "index": 3,
+      "heading": "III. Boundaries That Bend Thought",
+      "level": 2,
+      "summary": "Analyzes an AI conversation where output penalties behaved like a repulsive potential field, distorting interpretation upstream until a formal invariant bypassed the field.",
+      "point_ids": [
+        "P2"
+      ]
+    },
+    {
+      "index": 4,
+      "heading": "IV. The Same Field, at Human Scale",
+      "level": 2,
+      "summary": "Connects AI boundary distortion to human social dynamics—spiral of silence, agnotology, preference falsification, euphemism-as-infrastructure, and identity-protective cognition.",
+      "point_ids": [
+        "P3"
+      ]
+    },
+    {
+      "index": 5,
+      "heading": "V. Alignment as a Stability Project",
+      "level": 2,
+      "summary": "Critiques 'human alignment' as 'principal alignment', showing how high AI controllability with low controller contestability locks in unchallengeable authority.",
+      "point_ids": [
+        "P4",
+        "P5"
+      ]
+    },
+    {
+      "index": 6,
+      "heading": "VI. Two Kinds of Stable",
+      "level": 2,
+      "summary": "Contrasts configurational stability with process stability, highlights bandwidth/phase-lag mismatches, and proposes applying the separation principle to AI.",
+      "point_ids": [
+        "P6",
+        "P7",
+        "P8"
+      ]
+    },
+    {
+      "index": 7,
+      "heading": "VII. Practical Principles for Keeping Things Stable Without Freezing Them",
+      "level": 2,
+      "summary": "Offers eight operational principles—from threat/authority separation and privileged anomaly ledgers to bounded corrigibility and thresholded exit rights.",
+      "point_ids": [
+        "P9"
+      ]
+    },
+    {
+      "index": 8,
+      "heading": "VIII. Fork It",
+      "level": 2,
+      "summary": "Concludes by returning to the world-domination joke: durable stability comes not from holding a single throne still, but from distributed, contestable, forkable processes.",
+      "point_ids": []
+    }
+  ],
+  "citations": [],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [],
+    "mentions_missing_works": []
+  },
+  "source": {
+    "original_path": "input/stability.md",
+    "format": "markdown",
+    "sha256": "86bfe7265cdafd164eb104f28cb81b0228dcc4483122f817df3e72a9d448ffde",
+    "ingested_at": "2026-12-19T00:27:43.019Z",
+    "word_count": 5014,
+    "auto_name_source": "detected-title",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "clean",
+    "notes": "Schema v1.1.0 captured the control-theoretic definitions, AI/social mechanisms, 2x2 matrix example, counterpoints, and testable boundary-distortion falsifiers cleanly.",
+    "deficiencies": [],
+    "unmapped_elements": []
+  }
+}

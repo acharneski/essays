@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="postgresql, b-tree, index-access-method, mvcc, write-ahead-log, aggregation, aggregated-b-tree, monoid, lehman-yao, generic-wal, fenwick-tree, prefix-sum, vacuum-freeze, table-partitioning, append-only, query-planner, simd, full-page-writes" />
+    <meta name="description" content="A PostgreSQL Index Access Method design for O(log N) monoidal range aggregates using fixed-width accumulators, CLEAN/DIRTY MVCC epochs, and Generic WAL." />
+    <title>The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL — Cognotik Essays</title>
+    <link rel="canonical" href="https://essays.cognotik.com/articles/aggregated-b-tree-postgresql-extended/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL — Cognotik Essays" />
+    <meta property="og:description" content="A PostgreSQL Index Access Method design for O(log N) monoidal range aggregates using fixed-width accumulators, CLEAN/DIRTY MVCC epochs, and Generic WAL." />
+    <meta property="og:url" content="https://essays.cognotik.com/articles/aggregated-b-tree-postgresql-extended/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL — Cognotik Essays" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2025-01-01" />
+    <meta property="article:modified_time" content="2025-01-01" />
+    <meta property="article:section" content="Physics &amp; Computation" />
+    <meta property="article:tag" content="postgresql" />
+    <meta property="article:tag" content="b-tree" />
+    <meta property="article:tag" content="index-access-method" />
+    <meta property="article:tag" content="mvcc" />
+    <meta property="article:tag" content="write-ahead-log" />
+    <meta property="article:tag" content="aggregation" />
+    <meta property="article:tag" content="aggregated-b-tree" />
+    <meta property="article:tag" content="monoid" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL — Cognotik Essays" />
+    <meta name="twitter:description" content="A PostgreSQL Index Access Method design for O(log N) monoidal range aggregates using fixed-width accumulators, CLEAN/DIRTY MVCC epochs, and Generic WAL." />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL — Cognotik Essays" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/essay-page.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(window.renderMathInElement){renderMathInElement(document.getElementById('essay-body'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","@id":"https://essays.cognotik.com/articles/aggregated-b-tree-postgresql-extended/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://essays.cognotik.com/articles/aggregated-b-tree-postgresql-extended/"},"url":"https://essays.cognotik.com/articles/aggregated-b-tree-postgresql-extended/","headline":"The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL","alternativeHeadline":"A design for monoidal subtree aggregates in an append-mostly, partition-isolated Index AM","description":"A PostgreSQL Index Access Method design for O(log N) monoidal range aggregates using fixed-width accumulators, CLEAN/DIRTY MVCC epochs, and Generic WAL.","abstract":"This design proposal specifies the Aggregated B-Tree (abtree), a PostgreSQL Index Access Method that embeds fixed-width monoidal subtree aggregates into internal B-tree pages and intra-page headers to compute range aggregates and running totals in O(log N) time. To preserve PostgreSQL's MVCC snapshot isolation without O(K) Visibility Map scans, abtree introduces a synchronous CLEAN/DIRTY downlink epoch protocol paired with append-only table partitioning and VACUUM FREEZE on historical partitions. It avoids Lehman-Yao lock inversions via top-down DIRTY flagging with backend-private delta batching, and ensures crash safety and standby compatibility through Generic WAL.","inLanguage":"en","datePublished":"2025-01-01","dateModified":"2025-01-01","wordCount":6366,"timeRequired":"PT28M","articleSection":"Physics & Computation","keywords":"postgresql, b-tree, index-access-method, mvcc, write-ahead-log, aggregation, aggregated-b-tree, monoid, lehman-yao, generic-wal, fenwick-tree, prefix-sum, vacuum-freeze, table-partitioning, append-only, query-planner, simd, full-page-writes","image":["https://essays.cognotik.com/og-image.png"],"author":[{"@type":"Organization","name":"SimiaCryptus","url":"https://essays.cognotik.com/"}],"publisher":{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"}},"isPartOf":{"@id":"https://essays.cognotik.com/#website"}},{"@type":"BreadcrumbList","@id":"https://essays.cognotik.com/articles/aggregated-b-tree-postgresql-extended/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Essays","item":"https://essays.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Essays","item":"https://essays.cognotik.com/articles/"},{"@type":"ListItem","position":3,"name":"The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL","item":"https://essays.cognotik.com/articles/aggregated-b-tree-postgresql-extended/"}]}]}</script>
+  </head>
+  <body style="--entry-accent: #a78bfa">
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a class="reader-brand" href="../../?essay=aggregated-b-tree-postgresql-extended">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="../">All Essays</a>
+        <span class="reader-meta-pill">28 min read · 6,366 words</span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+      <div class="reader-bar-actions">
+        
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="typo-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="typo-popout-menu" title="Typography &amp; layout settings">Aa ▾</button>
+          <div class="reader-popout-panel" id="typo-popout-menu" role="dialog" aria-label="Typography settings" hidden>
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="theme-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-popout-menu" title="Colour theme">Theme ▾</button>
+          <div class="reader-popout-panel" id="theme-popout-menu" role="dialog" aria-label="Colour theme" hidden>
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">⇪ Share</button>
+        <a class="reader-nav-link" href="essay.md" download="aggregated-b-tree-postgresql-extended.md">.md ↓</a>
+        <a class="reader-nav-link" href="essay.json" target="_blank" rel="noopener">essay.json ↗</a>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Cognotik Essays</a></li>
+        <li><a href="../">Archive</a></li>
+        <li><a href="../#physics-and-cs">Physics &amp; Computation</a></li>
+        <li aria-current="page">The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL</li>
+      </ol>
+    </nav>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header class="essay-header">
+            <div class="essay-eyebrow">
+              <a class="domain-badge" href="../#physics-and-cs">Physics &amp; Computation</a>
+              <span class="meta-chip">28 min read</span>
+              <span class="meta-chip">6,366 words</span>
+              <span class="meta-chip">34 tracked claims</span>
+              <time class="meta-chip" datetime="2025-01-01">2025-01-01</time>
+            </div>
+            <h1 class="essay-title">The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL</h1>
+            <p class="essay-subtitle">A design for monoidal subtree aggregates in an append-mostly, partition-isolated Index AM</p>
+            <div class="essay-abstract-box">
+              <span class="essay-abstract-label">Summary</span>
+              This design proposal specifies the Aggregated B-Tree (abtree), a PostgreSQL Index Access Method that embeds fixed-width monoidal subtree aggregates into internal B-tree pages and intra-page headers to compute range aggregates and running totals in O(log N) time. To preserve PostgreSQL&#39;s MVCC snapshot isolation without O(K) Visibility Map scans, abtree introduces a synchronous CLEAN/DIRTY downlink epoch protocol paired with append-only table partitioning and VACUUM FREEZE on historical partitions. It avoids Lehman-Yao lock inversions via top-down DIRTY flagging with backend-private delta batching, and ensures crash safety and standby compatibility through Generic WAL.
+            </div>
+            <div class="essay-tags" aria-label="Topics and tags"><span class="essay-tag">postgresql</span><span class="essay-tag">b-tree</span><span class="essay-tag">index-access-method</span><span class="essay-tag">mvcc</span><span class="essay-tag">write-ahead-log</span><span class="essay-tag">aggregation</span><span class="essay-tag">aggregated-b-tree</span><span class="essay-tag">monoid</span><span class="essay-tag">lehman-yao</span><span class="essay-tag">generic-wal</span></div>
+          </header>
+
+          
+          <details class="essay-toc">
+        <summary>Table of Contents (14 sections)</summary>
+        <nav aria-label="Table of contents">
+          <ol>
+            <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#1-mathematical-and-algorithmic-foundations">1. Mathematical and Algorithmic Foundations</a></li>
+          <li><a href="#2-postgresql-storage-layer-representation">2. PostgreSQL Storage Layer Representation</a></li>
+          <li><a href="#3-transaction-isolation-mvcc-and-visibility">3. Transaction Isolation, MVCC, and Visibility</a></li>
+          <li><a href="#4-concurrency-control-and-write-propagation">4. Concurrency Control and Write Propagation</a></li>
+          <li><a href="#5-crash-recovery-and-generic-wal-logging">5. Crash Recovery and Generic WAL Logging</a></li>
+          <li><a href="#6-access-method-interface-implementation">6. Access Method Interface Implementation</a></li>
+          <li><a href="#7-postgresql-query-planner-and-optimizer-integration">7. PostgreSQL Query Planner and Optimizer Integration</a></li>
+          <li><a href="#8-ddl-and-user-facing-interface">8. DDL and User-Facing Interface</a></li>
+          <li><a href="#9-comprehensive-trade-off-analysis-and-failure-modes">9. Comprehensive Trade-off Analysis and Failure Modes</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#references">References</a></li>
+          <li><a href="#appendix-a-symbol-table">Appendix A: Symbol Table</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+          </ol>
+        </nav>
+      </details>
+
+          <div id="essay-body" class="essay-body md2-surface" data-md-src="essay.md">
+            <p><em>A design for monoidal subtree aggregates in an append-mostly, partition-isolated Index AM</em></p>
+<h2 id="introduction">Introduction</h2>
+<p>Relational database engines have long operated under a foundational partition: indexes are locator mechanisms, while execution engines are computation mechanisms. In a standard B-tree index, internal pages exist only to route traversal to leaf pages, and leaf tuples store row pointers (<code>ItemPointerData</code>, or <code>TID</code>) alongside index keys [@pgdg2025b].</p>
+<p>When an analytical query requests a running total, a cumulative distribution, or a time-bounded range aggregate (for example, <code>SUM(amount) OVER (PARTITION BY account_id ORDER BY tx_time)</code> or <code>SELECT SUM(val) WHERE ts BETWEEN t1 AND t2</code>), the database must do one of three things:</p>
+<ol>
+<li>Scan all matching leaf pages or heap tuples sequentially, incurring an <span class="math-inline">$O(K)$</span> runtime, where <span class="math-inline">$K$</span> is the number of rows in the range.</li>
+<li>Rely on coarse-grained block summaries (for example, BRIN), which degrade when fine-grained boundaries or high churn are present.</li>
+<li>Force developers to maintain materialized views, summary tables, or external streaming pipelines, with substantial operational overhead, write amplification, and row-level locking bottlenecks.</li>
+</ol>
+<p>This divide is historical, not algorithmic, because a B-tree is topologically an augmented interval tree.</p>
+<p>By embedding monoidal partial aggregates into internal B-tree pages and intra-page headers, an index can compute range aggregates and cumulative distributions in <span class="math-inline">$O(\log N)$</span> time directly inside the access method layer, provided the aggregates it consults are known to be visible to the querying snapshot (§3.2).</p>
+<p>Retrofitting subtree aggregation into a production engine like PostgreSQL presents deep structural challenges. Standard B-trees achieve high throughput through top-down concurrency (Lehman-Yao) and decoupled physical tuple storage. A naive implementation of subtree aggregates risks severe lock contention, write amplification, and multiversion concurrency control (MVCC) violations.</p>
+<p>This document specifies the architectural, algorithmic, and systems design for the <strong>Aggregated B-Tree</strong> (<code>abtree</code>), implemented as a PostgreSQL extension and Index Access Method (Index AM) and engineered for append-mostly, partition-isolated workloads. It is a design proposal: the code is illustrative and no benchmark results are reported. The Limits section lists what is unverified.</p>
+<hr />
+<h2 id="1-mathematical-and-algorithmic-foundations">1. Mathematical and Algorithmic Foundations</h2>
+<h3 id="11-monoidal-properties-and-aggregation-algebra">1.1 Monoidal Properties and Aggregation Algebra</h3>
+<p>An aggregated index requires that the target aggregation function forms a <strong>monoid</strong> <span class="math-inline">$(\mathcal{S}, \oplus, e)$</span>, a set <span class="math-inline">$\mathcal{S}$</span> with a binary operation <span class="math-inline">$\oplus$</span> and an identity element <span class="math-inline">$e$</span> satisfying:</p>
+<ul>
+<li><strong>Closure</strong>: For all <span class="math-inline">$a, b \in \mathcal{S}$</span>, <span class="math-inline">$a \oplus b \in \mathcal{S}$</span>.</li>
+<li><strong>Associativity</strong>: <span class="math-inline">$(a \oplus b) \oplus c = a \oplus (b \oplus c)$</span>.</li>
+<li><strong>Identity element (<span class="math-inline">$e$</span>)</strong>: <span class="math-inline">$a \oplus e = e \oplus a = a$</span>.</li>
+</ul>
+<p>Standard relational aggregates map directly to monoids:</p>
+<ul>
+<li><strong><code>COUNT</code></strong>: <span class="math-inline">$(\mathbb{N}_0, +, 0)$</span></li>
+<li><strong><code>SUM</code></strong>: <span class="math-inline">$(\mathbb{Z}, +, 0)$</span> or discrete scaled decimals</li>
+<li><strong><code>MIN</code> and <code>MAX</code></strong>: <span class="math-inline">$(\mathbb{R} \cup \{\infty\}, \min, \infty)$</span> and <span class="math-inline">$(\mathbb{R} \cup \{-\infty\}, \max, -\infty)$</span></li>
+<li><strong><code>BIT_AND</code> and <code>BIT_OR</code></strong>: <span class="math-inline">$(\mathbb{B}^w, \&amp;, \mathbf{1}^w)$</span> and <span class="math-inline">$(\mathbb{B}^w, \lor, \mathbf{0}^w)$</span></li>
+</ul>
+<p>If the monoid also supports an <strong>inverse</strong> operation <span class="math-inline">$\ominus$</span>, forming an Abelian group (such as <span class="math-inline">$(\mathbb{Z}, +, 0)$</span> with subtraction), a range aggregate follows from two prefix aggregates:</p>
+<p><span class="math-display">$$\operatorname{RangeAgg}(t_1, t_2) = \operatorname{PrefixAgg}(t_2) \ominus \operatorname{PrefixAgg}(t_1^-)$$</span></p>
+<p>Here <span class="math-inline">$t_1^-$</span> denotes the position immediately before <span class="math-inline">$t_1$</span>. In plain terms, the aggregate over a range is the prefix aggregate up to the upper bound minus the prefix aggregate just below the lower bound.</p>
+<p>For non-invertible monoids such as <code>MIN</code> and <code>MAX</code>, a range query is evaluated by a <strong>canonical segment tree decomposition</strong> over the B-tree pages in <span class="math-inline">$O(\log N)$</span> time. On each of the two boundary paths, every non-leaf level contributes at most <span class="math-inline">$B - 1$</span> whole sibling subtrees, so the query combines at most <span class="math-inline">$2 \cdot (h - 1) \cdot (B - 1)$</span> sub-aggregates, where <span class="math-inline">$h$</span> is the tree height and <span class="math-inline">$B$</span> is the page fan-out.</p>
+<h3 id="12-numerical-representation-hazards">1.2 Numerical Representation Hazards</h3>
+<p>In production systems, algebraic requirements intersect with physical data types. Financial architects mandate exact calculations, but IEEE-754 floating-point addition (<code>float4</code>, <code>float8</code>) is not associative in general, because rounding and cancellation make the result depend on grouping [@goldberg1991].</p>
+<p><span class="math-display">$$(a + b) + c \neq a + (b + c)$$</span></p>
+<p>Evaluating floating-point aggregates across differing internal node partitionings can therefore produce different results for identical ranges.</p>
+<p>PostgreSQL&#39;s native <code>NUMERIC</code> type provides arbitrary precision, but it is a variable-length (<code>varlena</code>) type. If in-place aggregation grew a numeric accumulator in byte length, the tuple would have to be relocated or line pointers shifted, which could trigger unwanted internal page splits during routine leaf inserts, reduce fan-out, and induce cascade splits.</p>
+<p>Consequently, <code>abtree</code> restricts internal aggregation monoids to fixed-width, memory-aligned types.</p>
+<ol>
+<li>Native machine integers: <code>int4</code>, <code>int8</code>.</li>
+<li>Fixed-point scaled decimals: specialized inline <code>int128</code> types, representing currency as fixed micro-units or cents.</li>
+</ol>
+<p>With this restriction, aggregate updates never change the byte footprint of internal routing tuples.</p>
+<h3 id="13-tree-invariants-and-lehman-yao-concurrency">1.3 Tree Invariants and Lehman-Yao Concurrency</h3>
+<p>Standard PostgreSQL B-trees implement the <strong>Lehman-Yao</strong> algorithm (<code>nbtree</code>), which adds high keys and right-link pointers to internal and leaf pages, so concurrent readers can detect a concurrent split without holding locks on parent pages during traversal [@lehman1981], [@pgdg2025b].</p>
+<p>In an <code>abtree</code>, two structural invariants govern aggregation.</p>
+<p><strong>The Conservation Invariant.</strong> For any internal downlink tuple <span class="math-inline">$D_i$</span> pointing to a child page <span class="math-inline">$C_i$</span> that holds <span class="math-inline">$n_i$</span> items:</p>
+<p><span class="math-display">$$\operatorname{Agg}(D_i) = \bigoplus_{j=1}^{n_i} \operatorname{Agg}(T_{C_i, j})$$</span></p>
+<p>Here <span class="math-inline">$T_{C_i, j}$</span> is the <span class="math-inline">$j$</span>-th tuple of page <span class="math-inline">$C_i$</span>. If <span class="math-inline">$C_i$</span> is an internal page, <span class="math-inline">$\operatorname{Agg}(T_{C_i, j})$</span> is that tuple&#39;s downlink aggregate; if <span class="math-inline">$C_i$</span> is a leaf page, it is the payload attribute value. In words, a downlink&#39;s aggregate equals the combination of everything directly beneath it.</p>
+<p><strong>The Split Invariant.</strong> When page <span class="math-inline">$C$</span> splits into <span class="math-inline">$C_{\text{left}}$</span> and <span class="math-inline">$C_{\text{right}}$</span>, the combined aggregate is preserved:</p>
+<p><span class="math-display">$$\operatorname{Agg}(C) = \operatorname{Agg}(C_{\text{left}}) \oplus \operatorname{Agg}(C_{\text{right}})$$</span></p>
+<p>This follows from the conservation invariant and associativity.</p>
+<p>Under Lehman-Yao concurrency, an internal downlink aggregate reflects the state of the subtree rooted at the target child plus any unlinked right siblings created by splits that have not yet been posted to the parent.</p>
+<hr />
+<h2 id="2-postgresql-storage-layer-representation">2. PostgreSQL Storage Layer Representation</h2>
+<h3 id="21-disk-page-layout-and-fixed-width-tuples">2.1 Disk Page Layout and Fixed-Width Tuples</h3>
+<p>PostgreSQL divides storage into fixed-size pages, 8 KB by default. A standard <code>PageHeaderData</code> is followed by line pointers (<code>ItemIdData</code>) that grow forward, while tuple data grows backward from the end of the page [@pgdg2025c].</p>
+<p>The <code>abtree</code> layout adds a prefix aggregate array and a special space at the end of the page:</p>
+<pre><code class="language-text">+--------------------------------------------------------------------+
+|                         PageHeaderData                             |
++--------------------------------------------------------------------+
+|  ItemIdData[0]     |  ItemIdData[1]     |  ...                     |
++--------------------+--------------------+--------------------------+
+|                    &lt;---- FREE SPACE ----&gt;                          |
++--------------------------------------------------------------------+
+|  ...               |  ABTreeLeafTuple 1 |  ABTreeLeafTuple 0       |
++--------------------+--------------------+--------------------------+
+|  ABTreePagePrefixArray (Fast intra-page binary/Fenwick search)     |
++--------------------------------------------------------------------+
+|                ABTreePageOpaqueData (special space)                |
++--------------------------------------------------------------------+</code></pre>
+<h3 id="22-special-space-metadata">2.2 Special Space Metadata</h3>
+<p>The special space at the end of each index page stores index-specific metadata. The following C declaration fragment is a sketch, not a complete compilable unit.</p>
+<p>&lt;!-- @code runnable=false lang=c --&gt;</p>
+<pre><code class="language-c">typedef struct ABTreePageOpaqueData
+{
+    BlockNumber abto_next;      /* right-link Lehman-Yao pointer */
+    BlockNumber abto_prev;      /* left-link pointer for backward scans */
+    uint32      abto_level;     /* 0 = leaf, &gt;0 = internal */
+    uint16      abto_flags;     /* AB_LEAF, AB_INTERNAL, AB_ROOT, AB_DELETED */
+    uint16      abto_cycleid;   /* split tracking for vacuum */
+    
+    /* Page-level total aggregate across all items currently in this page */
+    int64       abto_page_agg;  /* fixed-width aligned scalar */
+    bool        abto_agg_isnull;
+} ABTreePageOpaqueData;
+
+typedef ABTreePageOpaqueData *ABTreePageOpaque;</code></pre>
+<h3 id="23-leaf-tuple-layout">2.3 Leaf Tuple Layout</h3>
+<p>Leaf tuples contain search keys, the heap <code>ItemPointerData</code> (<code>TID</code>), and the aggregation payload value. The following C declaration is a sketch of the logical layout, not the exact on-disk encoding.</p>
+<p>&lt;!-- @code runnable=false lang=c --&gt;</p>
+<pre><code class="language-c">typedef struct ABTreeLeafTupleData
+{
+    ItemPointerData t_tid;      /* heap TID (block, offset) */
+    uint16          t_info;     /* size, null flags */
+    Datum           keys[INDEX_MAX_KEYS]; /* search keys (e.g., account_id, tx_time) */
+    int64           agg_payload;          /* fixed-width 64-bit payload */
+} ABTreeLeafTupleData;</code></pre>
+<h3 id="24-internal-downlink-tuple-layout">2.4 Internal Downlink Tuple Layout</h3>
+<p>Internal tuples route traversal to child blocks. In addition to routing keys and child pointers, they store the fixed-width aggregate of the child subtree and an explicit visibility state flag. The following C declaration is a sketch of the logical layout.</p>
+<p>&lt;!-- @code runnable=false lang=c --&gt;</p>
+<pre><code class="language-c">#define ABTREE_DOWNLINK_CLEAN  0x0001
+#define ABTREE_DOWNLINK_DIRTY  0x0002
+
+typedef struct ABTreeInternalTupleData
+{
+    ItemPointerData t_tid;          /* block = child BlockNumber, offset = 0 */
+    uint16          t_info;         /* tuple size, null flags */
+    uint16          downlink_flags; /* ABTREE_DOWNLINK_CLEAN or DIRTY */
+    int64           subtree_count;  /* row count in child tree */
+    int64           subtree_agg;    /* fixed-width aggregate of child tree */
+    Datum           keys[INDEX_MAX_KEYS]; /* routing high key */
+} ABTreeInternalTupleData;</code></pre>
+<h3 id="25-intra-page-fast-prefix-evaluation">2.5 Intra-Page Fast Prefix Evaluation</h3>
+<p>While internal pages store subtree aggregates, evaluating a prefix sum inside a leaf page by walking line pointers sequentially costs <span class="math-inline">$O(K)$</span> CPU operations. A leaf page holds roughly 200 to 400 tuples.</p>
+<p>To reduce this overhead:</p>
+<ol>
+<li>When leaf pages are compacted or frozen, a compact <strong>prefix aggregate array</strong> is maintained in the contiguous page payload region.</li>
+<li>For dynamic leaf pages, an implicit in-page Fenwick structure over the <code>agg_payload</code> entries [@fenwick1994] should give <span class="math-inline">$O(\log K)$</span> page-internal prefix summation, with SIMD-vectorized addition (<code>_mm256_add_epi64</code>) over aligned 8-byte integers.</li>
+</ol>
+<hr />
+<h2 id="3-transaction-isolation-mvcc-and-visibility">3. Transaction Isolation, MVCC, and Visibility</h2>
+<p>The fundamental architectural challenge of embedding pre-computed aggregates into internal index pages is PostgreSQL&#39;s MVCC. Heap tuples store transactional headers (<code>xmin</code>, <code>xmax</code>, and visibility flags); index tuples do not [@pgdg2025c].</p>
+<h3 id="31-the-subtree-visibility-fallacy">3.1 The Subtree Visibility Fallacy</h3>
+<p>In early conceptual models of aggregated indexes, it was proposed that a subtree could be evaluated in <span class="math-inline">$O(1)$</span> by consulting the relation&#39;s <strong>Visibility Map</strong> (VM) to check whether all tuples in the subtree are visible. The proposal fails because PostgreSQL indexes store keys and do not control physical heap organization [@pgdg2025h].</p>
+<ul>
+<li>Internal downlink tuples contain routing keys and index block pointers, not heap block ranges.</li>
+<li>A single internal page spanning a narrow key range (for example, <code>account_id = 428901</code>) may point to leaf tuples whose heap tuples are scattered across tens of thousands of unclustered heap blocks.</li>
+<li>Checking the VM to decide whether an entire subtree is all-visible therefore cannot be done in <span class="math-inline">$O(1)$</span> without descending to collect all leaf <code>TID</code>s, which degrades the query to <span class="math-inline">$O(K)$</span> and removes the proposed benefit.</li>
+</ul>
+<p>The following diagram shows the scattering problem.</p>
+<pre><code class="language-text">       [ Internal Node: Routing Key Range 1000 - 2000 ]
+                     /                   \
+        [ Leaf Block 101 ]            [ Leaf Block 102 ]
+         |       |      |              |       |      |
+       TID 1   TID 2  TID 3          TID 4   TID 5  TID 6
+         |       |      |              |       |      |
+         v       v      v              v       v      v
+     [Heap 1] [Heap 89] [Heap 412] [Heap 3] [Heap 999] [Heap 12]
+         \------------------------------------------------/
+          Scattered physical distribution: verifying VM requires
+          checking every individual heap block (O(K) degradation)</code></pre>
+<p>Internal pages cannot safely verify heap page visibility directly.</p>
+<h3 id="32-the-synchronous-clean-dirty-epoch-architecture">3.2 The Synchronous CLEAN / DIRTY Epoch Architecture</h3>
+<p>To resolve the fallacy without violating MVCC correctness, <code>abtree</code> replaces VM scanning with an explicit <strong>Synchronous CLEAN / DIRTY Epoch Protocol</strong>:</p>
+<pre><code class="language-text">                      Internal Node Downlink
+                      +--------------------+
+                      | Routing High Key   |
+                      | Child BlockNumber  |
+                      | Fixed-Width Monoid |
+                      | Status Flag        |
+                      +--------------------+
+                                |
+                +---------------+---------------+
+                |                               |
+       [DIRTY Flag Set]                [CLEAN Flag Set]
+                |                               |
+                v                               v
+      Descend to Leaf Level           Instant O(1) Short-Circuit
+     (Evaluate leaf tuples via        (Directly accumulate internal
+      standard MVCC snapshot)          monoid; bypass child pages)</code></pre>
+<ol>
+<li><strong>Downlink status state machine.</strong> Every internal downlink carries a flag, <code>CLEAN</code> or <code>DIRTY</code>. Any modification to a leaf page (insert, split, update) marks the ancestor downlink path <code>DIRTY</code>. When an analytical query meets a <code>DIRTY</code> downlink, it cannot trust the subtree aggregate for snapshot isolation, so it falls back to leaf traversal and verifies visibility at the leaf or heap level using the active snapshot.</li>
+<li><strong>Transition to CLEAN via freezing.</strong> A downlink moves from <code>DIRTY</code> to <code>CLEAN</code> only when a maintenance operation (such as <code>VACUUM FREEZE</code> or partition freezing) verifies that all heap tuples referenced by the descendant leaf pages are <code>ALL_FROZEN</code>. Once a subtree is frozen, its records are visible to all current and future transactions, so its downlink is marked <code>CLEAN</code> and the <span class="math-inline">$O(1)$</span> accumulation path stays available until the next write touches that subtree. Under the append-only invariant of §3.3, a <code>CLEAN</code> downlink never exposes an uncommitted or invisible row, and no deferred aggregation state is needed.</li>
+</ol>
+<h3 id="33-target-operational-profile-append-only-partitioning">3.3 Target Operational Profile: Append-Only Partitioning</h3>
+<p>Because in-place updates and deletions mark downlinks <code>DIRTY</code> and bypass Heap-Only Tuple (HOT) optimizations, <code>abtree</code> enforces a strict append-only invariant.</p>
+<ul>
+<li>In-place updates and row deletions on aggregated columns are prohibited.</li>
+<li><code>abtree</code> is deployed alongside declarative table partitioning (for example, by day or month).</li>
+<li>Active, writable partitions keep a shallow tree (<span class="math-inline">$h \le 3$</span>), bounding the cost of leaf fallback and local delta maintenance.</li>
+<li>Closed historical partitions undergo <code>VACUUM FREEZE</code>, which makes all internal downlinks <code>CLEAN</code>. Queries spanning millions of historical rows then evaluate in <span class="math-inline">$O(\log N)$</span> time, bypassing millions of index and heap reads.</li>
+</ul>
+<p>A tree of height three with 200 to 400 entries per page holds roughly <span class="math-inline">$8 \times 10^6$</span> to <span class="math-inline">$6 \times 10^7$</span> tuples, so a daily or monthly partition can plausibly stay within that bound.</p>
+<hr />
+<h2 id="4-concurrency-control-and-write-propagation">4. Concurrency Control and Write Propagation</h2>
+<p>Standard B-trees scale under concurrent writes because an insert modifies only a single leaf page, and parent pages change only during page splits [@pgdg2025b].</p>
+<p>In an aggregated B-tree, inserting a value <span class="math-inline">$v$</span> into a leaf conceptually requires updating the aggregates along the ancestor spine up to the root.</p>
+<h3 id="41-pitfalls-of-naive-propagation">4.1 Pitfalls of Naive Propagation</h3>
+<p>Two naive approaches fail under production conditions.</p>
+<ol>
+<li><strong>Synchronous bottom-up locking.</strong> Pushing deltas synchronously from leaf to root inverts the Lehman-Yao top-down lock ordering. A writer holding an exclusive lock on a leaf while locking parent buffers can meet top-down readers and split operations, which creates classic ABBA buffer deadlocks. Shared parent and root buffers also become write-synchronization bottlenecks, with <code>LWLock</code> buffer latch contention and cache-line bouncing.</li>
+<li><strong>Deferred aggregation queues (DAQ).</strong> Offloading updates to an asynchronous shared-memory ring buffer processed by background workers fails to preserve ACID guarantees, because the deltas of a committed transaction must be visible to subsequent <code>READ COMMITTED</code> transactions. Asynchronous aggregation leaves internal pages stale, so queries either return incorrect aggregates or need complex shared-memory snapshot reconciliation. Under sustained write bursts the queue can back up, causing unbounded memory use, latency spikes, and longer crash recovery.</li>
+</ol>
+<h3 id="42-micro-epoch-local-batching-and-top-down-flagging">4.2 Micro-Epoch Local Batching and Top-Down Flagging</h3>
+<p>To avoid these failure modes, <code>abtree</code> decouples propagation using <strong>micro-epoch batched delta bubbling</strong> combined with <strong>safe top-down DIRTY marking</strong>:</p>
+<pre><code class="language-text">      (Insert tuple + value v)
+                  |
+                  v
+       1. Top-Down Descent:
+          Mark ancestor downlinks DIRTY (latch-coupled, no lock inversion)
+                  |
+                  v
+       2. Leaf Modification:
+          Insert tuple into Leaf L; update abto_page_agg in-place.
+                  |
+                  v
+       3. Buffer Unpin &amp; Batching:
+          Backend accumulates delta locally in private memory.
+          Deltas merged into parent nodes during buffer unpinning
+          or amortized across micro-batches, preventing shared-root thrashing.</code></pre>
+<ol>
+<li><strong>Top-down descent with DIRTY flagging.</strong> During the normal top-down descent to the target leaf, the inserting backend checks whether an ancestor downlink is marked <code>CLEAN</code>. If so, it marks the downlink <code>DIRTY</code> as part of the descent latch sequence. Because descent follows strict top-down ordering, no lock inversions occur, which eliminates ABBA deadlocks.</li>
+<li><strong>Local accumulation and batched bubbling.</strong> Writers accumulate leaf-level modifications in backend-private memory across the transaction or micro-batch. When a buffer is unpinned or during leaf split propagation, deltas are pushed upward to the immediate parent using conditional buffer acquisitions (<code>ConditionalLockBuffer</code>). If the parent buffer cannot be latched without waiting, the update is deferred to the end of the query operation within the same backend, so no uncommitted or stale state is left behind at transaction commit.</li>
+</ol>
+<h3 id="43-handling-concurrent-page-splits">4.3 Handling Concurrent Page Splits</h3>
+<p>Under Lehman-Yao concurrency, a page split allocates a right-sibling page, moves half the items, links the sibling via <code>abto_next</code>, and posts the new downlink to the parent. In an <code>abtree</code>, split correctness rests on strict algebraic partitioning:</p>
+<ol>
+<li><strong>Allocate the right page.</strong> Acquire exclusive buffer locks on the left page <span class="math-inline">$L$</span> and the new right page <span class="math-inline">$R$</span>.</li>
+<li><strong>Partition aggregates.</strong> Split the <span class="math-inline">$M$</span> tuples at position <span class="math-inline">$k$</span>, and set <code>abto_page_agg</code> of <span class="math-inline">$L$</span> and of <span class="math-inline">$R$</span> to the aggregates in the first equation below.</li>
+<li><strong>Set right-link and high key.</strong> Link <span class="math-inline">$L \to R$</span>. A concurrent reader that reaches <span class="math-inline">$L$</span> before the parent receives the downlink for <span class="math-inline">$R$</span> follows the right link and recovers the split aggregate without missing tuples.</li>
+<li><strong>Post the parent downlink.</strong> Insert the downlink for <span class="math-inline">$R$</span> into the parent with value <span class="math-inline">$\operatorname{Agg}(R)$</span>, and subtract <span class="math-inline">$\operatorname{Agg}(R)$</span> from <span class="math-inline">$L$</span>&#39;s existing downlink in the parent. This uses the inverse operation, so it applies to invertible monoids such as <code>SUM</code> and <code>COUNT</code>; for <code>MIN</code> and <code>MAX</code>, <span class="math-inline">$L$</span>&#39;s downlink is recomputed from its new page aggregate instead.</li>
+</ol>
+<p>The aggregates after the split are:</p>
+<p><span class="math-display">$$\operatorname{Agg}(L_{\text{new}}) = \bigoplus_{i=1}^{k} \operatorname{Val}(T_i), \quad \operatorname{Agg}(R) = \bigoplus_{i=k+1}^{M} \operatorname{Val}(T_i)$$</span></p>
+<p>The net change at the parent level is zero:</p>
+<p><span class="math-display">$$\Delta_{\text{parent}} = (\operatorname{Agg}(L_{\text{old}}) - \operatorname{Agg}(R)) + \operatorname{Agg}(R) - \operatorname{Agg}(L_{\text{old}}) = 0$$</span></p>
+<p>In plain terms, concurrent readers passing through the parent see an unchanged aggregate throughout the split sequence.</p>
+<hr />
+<h2 id="5-crash-recovery-and-generic-wal-logging">5. Crash Recovery and Generic WAL Logging</h2>
+<p>Crash safety and physical replication compatibility require that all index modifications conform to PostgreSQL&#39;s Write-Ahead Logging (WAL) subsystem.</p>
+<h3 id="51-rejection-of-custom-rmgr-in-favor-of-generic-wal">5.1 Rejection of Custom Rmgr in Favor of Generic WAL</h3>
+<p>PostgreSQL provides <code>RegisterCustomRmgr()</code> so extensions can define custom WAL formats [@pgdg2025g]. Deploying a custom resource manager in production carries two risks:</p>
+<ul>
+<li>If an extension that registered a custom resource manager is missing or fails to load during crash recovery, PostgreSQL cannot replay the records and recovery fails.</li>
+<li>Standby replicas need identical extension binaries loaded through <code>shared_preload_libraries</code> before replaying WAL, which complicates rolling upgrades.</li>
+</ul>
+<p>To provide out-of-the-box durability and streaming replication support, <code>abtree</code> uses the <strong>Generic WAL</strong> interface (<code>access/generic_xlog.h</code>), whose records core PostgreSQL replays without extension code [@pgdg2025a].</p>
+<p>The following C function is a sketch of logging an internal-node aggregate delta and a <code>DIRTY</code> transition through Generic WAL. It is not compilable as is, and it assumes the caller already holds an exclusive lock on the buffer.</p>
+<p>&lt;!-- @code runnable=false lang=c --&gt;</p>
+<pre><code class="language-c">#include &quot;access/generic_xlog.h&quot;
+
+/*
+ * Log an internal node aggregate delta and DIRTY transition using Generic WAL
+ */
+void
+abtree_log_internal_update(Relation rel, Buffer buf, OffsetNumber offnum, 
+                           int64 delta_val, uint16 new_flags)
+{
+    GenericXLogState *state;
+    Page page;
+    ItemId itemid;
+    ABTreeInternalTuple itup;
+
+    state = GenericXLogStart(rel);
+    page = GenericXLogRegisterBuffer(state, buf, 0);
+
+    itemid = PageGetItemId(page, offnum);
+    itup = (ABTreeInternalTuple) PageGetItem(page, itemid);
+
+    /* Apply fixed-width monoid addition */
+    itup-&gt;subtree_agg += delta_val;
+    itup-&gt;downlink_flags = new_flags;
+
+    GenericXLogFinish(state);
+}</code></pre>
+<h3 id="52-mitigating-full-page-writes-amplification">5.2 Mitigating Full Page Writes Amplification</h3>
+<p>When <code>full_page_writes</code> is on, the first modification to any page after a checkpoint emits a full page image (8 KB) to WAL [@pgdg2025e].</p>
+<p>In standard <code>nbtree</code>, internal pages are modified rarely (only on splits), which keeps full page image emission minimal. An access method that modifies internal pages on every insert would make each checkpoint trigger a cascade of 8 KB images across all tree levels, which could raise WAL volume by <span class="math-inline">$3\times$</span> to <span class="math-inline">$8\times$</span>.</p>
+<p><code>abtree</code> mitigates this amplification in three ways:</p>
+<ol>
+<li><strong>Append-only leaf clustering.</strong> In append-mostly workloads, inserts concentrate on the rightmost leaf page, so only the rightmost ancestor spine is touched and post-checkpoint full page images on that spine are limited to about <span class="math-inline">$h$</span> pages.</li>
+<li><strong>Micro-batch WAL consolidation.</strong> Multiple delta applications within the same transaction or maintenance window are grouped into a single Generic WAL buffer registration.</li>
+<li><strong>Partition isolation.</strong> Confining active writes to small, unfrozen daily partitions keeps the active tree height shallow (<span class="math-inline">$h \le 3$</span>), which caps the worst-case image footprint.</li>
+</ol>
+<hr />
+<h2 id="6-access-method-interface-implementation">6. Access Method Interface Implementation</h2>
+<p>PostgreSQL defines index extensions through the <code>IndexAmRoutine</code> interface [@pgdg2025i]. The following C fragment is a sketch of the entry-point registration for <code>pg_abtree</code>. It refers to <code>abtree_*</code> functions that are not defined here, so it is not compilable on its own.</p>
+<p>&lt;!-- @code runnable=false lang=c --&gt;</p>
+<pre><code class="language-c">#include &quot;postgres.h&quot;
+#include &quot;access/genam.h&quot;
+#include &quot;access/amapi.h&quot;
+#include &quot;commands/vacuum.h&quot;
+#include &quot;nodes/pathnodes.h&quot;
+#include &quot;utils/guc.h&quot;
+
+/*
+ * AM Handler: Entry point registered in pg_am
+ */
+PG_FUNCTION_INFO_V1(abtree_handler);
+
+Datum
+abtree_handler(PG_FUNCTION_ARGS)
+{
+    IndexAmRoutine *amroutine = makeNode(IndexAmRoutine);
+
+    amroutine-&gt;amstrategies = 5;                  /* btree comparison strategies: &lt;, &lt;=, =, &gt;=, &gt; */
+    amroutine-&gt;amsupport = 2;                     /* 1: compare, 2: monoid add */
+    amroutine-&gt;amoptsprocnum = 0;
+    amroutine-&gt;amcanorder = true;
+    amroutine-&gt;amcanorderbyop = false;
+    amroutine-&gt;amcanbackward = true;
+    amroutine-&gt;amcanunique = false;
+    amroutine-&gt;amcanmulticol = true;
+    amroutine-&gt;amoptionalkey = true;
+    amroutine-&gt;amsearcharray = true;
+    amroutine-&gt;amsearchnulls = true;
+    amroutine-&gt;amstorage = false;
+    amroutine-&gt;amclusterable = true;
+    amroutine-&gt;ampredlocks = true;
+    amroutine-&gt;amcanparallel = true;
+    amroutine-&gt;amcaninclude = true;
+    amroutine-&gt;amusemaintenanceworkmem = false;
+    amroutine-&gt;amparallelvacuumoptions = VACUUM_STRATEGY_PARALLEL_BULK;
+    amroutine-&gt;amkeytype = InvalidOid;
+
+    /* Interface Function Pointers */
+    amroutine-&gt;ambuild = abtree_build;
+    amroutine-&gt;ambuildempty = abtree_buildempty;
+    amroutine-&gt;aminsert = abtree_insert;
+    amroutine-&gt;ambulkdelete = abtree_bulkdelete;
+    amroutine-&gt;amvacuumcleanup = abtree_vacuumcleanup;
+    amroutine-&gt;amcanreturn = abtree_canreturn;
+    amroutine-&gt;amcostestimate = abtree_costestimate;
+    amroutine-&gt;amoptions = abtree_options;
+    amroutine-&gt;amproperty = abtree_property;
+    amroutine-&gt;ambuildphasename = abtree_buildphasename;
+    amroutine-&gt;amvalidate = abtree_validate;
+    amroutine-&gt;ambeginscan = abtree_beginscan;
+    amroutine-&gt;amrescan = abtree_rescan;
+    amroutine-&gt;amgettuple = abtree_gettuple;
+    amroutine-&gt;amgetbitmap = abtree_getbitmap;
+    amroutine-&gt;amendscan = abtree_endscan;
+    amroutine-&gt;ammarkpos = NULL;
+    amroutine-&gt;amrestrpos = NULL;
+    amroutine-&gt;amestimateparallelscan = abtree_estimateparallelscan;
+    amroutine-&gt;aminitparallelscan = abtree_initparallelscan;
+    amroutine-&gt;amparallelrescan = abtree_parallelrescan;
+
+    PG_RETURN_POINTER(amroutine);
+}</code></pre>
+<h3 id="61-range-traversal-with-subtree-aggregation">6.1 Range Traversal with Subtree Aggregation</h3>
+<p>The query engine evaluates range-aggregate expressions through an augmented scan routine. When descending the tree, <code>abtree</code> inspects downlink flags and takes the fast path only for <code>CLEAN</code> downlinks. The following C function is a simplified sketch: it follows a single boundary path and omits right-link handling and the second boundary (see the Limits section).</p>
+<p>&lt;!-- @code runnable=false lang=c --&gt;</p>
+<pre><code class="language-c">/*
+ * High-performance descent: evaluates range aggregation with CLEAN fast-path
+ */
+bool
+abtree_eval_range_aggregate(IndexScanDesc scan, 
+                            Datum *result_aggregate, 
+                            bool *result_isnull)
+{
+    ABTreeScanOpaque so = (ABTreeScanOpaque) scan-&gt;opaque;
+    Relation rel = scan-&gt;indexRelation;
+    Buffer buf;
+    Page page;
+    ABTreePageOpaque opaque;
+    BlockNumber blkno = so-&gt;abto_root;
+    int64 accumulator = 0;
+    bool has_data = false;
+
+    buf = ReadBuffer(rel, blkno);
+    LockBuffer(buf, BUFFER_LOCK_SHARE);
+
+    for (;;)
+    {
+        page = BufferGetPage(buf);
+        opaque = (ABTreePageOpaque) PageGetSpecialPointer(page);
+
+        if (opaque-&gt;abto_flags &amp; AB_LEAF)
+            break; /* Reached leaf level: scan remaining boundary items */
+
+        OffsetNumber max_off = PageGetMaxOffsetNumber(page);
+
+        for (OffsetNumber off = 1; off &lt;= max_off; off = OffsetNumberNext(off))
+        {
+            ItemId iid = PageGetItemId(page, off);
+            ABTreeInternalTuple itup = (ABTreeInternalTuple) PageGetItem(page, iid);
+
+            int cmp_low = abtree_compare_key(rel, itup-&gt;keys, so-&gt;key_low);
+            int cmp_high = abtree_compare_key(rel, itup-&gt;keys, so-&gt;key_high);
+
+            /* Check if child subtree is strictly within [key_low, key_high] */
+            if (cmp_low &gt;= 0 &amp;&amp; cmp_high &lt;= 0)
+            {
+                /* Fast-Path: Only bypass child descent if downlink is CLEAN */
+                if (itup-&gt;downlink_flags &amp; ABTREE_DOWNLINK_CLEAN)
+                {
+                    accumulator += itup-&gt;subtree_agg;
+                    has_data = true;
+                    continue; /* Entire child subtree bypassed in O(1) */
+                }
+            }
+
+            /* Boundary subtree or DIRTY downlink requires descent */
+            if (cmp_low &gt;= 0 &amp;&amp; cmp_high &gt; 0)
+            {
+                BlockNumber next_blk = ItemPointerGetBlockNumber(&amp;itup-&gt;t_tid);
+                UnlockReleaseBuffer(buf);
+                buf = ReadBuffer(rel, next_blk);
+                LockBuffer(buf, BUFFER_LOCK_SHARE);
+                goto descend_next_level;
+            }
+        }
+
+    descend_next_level:
+        continue;
+    }
+
+    /* Fallback: scan leaf items with standard MVCC snapshot filtering */
+    accumulator = abtree_scan_leaf_items(scan, buf, accumulator, &amp;has_data);
+    UnlockReleaseBuffer(buf);
+
+    *result_aggregate = Int64GetDatum(accumulator);
+    *result_isnull = !has_data;
+    return has_data;
+}</code></pre>
+<hr />
+<h2 id="7-postgresql-query-planner-and-optimizer-integration">7. PostgreSQL Query Planner and Optimizer Integration</h2>
+<p>To execute aggregated scans, the optimizer must intercept compatible aggregation functions and replace sequential scan plans with index aggregate scans.</p>
+<pre><code class="language-text">                      +-------------------+
+                      |   SQL Query AST   |
+                      +-------------------+
+                                |
+                                v
+                      +-------------------+
+                      |  Standard Planner |
+                      +-------------------+
+                                |
+       (Calls `create_upper_paths_hook` &amp; `set_rel_pathlist_hook`)
+                                |
+                                v
+                +-------------------------------+
+                |   abtree Planner Interceptor   |
+                |   Matches Aggref / WindowFunc |
+                +-------------------------------+
+                     /                     \
+        Match Found /                       \ No Match
+                   v                         v
+     +---------------------------+     +-------------------+
+     | Generate `CustomPath`     |     | Standard Plan     |
+     | (Path Cost: O(log N))     |     | (SeqScan + Sort   |
+     +---------------------------+     |  + Aggregation)   |
+                   |                   +-------------------+
+                   v
+     +---------------------------+
+     | Generate `CustomScan`     |
+     | Plan Node (abtree Engine) |
+     +---------------------------+</code></pre>
+<h3 id="71-hook-interception-via-the-upper-paths-hook">7.1 Hook Interception via the Upper Paths Hook</h3>
+<p>The extension hooks into <code>create_upper_paths_hook</code> to intercept the <code>UPPERREL_GROUP_AGG</code> stage (grouping and aggregation) and the <code>UPPERREL_WINDOW</code> stage (window functions). The following C function is a sketch: the helpers <code>abtree_find_matching_index</code> and <code>abtree_create_aggregate_path</code> are not defined, and the window-function path is not worked out.</p>
+<p>&lt;!-- @code runnable=false lang=c --&gt;</p>
+<pre><code class="language-c">static create_upper_paths_hook_type prev_create_upper_paths_hook = NULL;
+
+void
+abtree_upper_paths_hook(PlannerInfo *root, 
+                        UpperRelationKind stage, 
+                        RelOptInfo *input_rel, 
+                        RelOptInfo *output_rel, 
+                        void *extra)
+{
+    if (prev_create_upper_paths_hook)
+        prev_create_upper_paths_hook(root, stage, input_rel, output_rel, extra);
+
+    if (stage != UPPERREL_GROUP_AGG &amp;&amp; stage != UPPERREL_WINDOW)
+        return;
+
+    Query *parse = root-&gt;parse;
+    ListCell *lc;
+
+    foreach(lc, parse-&gt;targetList)
+    {
+        TargetEntry *tle = (TargetEntry *) lfirst(lc);
+        if (IsA(tle-&gt;expr, Aggref))
+        {
+            Aggref *aggref = (Aggref *) tle-&gt;expr;
+            IndexOptInfo *matching_index = abtree_find_matching_index(root, aggref);
+
+            if (matching_index != NULL)
+            {
+                Path *agg_path = abtree_create_aggregate_path(root, matching_index, aggref, output_rel);
+                add_path(output_rel, agg_path);
+            }
+        }
+    }
+}</code></pre>
+<h3 id="72-cost-model-aggregated-scan-vs-table-scan">7.2 Cost Model: Aggregated Scan vs. Table Scan</h3>
+<p>The standard optimizer cost for range aggregation is dominated by row retrieval, where <span class="math-inline">$K$</span> is the number of matching tuples:</p>
+<p><span class="math-display">$$\text{Cost}_{\text{standard}} = \operatorname{RunCost}(\text{IndexScan}) + (K \cdot \text{cpu\_tuple\_cost}) + (K \cdot \text{cpu\_operator\_cost})$$</span></p>
+<p>For <code>abtree</code>, the cost model accounts for the bounded <span class="math-inline">$O(\log N)$</span> descent:</p>
+<p><span class="math-display">$$\text{Cost}_{\text{abtree}} = (2 \cdot h \cdot \text{random\_page\_cost}) + (2 \cdot h \cdot B \cdot \text{cpu\_operator\_cost}) + (K_{\text{boundary}} \cdot \text{cpu\_tuple\_cost})$$</span></p>
+<p>Here <span class="math-inline">$h$</span> is the tree height, <span class="math-inline">$B$</span> is the page fan-out, and <span class="math-inline">$K_{\text{boundary}}$</span> is the small set of boundary tuples on partially matched leaf pages. In plain terms, the standard cost grows with the number of matching rows, while the <code>abtree</code> cost grows with tree height and boundary size. For queries spanning millions of rows (<span class="math-inline">$K \gg 10^6$</span>) and mostly <code>CLEAN</code> downlinks, the cost reduction should exceed several orders of magnitude.</p>
+<p>The timings in Table 1 are design targets, not measurements.</p>
+<p>Table 1: Design-target comparison of scan patterns.</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Scan Pattern / Metric</th><th style="text-align:left">Standard B-Tree + GroupAggregate</th><th style="text-align:left">Columnar Chunk Rollup</th><th style="text-align:left"><strong>Aggregated B-Tree (<code>abtree</code>)</strong></th></tr></thead><tbody><tr><td style="text-align:left"><strong>Running Total (<span class="math-inline">$10^7$</span> rows)</strong></td><td style="text-align:left"><span class="math-inline">$O(N)$</span> leaf/heap reads (~1.2 s)</td><td style="text-align:left"><span class="math-inline">$O(N/V)$</span> vector decode (~80 ms)</td><td style="text-align:left"><strong><span class="math-inline">$O(\log N)$</span> traversal (&lt; 1 ms)</strong></td></tr>
+<tr><td style="text-align:left"><strong>Point Prefix (<span class="math-inline">$\le t$</span>)</strong></td><td style="text-align:left"><span class="math-inline">$O(N)$</span> scan + sum</td><td style="text-align:left">Scan matching chunk vectors</td><td style="text-align:left"><strong><span class="math-inline">$O(\log N)$</span> binary descent</strong></td></tr>
+<tr><td style="text-align:left"><strong>Write Latency (Per Tuple)</strong></td><td style="text-align:left">Minimal (~1-2 I/O writes)</td><td style="text-align:left">Batched / MergeTree rewrites</td><td style="text-align:left"><strong>Single leaf write + batch delta</strong></td></tr>
+<tr><td style="text-align:left"><strong>MVCC Transaction Isolation</strong></td><td style="text-align:left">Exact tuple-level isolation</td><td style="text-align:left">Block-level version isolation</td><td style="text-align:left"><strong>CLEAN flag + leaf fallback</strong></td></tr>
+<tr><td style="text-align:left"><strong>Storage Overhead</strong></td><td style="text-align:left">Keys + TIDs</td><td style="text-align:left">Chunk metadata + dictionaries</td><td style="text-align:left"><strong>Fixed-width 64/128-bit monoids</strong></td></tr></tbody></table></div>
+<hr />
+<h2 id="8-ddl-and-user-facing-interface">8. DDL and User-Facing Interface</h2>
+<p>The extension presents a SQL interface integrated with PostgreSQL&#39;s operator class infrastructure. The following SQL is a sketch of the intended interface. It is not runnable, because the <code>abtree</code> access method does not exist yet.</p>
+<p>&lt;!-- @code runnable=false lang=sql --&gt;</p>
+<pre><code class="language-sql">-- Create the access method extension
+CREATE EXTENSION pg_abtree;
+
+-- Define an append-mostly partitioned ledger
+CREATE TABLE account_ledger (
+    account_id  int8 NOT NULL,
+    entry_time  timestamptz NOT NULL,
+    amount      int8 NOT NULL -- stored in cents (fixed-width discrete integer)
+) PARTITION BY RANGE (entry_time);
+
+-- Create partition tables
+CREATE TABLE account_ledger_2026_03 PARTITION OF account_ledger
+    FOR VALUES FROM (&#39;2026-03-01 00:00:00+00&#39;) TO (&#39;2026-04-01 00:00:00+00&#39;);
+
+-- Create the aggregated index on the partition
+CREATE INDEX idx_ledger_balance 
+ON account_ledger_2026_03 
+USING abtree (account_id, entry_time)
+INCLUDE (amount)
+WITH (monoid_type = &#39;int8&#39;, monoid_operator = &#39;sum&#39;);
+
+-- Freeze historical partition to mark all internal downlinks CLEAN
+VACUUM FREEZE account_ledger_2026_03;
+
+-- The following running total query executes as a pure O(log N) Custom Scan
+EXPLAIN ANALYZE
+SELECT SUM(amount)
+FROM account_ledger
+WHERE account_id = 428901
+  AND entry_time &lt;= &#39;2026-03-30 00:00:00+00&#39;;</code></pre>
+<p>The following block is an illustrative sketch of the intended execution plan. It is not captured from a running system, and its row counts and timings are invented for illustration.</p>
+<pre><code class="language-text">                                      QUERY PLAN
+--------------------------------------------------------------------------------------
+ Custom Scan (ABTreeInstantAggregate) on account_ledger_2026_03 (cost=8.20..8.25 rows=1)
+   Index: idx_ledger_balance
+   Index Cond: ((account_id = 428901) AND (entry_time &lt;= &#39;2026-03-30 00:00:00+00&#39;::timestamptz))
+   Monoid Function: int8_accum (SUM)
+   Subtree Fast-Path Hits: 412 blocks (3,296,000 rows bypassed via CLEAN internal nodes)
+   Leaf Boundary Evaluated: 14 rows (DIRTY edge pages)
+ Planning Time: 0.124 ms
+ Execution Time: 0.418 ms</code></pre>
+<hr />
+<h2 id="9-comprehensive-trade-off-analysis-and-failure-modes">9. Comprehensive Trade-off Analysis and Failure Modes</h2>
+<h3 id="91-write-amplification-vs-summary-table-contention">9.1 Write Amplification vs. Summary Table Contention</h3>
+<p>A central question in deploying <code>abtree</code> is the write-path penalty relative to existing design patterns.</p>
+<ul>
+<li><strong>The OLTP view.</strong> Updating internal pages on writes increases tree depth, reduces fan-out, and adds buffer latching steps during descent.</li>
+<li><strong>The analytical reality.</strong> Production ledgers already pay a write penalty by maintaining trigger-based rollup tables, such as an <code>account_balance</code> summary row updated on every insert. Concurrent transactions that update the same row serialize on its row lock [@pgdg2025d].</li>
+<li><strong>The trade-off.</strong> Replacing lock-bound summary tables with an append-only <code>abtree</code> index removes row-level serialization locks. Even with internal-page delta batching, total write contention on high-volume accounts should drop.</li>
+</ul>
+<h3 id="92-mvcc-visibility-churn-and-recovery-profile">9.2 MVCC Visibility Churn and Recovery Profile</h3>
+<ul>
+<li><strong>Degradation profile.</strong> If an active partition has uncommitted transactions or heavy churn, internal downlinks are <code>DIRTY</code> and a scan falls back to leaf traversal with snapshot checks, so it does not return uncommitted data. Its cost then approaches that of a conventional index-only scan (<span class="math-inline">$O(K)$</span>), plus the overhead of reduced fan-out.</li>
+<li><strong>RTO and durability.</strong> Rejecting asynchronous queues and custom resource managers in favor of synchronous local batching and Generic WAL should keep the Recovery Time Objective (RTO) close to that of vanilla PostgreSQL. Standbys replay Generic WAL records without extension code, so they carry no risk of a missing-extension replay failure.</li>
+</ul>
+<hr />
+<h2 id="conclusion">Conclusion</h2>
+<p>The Aggregated B-Tree (<code>abtree</code>) combines the routing structure of the Lehman-Yao B-tree with the monoidal computation model of Fenwick and segment trees [@fenwick1994] inside PostgreSQL&#39;s native storage layer. It does so by enforcing fixed-width discrete monoids, replacing Visibility Map scans with an explicit CLEAN/DIRTY state machine, and limiting WAL overhead through append-only partitioning.</p>
+<p>If the hypotheses tagged in this piece hold, analytical prefix aggregations and ledger rollups become <span class="math-inline">$O(\log N)$</span> logarithmic index descents while PostgreSQL&#39;s relational and transactional invariants are preserved.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>[@fenwick1994] Fenwick, Peter M. <em>A New Data Structure for Cumulative Frequency Tables</em>. Software: Practice and Experience 24(3), 1994.</li>
+<li>[@goldberg1991] Goldberg, David. <em>What Every Computer Scientist Should Know About Floating-Point Arithmetic</em>. ACM Computing Surveys 23(1), 1991.</li>
+<li>[@lehman1981] Lehman, Philip L., and S. Bing Yao. <em>Efficient Locking for Concurrent Operations on B-Trees</em>. ACM Transactions on Database Systems 6(4), 1981.</li>
+<li>[@pgdg2025a] PostgreSQL Global Development Group. <em>PostgreSQL Documentation: Generic WAL Records</em>. https://www.postgresql.org/docs/current/generic-wal.html. Accessed 2025-01-01.</li>
+<li>[@pgdg2025b] PostgreSQL Global Development Group. <em>nbtree README</em>, <code>src/backend/access/nbtree/README</code>. https://github.com/postgres/postgres/blob/master/src/backend/access/nbtree/README. Accessed 2025-01-01.</li>
+<li>[@pgdg2025c] PostgreSQL Global Development Group. <em>PostgreSQL Documentation: Database Page Layout</em>. https://www.postgresql.org/docs/current/storage-page-layout.html. Accessed 2025-01-01.</li>
+<li>[@pgdg2025d] PostgreSQL Global Development Group. <em>PostgreSQL Documentation: Explicit Locking</em>. https://www.postgresql.org/docs/current/explicit-locking.html. Accessed 2025-01-01.</li>
+<li>[@pgdg2025e] PostgreSQL Global Development Group. <em>PostgreSQL Documentation: Write Ahead Log Configuration</em>. https://www.postgresql.org/docs/current/runtime-config-wal.html. Accessed 2025-01-01.</li>
+<li>[@pgdg2025g] PostgreSQL Global Development Group. <em>PostgreSQL Documentation: Custom WAL Resource Managers</em>. https://www.postgresql.org/docs/current/custom-rmgr.html. Accessed 2025-01-01.</li>
+<li>[@pgdg2025h] PostgreSQL Global Development Group. <em>PostgreSQL Documentation: Visibility Map</em>. https://www.postgresql.org/docs/current/storage-vm.html. Accessed 2025-01-01.</li>
+<li>[@pgdg2025i] PostgreSQL Global Development Group. <em>PostgreSQL Documentation: Index Access Method Interface Definition</em>. https://www.postgresql.org/docs/current/indexam.html. Accessed 2025-01-01.</li>
+</ul>
+<hr />
+<h2 id="appendix-a-symbol-table">Appendix A: Symbol Table</h2>
+<p>Table 2: Symbols used in this piece.</p>
+<div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="math-inline">$\mathcal{S}$</span></td><td>Carrier set of the monoid</td></tr>
+<tr><td><span class="math-inline">$\oplus$</span></td><td>Monoid operation that combines two aggregates</td></tr>
+<tr><td><span class="math-inline">$\ominus$</span></td><td>Inverse of <span class="math-inline">$\oplus$</span> for invertible monoids</td></tr>
+<tr><td><span class="math-inline">$e$</span></td><td>Identity element of the monoid</td></tr>
+<tr><td><span class="math-inline">$N$</span></td><td>Number of indexed rows</td></tr>
+<tr><td><span class="math-inline">$K$</span></td><td>Number of rows matching a range query, or tuples in a leaf page</td></tr>
+<tr><td><span class="math-inline">$K_{\text{boundary}}$</span></td><td>Tuples on partially matched boundary leaf pages</td></tr>
+<tr><td><span class="math-inline">$h$</span></td><td>Tree height</td></tr>
+<tr><td><span class="math-inline">$B$</span></td><td>Page fan-out</td></tr>
+<tr><td><span class="math-inline">$t_1, t_2$</span></td><td>Lower and upper bounds of a range</td></tr>
+<tr><td><span class="math-inline">$t_1^-$</span></td><td>Position immediately before <span class="math-inline">$t_1$</span></td></tr>
+<tr><td><span class="math-inline">$\operatorname{Agg}$</span></td><td>Aggregate value of a tuple, page, or subtree</td></tr>
+<tr><td><span class="math-inline">$\operatorname{Val}$</span></td><td>Payload value of a leaf tuple</td></tr>
+<tr><td><span class="math-inline">$\operatorname{PrefixAgg}$</span></td><td>Aggregate of all entries up to a bound</td></tr>
+<tr><td><span class="math-inline">$\operatorname{RangeAgg}$</span></td><td>Aggregate of all entries within a range</td></tr>
+<tr><td><span class="math-inline">$D_i$</span></td><td>An internal downlink tuple</td></tr>
+<tr><td><span class="math-inline">$C_i$</span></td><td>Child page that <span class="math-inline">$D_i$</span> points to</td></tr>
+<tr><td><span class="math-inline">$n_i$</span></td><td>Number of items in page <span class="math-inline">$C_i$</span></td></tr>
+<tr><td><span class="math-inline">$T_{C_i, j}$</span></td><td>The <span class="math-inline">$j$</span>-th tuple of page <span class="math-inline">$C_i$</span></td></tr>
+<tr><td><span class="math-inline">$L, R$</span></td><td>Left and right pages produced by a split</td></tr>
+<tr><td><span class="math-inline">$L_{\text{old}}, L_{\text{new}}$</span></td><td>Left page before and after a split</td></tr>
+<tr><td><span class="math-inline">$M$</span></td><td>Number of tuples on a page before it splits</td></tr>
+<tr><td><span class="math-inline">$k$</span></td><td>Position at which a page is split</td></tr>
+<tr><td><span class="math-inline">$\Delta_{\text{parent}}$</span></td><td>Net aggregate change at the parent during a split</td></tr></tbody></table></div>
+<hr />
+<h2 id="changelog">Changelog</h2>
+<ul>
+<li>2025-01-01: Converted to the site style guide: front matter, reader note, decimal numbering, inline claim tags, claim ledger, references, symbol table, and labeled code and diagram blocks. Corrected the planner hook stage names to <code>UPPERREL_GROUP_AGG</code> and <code>UPPERREL_WINDOW</code>, moved the page diagram&#39;s special space to the end of the page, and added a recompute note for non-invertible monoids in §4.3.</li>
+</ul>
+          </div>
+
+          <section class="essay-dossier-section" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Structured Essay Dossier</h2>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+          <h3>Central Question</h3>
+          <p>How can a PostgreSQL B-tree index natively compute O(log N) monoidal range and prefix aggregates while preserving Lehman-Yao concurrency, MVCC snapshot isolation, and WAL crash recovery?</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Thesis <span class="meta-chip">[hypothesis]</span></h3>
+          <p>Embedding fixed-width monoidal partial aggregates into PostgreSQL B-tree internal downlinks and leaf headers enables O(log N) range and prefix aggregations inside the Index Access Method when paired with a CLEAN/DIRTY MVCC epoch protocol, append-only partitioning, top-down DIRTY flagging with local delta batching, and Generic WAL.</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Key Arguments (10)</h3>
+          <ul>
+            <li>Any associative monoid supports O(log N) range aggregation over a B-tree via canonical segment-tree decomposition, and invertible monoids (Abelian groups) reduce range queries to two prefix lookups.</li>
+            <li>Because IEEE-754 floats are non-associative and varlena NUMERIC accumulators risk internal page relocations and cascade splits, abtree restricts internal monoids to fixed-width aligned int4, int8, and inline int128 types.</li>
+            <li>The Conservation Invariant and Split Invariant ensure that internal downlink aggregates remain algebraically consistent across Lehman-Yao splits without blocking concurrent readers.</li>
+            <li>Augmenting PostgreSQL 8 KB pages with fixed-width leaf/downlink payloads, opaque page aggregates, and an implicit in-page Fenwick structure bounds intra-page prefix evaluation to O(log K).</li>
+            <li>Checking PostgreSQL&#39;s Visibility Map for an index subtree cannot be O(1) because heap tuples are physically scattered independently of index key order.</li>
+            <li>The synchronous CLEAN/DIRTY downlink epoch protocol guarantees MVCC correctness by falling back to leaf-level snapshot checks on DIRTY paths and enabling O(1) subtree bypasses only after VACUUM FREEZE marks descendant tuples ALL_FROZEN.</li>
+            <li>Pairing an append-only invariant with declarative range partitioning confines DIRTY churn to shallow active partitions (h &lt;= 3) while closed historical partitions stay CLEAN.</li>
+            <li>Top-down DIRTY flagging during descent combined with backend-private delta batching and conditional parent latching avoids both ABBA lock-order deadlocks and READ COMMITTED staleness from asynchronous queues.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>Counterpoints &amp; Limits (6)</h3>
+          <ul>
+            <li>This document is a design proposal with no implementation; all latency targets, WAL-volume estimates, contention reductions, and recovery profiles are unmeasured.</li>
+            <li>Top-down DIRTY marking during descent assumes no lock-order inversions occur under real concurrent split and vacuum interleavings, which remains untested.</li>
+            <li>Because every insert marks its ancestor path DIRTY, the CLEAN fast path only accelerates frozen historical partitions; active partitions degrade to conventional index-scan cost plus fan-out overhead.</li>
+            <li>The split posting algebra in §4.3 relies on an invertible monoid; non-invertible monoids (MIN/MAX) require a recompute step that is mentioned but not specified.</li>
+            <li>The in-page Fenwick-plus-SIMD hypothesis (§2.5) may not vectorize cleanly because Fenwick tree queries touch scattered power-of-two indices rather than contiguous memory.</li>
+            <li>Trigger-maintained summary tables, materialized views, BRIN indexes, columnar rollup stores, and time-series continuous aggregates can outperform abtree when writes are non-append-only or recent-data snapshot isolation dominates.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>What Would Falsify This (4)</h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+        </article>
+
+        
+        <nav class="reading-pager" aria-label="Reading order navigation">
+        <a class="pager-link" href="../splitting-the-baby/">
+          <span class="pager-dir">← Previous Essay</span>
+          <span class="pager-title">Splitting the Baby</span>
+        </a>
+        <a class="pager-link pager-link-next" href="../the-anchor-and-the-tribe/">
+          <span class="pager-dir">Next Essay →</span>
+          <span class="pager-title">The Anchor and the Tribe</span>
+        </a>
+      </nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+          <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Previous: Cognotik Tools">← Tools</a>
+          <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+          <span class="cognotik-ring-footer-nodes">
+            <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+            <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+            <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+            <a class="cognotik-ring-footer-link is-current" href="https://essays.cognotik.com/" aria-current="page"><span aria-hidden="true">§</span> Essays</a>
+          </span>
+          <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Next: Cognotik Games">Games →</a>
+        </nav>
+        <div>
+          <strong>Cognotik Essays</strong> · Systems, Incentives, and the Things We Build
+        </div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="../../">3D Library</a>
+          <a href="../../articles/">All Essays</a>
+          <a href="../../feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/themes.js"></script>
+    <script type="module">
+      import { enhanceStaticEssayPage } from '../../js/md2-reader.js';
+      enhanceStaticEssayPage();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,413 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "residual-volume-coding-geometric-measure-as-the-probability-algebra-of",
+  "title": "Residual-Volume Coding: Geometric Measure as the Probability Algebra of Decision Trees",
+  "subtitle": null,
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2026-12-19",
+  "date_updated": "2026-12-19",
+  "classification": {
+    "type": "technical",
+    "secondary_types": ["essay"],
+    "mode": "formal",
+    "voice": "author",
+    "persona": null,
+    "audience": "Machine learning researchers, information theorists, and numerical geometry practitioners",
+    "numbering": "decimal",
+    "ledger": "required",
+    "math": true,
+    "code_languages": ["pseudocode"],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "This paper proposes a minimum-description-length training criterion for decision trees and partition models in which each observation's code length is the leaf-naming cost plus log2 of the leaf's geometric measure relative to a resolution cell. From this accounting rule, the model is equivalent to a piecewise-uniform density estimator, split gain equals N times the KL divergence between empirical mass and geometric measure minus boundary description cost, and complexity control is priced directly in bits. To support nonlinear split surfaces such as quadratics and RBF-SVM fields alongside volume-aware scoring, the paper introduces a tiered interval-valued measure oracle using adaptive box subdivision, Hessian certificates, vertex inheritance, and anytime-valid statistical fallbacks, coupled with decision-directed racing refinement. It further interprets the objective as discovering least-description function-measure relations and defines a geometric overlap algebra for comparing arbitrary predicate-defined models.",
+  "one_line_summary": "An MDL criterion and interval-valued measure oracle that turn geometric volume into the probability algebra of nonlinear decision trees.",
+  "central_question": "How can partition models combine expressive nonlinear split surfaces with volume-aware, bit-calibrated minimum-description-length scoring?",
+  "topics": [
+    "decision-trees",
+    "minimum-description-length",
+    "geometric-measure",
+    "interval-analysis",
+    "density-estimation"
+  ],
+  "tags": [
+    "residual-volume-coding",
+    "kl-divergence",
+    "measure-oracle",
+    "branch-and-bound",
+    "hessian-certificates",
+    "rbf-svm",
+    "krichevsky-trofimov",
+    "prequential-coding",
+    "anytime-valid-confidence",
+    "intrinsic-dimension",
+    "overlap-algebra",
+    "sivia"
+  ],
+  "thesis": {
+    "statement": "Scoring decision-tree partitions by the residual geometric measure of their leaves unifies density estimation, bit-calibrated complexity control, and nonlinear law discovery, and becomes computationally tractable via a tiered interval-valued measure oracle with decision-directed racing.",
+    "epistemic_status": "derived",
+    "qualifiers": [
+      "Formal derivations hold for bounded reference domains with continuous or weighted reference measures and honest (holdout or prequential) accounting.",
+      "Empirical performance, scalability above low-to-moderate dimension, and relation-recovery advantages remain unverified until the proposed evaluation in Section 11 is executed."
+    ],
+    "underlying_assumptions": [
+      "Observations are encoded to a finite spatial resolution cell v_epsilon > 0.",
+      "The chosen reference measure mu reflects the operating domain of interest.",
+      "Certified box subdivision is tractable in low-to-moderate dimension, while high dimensions rely on anytime-valid randomized bounds."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Scoring each point by leaf-naming bits plus log2 of leaf measure makes residual-volume coding algebraically identical to the negative log-likelihood of a piecewise-uniform density estimator.",
+      "role": "sub_thesis",
+      "epistemic_status": "derived",
+      "supports": ["THESIS"],
+      "evidence_ids": ["F1", "C2", "C3"],
+      "section_ref": "3.2 Equivalence to a piecewise-uniform density",
+      "source_quote": "So the residual-volume codec is the same thing as the negative log-likelihood of the piecewise-uniform density with leaf masses p_j and leaf volumes V_j."
+    },
+    {
+      "id": "P2",
+      "statement": "The net code-length gain of a split equals n * D_KL((p_L, p_R) || (q_L, q_R)) - C_split, pricing boundary complexity in the exact same currency (bits) as compression gain.",
+      "role": "sub_thesis",
+      "epistemic_status": "derived",
+      "supports": ["THESIS"],
+      "evidence_ids": ["F2", "E1", "C4"],
+      "section_ref": "3.3 Split gain is a KL divergence",
+      "source_quote": "G = n D_KL((p_L, p_R) || (q_L, q_R)) - C_split"
+    },
+    {
+      "id": "P3",
+      "statement": "Using a universal Krichevsky-Trofimov branch code, Kraft-compliant parameter encodings, and holdout or prequential sweeps prevents empty-child pathologies and double-charging.",
+      "role": "warrant",
+      "epistemic_status": "derived",
+      "supports": ["P2", "THESIS"],
+      "evidence_ids": ["C5", "C6", "C7", "C8"],
+      "section_ref": "3.4 Why the split cost cannot be omitted",
+      "source_quote": "A boundary must pay for itself in bits: a curved surface is used only when the extra residual-volume reduction it delivers exceeds the extra bits needed to describe it."
+    },
+    {
+      "id": "P4",
+      "statement": "Separating scalar-field proposal (affine, quadratic, RBF-SVM, neural) from holdout threshold/slab evaluation lets arbitrary nonlinear geometry compete fairly against a tight-box baseline.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C9", "C10", "C11"],
+      "section_ref": "4. Split Generators and the Holdout Sweep",
+      "source_quote": "This separation, with the generator proposing geometry and the codec evaluating it, is the architectural core of the method."
+    },
+    {
+      "id": "P5",
+      "statement": "A tiered box-subdivision measure oracle—combining O(d) affine bounds, Hessian-decomposed quadratic certificates, vertex inheritance, per-center RBF bounds, and anytime-valid sampling—supplies certified measure intervals.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": ["THESIS"],
+      "evidence_ids": ["F3", "C12", "C13", "C14", "C15", "C16"],
+      "section_ref": "5. The Measure Oracle",
+      "source_quote": "The oracle never claims more precision than it has certified; every answer is an interval."
+    },
+    {
+      "id": "P6",
+      "statement": "Because split gain G(q_L) is strictly convex in the child measure share q_L, interval bounds on child volumes yield tight gain intervals that allow racing to halt refinement once a winner is certified.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": ["THESIS"],
+      "evidence_ids": ["F4", "C17", "C18"],
+      "section_ref": "6. Decision-Directed Refinement",
+      "source_quote": "Training needs only the argmax of the gain, and only if it is positive. It does not need any gain to high precision."
+    },
+    {
+      "id": "P7",
+      "statement": "Minimizing residual-volume code length recovers implicit function-measure laws and emergent codimension, while the measure oracle induces a conditional overlap algebra for comparing unrelated models.",
+      "role": "inference",
+      "epistemic_status": "interpretation",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E2", "C19", "C20", "C21"],
+      "section_ref": "7. Least-Entropy Function–Measure Relations",
+      "source_quote": "Intrinsic dimension is never asked for; it appears as a consequence of compression."
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Certified box subdivision suffers the curse of dimensionality, with boundary boxes scaling exponentially in d.",
+      "kind": "limit",
+      "targets": ["P5", "THESIS"],
+      "author_response": "Tier 4 falls back to randomized sampling with anytime-valid confidence sequences and Holm-Bonferroni union bounds, trading certified intervals for probabilistic guarantees.",
+      "resolution": "scoped",
+      "section_ref": "10. Limitations and Open Problems"
+    },
+    {
+      "id": "K2",
+      "statement": "Charging honestly for kernel support vectors is sensitive to the chosen coding protocol (pointer encoding vs. conditional two-stage code) and can change which model family wins.",
+      "kind": "limit",
+      "targets": ["P3"],
+      "author_response": "Acknowledged as an open design trade-off requiring systematic ablation.",
+      "resolution": "open",
+      "section_ref": "10. Limitations and Open Problems"
+    },
+    {
+      "id": "K3",
+      "statement": "Data-versus-reference contrast fitting proposes candidate fields heuristically rather than directly optimizing the nonconvex code-length objective.",
+      "kind": "limit",
+      "targets": ["P4"],
+      "author_response": "Suggested gradient-based refinement of theta against a smoothed code length as future work.",
+      "resolution": "open",
+      "section_ref": "10. Limitations and Open Problems"
+    },
+    {
+      "id": "K4",
+      "statement": "Split gains and overlap matrices depend strongly on the choice of reference measure mu (e.g., an overly large bounding box inflates early gains).",
+      "kind": "limit",
+      "targets": ["P2", "P7"],
+      "author_response": "The mandatory tight-box baseline prevents complex generators from claiming credit for trivial margin trimming, though prior dependence remains fundamental.",
+      "resolution": "partially_conceded",
+      "section_ref": "10. Limitations and Open Problems"
+    },
+    {
+      "id": "K5",
+      "statement": "Greedy top-down tree growth can miss pairs of constraints that only pay off jointly.",
+      "kind": "limit",
+      "targets": ["P4", "THESIS"],
+      "author_response": "Two-sided slabs and quadratic generators capture common paired band constraints, while general joint multi-field constraints remain open.",
+      "resolution": "partially_conceded",
+      "section_ref": "10. Limitations and Open Problems"
+    },
+    {
+      "id": "K6",
+      "statement": "No empirical experiments are reported in the paper to validate relation recovery, density benchmarks, or oracle speedups.",
+      "kind": "concession",
+      "targets": ["THESIS"],
+      "author_response": "The paper explicitly frames itself as theory and method, providing a five-part evaluation protocol in Section 11 to test or refute its claims.",
+      "resolution": "conceded",
+      "section_ref": "11. Proposed Evaluation"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "98% of points in 1% of the domain",
+      "kind": "thought_experiment",
+      "summary": "A split isolating 98/100 points inside 1% of the domain yields ~6.37 bits/observation of KL gain, whereas a row-count tree sees only a 98:2 split.",
+      "illustrates": ["P2"],
+      "limitations": "Idealized illustration before subtracting boundary description cost C_split.",
+      "section_ref": "3.3 Split gain is a KL divergence"
+    },
+    {
+      "id": "E2",
+      "title": "Noisy line band in [0,1]^2",
+      "kind": "formal_derivation",
+      "summary": "For N=1000 points in |y - (0.3 + 0.4x)| < 0.01 (area 0.02), a single affine slab wins ~5.64 bits/point (~5600 bits total) for ~15-20 model bits, dominating both axis-aligned staircases and overfit RBF islands.",
+      "illustrates": ["P4", "P7"],
+      "limitations": "Synthetic 2D calculation assuming uniform distribution inside the band.",
+      "section_ref": "7.2 A worked example: a noisy line"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "On synthetic implicit relations (lines, conics, low-dimensional manifolds), residual-volume trees fail to recover the generating relation or require more splits than axis-aligned density trees at matched model bits.",
+      "targets": ["P7", "THESIS"],
+      "outcome_status": "untested",
+      "section_ref": "11. Proposed Evaluation"
+    },
+    {
+      "criterion": "On density estimation benchmarks at matched description length, residual-volume trees fail to improve held-out code length over MDL histograms, DETs, or log-loss partition trees.",
+      "targets": ["P1", "THESIS"],
+      "outcome_status": "untested",
+      "section_ref": "11. Proposed Evaluation"
+    },
+    {
+      "criterion": "Decision-directed racing fails to settle most split decisions before oracle refinement reaches a tight fixed tolerance, or single-sweep shared box trees fail to outperform per-threshold integration.",
+      "targets": ["P6"],
+      "outcome_status": "untested",
+      "section_ref": "11. Proposed Evaluation"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Residual-volume code length",
+      "definition": "The two-part description length of naming a point's leaf plus log2(mu(L_T(x)) / v_epsilon) bits to locate the point within that leaf at resolution epsilon.",
+      "section_ref": "3.1 Setup"
+    },
+    {
+      "term": "Measure oracle",
+      "definition": "A geometric component exposing measure, restrict, intersect, union, and conditional queries that returns certified or probabilistic intervals [lower, upper] on region measure.",
+      "section_ref": "5.1 Interface"
+    },
+    {
+      "term": "Two-sided slab",
+      "definition": "A split region S_{t1, t2} = N intersect {x : t1 <= f_theta(x) < t2} isolating a band or shell around a level set in a single split.",
+      "section_ref": "4.1 Splits as level sets"
+    },
+    {
+      "term": "Codimension and scale profile",
+      "definition": "A root-to-leaf plot of cumulative drop in log2(mu) against cumulative C_split, distinguishing low-dimensional manifold collapse from diffuse tiling.",
+      "section_ref": "7.4 Emergent intrinsic dimension"
+    }
+  ],
+  "formal_results": [
+    {
+      "id": "F1",
+      "kind": "proposition",
+      "title": "Equivalence to piecewise-uniform density NLL",
+      "statement": "With ideal leaf code l_path = -log2(p_j), total per-point residual-volume code length plus N*log2(v_epsilon) equals the negative log2-likelihood of the piecewise-uniform density f_hat(x) = p_j / V_j.",
+      "proof_or_complexity": "Direct algebraic substitution in Section 3.2.",
+      "section_ref": "3.2 Equivalence to a piecewise-uniform density",
+      "claim_ids": ["C2"]
+    },
+    {
+      "id": "F2",
+      "kind": "proposition",
+      "title": "Split gain as KL divergence",
+      "statement": "The net bit gain of splitting region P into (L, R) is G = n * D_KL((p_L, p_R) || (q_L, q_R)) - C_split, where q_L = V_L / V_P.",
+      "proof_or_complexity": "Exact algebraic expansion in Section 3.3.",
+      "section_ref": "3.3 Split gain is a KL divergence",
+      "claim_ids": ["C4"]
+    },
+    {
+      "id": "F3",
+      "kind": "proposition",
+      "title": "Exact O(d) affine box range",
+      "statement": "For g(x) = a^T x + c on a box with center m and half-widths h, the exact range is g(m) +/- sum_i |a_i| h_i.",
+      "proof_or_complexity": "O(d) time without vertex enumeration.",
+      "section_ref": "5.3 Tier 1: affine predicates",
+      "claim_ids": ["C12"]
+    },
+    {
+      "id": "F4",
+      "kind": "proposition",
+      "title": "Convexity of gain in child measure share",
+      "statement": "G(q_L) is strictly convex in q_L = V_L / (V_L + V_R) with minimum at q_L = p_L, so max and min over [q_L_low, q_L_high] are attained at endpoints or p_L.",
+      "proof_or_complexity": "Second-derivative positivity of -n_L log2(q_L) - n_R log2(1 - q_L) on (0, 1).",
+      "section_ref": "6.1 Gain intervals",
+      "claim_ids": ["C17"]
+    }
+  ],
+  "symbols": [
+    { "symbol": "D", "meaning": "Bounded reference domain in R^d", "section_ref": "3.1 Setup" },
+    { "symbol": "mu", "meaning": "Reference measure (default Lebesgue volume, or weighted mu_w)", "section_ref": "3.1 Setup" },
+    { "symbol": "v_epsilon", "meaning": "Volume of one resolution cell (~ epsilon^d)", "section_ref": "3.1 Setup" },
+    { "symbol": "p_j, q_j", "meaning": "Empirical mass fraction n_j/N and geometric measure fraction V_j/V_P", "section_ref": "3.3 Split gain is a KL divergence" },
+    { "symbol": "C_split", "meaning": "Description length in bits of a split boundary and its selection", "section_ref": "3.3 Split gain is a KL divergence" },
+    { "symbol": "l_KT", "meaning": "Krichevsky-Trofimov universal branch code length", "section_ref": "3.4 Why the split cost cannot be omitted" },
+    { "symbol": "V^-, V^+", "meaning": "Certified lower (IN) and upper (IN + UNKNOWN) measure bounds", "section_ref": "5.2 Box subdivision as measure accumulation" },
+    { "symbol": "J_mu(A, B)", "meaning": "Geometric Jaccard overlap mu(A intersect B) / mu(A union B)", "section_ref": "8. A Geometric Overlap Algebra for Models" }
+  ],
+  "artifacts": [
+    { "kind": "api", "title": "Measure oracle interface", "summary": "Five-method interface: measure, restrict, intersect, union, conditional.", "section_ref": "5.1 Interface" },
+    { "kind": "pseudocode", "title": "TrainNode and Race algorithms", "summary": "Top-down recursive training with shared box-tree threshold sweeps and interval-racing candidate selection.", "language": "pseudocode", "runnable": false, "section_ref": "9. Algorithm Summary" }
+  ],
+  "open_problems": [
+    { "id": "O1", "statement": "Exploiting low-dimensional structure in predicates to keep certified subdivision tractable in high ambient dimension.", "status": "open", "section_ref": "10. Limitations and Open Problems" },
+    { "id": "O2", "statement": "Systematic comparison of kernel support-vector coding protocols (pointer codes vs. two-stage conditional codes).", "status": "open", "section_ref": "10. Limitations and Open Problems" },
+    { "id": "O3", "statement": "Direct gradient-based optimization of field parameters theta against a smoothed code-length objective.", "status": "open", "section_ref": "10. Limitations and Open Problems" },
+    { "id": "O4", "statement": "Discovering joint multi-field constraints beyond two-sided slabs and quadratics in greedy tree growth.", "status": "open", "section_ref": "10. Limitations and Open Problems" },
+    { "id": "O5", "statement": "Extending reference measures cleanly to discrete and mixed continuous-categorical spaces.", "status": "open", "section_ref": "10. Limitations and Open Problems" }
+  ],
+  "claims": [
+    { "id": "C1", "claim": "Existing partition models sit on two sides of a trade-off: nonlinear split trees ignore ambient volume, while volume-aware trees use axis-aligned cells.", "status": "interpretation", "evidence_kind": "cited", "basis": "Synthesis of CART/OC1/STree vs. DET/MDL histograms/Optional Polya trees in Section 2.", "check": "Survey literature on oblique/SVM trees and density estimation trees for exceptions.", "referenced_inline": false, "ledgered": true },
+    { "id": "C2", "claim": "Residual-volume code length with ideal leaf codes equals the negative log-likelihood of a piecewise-uniform density estimator.", "status": "derived", "evidence_kind": "derived", "basis": "Algebraic identity proved in Section 3.2.", "check": "Verify the sum expansion in Section 3.2.", "referenced_inline": false, "ledgered": true },
+    { "id": "C3", "claim": "The constant -N*log2(v_epsilon) cancels out of every model comparison at fixed resolution epsilon.", "status": "derived", "evidence_kind": "derived", "basis": "Additive constant independent of partition T in Section 3.1.", "check": "Check equation for L(T) in Section 3.1.", "referenced_inline": false, "ledgered": true },
+    { "id": "C4", "claim": "Split gain equals n * D_KL((p_L, p_R) || (q_L, q_R)) - C_split.", "status": "derived", "evidence_kind": "derived", "basis": "Exact expansion of residual address bits minus branch entropy in Section 3.3.", "check": "Verify algebraic rearrangement in Section 3.3.", "referenced_inline": false, "ledgered": true },
+    { "id": "C5", "claim": "Using the Krichevsky-Trofimov code in place of plug-in n*H_2(p_L) charges branch regret automatically and avoids zero-cost bias for empty children.", "status": "derived", "evidence_kind": "cited", "basis": "Properties of the KT estimator (Krichevsky & Trofimov, 1981) applied in Section 3.4.", "check": "Evaluate l_KT(n, 0) vs. n*H_2(1) and check asymptotic expansion.", "referenced_inline": false, "ledgered": true },
+    { "id": "C6", "claim": "With a countable discretized family of trees satisfying the Kraft inequality, the fitted density converges to the true density in squared Hellinger distance.", "status": "derived", "evidence_kind": "cited", "basis": "Application of Barron & Cover (1991) minimum-complexity density estimation theorem.", "check": "Verify Kraft inequality and countability conditions for discretized split parameters.", "referenced_inline": false, "ledgered": true },
+    { "id": "C7", "claim": "Charging naive dense coordinates O(d^2 log2 n) for quadratics or (1/2)kd log2 n for RBF centers prices curved splits out of contention in moderate dimension.", "status": "interpretation", "evidence_kind": "derived", "basis": "Asymptotic parameter-count comparison in Section 3.4.", "check": "Compare C_split against achievable KL gains on moderate-d datasets.", "referenced_inline": false, "ledgered": true },
+    { "id": "C8", "claim": "Charging full C_split(theta) while crediting compression only on holdout points double-counts boundary complexity when the decoder can refit theta from the fitting set.", "status": "derived", "evidence_kind": "derived", "basis": "Two-stage conditional coding analysis in Section 4.3.", "check": "Trace decoder information flow in the two-stage conditional code.", "referenced_inline": false, "ledgered": true },
+    { "id": "C9", "claim": "A block-prequential code over dyadic blocks requires only about log2(n) oracle calls per candidate while preserving prequential honesty.", "status": "derived", "evidence_kind": "derived", "basis": "Number of dyadic doubling blocks 2^k <= n.", "check": "Count refits in dyadic block prequential coding.", "referenced_inline": false, "ledgered": true },
+    { "id": "C10", "claim": "Fitting a classifier to contrast observed data against reference samples from mu produces level sets aligned with high p/q regions.", "status": "fact", "evidence_kind": "cited", "basis": "Standard density-ratio via classification construction (Hastie, Tibshirani & Friedman, 2009, §14.2.4).", "check": "Consult Hastie, Tibshirani & Friedman (2009) §14.2.4.", "referenced_inline": false, "ledgered": true },
+    { "id": "C11", "claim": "Including a mandatory tight-box contraction baseline prevents complex generators from claiming credit for trimming empty margin.", "status": "model", "evidence_kind": "illustrative", "basis": "Competitive baseline design in Section 4.1.", "check": "Run ablation with and without TightBoxContraction as proposed in Section 11.", "referenced_inline": false, "ledgered": true },
+    { "id": "C12", "claim": "For an affine predicate a^T x + c on a box, the exact range is computed in O(d) without vertex enumeration.", "status": "derived", "evidence_kind": "derived", "basis": "Closed-form extremum over box half-widths in Section 5.3.", "check": "Verify max/min of linear functional over [m - h, m + h].", "referenced_inline": false, "ledgered": true },
+    { "id": "C13", "claim": "Exact volume computation of an H-polytope is #P-hard in general.", "status": "fact", "evidence_kind": "cited", "basis": "Dyer & Frieze (1988).", "check": "Verify Dyer & Frieze (1988) theorem.", "referenced_inline": false, "ledgered": true },
+    { "id": "C14", "claim": "For a quadratic predicate, the Hessian H = Q + Q^T is constant, allowing exact convexity classification and vertex/tangent-plane or difference-of-convex bounds.", "status": "derived", "evidence_kind": "derived", "basis": "Standard convex analysis and difference-of-convex eigendecomposition in Section 5.4.", "check": "Verify vertex maximum for convex functions on polytopes and tangent-plane lower bound.", "referenced_inline": false, "ledgered": true },
+    { "id": "C15", "claim": "Bisecting a d-dimensional box along one axis shares 2^(d-1) vertices between children, reducing new evaluations per split fourfold compared to independent enumeration.", "status": "derived", "evidence_kind": "derived", "basis": "Combinatorial count of box corners on the bisecting hyperplane in Section 5.5.", "check": "Compare 2^(d-1) new corners vs. 2 * 2^d = 2^(d+1) naive evaluations.", "referenced_inline": false, "ledgered": true },
+    { "id": "C16", "claim": "Vertex enumeration is practical up to roughly d <= 12, above which closed-form tangent/affine bounds or box-constrained QPs should carry the load.", "status": "estimate", "evidence_kind": "illustrative", "basis": "Exponential scaling 2^12 = 4096 vertices per box.", "check": "Benchmark vertex vs. QP oracle runtime across d = 4..16.", "referenced_inline": false, "ledgered": true },
+    { "id": "C17", "claim": "Gain G(q_L) is strictly convex in child measure share q_L, so tight gain intervals follow from [q_L_low, q_L_high] without assuming independent V_L and V_R.", "status": "derived", "evidence_kind": "derived", "basis": "Convexity proof in Section 6.1.", "check": "Differentiate G(q_L) twice with respect to q_L.", "referenced_inline": false, "ledgered": true },
+    { "id": "C18", "claim": "Decision-directed racing is usually far cheaper than integrating region volumes to a fixed small tolerance.", "status": "hypothesis", "evidence_kind": "illustrative", "basis": "Bandit/racing intuition in Section 6.3, unmeasured empirically.", "check": "Measure oracle evaluations saved by racing in Section 11.3.", "referenced_inline": false, "ledgered": true },
+    { "id": "C19", "claim": "In the noisy-line worked example, a single oblique slab outperforms both axis-aligned staircases and RBF islands under the residual-volume objective.", "status": "derived", "evidence_kind": "derived", "basis": "Analytical bit-count calculation in Section 7.2.", "check": "Verify bit counts for N=1000 and band area 0.02 in Section 7.2.", "referenced_inline": false, "ledgered": true },
+    { "id": "C20", "claim": "Terminating box subdivision at side length epsilon computes the exact count of touched resolution cells times v_epsilon via V^+.", "status": "derived", "evidence_kind": "derived", "basis": "Cover-count equivalence of IN union UNKNOWN boxes at grid side length epsilon in Section 7.5.", "check": "Verify box-cover argument at depth where box side length equals epsilon.", "referenced_inline": false, "ledgered": true },
+    { "id": "C21", "claim": "Geometric Jaccard overlap J_mu(M_i, M_j) exposes divergent extrapolation behavior between classifiers that agree on test points.", "status": "hypothesis", "evidence_kind": "illustrative", "basis": "Analytical argument in Section 8, untested on trained classifiers.", "check": "Run the overlap diagnostic experiment proposed in Section 11.4.", "referenced_inline": false, "ledgered": true },
+    { "id": "C22", "claim": "A single sorted sweep over the box tree yields measure bounds for all thresholds and two-sided slabs of a field f_theta at once.", "status": "derived", "evidence_kind": "derived", "basis": "Monotonicity of box-certified inclusion in threshold t in Section 9.", "check": "Verify prefix-sum and interval-difference logic for [f_low(B), f_high(B)].", "referenced_inline": false, "ledgered": true }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "P3", "to": "P2", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "P5", "to": "THESIS", "relation": "supports" },
+    { "from": "P6", "to": "THESIS", "relation": "supports" },
+    { "from": "P7", "to": "THESIS", "relation": "supports" },
+    { "from": "K1", "to": "P5", "relation": "qualifies" },
+    { "from": "K2", "to": "P3", "relation": "qualifies" },
+    { "from": "K3", "to": "P4", "relation": "qualifies" },
+    { "from": "K4", "to": "P2", "relation": "qualifies" },
+    { "from": "K5", "to": "P4", "relation": "qualifies" },
+    { "from": "K6", "to": "THESIS", "relation": "qualifies" },
+    { "from": "E1", "to": "P2", "relation": "illustrates" },
+    { "from": "E2", "to": "P7", "relation": "illustrates" }
+  ],
+  "sections": [
+    { "index": 1, "heading": "Abstract", "level": 2, "summary": "Summarizes the residual-volume criterion, tiered measure oracle, decision-directed refinement, and broader claims.", "point_ids": ["THESIS"] },
+    { "index": 2, "heading": "1. Introduction", "level": 2, "summary": "Motivates volume-aware nonlinear trees and lists the six contributions.", "point_ids": ["THESIS"] },
+    { "index": 3, "heading": "2. Related Work", "level": 2, "summary": "Positions the method between volume-blind nonlinear trees and axis-aligned volume-aware partitions, plus MDL and interval analysis.", "point_ids": ["C1", "C13"] },
+    { "index": 4, "heading": "3. Residual-Volume Code Length", "level": 2, "summary": "Derives the density equivalence, KL split-gain identity, KT branch codes, weighted reference measures, and escape mixtures.", "point_ids": ["P1", "P2", "P3", "E1", "C2", "C3", "C4", "C5", "C6", "C7"] },
+    { "index": 5, "heading": "4. Split Generators and the Holdout Sweep", "level": 2, "summary": "Separates scalar-field proposal from holdout/prequential threshold selection and honest bit accounting.", "point_ids": ["P4", "C8", "C9", "C10", "C11"] },
+    { "index": 6, "heading": "5. The Measure Oracle", "level": 2, "summary": "Specifies the interval-valued oracle interface and its four computational tiers plus vertex memoization.", "point_ids": ["P5", "C12", "C14", "C15", "C16"] },
+    { "index": 7, "heading": "6. Decision-Directed Refinement", "level": 2, "summary": "Uses convexity of gain in q_L to form tight intervals and race candidates without wasted geometric precision.", "point_ids": ["P6", "C17", "C18"] },
+    { "index": 8, "heading": "7. Least-Entropy Function–Measure Relations", "level": 2, "summary": "Interprets the criterion as implicit law discovery, emergent intrinsic dimension, and resolution-bounded coding.", "point_ids": ["P7", "E2", "C19", "C20"] },
+    { "index": 9, "heading": "8. A Geometric Overlap Algebra for Models", "level": 2, "summary": "Defines conditional and Jaccard geometric overlap for extrapolation agreement, ensembles, and feasibility analysis.", "point_ids": ["P7", "C21"] },
+    { "index": 10, "heading": "9. Algorithm Summary", "level": 2, "summary": "Gives TrainNode and Race pseudocode and explains single-sweep threshold/slab sharing.", "point_ids": ["C22"] },
+    { "index": 11, "heading": "10. Limitations and Open Problems", "level": 2, "summary": "Catalogs six limitations: dimension, kernel coding cost, nonconvex search, prior choice, greedy growth, and discrete variables.", "point_ids": ["K1", "K2", "K3", "K4", "K5"] },
+    { "index": 12, "heading": "11. Proposed Evaluation", "level": 2, "summary": "Specifies five empirical benchmark suites needed to test or refute the paper's claims.", "point_ids": ["K6"] },
+    { "index": 13, "heading": "12. Conclusion", "level": 2, "summary": "Recaps the predicate-language, reference-measure, and adaptive-oracle triple.", "point_ids": ["THESIS"] },
+    { "index": 14, "heading": "References", "level": 2, "summary": "Lists 24 academic and software references.", "point_ids": [] }
+  ],
+  "citations": [
+    { "key": "androulakis1995", "authors": ["I. P. Androulakis", "C. D. Maranas", "C. A. Floudas"], "year": 1995, "title": "alphaBB: A global optimization method for general constrained nonconvex problems", "raw": "Androulakis, I. P., Maranas, C. D., & Floudas, C. A. (1995). alphaBB: A global optimization method for general constrained nonconvex problems. Journal of Global Optimization, 7(4), 337–363." },
+    { "key": "barron1991", "authors": ["A. R. Barron", "T. M. Cover"], "year": 1991, "title": "Minimum complexity density estimation", "raw": "Barron, A. R., & Cover, T. M. (1991). Minimum complexity density estimation. IEEE Transactions on Information Theory, 37(4), 1034–1054." },
+    { "key": "breiman1984", "authors": ["L. Breiman", "J. Friedman", "R. Olshen", "C. Stone"], "year": 1984, "title": "Classification and Regression Trees", "raw": "Breiman, L., Friedman, J., Olshen, R., & Stone, C. (1984). Classification and Regression Trees. Wadsworth." },
+    { "key": "bueler2000", "authors": ["B. Bueler", "A. Enge", "K. Fukuda"], "year": 2000, "title": "Exact volume computation for polytopes: A practical study", "raw": "Bueler, B., Enge, A., & Fukuda, K. (2000). Exact volume computation for polytopes: A practical study. In Polytopes — Combinatorics and Computation, DMV Seminar 29, Birkhauser." },
+    { "key": "cover2006", "authors": ["T. M. Cover", "J. A. Thomas"], "year": 2006, "title": "Elements of Information Theory (2nd ed.)", "raw": "Cover, T. M., & Thomas, J. A. (2006). Elements of Information Theory (2nd ed.). Wiley." },
+    { "key": "dawid1984", "authors": ["A. P. Dawid"], "year": 1984, "title": "Present position and potential developments: Some personal views — statistical theory, the prequential approach", "raw": "Dawid, A. P. (1984). Present position and potential developments: Some personal views — statistical theory, the prequential approach. Journal of the Royal Statistical Society, Series A, 147(2), 278–292." },
+    { "key": "defigueiredo2004", "authors": ["L. H. de Figueiredo", "J. Stolfi"], "year": 2004, "title": "Affine arithmetic: Concepts and applications", "raw": "de Figueiredo, L. H., & Stolfi, J. (2004). Affine arithmetic: Concepts and applications. Numerical Algorithms, 37, 147–158." },
+    { "key": "dyer1988", "authors": ["M. E. Dyer", "A. M. Frieze"], "year": 1988, "title": "On the complexity of computing the volume of a polyhedron", "raw": "Dyer, M. E., & Frieze, A. M. (1988). On the complexity of computing the volume of a polyhedron. SIAM Journal on Computing, 17(5), 967–974." },
+    { "key": "dyer1991", "authors": ["M. Dyer", "A. Frieze", "R. Kannan"], "year": 1991, "title": "A random polynomial-time algorithm for approximating the volume of convex bodies", "raw": "Dyer, M., Frieze, A., & Kannan, R. (1991). A random polynomial-time algorithm for approximating the volume of convex bodies. Journal of the ACM, 38(1), 1–17." },
+    { "key": "gray1998", "authors": ["R. M. Gray", "D. L. Neuhoff"], "year": 1998, "title": "Quantization", "raw": "Gray, R. M., & Neuhoff, D. L. (1998). Quantization. IEEE Transactions on Information Theory, 44(6), 2325–2383." },
+    { "key": "grunwald2007", "authors": ["P. D. Grunwald"], "year": 2007, "title": "The Minimum Description Length Principle", "raw": "Grunwald, P. D. (2007). The Minimum Description Length Principle. MIT Press." },
+    { "key": "hastie2009", "authors": ["T. Hastie", "R. Tibshirani", "J. Friedman"], "year": 2009, "title": "The Elements of Statistical Learning (2nd ed.)", "raw": "Hastie, T., Tibshirani, R., & Friedman, J. (2009). The Elements of Statistical Learning (2nd ed.). Springer." },
+    { "key": "howard2021", "authors": ["S. R. Howard", "A. Ramdas", "J. McAuliffe", "J. Sekhon"], "year": 2021, "title": "Time-uniform, nonparametric, nonasymptotic confidence sequences", "raw": "Howard, S. R., Ramdas, A., McAuliffe, J., & Sekhon, J. (2021). Time-uniform, nonparametric, nonasymptotic confidence sequences. Annals of Statistics, 49(2), 1055–1080." },
+    { "key": "jaulin1993", "authors": ["L. Jaulin", "E. Walter"], "year": 1993, "title": "Set inversion via interval analysis for nonlinear bounded-error estimation", "raw": "Jaulin, L., & Walter, E. (1993). Set inversion via interval analysis for nonlinear bounded-error estimation. Automatica, 29(4), 1053–1064." },
+    { "key": "kontkanen2007", "authors": ["P. Kontkanen", "P. Myllymaki"], "year": 2007, "title": "MDL histogram density estimation", "raw": "Kontkanen, P., & Myllymaki, P. (2007). MDL histogram density estimation. In Proceedings of AISTATS." },
+    { "key": "krichevsky1981", "authors": ["R. Krichevsky", "V. Trofimov"], "year": 1981, "title": "The performance of universal encoding", "raw": "Krichevsky, R., & Trofimov, V. (1981). The performance of universal encoding. IEEE Transactions on Information Theory, 27(2), 199–207." },
+    { "key": "lawrence1991", "authors": ["J. Lawrence"], "year": 1991, "title": "Polytope volume computation", "raw": "Lawrence, J. (1991). Polytope volume computation. Mathematics of Computation, 57(195), 259–271." },
+    { "key": "li2016", "authors": ["D. Li", "K. Yang", "W. H. Wong"], "year": 2016, "title": "Density estimation via discrepancy based adaptive sequential partition", "raw": "Li, D., Yang, K., & Wong, W. H. (2016). Density estimation via discrepancy based adaptive sequential partition. In Advances in Neural Information Processing Systems 29." },
+    { "key": "moore2009", "authors": ["R. E. Moore", "R. B. Kearfott", "M. J. Cloud"], "year": 2009, "title": "Introduction to Interval Analysis", "raw": "Moore, R. E., Kearfott, R. B., & Cloud, M. J. (2009). Introduction to Interval Analysis. SIAM." },
+    { "key": "murthy1994", "authors": ["S. K. Murthy", "S. Kasif", "S. Salzberg"], "year": 1994, "title": "A system for induction of oblique decision trees", "raw": "Murthy, S. K., Kasif, S., & Salzberg, S. (1994). A system for induction of oblique decision trees. Journal of Artificial Intelligence Research, 2, 1–32." },
+    { "key": "ram2011", "authors": ["P. Ram", "A. G. Gray"], "year": 2011, "title": "Density estimation trees", "raw": "Ram, P., & Gray, A. G. (2011). Density estimation trees. In Proceedings of the 17th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 627–635." },
+    { "key": "rissanen1978", "authors": ["J. Rissanen"], "year": 1978, "title": "Modeling by shortest data description", "raw": "Rissanen, J. (1978). Modeling by shortest data description. Automatica, 14(5), 465–471." },
+    { "key": "stree", "authors": ["Doctorado-ML"], "year": null, "title": "STree: Oblique tree classifier based on SVM nodes", "raw": "STree: Oblique tree classifier based on SVM nodes. Software, Doctorado-ML (GitHub; PyPI package STree)." },
+    { "key": "wong2010", "authors": ["W. H. Wong", "L. Ma"], "year": 2010, "title": "Optional Polya tree and Bayesian inference", "raw": "Wong, W. H., & Ma, L. (2010). Optional Polya tree and Bayesian inference. Annals of Statistics, 38(3), 1433–1459." }
+  ],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [],
+    "mentions_missing_works": []
+  },
+  "source": {
+    "original_path": "input/quadratic_volumes.md",
+    "format": "markdown",
+    "sha256": "8096a85e7533bc26b7ff55ed79afe8679b19013107b0f7545d54e70c46e863fa",
+    "ingested_at": "2026-12-19T00:27:42.592Z",
+    "word_count": 9709,
+    "auto_name_source": "detected-title",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "clean",
+    "notes": "Schema v1.1.0 handled this formal ML/information-theory paper cleanly using formal_results, symbols, artifacts, open_problems, and citations.",
+    "deficiencies": [],
+    "unmapped_elements": []
+  }
+}

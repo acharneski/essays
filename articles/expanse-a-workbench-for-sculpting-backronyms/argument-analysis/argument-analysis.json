@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "expanse-a-workbench-for-sculpting-backronyms",
+  "title": "Expanse: A Workbench for Sculpting Backronyms",
+  "subtitle": "Design document — product, interaction, data, algorithms, and system shape",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T00:50:00Z"
+  },
+  "thesis": {
+    "statement": "Backronym generation is better architected as human-in-the-loop semantic culling over an exhaustive, offline-first lexical state space followed by deterministic combinatorial search—using an optional LLM strictly as a validated compositional guest—than as opaque end-to-end LLM prompting.",
+    "epistemic_status": "normative",
+    "qualifiers": [
+      "Targets a modern offline-capable web PWA with no implementation code specified yet.",
+      "Explicitly concedes that the core bet—that full-column culling outperforms ranked suggestion lists—is untested and requires empirical A/B studies.",
+      "Concedes that in a 50,000-word column where users inspect 300-500 items, ranking acts as de facto membership despite formal exhaustiveness."
+    ],
+    "underlying_assumptions": [
+      "LLMs excel at compositional search over bounded shortlists but suffer from mode collapse and poor lexical recall over rare/constrained words.",
+      "128-d int8 quantized letter-sharded embeddings plus compact global guide and bigram-PMI artifacts fit within a ~20 MB per-project PWA budget.",
+      "Users naming confidential or high-stakes projects value offline privacy, zero-latency re-ranking (<20 ms), and transparent score provenance."
+    ]
+  },
+  "limits": {
+    "summary": "The design document is unusually candid about its own empirical risks—explicitly stating that its central culling thesis is untested—but relies on unbenchmarked storage/latency projections, hand-set scoring weights, and a slot-model assumption that excludes non-contiguous or reordered acronym patterns.",
+    "paragraphs": [
+      "First, as Section 13 explicitly concedes, the product's core HCI bet—that culling full 30k-50k word columns beats selecting from a ranked suggestion list—is an untested hypothesis. Even with pass markers, context strips, and a serendipity row, users may experience severe culling fatigue before collapsing a 10^19 space, or rely almost entirely on the top few hundred ranks where embedding bias dictates exposure.",
+      "Second, all performance targets (<20 ms re-rank, <5 ms expected, ~20 MB working set, <3 s beam search over 10^7 space) and scoring defaults (α/β/γ/δ and ω₁..ω₅ in Φ(x)) are pre-implementation projections rather than measured benchmarks. Similarly, the bigram-PMI artifact (~4.5 MB for 2.5M lemma bigrams) may have sparse coverage on domain-specific technical compounds, falling back frequently to coarse POS-transition priors.",
+      "Third, the slot-per-letter model (even with spanning collocations) cannot represent backronyms that skip letters, reorder letters, or split multiple letters inside a single word, and licensing constraints on open corpora/embeddings remain unverified against specific legal texts."
+    ],
+    "rival_accounts": [
+      "A two-stage LLM workflow (LLM brainstorming diverse candidate words per slot followed by constrained LLM composition) might match or exceed manual column culling in next-day user satisfaction at a fraction of the cognitive effort.",
+      "Interactive ranked suggestion lists with lock-and-regenerate controls may capture most of the creative control users actually want without requiring 100+ manual star/hide judgments.",
+      "Server-side or local small-LLM beam decoding constrained by a trie of valid words could enforce lexical constraints without maintaining custom 20 MB binary shard pipelines."
+    ],
+    "falsifiers": [
+      "The Workflow A/B study in Section 13 showing that a ranked suggestion list ties or beats full-column culling on blind next-day satisfaction.",
+      "The Attention study showing deep-ranked words spliced into the visible window are starred at a meaningful fraction of top-ranked acceptance rates, proving the ranking hides viable candidates.",
+      "A blind preference comparison showing an LLM consistently beats Φ(x)'s top 10 expansions on whole-phrase coherence from the same shortlist."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Existing acronym tools do not combine persistent exhaustive per-slot vocabularies, ± guide poles, ordering-only ranking, four-state curation, explicit Cartesian space meters, and fully offline local execution.",
+      "status": "secondhand",
+      "status_note": "Feature comparison of OneLook, Datamuse, MiniWebtool, NameAcronym, Webuify, and Musely without dated test logs",
+      "basis": "Product landscape survey in Section 2.",
+      "check": "Audit current feature sets of OneLook, Datamuse, MiniWebtool, NameAcronym, Webuify, and Musely.",
+      "section": "2. Landscape and Positioning",
+      "quote": "Several existing tools cover parts of this design. None covers the whole pipeline."
+    },
+    {
+      "id": "C2",
+      "claim": "Because users realistically inspect only the top 300-500 ranks of a 50,000-word column, ranking acts as de facto membership and shapes which words get starred.",
+      "status": "interpretation",
+      "basis": "Human-attention constraint applied to ranked retrieval lists.",
+      "check": "Measure user scroll depth and rank-at-star distributions during Phase 0 user testing.",
+      "section": "2. Landscape and Positioning",
+      "quote": "In a 50,000-word column where people realistically inspect the top 300–500 ranks, ranking is de facto membership."
+    },
+    {
+      "id": "C3",
+      "claim": "A single binary 'offensive' flag produces both missed harms and Scunthorpe-style false positives on legitimate technical or reclaimed vocabulary, justifying a two-tier safety taxonomy.",
+      "status": "interpretation",
+      "basis": "Failure-mode analysis of binary profanity filters on words like 'execution' or 'master/slave'.",
+      "check": "Test binary word blocklists against technical and general-English lexicons to measure false-positive rates.",
+      "section": "4.1 Lexicon Construction",
+      "quote": "A single binary \"offensive\" flag fails in both directions. It lets real harm through, and it produces Scunthorpe-style false positives"
+    },
+    {
+      "id": "C4",
+      "claim": "Frequency lists derived from SUBTLEX and COCA are non-commercial or proprietary and cannot be redistributed in a client-side PWA bundle, whereas FastText and Kaikki Wiktionary extracts are CC-BY-SA.",
+      "status": "needs-source",
+      "status_note": "Dataset license terms stated without citations",
+      "basis": "Supply-chain licensing summary for redistributable PWA shards.",
+      "check": "Verify official license terms for SUBTLEX, COCA, FastText, Kaikki, Dolma, and FineWeb.",
+      "section": "4.1 Lexicon Construction",
+      "quote": "Frequency lists derived from SUBTLEX (as bundled in some popular frequency packages) and COCA are non-commercial or proprietary, so they are out."
+    },
+    {
+      "id": "C5",
+      "claim": "Common letters (S, C, P) have 30,000-60,000 entries including inflections and atoms, while the Y slot has about 8,400 entries.",
+      "status": "estimate",
+      "basis": "Approximate English lexicon size estimates prior to running the build pipeline.",
+      "check": "Run the Phase 0/1 lexicon build pipeline and inspect reported per-letter counts.",
+      "section": "4.1 Lexicon Construction",
+      "quote": "Realistic slot sizes: a common letter (S, C, P) has 30–60k entries including inflections and atoms."
+    },
+    {
+      "id": "C6",
+      "claim": "Inside a single-letter column, character n-gram subwords cause orthographic contamination, so in-vocabulary vectors must strip or heavily down-weight subwords.",
+      "status": "hypothesis",
+      "basis": "Deduction from FastText subword averaging when all words share opening characters.",
+      "check": "Evaluate within-letter semantic ranking precision with and without prefix subwords.",
+      "section": "4.3 Embedding Index",
+      "quote": "Inside a single letter column, character n-grams are actively harmful."
+    },
+    {
+      "id": "C7",
+      "claim": "Removing the top two or three principal components ('All-but-the-Top') before quantization mitigates frequency hubs and corpus biases better than plain PCA.",
+      "status": "needs-source",
+      "status_note": "References 'All-but-the-Top' method without citing Mu & Viswanath",
+      "basis": "Known embedding post-processing technique.",
+      "check": "Verify Mu & Viswanath (2018) and test isotropy/hubness before and after PC removal on the lexicon.",
+      "section": "4.3 Embedding Index",
+      "quote": "Before dimensionality reduction and int8 quantization, the build applies \"All-but-the-Top\" post-processing, which removes the top two or three principal components."
+    },
+    {
+      "id": "C8",
+      "claim": "250k 128-d int8 vectors take ~32 MB total (5-9 MB per 6-letter project), plus ~6 MB for the global guide index and ~4.5 MB for the bigram-PMI artifact (~20 MB working set).",
+      "status": "estimate",
+      "basis": "Projected byte-size arithmetic for quantized arrays and compact hash/XOR filters.",
+      "check": "Measure actual shard and global artifact sizes after building the Phase 0/1 data pipeline.",
+      "section": "4.4 Size Budget and Storage for a PWA",
+      "quote": "A full MAYHEM working set is therefore about 20 MB: letter shards, the global guide index, and the adjacency artifact."
+    },
+    {
+      "id": "C9",
+      "claim": "Scoring a 50k-entry slot against guides using int8 SIMD dot products in a WebAssembly worker with Welford z-normalization takes ~5 ms (under the 20 ms budget).",
+      "status": "estimate",
+      "basis": "Projected compute cost (~50k × 128 × |G| multiply-adds) in WASM SIMD.",
+      "check": "Benchmark the implemented WASM ranking worker on desktop and mobile browsers.",
+      "section": "4.4 Size Budget and Storage for a PWA",
+      "quote": "With int8 SIMD dot products in a WebAssembly worker, plus single-pass (Welford) z-normalization and an in-worker index sort, a full re-rank takes about 5 ms, well inside the 20 ms budget."
+    },
+    {
+      "id": "C10",
+      "claim": "Per-slot z-normalization is required because raw cosine distributions vary by letter, so unnormalized scores would weight terms inconsistently across columns.",
+      "status": "derived",
+      "basis": "Statistical property of comparing cosine similarity distributions across differently sized and tailed letter sets.",
+      "check": "Compare mean and standard deviation of raw guide cosines across rare (Y, Z) vs. common (S, M) slots.",
+      "section": "5.3 Per-Slot Normalization",
+      "quote": "Each similarity component is therefore z-scored over the slot's full candidate set"
+    },
+    {
+      "id": "C11",
+      "claim": "Maintaining running vector sums for starred and hidden sets makes Rocchio relevance feedback a constant-cost update per curation action.",
+      "status": "derived",
+      "basis": "Linearity of vector sums allows O(d) incremental updates without rescanning.",
+      "check": "Verify constant-time update complexity in the ranking worker implementation.",
+      "section": "5.5 Feedback From Culling (Relevance Feedback)",
+      "quote": "The two sums are maintained as running totals, so starring or hiding a word is a constant-cost vector update."
+    },
+    {
+      "id": "C12",
+      "claim": "Judging ~110 words in the MAYHEM example collapses the Cartesian search space from ~6.4×10^19 (at 2,000 words/slot) to 4,640,328 expansions (~13 orders of magnitude).",
+      "status": "derived",
+      "basis": "Direct multiplication: 14 × 31 × 18 × 1 × 22 × 27 = 4,640,328 vs. 2000^6 = 6.4×10^19.",
+      "check": "Verify arithmetic: 14×31×18×1×22×27 = 4,640,328.",
+      "section": "5.7 The Search Space Meter",
+      "quote": "14 × 31 × 18 × 1 × 22 × 27 = 4,640,328 expansions, reached after the human has judged only about 110 individual words."
+    },
+    {
+      "id": "C13",
+      "claim": "Expanding the most-constrained slot first is incompatible with Φ(x) because bigram-PMI adjacency and POS-automaton transitions require neighboring words to exist.",
+      "status": "derived",
+      "basis": "Dependency structure of Markovian adjacency and left-to-right FSA transitions.",
+      "check": "Verify that bigram PMI and FSA state transitions depend on adjacent slot assignments.",
+      "section": "6.4 Search Algorithms",
+      "quote": "An earlier draft proposed expanding the most constrained slot first. That heuristic is incompatible with this scoring model, because the adjacency and grammar terms of an out-of-order slot cannot be evaluated until its neighbors exist."
+    },
+    {
+      "id": "C14",
+      "claim": "A backward dynamic-programming (Viterbi) pass over Markovian terms provides an admissible bound for A* / branch-and-bound top-K search.",
+      "status": "derived",
+      "basis": "Exact DP over additive Markovian terms yields an upper bound on achievable completion score.",
+      "check": "Verify admissibility of the backward Viterbi bound against the Markovian subset of Φ(x) (noting non-Markovian terms are rescored on top-2,000 paths).",
+      "section": "6.4 Search Algorithms",
+      "quote": "The admissible bound comes from a backward dynamic-programming (Viterbi) pass over the Markovian terms, word quality plus neighbor adjacency, computed once per search from right to left."
+    },
+    {
+      "id": "C15",
+      "claim": "Relying solely on Tinder-style swipe gestures for mobile culling causes thumb strain and violates WCAG 2.1 SC 2.5.1 (Pointer Gestures).",
+      "status": "fact",
+      "basis": "WCAG 2.1 SC 2.5.1 requires single-pointer tap/click alternatives for path-based gestures.",
+      "check": "Verify W3C WCAG 2.1 Success Criterion 2.5.1.",
+      "section": "9.7 Mobile and Touch (PWA)",
+      "quote": "repetitive drag gestures strain the thumb, and path-based gestures as the only input fail WCAG 2.1 SC 2.5.1 (Pointer Gestures)."
+    },
+    {
+      "id": "C16",
+      "claim": "Using the public Datamuse API for Phase 0 violates the exhaustiveness invariant (capping at ~1,000 words), adds 100-300 ms latency, forbids offline caching, and leaks project codenames.",
+      "status": "interpretation",
+      "basis": "Architectural evaluation of Datamuse API limits and terms against Expanse's core invariants.",
+      "check": "Verify Datamuse API result caps, typical latency, and terms of service.",
+      "section": "11. MVP and Phasing",
+      "quote": "An earlier plan used the public Datamuse API (ml=<guide>&sp=y* per slot) as a Phase 0 backend. It looks like a shortcut but tests the wrong product"
+    },
+    {
+      "id": "C17",
+      "claim": "Culling full columns outperforms picking from a ranked suggestion list on blind next-day satisfaction with the final backronym.",
+      "status": "hypothesis",
+      "basis": "Core untested product thesis of the design document.",
+      "check": "Execute the three-arm Workflow A/B study defined in Section 13.",
+      "section": "13. Summary",
+      "quote": "The central bet is untested. That culling full columns beats picking from a suggestion list is the product's thesis, not a finding."
+    }
+  ],
+  "references": [],
+  "stats": {
+    "total_claims": 17,
+    "by_status": {
+      "secondhand": 1,
+      "interpretation": 3,
+      "needs-source": 2,
+      "estimate": 3,
+      "hypothesis": 2,
+      "derived": 5,
+      "fact": 1
+    },
+    "needs_source_count": 2,
+    "unnumbered_tag_count": 0
+  }
+}

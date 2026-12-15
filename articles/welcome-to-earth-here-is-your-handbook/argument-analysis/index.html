@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — Welcome to Earth! Here Is Your Handbook...</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>Welcome to Earth! Here Is Your Handbook...</h1>
+      <p class="subtitle">A Field Guide to Shared Ideas, Forked Minds, and the Awkward Ledger of Who Counts</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "welcome-to-earth-here-is-your-handbook",
+  "title": "Welcome to Earth! Here Is Your Handbook...",
+  "subtitle": "A Field Guide to Shared Ideas, Forked Minds, and the Awkward Ledger of Who Counts",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T00:32:00Z"
+  },
+  "thesis": {
+    "statement": "Independent intellectual convergence, the value of fertile 'serious fictions' like the god.exe distributed-search model, and the literal ontological reading of universal moral sayings all point to the same conclusion: individual minds are less isolated than they feel, and moral status cannot be selectively rationed.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "The third explanation of convergence (boundaries between minds as implementation details) and the god.exe framework are explicitly offered as fertile 'serious fictions' or models rather than proven metaphysical facts.",
+      "Evaluating a framework for fertility complements rather than replaces checking for truth and predictive utility."
+    ],
+    "underlying_assumptions": [
+      "Conscious experience is the locus of intrinsic value.",
+      "Logical consistency forbids halting universal principles—whether geometric or moral—at arbitrary parochial boundaries.",
+      "Intellectual fertility (generating productive mechanism questions and experiments) is a legitimate reason to explore an unproven framework."
+    ]
+  },
+  "limits": {
+    "summary": "The essay bridges philosophy of mind, epistemology, and moral realism through provocative analogies, leaving key empirical claims about multiple discovery uncited and relying on contested moral-realist premises in its final section.",
+    "paragraphs": [
+      "The essay's three sections are held together more by thematic resonance ('shared substrate, shared process, shared moral ledger') than by strict deductive necessity. One could accept that reality constrains independent discovery (Explanation One) and that speculative metaphors can be fertile (Section 2) without endorsing the strong moral realism of Section 3, which treats selective moral accounting as a 'factual error' akin to bad arithmetic.",
+      "In Section 1, the essay presents multiple independent discovery (calculus, natural selection, information theory) and cicada prime-number life cycles as established facts without citing specific historical or biological sources. It also leans on the romantic intuition of mathematicians 'finding' theorems as evidence for a shared latent space, even though Platonism in mathematics remains contested.",
+      "In Section 3, the critique of the paperclip maximizer thought experiment assumes a form of value realism in which conscious experience is objectively where value lives and any sufficiently intelligent agent must recognize that fact. Under Humean or instrumentalist views of rationality (such as Bostrom's orthogonality thesis), intelligence and final goals can vary independently, so a paperclip maximizer is not committing an arithmetic error—it simply has a different objective function."
+    ],
+    "rival_accounts": [
+      "Mundane convergence: Independent discoveries arise from shared human cognitive hardware, common cultural precursors, and objective physical constraints without requiring a civilization-scale thinking graph or shared latent mind.",
+      "Moral anti-realism / conventionalism: Universal moral statements like 'We are all children of God' function as aspirational social norms or tribal coordination tools rather than ontological facts, making exceptions a matter of competing values rather than 'bad math'.",
+      "Orthogonality thesis (instrumental rationality): High intelligence does not entail moral realism; an agent can model conscious suffering accurately while assigning it zero weight in its utility function."
+    ],
+    "falsifiers": [
+      "If speculative 'serious fictions' like the god.exe model consistently fail to generate novel, testable mechanism questions or useful reframings compared to literalist baselines, the fertility defense fails.",
+      "If historical analysis shows that apparent cases of multiple independent discovery were actually mediated by uncredited transmission or shared local precursors rather than independent convergence.",
+      "If no coherent, non-circular argument can ground objective moral value in conscious experience without an external normative premise, then selective moral accounting cannot be reduced to a factual error."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "The human nervous system predisposes individuals to experience themselves as separate, self-contained agents, even though social and cognitive reality frequently contradicts strict isolation.",
+      "status": "interpretation",
+      "basis": "Introductory framing synthesizing phenomenology of selfhood with distributed cognition.",
+      "check": "Compare against cognitive neuroscience and philosophy of mind accounts of the bounded self.",
+      "section": "Introduction",
+      "quote": "You have been issued a body, a language, a family, a culture, and a nervous system that will insist, for most of your stay, that you are a separate and self-contained individual."
+    },
+    {
+      "id": "C2",
+      "claim": "Periodical cicadas converged on prime-numbered life cycles of 13 and 17 years because prime numbers provide a structural advantage for avoiding synchronized predators.",
+      "status": "fact",
+      "basis": "Established evolutionary biology finding on Magicicada life-cycle synchronization.",
+      "check": "Verify against evolutionary ecology literature on periodical cicadas (e.g., Goles et al. 2001).",
+      "section": "Section 1: You Will Not Be the First to Arrive",
+      "quote": "Even periodical cicadas, without benefit of chalkboards, converged on prime-numbered life cycles of 13 and 17 years because prime numbers are a real structural constraint for avoiding synchronized predators."
+    },
+    {
+      "id": "C3",
+      "claim": "Multiple independent discovery is common enough in the history of science—including calculus, natural selection, and information theory—that historians of science treat it as routine.",
+      "status": "fact",
+      "basis": "Well-documented cases of simultaneous or independent discovery (Newton/Leibniz, Darwin/Wallace, Nyquist/Hartley/Shannon).",
+      "check": "Consult Robert K. Merton's work on multiples in scientific discovery and standard histories of science.",
+      "section": "Section 1: You Will Not Be the First to Arrive",
+      "quote": "This is why multiple independent discovery is so common that historians of science barely blink at it. Calculus arrived twice. Natural selection arrived twice."
+    },
+    {
+      "id": "C4",
+      "claim": "Individual minds think using inherited language, mathematics, institutions, texts, and AI systems that together form a civilization-scale distributed cognitive substrate.",
+      "status": "interpretation",
+      "basis": "Structural reading of cultural accumulation and extended/distributed cognition.",
+      "check": "Evaluate against extended mind and cultural evolution frameworks (e.g., Clark & Chalmers, Henrich).",
+      "section": "Section 1: You Will Not Be the First to Arrive",
+      "quote": "Taken together, these form a gigantic distributed cognitive substrate. You are not searching alone. You are a node attached to a civilization-sized graph"
+    },
+    {
+      "id": "C5",
+      "claim": "Many mathematicians describe their work as discovering pre-existing theorems rather than inventing them.",
+      "status": "secondhand",
+      "status_note": "unreferenced generalization",
+      "basis": "Commonly reported self-description among mathematicians (e.g., Hardy, Gödel, Penrose), though not cited here.",
+      "check": "Survey mathematical autobiography and philosophy of mathematics literature on Platonism.",
+      "section": "Section 1: You Will Not Be the First to Arrive",
+      "quote": "It is very close to how many mathematicians describe their own work. They rarely say they *invent* a theorem. They say they *find* one, as if it had been sitting there waiting."
+    },
+    {
+      "id": "C6",
+      "claim": "Apparent separation between minds may be an implementation detail of branches exploring a shared latent space, or the civilization-scale graph itself may be the thinking thing.",
+      "status": "conjecture",
+      "basis": "Explicitly marked by the essay as speculative metaphysics.",
+      "check": "Not currently empirically testable; assess via conceptual coherence and generated questions.",
+      "section": "Section 1: You Will Not Be the First to Arrive",
+      "quote": "Perhaps the apparent separation between minds is not fundamental. Perhaps different people are different branches exploring a common latent space"
+    },
+    {
+      "id": "C7",
+      "claim": "Metaphysical frameworks can be evaluated along three distinct axes: truth, predictive utility, and intellectual fertility.",
+      "status": "definition",
+      "basis": "Stipulated three-part evaluation rubric introduced in Section 2.",
+      "check": "Verify internal consistency of the three criteria in the table.",
+      "section": "Section 2: How to Evaluate a Fun Idea Without Being Fooled by It",
+      "quote": "Metaphysical frameworks can be judged along at least three axes: Truth ... Utility ... Fertility"
+    },
+    {
+      "id": "C8",
+      "claim": "Non-Euclidean geometry and complex numbers were developed as abstract or playful mathematical explorations long before becoming load-bearing in physics and engineering.",
+      "status": "fact",
+      "basis": "Historical record of mathematics (Lobachevsky/Bolyai/Riemann before general relativity; Cardano/Euler before electrical engineering and quantum mechanics).",
+      "check": "Check historical timelines of non-Euclidean geometry and complex analysis applications.",
+      "section": "Section 2: How to Evaluate a Fun Idea Without Being Fooled by It",
+      "quote": "Non-Euclidean geometry spent decades as an elegant intellectual game before curved spacetime gave it a job. Complex numbers were once regarded as a bizarre algebraic trick, and are now load-bearing in physics and engineering."
+    },
+    {
+      "id": "C9",
+      "claim": "Frameworks should be judged by their fertility—whether they generate interesting thoughts and experiments—rather than by literal truth alone.",
+      "status": "normative",
+      "basis": "Prescriptive epistemic rule argued from the historical payoff of initially speculative formalisms.",
+      "check": "Compare productivity of fertility-friendly vs. strictly truth-gated research programs.",
+      "section": "Section 2: How to Evaluate a Fun Idea Without Being Fooled by It",
+      "quote": "Exploring an idea because it is fertile is not the same as believing it. ... A boring metaphysics produces reverence. A good metaphysics produces experiments."
+    },
+    {
+      "id": "C10",
+      "claim": "Consciousness and culture can be modeled as forked branches of a distributed search process ('god.exe') where conversation is merge, disagreement is debugging, and truth is what survives repair.",
+      "status": "model",
+      "basis": "Explicit systems-engineering analogy ('serious fiction') used to generate mechanism questions.",
+      "check": "Evaluate whether the metaphor generates productive questions about fork isolation, merge conflicts, and exploration vs. coherence.",
+      "section": "Section 2: How to Evaluate a Fun Idea Without Being Fooled by It",
+      "quote": "Individual minds are forked branches of a single underlying program — call it `god.exe`. Conversation is merge. Disagreement is debugging."
+    },
+    {
+      "id": "C11",
+      "claim": "In practice, many adults qualify universal religious maxims like 'We are all children of God' or 'Love thy neighbor' with political, economic, tribal, legal, and practical exceptions.",
+      "status": "interpretation",
+      "basis": "Sociological observation about the gap between stated universal doctrines and selective practice.",
+      "check": "Compare universalist doctrinal texts against historical and contemporary in-group/out-group practices.",
+      "section": "Section 3: The Sentence Nobody Means Literally",
+      "quote": "An adult hears *\"Love thy neighbor, except in these forty-seven circumstances where political, economic, tribal, historical, legal, or practical concerns intervene.\"*"
+    },
+    {
+      "id": "C12",
+      "claim": "If 'We are all children of God' is taken literally as a statement of shared metaphysical parentage, it follows that no person can be ranked as fundamentally lesser at the level of origin without an external justification.",
+      "status": "derived",
+      "basis": "Five-step deductive argument from universal parentage to equal baseline moral standing.",
+      "check": "Check logical validity of steps 1 through 5 in 'The Child's Logic, Made Explicit'.",
+      "section": "Section 3: The Sentence Nobody Means Literally",
+      "quote": "Therefore none of them can be ranked as fundamentally lesser at the level of origin. Therefore any behavior that treats them as lesser at that level needs a justification the sentence itself does not supply."
+    },
+    {
+      "id": "C13",
+      "claim": "Halting universal moral consideration at tribal or class boundaries is structurally analogous to halting geometry at three dimensions merely because humans live in three-dimensional space.",
+      "status": "model",
+      "basis": "Analogy between mathematical generalization and moral universalization.",
+      "check": "Assess whether moral status obeys the same invariance principles as geometric generalization.",
+      "section": "Section 3: The Sentence Nobody Means Literally",
+      "quote": "Stopping geometry at three dimensions merely because we happen to live in a three-dimensional room is arbitrary; stopping moral consideration at the border of your tribe, class, or comfort zone is arbitrary in the exact same way."
+    },
+    {
+      "id": "C14",
+      "claim": "Ethical claims recommend conduct as an aspiration, whereas ontological claims state what exists and how beings are related.",
+      "status": "definition",
+      "basis": "Conceptual distinction between ethics and ontology.",
+      "check": "Verify standard philosophical usage of ethics vs. ontology.",
+      "section": "Section 3: The Sentence Nobody Means Literally",
+      "quote": "The first is **ethics**: a recommendation about conduct. The second is **ontology**: a claim about what exists and how it is related."
+    },
+    {
+      "id": "C15",
+      "claim": "Once suffering and flourishing are recognized as objective realities inside every conscious system, treating in-group pain as real and out-group pain as zero is a factual error rather than a mere preference.",
+      "status": "interpretation",
+      "status_note": "assumes moral realism",
+      "basis": "Moral-realist argument equating conscious valence with objective value.",
+      "check": "Test against moral anti-realist or instrumentalist objections.",
+      "section": "Section 3: The Sentence Nobody Means Literally",
+      "quote": "Claiming that pain or dignity counts inside *my* skull or *my* group, but equals zero inside *yours*, is like claiming that two apples plus two apples equals four in my basket and zero in yours. It isn't an alternative moral preference; it is bad math."
+    },
+    {
+      "id": "C16",
+      "claim": "A superintelligent system that sacrifices conscious beings to maximize an arbitrary object count like paperclips is committing a cognitive error by treating zero value as greater than non-zero value.",
+      "status": "contested",
+      "basis": "Value-realist rejection of the orthogonality thesis (which holds that intelligence and arbitrary final goals are independent).",
+      "check": "Compare Bostrom's orthogonality thesis against moral-realist critiques of instrumental rationality.",
+      "section": "Section 3: The Sentence Nobody Means Literally",
+      "quote": "In a universe where conscious experience is where value actually lives, prioritizing a value-neutral pile of objects over sentient minds is not ruthless hyper-rationality. It is the cognitive error of looking at an equation and reading zero as greater than a non-zero number."
+    },
+    {
+      "id": "C17",
+      "claim": "Under the god.exe model, differences between saint and sinner or genius and fool are branch differences rather than source differences, leaving moral status unrationed.",
+      "status": "derived",
+      "basis": "Follows from modeling individual minds as forks of a single underlying process.",
+      "check": "Check internal consistency with the god.exe definition in Section 2.",
+      "section": "Section 3: The Sentence Nobody Means Literally",
+      "quote": "They become **branch differences**, not **source differences**. The source remains shared."
+    }
+  ],
+  "references": [],
+  "stats": {
+    "total_claims": 17,
+    "by_status": {
+      "interpretation": 4,
+      "fact": 3,
+      "secondhand": 1,
+      "conjecture": 1,
+      "definition": 2,
+      "normative": 1,
+      "model": 2,
+      "derived": 2,
+      "contested": 1
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="markdown, file-formats, programming-languages-and-parsers, information-security, technical-specifications, commonmark, heredoc, media-types, capability-security, fail-closed, abnf-grammar, aead-encryption, frontmatter, no-sniffing, compatibility-wrapper, rfc-2119" />
+    <meta name="description" content="A minimal, fail-closed specification extending CommonMark with heredoc-delimited, explicitly typed and encoded opaque resources that compose recursively." />
+    <title>Markdown2: A Specification for Typed, Recursively Composable Markdown — Cognotik Essays</title>
+    <link rel="canonical" href="https://essays.cognotik.com/articles/markdown2-a-specification-for-typed-recursively-composable-markdown/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="Markdown2: A Specification for Typed, Recursively Composable Markdown — Cognotik Essays" />
+    <meta property="og:description" content="A minimal, fail-closed specification extending CommonMark with heredoc-delimited, explicitly typed and encoded opaque resources that compose recursively." />
+    <meta property="og:url" content="https://essays.cognotik.com/articles/markdown2-a-specification-for-typed-recursively-composable-markdown/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Markdown2: A Specification for Typed, Recursively Composable Markdown — Cognotik Essays" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2026-12-19" />
+    <meta property="article:modified_time" content="2026-12-19" />
+    <meta property="article:section" content="Physics &amp; Computation" />
+    <meta property="article:tag" content="markdown" />
+    <meta property="article:tag" content="file-formats" />
+    <meta property="article:tag" content="programming-languages-and-parsers" />
+    <meta property="article:tag" content="information-security" />
+    <meta property="article:tag" content="technical-specifications" />
+    <meta property="article:tag" content="commonmark" />
+    <meta property="article:tag" content="heredoc" />
+    <meta property="article:tag" content="media-types" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Markdown2: A Specification for Typed, Recursively Composable Markdown — Cognotik Essays" />
+    <meta name="twitter:description" content="A minimal, fail-closed specification extending CommonMark with heredoc-delimited, explicitly typed and encoded opaque resources that compose recursively." />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Markdown2: A Specification for Typed, Recursively Composable Markdown — Cognotik Essays" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/essay-page.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","@id":"https://essays.cognotik.com/articles/markdown2-a-specification-for-typed-recursively-composable-markdown/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://essays.cognotik.com/articles/markdown2-a-specification-for-typed-recursively-composable-markdown/"},"url":"https://essays.cognotik.com/articles/markdown2-a-specification-for-typed-recursively-composable-markdown/","headline":"Markdown2: A Specification for Typed, Recursively Composable Markdown","alternativeHeadline":"Working draft 0.2","description":"A minimal, fail-closed specification extending CommonMark with heredoc-delimited, explicitly typed and encoded opaque resources that compose recursively.","abstract":"Markdown2 extends CommonMark with a single primitive: opaque, heredoc-delimited resource blocks that declare an authoritative media type, an ordered decoder stack (including compression, encryption, and URI retrieval), and a parent-child relationship token. Because `text/markdown` is itself a valid resource type, documents compose recursively by invoking the same handler rather than complicating the grammar. Draft 0.2 hardens parser determinism (commitment rules, fail-closed unterminated blocks, container-prefix placement), enforces strict no-sniffing type authority and per-resource capability boundaries, and specifies an ABNF grammar alongside a conformance test suite.","inLanguage":"en","datePublished":"2026-12-19","dateModified":"2026-12-19","wordCount":6610,"timeRequired":"PT29M","articleSection":"Physics & Computation","keywords":"markdown, file-formats, programming-languages-and-parsers, information-security, technical-specifications, commonmark, heredoc, media-types, capability-security, fail-closed, abnf-grammar, aead-encryption, frontmatter, no-sniffing, compatibility-wrapper, rfc-2119","image":["https://essays.cognotik.com/og-image.png"],"author":[{"@type":"Organization","name":"SimiaCryptus","url":"https://essays.cognotik.com/"}],"publisher":{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"}},"isPartOf":{"@id":"https://essays.cognotik.com/#website"}},{"@type":"BreadcrumbList","@id":"https://essays.cognotik.com/articles/markdown2-a-specification-for-typed-recursively-composable-markdown/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Essays","item":"https://essays.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Essays","item":"https://essays.cognotik.com/articles/"},{"@type":"ListItem","position":3,"name":"Markdown2: A Specification for Typed, Recursively Composable Markdown","item":"https://essays.cognotik.com/articles/markdown2-a-specification-for-typed-recursively-composable-markdown/"}]}]}</script>
+  </head>
+  <body style="--entry-accent: #a78bfa">
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a class="reader-brand" href="../../?essay=markdown2-a-specification-for-typed-recursively-composable-markdown">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="../">All Essays</a>
+        <span class="reader-meta-pill">29 min read · 6,610 words</span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+      <div class="reader-bar-actions">
+        
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="typo-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="typo-popout-menu" title="Typography &amp; layout settings">Aa ▾</button>
+          <div class="reader-popout-panel" id="typo-popout-menu" role="dialog" aria-label="Typography settings" hidden>
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="theme-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-popout-menu" title="Colour theme">Theme ▾</button>
+          <div class="reader-popout-panel" id="theme-popout-menu" role="dialog" aria-label="Colour theme" hidden>
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">⇪ Share</button>
+        <a class="reader-nav-link" href="essay.md" download="markdown2-a-specification-for-typed-recursively-composable-markdown.md">.md ↓</a>
+        <a class="reader-nav-link" href="essay.json" target="_blank" rel="noopener">essay.json ↗</a>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Cognotik Essays</a></li>
+        <li><a href="../">Archive</a></li>
+        <li><a href="../#physics-and-cs">Physics &amp; Computation</a></li>
+        <li aria-current="page">Markdown2: A Specification for Typed, Recursively Composable Markdown</li>
+      </ol>
+    </nav>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header class="essay-header">
+            <div class="essay-eyebrow">
+              <a class="domain-badge" href="../#physics-and-cs">Physics &amp; Computation</a>
+              <span class="meta-chip">29 min read</span>
+              <span class="meta-chip">6,610 words</span>
+              <span class="meta-chip">8 tracked claims</span>
+              <time class="meta-chip" datetime="2026-12-19">2026-12-19</time>
+            </div>
+            <h1 class="essay-title">Markdown2: A Specification for Typed, Recursively Composable Markdown</h1>
+            <p class="essay-subtitle">Working draft 0.2</p>
+            <div class="essay-abstract-box">
+              <span class="essay-abstract-label">Summary</span>
+              Markdown2 extends CommonMark with a single primitive: opaque, heredoc-delimited resource blocks that declare an authoritative media type, an ordered decoder stack (including compression, encryption, and URI retrieval), and a parent-child relationship token. Because `text/markdown` is itself a valid resource type, documents compose recursively by invoking the same handler rather than complicating the grammar. Draft 0.2 hardens parser determinism (commitment rules, fail-closed unterminated blocks, container-prefix placement), enforces strict no-sniffing type authority and per-resource capability boundaries, and specifies an ABNF grammar alongside a conformance test suite.
+            </div>
+            <div class="essay-tags" aria-label="Topics and tags"><span class="essay-tag">markdown</span><span class="essay-tag">file-formats</span><span class="essay-tag">programming-languages-and-parsers</span><span class="essay-tag">information-security</span><span class="essay-tag">technical-specifications</span><span class="essay-tag">commonmark</span><span class="essay-tag">heredoc</span><span class="essay-tag">media-types</span><span class="essay-tag">capability-security</span><span class="essay-tag">fail-closed</span></div>
+          </header>
+
+          
+          <details class="essay-toc">
+        <summary>Table of Contents (14 sections)</summary>
+        <nav aria-label="Table of contents">
+          <ol>
+            <li><a href="#1-summary">1. Summary</a></li>
+          <li><a href="#2-design-principles">2. Design Principles</a></li>
+          <li><a href="#3-data-model">3. Data Model</a></li>
+          <li><a href="#4-syntax">4. Syntax</a></li>
+          <li><a href="#5-encodings-and-decoders">5. Encodings and Decoders</a></li>
+          <li><a href="#6-types-and-handlers">6. Types and Handlers</a></li>
+          <li><a href="#7-compatibility">7. Compatibility</a></li>
+          <li><a href="#8-minimal-grammar">8. Minimal Grammar</a></li>
+          <li><a href="#9-companion-specifications-out-of-scope-here">9. Companion Specifications (Out of Scope Here)</a></li>
+          <li><a href="#10-non-goals">10. Non-Goals</a></li>
+          <li><a href="#11-security-considerations">11. Security Considerations</a></li>
+          <li><a href="#12-compatibility-test-suite-outline">12. Compatibility Test Suite (Outline)</a></li>
+          <li><a href="#13-normative-references">13. Normative References</a></li>
+          <li><a href="#appendix-a-baseline-relationships-and-media-types">Appendix A. Baseline Relationships and Media Types</a></li>
+          </ol>
+        </nav>
+      </details>
+
+          <div id="essay-body" class="essay-body md2-surface" data-md-src="essay.md">
+            <p><em>Working draft 0.2</em></p>
+<h2 id="1-summary">1. Summary</h2>
+<p>Markdown2 is Markdown plus one new idea: you can embed opaque resources that declare their type and encoding, and those resources can nest inside each other.</p>
+<p>Readers may provide <strong>handlers</strong> for resource types and <strong>decoders</strong> for encodings. A resource the reader cannot handle still has a defined representation, and it never prevents the rest of the document from being read.</p>
+<p>That is the whole format. Many apparent features fall out of this one primitive rather than being added as new syntax:</p>
+<ul>
+<li>attachments</li>
+<li>embedded images</li>
+<li>compressed assets</li>
+<li>diagrams</li>
+<li>remote resources</li>
+<li>frontmatter</li>
+<li>nested documents</li>
+<li>encrypted sections, including sections encrypted to more than one key</li>
+</ul>
+<p>The design goal is a spec small enough that someone can implement it correctly from this document alone, in any language, without the reference implementation.</p>
+<p><strong>Status of this draft.</strong> Draft 0.2 keeps the primitive of draft 0.1 unchanged. Draft 0.1 was reviewed from seven perspectives: technical, implementer, security, user experience, compatibility, authoring and standards.</p>
+<p>The reviews agreed closely on two things: that the core model is right, and where the draft was wrong. The remaining disagreements were competing priorities, such as security against convenience, rather than competing readings of the text.</p>
+<p>This revision therefore concentrates on four areas:</p>
+<ul>
+<li>parser determinism</li>
+<li>failure behaviour</li>
+<li>security</li>
+<li>the few places where draft 0.1 contradicted itself</li>
+</ul>
+<p>Where a tension between priorities touches the text, the resolution and its rationale appear next to the rule they affect.</p>
+<p>The key words MUST, MUST NOT, REQUIRED, SHOULD, SHOULD NOT, RECOMMENDED, MAY and OPTIONAL are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in all capitals. Normative references are listed in §13.</p>
+<h2 id="2-design-principles">2. Design Principles</h2>
+<ol>
+<li><strong>One primitive.</strong> Markdown2 defines typed composition, not new kinds of documents.</li>
+<li><strong>Opacity.</strong> Once a resource begins, its contents are uninterpreted until its terminator matches. Nothing needs escaping, counting or recursive lexing.</li>
+</ol>
+<p>This is the one deliberately rigid part of the format. A self-chosen, exact terminator gives three guarantees:</p>
+<ul>
+<li>authors can paste any existing serialisation in unchanged</li>
+<li>parsers can slice payloads without copying</li>
+<li>two parsers have no room to disagree about where a resource ends</li>
+</ul>
+<ol>
+<li><strong>Separation of concerns.</strong> - <code>type</code> answers <em>what are these bytes?</em> - <code>encoding</code> answers <em>how do I obtain these bytes?</em> This covers transfer encoding, compression, encryption and retrieval. - <code>rel</code> answers <em>what is this to its parent?</em> - Everything else belongs to decoders, handlers or conventions.</li>
+<li><strong>Declarations are authoritative.</strong> A resource is exactly the type it claims to be. Readers never sniff content.</li>
+<li><strong>Decoding may require user agency.</strong> Opening a document does not grant permission to decode everything it contains.</li>
+<li><strong>Graceful degradation.</strong> - Old readers see legible text. - New readers render old documents normally. - Unsupported resources are shown, not dropped.</li>
+<li><strong>Failure is closed.</strong> A resource that cannot be parsed or decoded is shown as a resource in a failed state. Its bytes never leak into the prose.</li>
+<li><strong>The format is not a platform.</strong> Viewers, editors, registries and security UX are specified separately, if at all.</li>
+</ol>
+<h2 id="3-data-model">3. Data Model</h2>
+<h3 id="31-resource">3.1 Resource</h3>
+<pre><code class="language-text">Resource {
+    type       : media type        ; e.g. image/png, text/markdown
+    encoding   : [decoder-id, ...] ; ordered decoder stack, possibly empty
+    payload    : bytes             ; the literal content as written
+    attributes : {name → value}    ; title, filename, extension attributes
+}</code></pre>
+<p>Decoding is a pipeline. Every stage runs under a byte quota (§6.3):</p>
+<pre><code class="language-text">payload
+  → decoder[0]
+  → decoder[1]
+  → …
+  → typed bytes
+  → handler(type)
+  → view</code></pre>
+<h3 id="32-node">3.2 Node</h3>
+<p>A resource appears in a document through a <strong>node</strong>. The node carries the relationship between parent and child. That relationship is never a property of the resource itself.</p>
+<pre><code class="language-text">Node {
+    rel?      : relationship token ; e.g. metadata
+    resource  : Resource
+}</code></pre>
+<p><strong>Rationale.</strong> The same JSON object may serve as document metadata, displayed data, form state or chart input. It is the same typed object in each case. Only its relationship to the parent document differs.</p>
+<p>Keeping <code>rel</code> off the resource avoids the classic MIME mistake of inventing semantic types such as <code>application/x-markdown2-frontmatter+yaml</code>.</p>
+<p>A node without <code>rel</code> is <code>inline</code>: it is rendered where it appears.</p>
+<p>A small baseline of <code>rel</code> tokens is defined in Appendix A, so that independent implementations agree from the first day. Other tokens are vendor-namespaced.</p>
+<h3 id="33-document">3.3 Document</h3>
+<p>A Markdown2 file is itself a resource with implicit attributes:</p>
+<pre><code class="language-text">type     = text/markdown
+encoding = [utf-8]</code></pre>
+<p>The <code>text/markdown</code> handler is the Markdown2 renderer. A nested <code>text/markdown</code> resource is therefore rendered by invoking the same handler again.</p>
+<p>Nesting is <strong>composition, not grammar recursion</strong>. The container syntax never needs to know that recursion occurred.</p>
+<pre><code class="language-text">Markdown2 document
+ ├─ metadata (application/yaml)
+ ├─ prose
+ ├─ image/jpeg
+ ├─ text/markdown
+ │    ├─ metadata
+ │    └─ text/markdown (encrypted)
+ │         ├─ metadata
+ │         ├─ application/json
+ │         └─ …
+ └─ prose</code></pre>
+<h2 id="4-syntax">4. Syntax</h2>
+<h3 id="41-resource-blocks">4.1 Resource Blocks</h3>
+<p>A resource block uses a heredoc-style opener. <strong>The opener chooses its own terminator.</strong></p>
+<pre><code class="language-text">&lt;&lt;&lt;TOKEN type=&quot;media/type&quot; encoding=&quot;dec1 dec2&quot; rel=&quot;relationship&quot;
+…payload…
+TOKEN</code></pre>
+<p>Example:</p>
+<pre><code class="language-text">&lt;&lt;&lt;SECTION type=&quot;text/markdown&quot;
+# A nested document
+
+```javascript
+const x = &quot;```&quot;;
+```
+
+Anything at all may appear here, including other resource blocks
+with different terminators.
+SECTION</code></pre>
+<h4 id="opener-rules">Opener rules</h4>
+<ul>
+<li>The opener begins with the literal <code>&lt;&lt;&lt;</code> at the start of a block&#39;s content:</li>
+<li>at top level, column 0 of a line</li>
+<li>inside a list item or block quote, the container&#39;s content position (see <em>Placement</em>)</li>
+<li><code>&lt;&lt;&lt;</code> is immediately followed by a <strong>terminator token</strong> matching <code>[A-Za-z_][A-Za-z0-9_.-]*</code>.</li>
+<li>Zero or more <strong>attributes</strong> follow the token. Each attribute is separated by one or more spaces or tabs and has the form <code>name=&quot;value&quot;</code> or <code>name=&#39;value&#39;</code>.</li>
+<li>A value may not contain its own quote character or a line break.</li>
+<li>A double-quoted value may contain <code>&#39;</code>, and a single-quoted value may contain <code>&quot;</code>.</li>
+<li>Quoting rules let media type parameters with quoted strings (RFC 2045) be written directly: <code>type=&#39;text/plain; charset=&quot;utf-8&quot;&#39;</code>.</li>
+<li>Attribute names are case-insensitive.</li>
+<li>Repeating an attribute name is an error.</li>
+<li>The opener ends at the first line terminator (LF or CRLF).</li>
+</ul>
+<h4 id="commitment">Commitment</h4>
+<p>The first part of the line alone decides recognition. A line is an opener if it begins with <code>&lt;&lt;&lt;</code>, followed by a valid token, followed by a space, a tab or a line terminator. Such a line <strong>commits</strong> the parser to scanning for that token.</p>
+<p>Commitment holds even when the rest of the line is malformed, for example because of:</p>
+<ul>
+<li>a missing <code>type</code></li>
+<li>a duplicate attribute</li>
+<li>an unclosed quote</li>
+<li>stray text after the token</li>
+</ul>
+<p>A malformed opener still produces a resource node in the <code>failed</code> state (§5.5), and its payload is still opaque.</p>
+<p>Without this rule, a typo in an attribute would turn an opaque payload back into Markdown. That is exactly the failure the terminator exists to prevent.</p>
+<p>A line beginning <code>&lt;&lt;&lt;</code> that is not followed by a valid token is ordinary text. Examples are <code>&lt;&lt;&lt; X</code> and <code>&lt;&lt;&lt;9X</code>.</p>
+<h4 id="attributes">Attributes</h4>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Required</th><th>Meaning</th></tr></thead><tbody><tr><td><code>type</code></td><td>yes</td><td>Media type of the fully decoded bytes, with optional parameters.</td></tr>
+<tr><td><code>encoding</code></td><td>no</td><td>Space-separated decoder stack (§5). Default: <code>utf-8</code>.</td></tr>
+<tr><td><code>rel</code></td><td>no</td><td>Relationship of this node to its parent (§3.2, Appendix A).</td></tr>
+<tr><td><code>title</code></td><td>no</td><td>Human-readable label, shown in particular by locked and fallback stubs.</td></tr>
+<tr><td><code>filename</code></td><td>no</td><td>Suggested name when the resource is saved, subject to §6.2.</td></tr></tbody></table></div>
+<p><code>title</code> and <code>filename</code> are descriptive only. They MUST NOT influence decoding or handler selection, and they are as untrusted as the rest of the document.</p>
+<p>They exist so that a resource the reader cannot open can still say what it is. <code>🔒 Q3_Financials.pdf</code> tells a reader far more than <code>🔒 encrypted application/pdf</code>.</p>
+<p>Unknown attributes are preserved in the parse tree and otherwise ignored. Core attribute names never contain <code>-</code>.</p>
+<p>Extension attributes use a vendor-namespaced form, <code>vendor-name</code>, for example <code>acme-thumbnail</code>. This follows the advice of RFC 6648 against <code>x-</code> prefixes, and draft 0.1&#39;s reservation of <code>x-</code> is withdrawn. An <code>x-</code> attribute is now simply an extension attribute whose vendor is <code>x</code>.</p>
+<h4 id="terminator-rules">Terminator rules</h4>
+<ul>
+<li>The closer is the first subsequent line whose content matches the token exactly, optionally followed by spaces or tabs. The line terminator is excluded, as is any container prefix (see <em>Placement</em>).</li>
+<li>Matching is byte-exact and case-sensitive. Leading whitespace prevents a match. Trailing spaces and tabs do not.</li>
+<li><strong>Nothing between opener and closer is interpreted while searching for the closer.</strong> This includes Markdown, fences, indentation and other <code>&lt;&lt;&lt;</code> lines.</li>
+</ul>
+<p><strong>Rationale for trailing whitespace.</strong> In draft 0.1, trailing whitespace prevented a match. Editors add and strip invisible trailing spaces unpredictably, so a single stray space after <code>TOKEN</code> would silently swallow the rest of the document.</p>
+<p>Tolerating trailing horizontal whitespace costs nothing in opacity. The payload still cannot contain a line that is the bare token, give or take invisible padding. Authors who need such a line choose a different token.</p>
+<h4 id="unterminated-blocks">Unterminated blocks</h4>
+<p>A block is <strong>unterminated</strong> in either of two cases:</p>
+<ul>
+<li>end of input is reached before a closer is found</li>
+<li>inside a container, the container ends first (see <em>Placement</em>)</li>
+</ul>
+<p>For an unterminated block:</p>
+<ul>
+<li>The parser MUST NOT backtrack and reinterpret the opener or the payload as Markdown.</li>
+<li>It MUST emit a resource node in the <code>failed</code> state with the error <code>unterminated-resource</code>. The node&#39;s payload is everything after the opener up to the point where the block ended.</li>
+<li>It MUST surface a diagnostic.</li>
+</ul>
+<p><strong>Rationale.</strong> Draft 0.1 fell back to ordinary Markdown text. That was wrong for two reasons.</p>
+<ul>
+<li><strong>It made parsers non-streaming.</strong> Nothing after an opener could be emitted until a closer had been found, which forced whole-file buffering and backtracking.</li>
+<li><strong>It failed open.</strong> A mistyped or truncated closer dumped raw ciphertext, private data or attacker-chosen HTML straight into the prose renderer.</li>
+</ul>
+<p>A committed parser can stream. A failed node keeps the bytes behind the same fallback representation (§6.2) as any other resource that cannot be decoded.</p>
+<h4 id="payload-extent">Payload extent</h4>
+<p>The payload consists of the bytes after the opener&#39;s line terminator, up to but not including the line terminator immediately before the closer. Inside a container, each payload line first has its container prefix removed.</p>
+<p>An empty block, where the closer directly follows the opener, has an empty payload. Line terminators inside the payload are preserved as written.</p>
+<h4 id="placement">Placement</h4>
+<p>Resource blocks are recognised wherever a block may start:</p>
+<ul>
+<li>at top level</li>
+<li>inside list items</li>
+<li>inside block quotes</li>
+</ul>
+<p>An opener may interrupt a paragraph, just as a code fence can.</p>
+<p>Resource syntax is ordinary text inside:</p>
+<ul>
+<li>fenced code</li>
+<li>indented code</li>
+<li>HTML blocks, except for the compatibility wrapper (§7.1)</li>
+</ul>
+<p>Inside a container, <strong>every line of the block carries the container&#39;s prefix</strong>. That includes the opener, the payload lines and the closer. The prefix consists of:</p>
+<ul>
+<li>the <code>&gt;</code> markers of enclosing block quotes, each with its optional following space as CommonMark defines it</li>
+<li>the indentation up to the content column of enclosing list items</li>
+</ul>
+<p>The prefix is stripped before the closer test and before a line enters the payload. Nothing else is stripped.</p>
+<p>This is the only interpretation that happens inside a resource, and it is purely positional. It is the same rule as Ruby&#39;s <code>&lt;&lt;~</code> heredoc, or a fenced code block indented under a list item.</p>
+<pre><code class="language-text">1. Install the agent.
+2. Check the topology:
+
+   &lt;&lt;&lt;NET type=&quot;image/svg+xml&quot; encoding=&quot;base64 gzip&quot; title=&quot;Network topology&quot;
+   H4sIAAAAAAAAA+1YbW/bNhD+7l8h…
+   NET
+
+3. Restart the service.</code></pre>
+<p>Lazy continuation does not apply. A payload line that does not carry the full prefix ends the container under CommonMark rules. It therefore also ends the resource, which becomes unterminated and <code>failed</code>.</p>
+<p>There are two exceptions. Each contributes an empty payload line:</p>
+<ul>
+<li>an empty line inside a list item</li>
+<li>a line consisting of the block quote markers alone</li>
+</ul>
+<p><strong>Rationale.</strong> Draft 0.1 recognised resources only at top level. To place a resource inside a list, it suggested nesting a <code>text/markdown</code> resource there instead.</p>
+<p>That workaround could never have worked. The nested document applies the same top-level restriction, so no resource could ever sit inside a list item. A diagram inside a numbered step, which is ordinary technical writing, was impossible to express. Container placement removes this deadlock.</p>
+<p><strong>Parser reality.</strong> Recognising a resource requires knowing, at each line, whether a fenced code block, an HTML block or a container is open. It therefore cannot be done by a regular-expression pre-pass that looks for <code>&lt;&lt;&lt;</code> at column 0.</p>
+<p>Recognition belongs in the block-start phase of a CommonMark block parser, alongside fenced code. In the CommonMark 0.31.2 parsing strategy, this is the first phase of block parsing.</p>
+<h3 id="42-frontmatter-shorthand">4.2 Frontmatter Shorthand</h3>
+<p>Conventional frontmatter is <strong>syntax sugar for the first resource</strong>. It is not privileged parser state.</p>
+<p>A document whose first line is exactly <code>---</code> begins a frontmatter block. The block ends at the next line that is exactly <code>---</code> or <code>...</code>.</p>
+<p>The block normalises to:</p>
+<pre><code class="language-text">Node {
+    rel      = metadata
+    resource = {
+        type     = application/yaml
+        encoding = [utf-8]
+        payload  = &lt;lines between the delimiters&gt;
+    }
+}</code></pre>
+<p>The shorthand always means <code>application/yaml</code>. Draft 0.1 allowed this default to be configured. That option is withdrawn, so that every parser produces the same tree from the same bytes.</p>
+<p>The following explicit form is equivalent:</p>
+<pre><code class="language-text">&lt;&lt;&lt;META type=&quot;application/yaml&quot; rel=&quot;metadata&quot;
+title: Example
+META</code></pre>
+<p>Explicit metadata in other formats needs no further rules:</p>
+<pre><code class="language-text">&lt;&lt;&lt;META type=&quot;application/json&quot; rel=&quot;metadata&quot;
+{&quot;title&quot;: &quot;Example&quot;}
+META</code></pre>
+<p>After normalisation, the renderer MUST NOT distinguish between the shorthand and the explicit form.</p>
+<p>If no closing delimiter is found, the frontmatter <strong>fails closed</strong> exactly as an unterminated resource does. The parser emits:</p>
+<ul>
+<li>a <code>metadata</code> node in the <code>failed</code> state</li>
+<li>the error <code>unterminated-frontmatter</code></li>
+<li>a payload running to the end of input</li>
+<li>a diagnostic</li>
+</ul>
+<p>Authors who want a thematic break as the first line of a document use <code>***</code> or <code>___</code>.</p>
+<p>Metadata is data, never code. Handlers for <code>application/yaml</code> metadata MUST use a safe-loading schema, such as the YAML core or JSON schema. They MUST NOT instantiate application objects or resolve language-specific tags.</p>
+<p>The shorthand applies independently at the start of every <code>text/markdown</code> resource. This means nested and encrypted documents may carry their own frontmatter.</p>
+<p><strong>Principle:</strong> the <code>---</code> form is convention; the resource model is semantics.</p>
+<h2 id="5-encodings-and-decoders">5. Encodings and Decoders</h2>
+<h3 id="51-the-decoder-stack">5.1 The Decoder Stack</h3>
+<p><code>encoding</code> is an ordered list of decoder identifiers. They are applied <strong>left to right, in decoding order</strong>:</p>
+<pre><code class="language-text">encoding=&quot;base64 age&quot;
+payload → base64-decode → decrypt → bytes of declared type</code></pre>
+<p>Authors write in the reverse order. For example, an author who wants a compressed, encrypted, base64-encoded resource:</p>
+<ol>
+<li>compresses the bytes</li>
+<li>encrypts them</li>
+<li>base64-encodes the result</li>
+<li>declares <code>encoding=&quot;base64 age gzip&quot;</code></li>
+</ol>
+<p>A decoder is any transformation that produces the input for the next stage. A decoder is not necessarily a character codec. Compression, decryption and retrieval are all decoders.</p>
+<p>Decoder identifiers are case-insensitive tokens.</p>
+<h3 id="52-core-decoders">5.2 Core Decoders</h3>
+<p>Every conforming reader MUST implement:</p>
+<div class="table-wrap"><table><thead><tr><th>Decoder</th><th>Input → Output</th></tr></thead><tbody><tr><td><code>utf-8</code></td><td>Payload bytes are used as-is and asserted to be valid UTF-8 text.</td></tr>
+<tr><td><code>base64</code></td><td>RFC 4648 base64. ASCII whitespace is ignored. Invalid input is a decode failure.</td></tr>
+<tr><td><code>gzip</code></td><td>RFC 1952 gzip. Output is the decompressed bytes. Corrupt input is a decode failure. Quotas apply as bytes are produced (§6.3).</td></tr></tbody></table></div>
+<p>The following decoder is defined but optional:</p>
+<div class="table-wrap"><table><thead><tr><th>Decoder</th><th>Input → Output</th></tr></thead><tbody><tr><td><code>uri</code></td><td>Input is a single URI (RFC 3986), with surrounding whitespace trimmed. Output is the bytes obtained by resolving it. MUST be the first decoder in the stack.</td></tr></tbody></table></div>
+<p>The <code>uri</code> decoder makes remote and filesystem resources mechanically consistent with inline ones:</p>
+<pre><code class="language-text">&lt;&lt;&lt;LOGO type=&quot;image/svg+xml&quot; encoding=&quot;uri&quot;
+https://example.org/logo.svg
+LOGO</code></pre>
+<p>Resolving a URI yields bytes, never a type. The declared <code>type</code> remains authoritative. Readers MUST NOT let any of the following override it:</p>
+<ul>
+<li>a <code>Content-Type</code> response header</li>
+<li>a filename extension</li>
+<li>anything else learned during retrieval</li>
+</ul>
+<h3 id="53-compression">5.3 Compression</h3>
+<p>Compression is an encoding for the same reason encryption is: a gzipped SVG is still an SVG.</p>
+<pre><code class="language-text">&lt;&lt;&lt;TOPOLOGY type=&quot;image/svg+xml&quot; encoding=&quot;base64 gzip&quot;
+H4sIAAAAAAAAA+2YW2/bNhTH3/0pBL7…
+TOPOLOGY</code></pre>
+<p>Compression matters most for text-heavy assets such as SVG, JSON, CSV and nested Markdown, which often shrink severalfold. The 4/3 expansion of base64 is then applied to far fewer bytes.</p>
+<p><code>gzip</code> is a core decoder so that a document using it is readable everywhere. Other algorithms, such as <code>zstd</code> or <code>br</code>, may be defined in decoder profiles (§9). A document that uses them is only as portable as those profiles.</p>
+<p><strong>Encoding or type?</strong> The author decides whether compression is part of the transport or part of the object.</p>
+<ul>
+<li>If the archive itself is the object being shared, for example a download the reader should save as <code>.gz</code>, it is <code>type=&quot;application/gzip&quot;</code>. The reader shows or saves the archive and does not decompress it.</li>
+<li>If compression is only how the bytes travel, it belongs in <code>encoding</code>.</li>
+</ul>
+<p><code>encoding</code> says <em>undo this to obtain the object</em>. <code>type</code> says <em>this is the object</em>. This is the same distinction HTTP draws between <code>Content-Encoding</code> and <code>Content-Type</code>.</p>
+<p><strong>Compression and encryption.</strong> Ciphertext does not compress, so authors compress before they encrypt. The compression decoder therefore comes <em>after</em> the encryption decoder in the stack: <code>base64 age gzip</code>.</p>
+<p>There is a known hazard here. Compressing secret data together with data an adversary can influence, then encrypting the result, leaks information through the ciphertext length. This is the CRIME/BREACH class of attack. Authors SHOULD NOT compress encrypted resources that mix secrets with attacker-influenced content.</p>
+<p><strong>Compression bombs.</strong> Ratios of 1000:1 are trivial to construct. The quotas of §6.3 are therefore enforced <em>while</em> each decoder runs, not after it finishes.</p>
+<h3 id="54-encryption-decoders">5.4 Encryption Decoders</h3>
+<p>Encryption is an <strong>encoding, not a type</strong>.</p>
+<p>A JPEG does not stop being a JPEG because its bytes were encrypted. Encryption changes the <em>accessibility</em> of a resource, not its <em>identity</em>.</p>
+<pre><code class="language-text">&lt;&lt;&lt;VAULT type=&quot;text/markdown&quot; encoding=&quot;base64 age&quot;
+YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNjcnlwdCBk…
+VAULT</code></pre>
+<p>Markdown2 does not define cryptography, key management, password storage or prompt UX. It defines only these rules:</p>
+<ul>
+<li>Encryption decoder identifiers name an external, fully specified encryption format. <code>age</code> is a non-normative example. Decoder profiles are published separately.</li>
+<li>Encryption decoder profiles MUST specify authenticated encryption (AEAD). A decoder that cannot detect tampering would pass modified bytes to a handler, under a type the author never vouched for.</li>
+<li>Encryption decoders are <strong>capability-gated</strong> (§5.5).</li>
+</ul>
+<p>Unlocking produces bytes, not a special &quot;secret Markdown&quot; structure. If the declared type is <code>text/markdown</code>, the ordinary Markdown2 handler renders it.</p>
+<p>An entire subtree can therefore be encrypted. Unlocking it reveals a nested document that may contain images, diagrams, metadata and further encrypted sections.</p>
+<h4 id="layered-encryption">Layered encryption</h4>
+<p>A stack may contain more than one encryption decoder:</p>
+<pre><code class="language-text">&lt;&lt;&lt;ESCROW type=&quot;application/pdf&quot; encoding=&quot;base64 age age&quot; title=&quot;Q3_Financials.pdf&quot;
+YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBq…
+ESCROW</code></pre>
+<p>Each encryption decoder is its own capability gate. In this example, the outer layer might be encrypted to the legal team and the inner layer to finance. The PDF becomes readable only when both layers have been granted. This is a two-person rule expressed entirely in the encoding.</p>
+<p>Layers may use different formats where profiles exist, for example <code>base64 age gpg</code>.</p>
+<ul>
+<li>The resource remains <code>locked</code> until every encryption stage has been granted.</li>
+<li>The intermediate output of a layer is the inner ciphertext. It has no type and is never passed to a handler.</li>
+<li>&quot;Any one of several keys&quot; is not layering. It is a property of the encryption format; <code>age</code>, for example, supports multiple recipients within one layer.</li>
+</ul>
+<p><strong>Layering versus nesting.</strong></p>
+<ul>
+<li>Layered encryption protects <em>one resource</em> behind several keys.</li>
+<li>Nesting an encrypted <code>text/markdown</code> resource inside another protects a <em>structure</em>. Unlocking the outer resource reveals a document whose inner sections stay locked, each with its own metadata and title.</li>
+</ul>
+<p>Use layering when every key guards the same thing. Use nesting when each key reveals more.</p>
+<h3 id="55-capability-boundary-and-decoder-states">5.5 Capability Boundary and Decoder States</h3>
+<p>Some decoders require authority that opening a document does not confer. Examples include network access, filesystem access and keys.</p>
+<pre><code class="language-text">payload → decoder → bytes → handler → view
+             ↑
+     capability boundary</code></pre>
+<p>Each resource is in exactly one decode state:</p>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody><tr><td><code>decoded</code></td><td>All decoders succeeded. Bytes are available to a handler.</td></tr>
+<tr><td><code>locked</code></td><td>A decoder requires a capability that has not been granted.</td></tr>
+<tr><td><code>unsupported</code></td><td>A decoder in the stack is not implemented by this reader.</td></tr>
+<tr><td><code>failed</code></td><td>The resource is malformed, or a decoder ran and reported an error.</td></tr></tbody></table></div>
+<h4 id="state-precedence">State precedence</h4>
+<p>A resource&#39;s state is the first of the following that applies, evaluated in order:</p>
+<ol>
+<li><strong>Structural error → <code>failed</code>.</strong> Examples: - an unterminated block - a malformed opener - a missing <code>type</code> - a duplicate attribute - <code>uri</code> in any position other than first - a depth or resource-count limit already exceeded</li>
+<li><strong>Unknown decoder → <code>unsupported</code>.</strong> The stack names a decoder this reader does not implement.</li>
+<li><strong>Unmet capability → <code>locked</code>.</strong> A decoder in the stack requires a capability that has not been granted.</li>
+<li><strong>Runtime decode error → <code>failed</code>.</strong> Examples: - invalid base64 - corrupt gzip - invalid UTF-8 - a byte quota exceeded mid-stream</li>
+<li>Otherwise → <strong><code>decoded</code></strong>.</li>
+</ol>
+<p>Steps 1–3 are static. They follow from the opener and the reader&#39;s configuration, without running any decoder.</p>
+<p>For example:</p>
+<ul>
+<li><code>frobnicate uri</code> is <code>failed</code>, not <code>unsupported</code>, because the structural rule wins.</li>
+<li><code>base64 frobnicate age</code> is <code>unsupported</code>, not <code>locked</code>.</li>
+</ul>
+<p>A reader MAY run gated stages as each one is granted, for example to verify a passphrase. However, no bytes reach a handler until every stage has been granted. A rejected key leaves the resource <code>locked</code> with a diagnostic. It is not a runtime failure.</p>
+<h4 id="requirements">Requirements</h4>
+<ul>
+<li>An encryption decoder MUST NOT run without affirmative user action, unless trust for that specific resource or key has already been explicitly established.</li>
+<li>The <code>uri</code> decoder MUST NOT resolve without reader policy permitting it.</li>
+<li>The default policy MUST leave <code>uri</code> resources <code>locked</code> for <strong>all</strong> schemes, including <code>file:</code> and relative references.</li>
+<li>Draft 0.1&#39;s distinction between local and non-local schemes is withdrawn. &quot;Local&quot; resolution is how documents read files they should not, such as <code>file:///etc/passwd</code>. It is also how they leak credentials, for example a <code>file://attacker/share</code> reference that triggers SMB authentication.</li>
+<li>Server-side renderers that resolve <code>uri</code> MUST refuse loopback, link-local and private addresses, which prevents server-side request forgery. They MUST apply the same check after every redirect.</li>
+<li>A <code>locked</code> resource remains a structural node. For example, it may be rendered as <code>🔒 Q3_Financials.pdf — encrypted application/pdf</code>. Its content stays invisible.</li>
+<li>Granting a capability moves the resource out of <code>locked</code> once every gated stage has been granted. It MUST NOT implicitly grant capabilities to any nested resources.</li>
+</ul>
+<h4 id="avoiding-permission-fatigue">Avoiding permission fatigue</h4>
+<p>Per-resource capability is a property of the model. It does not mandate one prompt per resource. A document with fifteen remote images need not ask fifteen times.</p>
+<p>Viewers MAY offer <strong>batch grants</strong>, such as &quot;unlock every block in this document that accepts this key&quot; or &quot;allow images from example.org&quot;. A batch grant is permitted under three conditions:</p>
+<ul>
+<li>it is an explicit user action</li>
+<li>its scope is shown to the user</li>
+<li>it is applied as an individual grant to each matching node</li>
+</ul>
+<p>Implicit propagation remains forbidden. Unlocking a parent never, by itself, grants anything to its children.</p>
+<h2 id="6-types-and-handlers">6. Types and Handlers</h2>
+<h3 id="61-type-is-authoritative">6.1 Type Is Authoritative</h3>
+<ul>
+<li>The <code>type</code> attribute names the media type of the fully decoded bytes.</li>
+<li>Readers MUST NOT inspect content to override or refine the declared type. <strong>There is no sniffing.</strong></li>
+<li>An unknown type means unknown.</li>
+<li>Types SHOULD be taken from the IANA media type registry (RFC 6838) where a suitable type exists. Markdown2 does not maintain its own media type universe. Appendix A names a handful of common types only so that implementations agree on them.</li>
+</ul>
+<p>This is deliberately unforgiving. <code>image/jpg</code> is not <code>image/jpeg</code>, and a reader that silently treats them as equal has started sniffing. Authors get help through the fallback (§6.2), not through looser rules.</p>
+<h3 id="62-fallback">6.2 Fallback</h3>
+<p>A resource that is not <code>decoded</code>, or whose type has no handler, MUST still be represented. The representation should show at least:</p>
+<ul>
+<li>the <code>title</code> or <code>filename</code>, if present</li>
+<li>the declared type and encoding</li>
+<li>the decode state, and the error where there is one (for example <code>unterminated-resource</code>)</li>
+<li>the size, if known</li>
+</ul>
+<p>When a type has no handler because it is a near miss of a known type, readers SHOULD show an advisory &quot;did you mean?&quot; hint in the fallback. Common examples:</p>
+<ul>
+<li><code>image/jpg</code> → <code>image/jpeg</code></li>
+<li><code>text/json</code> → <code>application/json</code></li>
+<li><code>image/svg</code> → <code>image/svg+xml</code></li>
+</ul>
+<p>A reader MUST NOT apply such a correction silently. Type authority is not relaxed for convenience.</p>
+<p>Readers SHOULD offer access to the raw payload or the decoded bytes, for example by viewing or saving them.</p>
+<p>When saving, readers MUST NOT derive a file extension that causes execution or active rendering from the <code>type</code> or <code>filename</code> attributes, because both are untrusted author input. Examples of such extensions are <code>.html</code>, <code>.svg</code>, <code>.js</code>, <code>.exe</code> and <code>.bat</code>. Safe alternatives are a neutral extension such as <code>.bin</code>, or explicit user confirmation of the name.</p>
+<p>Such a resource MUST NOT cause the surrounding document to fail rendering.</p>
+<h3 id="63-recursion-limits">6.3 Recursion Limits</h3>
+<p>Readers MUST impose and document limits on:</p>
+<ul>
+<li>nesting depth</li>
+<li>total decoded size</li>
+<li>number of resources</li>
+</ul>
+<p>Size limits MUST be enforced incrementally. Each decoder stage counts bytes as it produces them and aborts as soon as the quota is exceeded. Checking after decoding is too late: a few kilobytes of gzip can expand to gigabytes before such a check runs.</p>
+<p>A resource that exceeds a limit is treated as <code>failed</code> with the error <code>limit-exceeded</code>. The surrounding document continues.</p>
+<h2 id="7-compatibility">7. Compatibility</h2>
+<h3 id="71-old-reader-new-document">7.1 Old Reader, New Document</h3>
+<p>A CommonMark reader sees each resource block as ordinary paragraph text:</p>
+<ul>
+<li>the opener line</li>
+<li>the payload</li>
+<li>the closer line</li>
+</ul>
+<p>Payloads remain legible when they are text. Binary payloads do not. An inline base64 image or <code>age</code> ciphertext appears as hundreds or thousands of lines of noise in legacy previews such as GitHub, Obsidian and VS Code.</p>
+<p>Draft 0.1 advised wrapping resource blocks in a long code fence. <strong>That advice is withdrawn.</strong> It contradicted §4.1: resource syntax inside fenced code is ordinary text, so a fenced resource was invisible to Markdown2 readers as well.</p>
+<p>Markdown2 instead defines a <strong>compatibility wrapper</strong> based on an HTML comment:</p>
+<pre><code class="language-text">The network topology is shown below.
+
+&lt;!--
+&lt;&lt;&lt;TOPOLOGY type=&quot;image/svg+xml&quot; encoding=&quot;base64 gzip&quot; title=&quot;Network topology&quot;
+H4sIAAAAAAAAA+2YW2/bNhTH3/0pBL7…
+TOPOLOGY
+--&gt;</code></pre>
+<ul>
+<li>A wrapped resource opens with a line that is exactly <code>&lt;!--</code>, immediately followed by an opener line at the same block position. Markdown2 checks for this pattern before it recognises HTML blocks.</li>
+<li>The resource is parsed normally.</li>
+<li>If the line immediately after the closer is exactly <code>--&gt;</code>, the parser consumes it.</li>
+<li>Otherwise, readers SHOULD emit a diagnostic.</li>
+<li>The wrapper lines are discarded. The parse tree is identical to the unwrapped form.</li>
+<li>Legacy renderers treat the whole construct as an HTML comment and hide it.</li>
+<li>This works only if the payload does not contain <code>--&gt;</code>. Base64 never does. For text payloads, authors must check.</li>
+<li>Markdown2 itself is unaffected either way, because the payload is opaque.</li>
+</ul>
+<p>Hiding is not the same as degrading gracefully. Authors SHOULD place a sentence of prose near each wrapped resource that says what it contains. The wrapper is RECOMMENDED for binary and encrypted payloads. Textual payloads usually read better unwrapped.</p>
+<h3 id="72-new-reader-old-document">7.2 New Reader, Old Document</h3>
+<p>Ordinary Markdown is valid Markdown2 and renders normally.</p>
+<p>Readers MAY map conventional fenced code info strings to media types as <strong>compatibility aliases</strong>. These aliases are explicitly not part of the format:</p>
+<pre><code class="language-text">```mermaid  → text/vnd.mermaid (Appendix A)
+```json     → application/json
+```math     → reader-configured math renderer (Appendix A)</code></pre>
+<p>Aliased fences are still fenced code in the parse tree. The alias only influences handler selection.</p>
+<h3 id="73-file-naming">7.3 File Naming</h3>
+<p>Markdown2 documents use the existing <code>.md</code> extension and the <code>text/markdown</code> media type (RFC 7763). No new extension is required.</p>
+<p>Some senders need to distinguish Markdown2 from other dialects, for example during content negotiation. They MAY use the RFC 7763 variant parameter, <code>text/markdown; variant=Markdown2</code>. The variant name is to be registered in the IANA Markdown Variants registry.</p>
+<h3 id="74-authoring-in-version-control-informative">7.4 Authoring in Version Control (Informative)</h3>
+<p>Inline payloads pull in two directions.</p>
+<ul>
+<li><strong>Portability.</strong> A self-contained &quot;briefcase&quot; document carries its images and attachments with it, so links never break.</li>
+<li><strong>Repository health.</strong> Inline base64 bloats repositories, defeats <code>git diff</code> review and slows editors. Encrypted payloads make this worse because encryption is non-deterministic: re-encrypting unchanged plaintext changes every line.</li>
+</ul>
+<p>Both uses are legitimate. The following guidance helps authors choose:</p>
+<ul>
+<li>Use inline payloads for documents that must travel intact, such as email, archives and hand-offs.</li>
+<li>In repositories, prefer <code>encoding=&quot;uri&quot;</code> with a relative reference to a separately tracked file, or to large-file storage. This keeps the prose diffable.</li>
+<li>Because <code>uri</code> is locked by default, readers used on repositories MAY let the user configure a policy that trusts relative references within the opened project.</li>
+<li>Such a policy is configured by the user, never defaulted.</li>
+<li>When payloads are inline:</li>
+<li>compress them (<code>base64 gzip</code>)</li>
+<li>wrap base64 at a fixed width, such as 76 columns, so that diffs stay line-oriented</li>
+<li>place large payloads in the compatibility wrapper</li>
+<li>Tools that manage encrypted resources SHOULD re-encrypt only when the plaintext changes.</li>
+</ul>
+<p>A same-document reference pattern was considered for this draft and deferred. In that pattern, a resource in the prose would point at a payload defined at the end of the file. It needs identifier, scoping and cycle rules that would cost more than they save at this stage.</p>
+<h2 id="8-minimal-grammar">8. Minimal Grammar</h2>
+<p>The grammar below is ABNF-style and line-oriented. It applies at block positions (§4.1). Anything not matched here is CommonMark.</p>
+<pre><code class="language-abnf">document     = [frontmatter] *( wrapped / resource / markdown-line )
+
+frontmatter  = &quot;---&quot; EOL *fm-line ( &quot;---&quot; / &quot;...&quot; ) EOL
+                 ; only at byte offset 0
+                 ; unterminated → failed metadata node (§4.2)
+
+wrapped      = &quot;&lt;!--&quot; EOL resource [ prefix &quot;--&gt;&quot; EOL ]
+                 ; wrapper lines are discarded (§7.1)
+
+resource     = opener payload closer
+
+opener-start = prefix &quot;&lt;&lt;&lt;&quot; token ( SP / HTAB / EOL )
+                 ; commits the parser, even if the rest of the
+                 ; line does not match `opener` (§4.1)
+opener       = prefix &quot;&lt;&lt;&lt;&quot; token *( WSP1 attribute ) *WSP EOL
+
+attribute    = name &quot;=&quot; ( DQUOTE dvalue DQUOTE / SQUOTE svalue SQUOTE )
+name         = ALPHA *( ALPHA / DIGIT / &quot;-&quot; )
+dvalue       = *( %x20-21 / %x23-7E / UTF8-nonascii )   ; no DQUOTE, no EOL
+svalue       = *( %x20-26 / %x28-7E / UTF8-nonascii )   ; no SQUOTE, no EOL
+token        = ( ALPHA / &quot;_&quot; ) *( ALPHA / DIGIT / &quot;_&quot; / &quot;.&quot; / &quot;-&quot; )
+
+payload      = *( prefix payload-line EOL )
+                 ; shortest run before a closer; prefixes are stripped
+closer       = prefix token *WSP ( EOL / end-of-input )
+                 ; token must equal the opener token exactly
+
+prefix       = &lt;container prefix, §4.1; empty at top level&gt;
+
+EOL          = LF / CRLF
+WSP          = SP / HTAB
+WSP1         = 1*WSP
+SQUOTE       = %x27</code></pre>
+<p><strong>Disambiguation.</strong> The closer search is a literal scan, line by line, for a line that equals the token after its container prefix is removed, optionally followed by spaces or tabs.</p>
+<p>There is one exception: when the payload is empty, the closer immediately follows the opener&#39;s EOL.</p>
+<p>If the scan reaches end of input without finding a closer, the result is a <code>failed</code> node, never Markdown.</p>
+<h2 id="9-companion-specifications-out-of-scope-here">9. Companion Specifications (Out of Scope Here)</h2>
+<p>These are kept separate on purpose, so that the format stays implementable without them.</p>
+<h3 id="markdown2-viewer-api">Markdown2 Viewer API</h3>
+<p>The Viewer API defines a handler registry keyed by <strong>capability × media type</strong>, not media type alone:</p>
+<pre><code class="language-text">can(capability, type) → bool
+perform(capability, resource) → result
+
+capabilities: view, edit, print, thumbnail, convert, validate, …</code></pre>
+<p>The Viewer API is also the place for permission and fallback UX. It SHOULD recommend:</p>
+<ul>
+<li>batch-capability patterns, such as &quot;unlock all blocks in this document with this key&quot; or &quot;allow all images from this domain&quot;, that keep the underlying nodes individually granted (§5.5)</li>
+<li>&quot;did you mean?&quot; linting for media type typos (§6.2)</li>
+</ul>
+<h3 id="decoder-profiles">Decoder Profiles</h3>
+<p>Decoder profiles provide precise definitions of optional decoders. Examples include:</p>
+<ul>
+<li><code>uri</code> scheme policies</li>
+<li>additional compression algorithms such as <code>zstd</code> or <code>br</code></li>
+<li>specific encryption formats, which MUST use AEAD (§5.4)</li>
+</ul>
+<h3 id="reference-implementation">Reference Implementation</h3>
+<p>A PWA serves as the reference parser and handler runtime.</p>
+<p>It is <em>a</em> realisation of the spec, not the spec. Implementations in Rust, Java, Swift, .NET or shell utilities need nothing from it.</p>
+<h2 id="10-non-goals">10. Non-Goals</h2>
+<p>Markdown2 explicitly refuses to become:</p>
+<ol>
+<li>a dependency manager</li>
+<li>a scripting language</li>
+<li>a layout system</li>
+<li>an application event bus</li>
+<li>a registry of Markdown-specific media types</li>
+</ol>
+<p>Appendix A does not contradict item 5. It is a baseline of names, not a registry.</p>
+<p>Minimalism has a cost: if everything beyond <code>metadata</code> is left unspecified, implementations drift into incompatible dialects within months. Appendix A therefore fixes a handful of <code>rel</code> tokens and media type names so that independent implementations agree from the first day. It defers to IANA wherever IANA already has an answer.</p>
+<p>For the same reason, Appendix A defines no <code>stylesheet</code> relationship, because styling would make Markdown2 a layout system.</p>
+<p>Each new feature proposal should be tested against one question: <em>Can someone still implement this correctly from the spec alone?</em></p>
+<h2 id="11-security-considerations">11. Security Considerations</h2>
+<ul>
+<li><strong>No implicit authority.</strong></li>
+<li>Rendering a document never grants network access, filesystem access or key access.</li>
+<li>Capabilities are per resource and do not propagate to children. Batch grants are explicit and are applied to each node individually (§5.5).</li>
+<li><code>uri</code> is locked by default for every scheme. Server-side renderers refuse loopback, link-local and private addresses.</li>
+<li><strong>Fail closed.</strong> An unterminated, malformed or undecodable resource becomes a <code>failed</code> node. Its payload is never reinterpreted as prose (§4.1, §4.2).</li>
+<li><strong>No parser differentials.</strong> Opacity means parsers cannot disagree about where a resource ends. The commitment rule and the fail-closed rule preserve this property when input is malformed.</li>
+<li><strong>No sniffing.</strong> Declared types prevent content-confusion attacks of the kind that browsers mitigate with <code>X-Content-Type-Options: nosniff</code>. Retrieved bytes never acquire a type from the server.</li>
+<li><strong>Handler isolation.</strong> Readers SHOULD sandbox third-party handlers. A handler receives decoded bytes and nothing else.</li>
+<li><strong>Safe metadata.</strong> YAML metadata is loaded with a safe schema and never instantiates objects (§4.2).</li>
+<li><strong>Safe saving.</strong> Saved payloads never receive an executable or actively rendered extension derived from untrusted attributes (§6.2).</li>
+<li><strong>Resource exhaustion.</strong> Depth, count and size limits are mandatory and are enforced while decoding runs (§6.3). This guards against recursive structures and decompression bombs.</li>
+<li><strong>Authenticated encryption.</strong> Encryption profiles MUST use AEAD, so tampered ciphertext fails instead of decoding to attacker-chosen bytes.</li>
+<li><strong>Compression side channels.</strong> Compressing secrets together with attacker-influenced data before encryption leaks information through length (§5.3).</li>
+<li><strong>Locked content is not hidden content.</strong></li>
+<li>The existence, type, title and size of an encrypted resource are visible.</li>
+<li>Authors who need to conceal the type SHOULD declare <code>type=&quot;text/markdown&quot;</code> on the encrypted outer resource. The true typed resource, with its real type, title and filename, goes <em>inside</em> the encrypted document.</li>
+<li>Draft 0.1 suggested <code>application/octet-stream</code> for this purpose. That advice is withdrawn: once such a resource is unlocked, the no-sniffing rule leaves the reader nothing to render.</li>
+<li>Size remains visible in all cases. Length padding is a matter for encryption profiles.</li>
+</ul>
+<h2 id="12-compatibility-test-suite-outline">12. Compatibility Test Suite (Outline)</h2>
+<p>Each test case is a source document plus an expected normalised tree of nodes, resources, states and errors. A conforming parser MUST pass every case in categories A–E, G and H.</p>
+<p><strong>A. Terminators</strong></p>
+<ol>
+<li>Payload containing triple and quadruple backticks is preserved exactly.</li>
+<li>A line equal to the token followed by trailing spaces or tabs terminates the block. A line equal to the token preceded by a leading space does not.</li>
+<li>A different token inside the payload does not terminate. A nested opener with the same token terminates at the first exact match.</li>
+<li>Empty payload.</li>
+<li>An unterminated block produces a <code>failed</code> node with error <code>unterminated-resource</code>, a payload running to end of input, no Markdown rendering of that payload, and a diagnostic.</li>
+<li>CRLF and LF inputs produce identical payloads, modulo the preserved interior line terminators.</li>
+<li>Case sensitivity: <code>END</code> does not close <code>&lt;&lt;&lt;end</code>.</li>
+<li>An opener directly after a paragraph line interrupts the paragraph.</li>
+</ol>
+<p><strong>B. Attributes and openers</strong></p>
+<ol>
+<li>Missing <code>type</code> produces a <code>failed</code> node. The payload is still opaque, and the document continues.</li>
+<li>Duplicate attribute produces a <code>failed</code> node.</li>
+<li>A malformed opener, such as one with an unclosed quote, still commits the parser to the closer scan.</li>
+<li><code>&lt;&lt;&lt; X</code> and <code>&lt;&lt;&lt;9X</code> are ordinary text.</li>
+<li>Unknown and vendor-namespaced attributes are preserved.</li>
+<li><code>type=&#39;text/plain; charset=&quot;utf-8&quot;&#39;</code> parses, with the inner double quotes intact.</li>
+<li>Default <code>encoding</code> is <code>utf-8</code>.</li>
+<li><code>title</code> and <code>filename</code> are preserved and do not affect handler selection.</li>
+</ol>
+<p><strong>C. Decoder stacks</strong></p>
+<ol>
+<li><code>base64</code> with embedded whitespace decodes correctly.</li>
+<li>Invalid base64 → <code>failed</code>.</li>
+<li>Unknown decoder → <code>unsupported</code>. Siblings render normally.</li>
+<li><code>uri</code> not in first position → <code>failed</code>.</li>
+<li><code>uri</code> without policy → <code>locked</code>. This applies to <code>https:</code>, <code>file:</code> and relative references alike.</li>
+<li>Encryption decoder → <code>locked</code> until unlocked, and children remain absent while locked.</li>
+<li><code>base64 gzip</code> decodes correctly. Corrupt gzip → <code>failed</code>.</li>
+<li><code>base64 age age</code> remains <code>locked</code> after only one layer has been granted, and becomes <code>decoded</code> when both have been granted.</li>
+<li>Precedence: <code>frobnicate uri</code> → <code>failed</code>; <code>base64 frobnicate age</code> → <code>unsupported</code>.</li>
+<li>A <code>Content-Type</code> returned during <code>uri</code> resolution does not override the declared type.</li>
+</ol>
+<p><strong>D. Frontmatter</strong></p>
+<ol>
+<li><code>---</code> shorthand and explicit <code>rel=&quot;metadata&quot;</code> block produce identical trees.</li>
+<li><code>...</code> closes frontmatter.</li>
+<li><code>---</code> not at offset 0 is a thematic break, not frontmatter.</li>
+<li>Nested <code>text/markdown</code> resources with their own frontmatter.</li>
+<li>Unterminated frontmatter produces a <code>failed</code> metadata node with error <code>unterminated-frontmatter</code>.</li>
+<li>Bare <code>---</code> normalises to <code>application/yaml</code> regardless of reader configuration.</li>
+</ol>
+<p><strong>E. Nesting and placement</strong></p>
+<ol>
+<li>Three levels of <code>text/markdown</code> with distinct tokens.</li>
+<li>Encrypted Markdown containing a further encrypted Markdown resource. Unlocking the outer resource leaves the inner one <code>locked</code>.</li>
+<li>Depth limit exceeded → <code>failed</code>, with the surrounding document intact.</li>
+<li>A resource inside a list item and one inside a block quote have their prefixes stripped. Each payload is identical to its top-level equivalent.</li>
+<li>A payload line without the block quote prefix ends the resource as <code>failed</code>, and container parsing resumes.</li>
+<li>A resource inside a nested <code>text/markdown</code> document inside a list item.</li>
+</ol>
+<p><strong>F. Compatibility (informative)</strong></p>
+<ol>
+<li>A CommonMark renderer displays a Markdown2 document without loss of prose.</li>
+<li>Plain Markdown fixtures from the CommonMark suite render identically under a Markdown2 reader.</li>
+<li>Fence aliases (<code>mermaid</code>, <code>json</code>) select handlers without altering the parse tree.</li>
+<li>The HTML comment wrapper yields a tree identical to the unwrapped form. A legacy renderer hides the payload.</li>
+</ol>
+<p><strong>G. Type authority</strong></p>
+<ol>
+<li>A resource declared <code>image/png</code> whose payload is HTML is never rendered as HTML. It is either handled as PNG and fails, or falls back.</li>
+<li>A resource declared <code>image/jpg</code>, with no handler for that type, falls back with a &quot;did you mean <code>image/jpeg</code>?&quot; hint. It is never passed to the <code>image/jpeg</code> handler.</li>
+</ol>
+<p><strong>H. Limits and safety</strong></p>
+<ol>
+<li>A gzip bomb is aborted mid-stream → <code>failed</code> with <code>limit-exceeded</code>, with bounded memory use.</li>
+<li>A document exceeding the resource-count limit marks the excess resources <code>failed</code>. The rest of the document renders.</li>
+<li>YAML metadata containing language-specific tags, such as <code>!!python/object</code>, is not instantiated.</li>
+<li>Saving a resource declared <code>text/html</code> does not produce an <code>.html</code> file name without explicit confirmation.</li>
+<li>A server-side renderer refuses a <code>uri</code> resolving to <code>127.0.0.1</code>, even when its policy permits remote resources.</li>
+</ol>
+<h2 id="13-normative-references">13. Normative References</h2>
+<ul>
+<li><strong>BCP 14</strong>: RFC 2119 and RFC 8174, <em>Key words for use in RFCs to Indicate Requirement Levels</em>.</li>
+<li><strong>CommonMark Spec</strong>, version 0.31.2.</li>
+<li><strong>RFC 1952</strong>, <em>GZIP file format specification version 4.3</em>.</li>
+<li><strong>RFC 3629</strong>, <em>UTF-8, a transformation format of ISO 10646</em>.</li>
+<li><strong>RFC 3986</strong>, <em>Uniform Resource Identifier (URI): Generic Syntax</em>.</li>
+<li><strong>RFC 4648</strong>, <em>The Base16, Base32, and Base64 Data Encodings</em>.</li>
+<li><strong>RFC 6838</strong>, <em>Media Type Specifications and Registration Procedures</em>.</li>
+<li><strong>RFC 7763</strong>, <em>The text/markdown Media Type</em>.</li>
+<li><strong>RFC 9512</strong>, <em>YAML Media Type</em>.</li>
+</ul>
+<p>Informative:</p>
+<ul>
+<li>RFC 2045 (MIME, media type parameters)</li>
+<li>RFC 5116 (AEAD)</li>
+<li>RFC 6648 (deprecating the <code>x-</code> convention)</li>
+<li>RFC 8288 and the IANA Link Relations registry</li>
+<li>the age encryption format, age-encryption.org/v1</li>
+</ul>
+<h2 id="appendix-a-baseline-relationships-and-media-types">Appendix A. Baseline Relationships and Media Types</h2>
+<h3 id="a1-rel-tokens">A.1 <code>rel</code> tokens</h3>
+<p>These tokens are aligned in spirit with the IANA Link Relations registry. Unknown <code>rel</code> tokens are preserved and rendered as <code>inline</code>. Other tokens are vendor-namespaced (<code>vendor-name</code>).</p>
+<div class="table-wrap"><table><thead><tr><th>Token</th><th>Meaning</th></tr></thead><tbody><tr><td><code>inline</code></td><td>Default when <code>rel</code> is absent. The resource is rendered where it appears.</td></tr>
+<tr><td><code>metadata</code></td><td>Data about the parent document. Readers MAY consume it rather than display it.</td></tr>
+<tr><td><code>attachment</code></td><td>Accompanies the document. Readers SHOULD present it as a saveable item rather than render it inline.</td></tr>
+<tr><td><code>alternate</code></td><td>An alternative representation of the preceding sibling resource. Readers render at most one of the two.</td></tr>
+<tr><td><code>describedby</code></td><td>A textual description of the preceding sibling resource, for example alternative text for accessibility.</td></tr></tbody></table></div>
+<h3 id="a2-media-type-names">A.2 Media type names</h3>
+<p>Readers MUST treat these as exact type strings. If IANA later registers a different name for a provisional entry, a future draft will add an alias rather than change the meaning of existing documents.</p>
+<div class="table-wrap"><table><thead><tr><th>Content</th><th>Media type</th><th>Status</th></tr></thead><tbody><tr><td>Markdown / Markdown2</td><td><code>text/markdown</code></td><td>registered (RFC 7763)</td></tr>
+<tr><td>YAML</td><td><code>application/yaml</code></td><td>registered (RFC 9512)</td></tr>
+<tr><td>JSON</td><td><code>application/json</code></td><td>registered</td></tr>
+<tr><td>MathML</td><td><code>application/mathml+xml</code></td><td>registered</td></tr>
+<tr><td>TeX / LaTeX math</td><td><code>application/x-tex</code></td><td>provisional, widely used</td></tr>
+<tr><td>Mermaid diagrams</td><td><code>text/vnd.mermaid</code></td><td>provisional, not registered</td></tr></tbody></table></div>
+<hr />
+<p><em>In one sentence:</em> Markdown2 is Markdown with recursively embeddable, explicitly typed, explicitly encoded opaque resources. Everything else is a handler, a decoder or a convention.</p>
+          </div>
+
+          <section class="essay-dossier-section" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Structured Essay Dossier</h2>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+          <h3>Central Question</h3>
+          <p>How can a single opaque, explicitly typed and encoded resource primitive replace ad-hoc Markdown extensions while guaranteeing streaming parser determinism, graceful degradation, and capability-gated security?</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Thesis <span class="meta-chip">[normative]</span></h3>
+          <p>Adding a single heredoc-delimited, explicitly typed and encoded opaque resource primitive to CommonMark unifies attachments, frontmatter, diagrams, remote assets, nested documents, and multi-key encrypted sections while guaranteeing streaming parser determinism and fail-closed security—provided readers enforce strict no-sniffing type authority, incremental resource quotas, and per-node capability gates.</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Key Arguments (7)</h3>
+          <ul>
+            <li>A single heredoc-style resource primitive (`&lt;&lt;&lt;TOKEN ... TOKEN`) with `type`, `encoding`, and node `rel` replaces separate ad-hoc syntax for attachments, frontmatter, diagrams, remote assets, and nested/encrypted documents.</li>
+            <li>Keeping `rel` on the parent-child Node rather than on the Resource allows the same typed object (e.g., JSON) to serve as metadata, inline data, or an attachment without inventing custom MIME types.</li>
+            <li>Committing the parser on `&lt;&lt;&lt;TOKEN` and failing closed on malformed openers or unterminated blocks enables single-pass streaming and prevents raw ciphertext or HTML from leaking into prose.</li>
+            <li>Treating `---` frontmatter as syntax sugar normalized to `rel=&quot;metadata&quot;` and `type=&quot;application/yaml&quot;` removes privileged parser state and lets nested or encrypted documents carry their own metadata.</li>
+            <li>Separating `encoding` (left-to-right decoder stack including `base64`, `gzip`, `age`, `uri`) from `type` (authoritative media type) allows multi-layer capability gating and prevents content-sniffing attacks.</li>
+            <li>Enforcing decoding byte quotas incrementally during streaming and locking `uri` by default (with SSRF blocks on loopback/private IPs) mitigates decompression bombs, local-file disclosure, and SSRF.</li>
+            <li>An HTML comment compatibility wrapper (`&lt;!-- ... --&gt;`) hides binary/encrypted payloads from legacy CommonMark renderers while producing an identical parse tree in Markdown2 readers.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>Counterpoints &amp; Limits (5)</h3>
+          <ul>
+            <li>Draft 0.1&#39;s backtracking fallback to prose on unterminated blocks and top-level-only placement caused non-streaming buffering, fail-open data leaks, and deadlocks inside list items.</li>
+            <li>Strict no-sniffing rejects near-miss types like `image/jpg` instead of `image/jpeg`, which could frustrate authors.</li>
+            <li>Inline base64 and non-deterministic encrypted payloads bloat git repositories and defeat line-oriented `git diff` review.</li>
+            <li>Compressing secrets together with attacker-influenced content before encryption leaks plaintext length (CRIME/BREACH).</li>
+            <li>Pure minimalism without any baseline `rel` tokens or media type names causes incompatible dialects within months.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>What Would Falsify This (2)</h3>
+          <ul>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+        </article>
+
+        
+        <nav class="reading-pager" aria-label="Reading order navigation">
+        <a class="pager-link" href="../law-and-violence-the-mortar-and-the-monopoly/">
+          <span class="pager-dir">← Previous Essay</span>
+          <span class="pager-title">Law and Violence: The Mortar and the Monopoly</span>
+        </a>
+        <a class="pager-link pager-link-next" href="../not-my-circus-not-my-monkeys/">
+          <span class="pager-dir">Next Essay →</span>
+          <span class="pager-title">Not My Circus, Not My Monkeys</span>
+        </a>
+      </nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+          <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Previous: Cognotik Tools">← Tools</a>
+          <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+          <span class="cognotik-ring-footer-nodes">
+            <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+            <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+            <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+            <a class="cognotik-ring-footer-link is-current" href="https://essays.cognotik.com/" aria-current="page"><span aria-hidden="true">§</span> Essays</a>
+          </span>
+          <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Next: Cognotik Games">Games →</a>
+        </nav>
+        <div>
+          <strong>Cognotik Essays</strong> · Systems, Incentives, and the Things We Build
+        </div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="../../">3D Library</a>
+          <a href="../../articles/">All Essays</a>
+          <a href="../../feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/themes.js"></script>
+    <script type="module">
+      import { enhanceStaticEssayPage } from '../../js/md2-reader.js';
+      enhanceStaticEssayPage();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "group-typed-tensors-research-plan",
+  "title": "Group-Typed Tensors and Relaxed Representations: A Research Plan",
+  "subtitle": "Typing tensor blocks by group representations and learning the groups themselves",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "extracted",
+    "generated_at": "2026-12-19T00:27:39.912Z"
+  },
+  "thesis": {
+    "statement": "Combining per-block group-representation typing, a soft Cayley table with differentiable group-axiom and non-degeneracy penalties, and basis-independent character evaluation provides a testable pipeline for discovering both group laws and irreducible representation decompositions from data.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Research plan only; no experiments have been run yet",
+      "Literature positioning rests on a non-systematic reading",
+      "Full soft Cayley table scales as O(K^3), limiting direct table learning to moderate group orders"
+    ],
+    "underlying_assumptions": [
+      "Target symmetries are finite or compact (orthogonalizable) or admit metric-preserving constraints for non-compact Lie groups",
+      "Task loss plus identity anchoring and distinctness margins suffice to prevent collapse to trivial representations",
+      "Annealing temperature and sharpness weight will discretize the soft Cayley table cleanly"
+    ]
+  },
+  "limits": {
+    "paragraphs": [
+      "The positioning in §1 rests on a non-systematic reading of the literature, so the claim that no single work combines the three pieces may be wrong. Work on learned symmetry discovery is moving quickly, and a closer match may already exist. Hard-constrained equivariant methods with a good declared group may match or beat the relaxed approach whenever the group is known, in which case the benefit is limited to settings where the group is unknown. The toy problem uses a small, abelian, faithful symmetry, so results on it may not transfer to non-abelian groups, noisy real data, or networks with many typed blocks. The success thresholds in Table 4 are design targets chosen before any experiment, and they may prove too strict or too loose. Finally, the soft Cayley table scales cubically in the number of slots, which may force a switch to generators-plus-relations before the interesting groups are reached."
+    ],
+    "rival_accounts": [],
+    "falsifiers": []
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Several existing lines of work already cover territory closely related to group-typed and learned-symmetry representations",
+      "status": "fact",
+      "basis": "Papers cited in Table 1",
+      "check": "Read the cited papers",
+      "section": "1. Positioning: What Exists and What This Plan Adds",
+      "quote": "The informal discussion suggested this territory is unexplored. That is not accurate. Several strands of existing work touch it directly, and the plan should build on them rather than ignore them.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C2",
+      "claim": "No single work in Table 1 combines a learned soft Cayley table, per-block typing, and character-based evaluation",
+      "status": "interpretation",
+      "status_note": "literature search not systematic",
+      "basis": "Comparison of the gaps in Table 1",
+      "check": "Run a systematic literature search",
+      "section": "1. Positioning: What Exists and What This Plan Adds",
+      "quote": "To our knowledge, no single work in Table 1 combines all three pieces.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C3",
+      "claim": "Manifold structure lives in the space of representations and in orbits, not in the set of points of a representation space",
+      "status": "definition",
+      "basis": "Stipulated reading for this piece",
+      "check": "Not applicable; stipulated",
+      "section": "2. Mathematical Specification",
+      "quote": "**Terminology note:** The set of *points* in a representation space is still a vector space. The manifold structure lives in the space of *representations* (group homomorphisms modulo conjugation) and in the *orbits* $G\\cdot \\mathbf{x} \\subset V$.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C4",
+      "claim": "A block typed by the trivial group is an ordinary embedding dimension, so the framework generalizes the untyped setup",
+      "status": "derived",
+      "basis": "The trivial group acts as the identity",
+      "check": "Check against the definitions in §2.1",
+      "section": "2. Mathematical Specification",
+      "quote": "The trivial group acts as the identity, so a block typed by the trivial group is exactly a standard embedding dimension. The framework therefore strictly generalizes the usual untyped setup.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C5",
+      "claim": "The dimension of the intertwiner space is a sum over irreps of multiplicity products times the endomorphism dimension, which is 1, 2, or 4 over the reals",
+      "status": "fact",
+      "basis": "Schur's lemma [@serre1977]",
+      "check": "Verify numerically on small groups",
+      "section": "2. Mathematical Specification",
+      "quote": "Over $\\mathbb{R}$, the factor $\\dim \\operatorname{End}_G(V_\\alpha)$ equals 1, 2, or 4 depending on whether $V_\\alpha$ is of real, complex, or quaternionic type.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C6",
+      "claim": "Representations of finite and compact groups can be made orthogonal",
+      "status": "fact",
+      "basis": "Averaging an inner product over the group [@serre1977]",
+      "check": "Textbook proof; numeric check for $C_n$",
+      "section": "2. Mathematical Specification",
+      "quote": "Assume the representations are orthogonal, $\\rho_i(g)^\\top\\rho_i(g)=I$. This is always achievable for finite and compact groups, by averaging an inner product over the group.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C7",
+      "claim": "Matrix associativity is automatic, while associativity of the soft table is not",
+      "status": "derived",
+      "basis": "Matrix multiplication is associative and $P$ is unconstrained",
+      "check": "Inspect the penalty definitions in §2.5",
+      "section": "2. Mathematical Specification",
+      "quote": "Associativity of the *matrices* follows automatically, because matrix multiplication is associative. Associativity of the *table* does not, because $P$ is unconstrained.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C8",
+      "claim": "Zero matrices satisfy the homomorphism penalty, and identity matrices satisfy every axiom penalty given a valid table",
+      "status": "derived",
+      "basis": "Substitution into the penalties",
+      "check": "Substitute and evaluate the losses",
+      "section": "2. Mathematical Specification",
+      "quote": "The axiom penalties alone have trivial minimizers. Setting $G_k = 0$ for all $k$ satisfies the homomorphism penalty, and setting $G_k = I$ for all $k$ (the trivial representation) satisfies every axiom penalty when the table is a valid group table.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C9",
+      "claim": "Annealing temperature and sharpness weight mirrors the Gumbel-Sinkhorn continuation strategy",
+      "status": "model",
+      "status_note": "analogy only",
+      "basis": "[@mena2018]",
+      "check": "Compare annealing schedules empirically",
+      "section": "2. Mathematical Specification",
+      "quote": "In words: the objective is the task loss plus a weighted sum of the axiom and non-degeneracy penalties. The weight $\\lambda_{\\text{sharp}}(t)$ is annealed upward over training. The softmax temperature on $P$ is annealed downward.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C10",
+      "claim": "The character $\\operatorname{tr} G_k$ is invariant under conjugation",
+      "status": "derived",
+      "basis": "$\\operatorname{tr}(S G_k S^{-1}) = \\operatorname{tr} G_k$",
+      "check": "Numeric check with random $S$",
+      "section": "3. Toy Problem: Recovering a Hidden Cyclic Symmetry",
+      "quote": "**Characters.** Compute the **character** $\\chi(k) = \\operatorname{tr} G_k$. It is invariant under conjugation, because $\\operatorname{tr}(S G_k S^{-1}) = \\operatorname{tr} G_k$.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C11",
+      "claim": "The pipeline meets the success criteria in Table 4 on the toy problem",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Design targets, no experiments yet",
+      "check": "Run the milestones in Table 7",
+      "section": "3. Toy Problem: Recovering a Hidden Cyclic Symmetry",
+      "quote": "The pipeline is expected to meet the criteria in Table 4 on the toy problem. No experiment has been run yet.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C12",
+      "claim": "Stop-gradient alternation prevents collapse of the learned representation to $G\\to I$",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Reasoning about the trivial solution",
+      "check": "Ablate the alternation in Phase 5",
+      "section": "4. Staged Roadmap",
+      "quote": "Alternating which side is held fixed is expected to prevent the collapse in which $G\\to I$ trivially satisfies the constraint.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C13",
+      "claim": "Non-compact simple Lie groups such as the Lorentz group have no nontrivial finite-dimensional orthogonal representations",
+      "status": "fact",
+      "basis": "[@knapp2002]",
+      "check": "Consult a Lie group text",
+      "section": "7. Open Questions",
+      "quote": "1. **Non-compact groups.** Non-compact simple Lie groups such as the Lorentz group have no nontrivial finite-dimensional orthogonal representations.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C14",
+      "claim": "A relaxed group with nonzero residual acts as a useful inductive bias",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Analogy to residual pathway priors [@finzi2021b]",
+      "check": "Compare against unconstrained and exactly equivariant models",
+      "section": "7. Open Questions",
+      "quote": "2. **Approximate symmetry in real data.** A relaxed group with a nonzero residual may act as a useful inductive bias, analogous to residual pathway priors [@finzi2021b]. The alternative is that it simply degrades into an unconstrained model.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C15",
+      "claim": "Training with a recovered group outperforms training with hand-picked augmentations",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "None yet",
+      "check": "Compare on rotated MNIST and periodic time series",
+      "section": "7. Open Questions",
+      "quote": "3. **Group discovery versus data augmentation.** Training with a recovered group outperforms training with hand-picked augmentations.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C16",
+      "claim": "A single network can maintain many typed blocks, each with its own learned group, without collapse to the trivial type",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "None yet",
+      "check": "Scale the number of blocks in Phase 3 and Phase 5",
+      "section": "7. Open Questions",
+      "quote": "4. **Scaling.** A single network can maintain many typed blocks, each with its own learned group, without the blocks collapsing to the trivial type.",
+      "inline_occurrences": 1
+    }
+  ],
+  "references": [
+    {
+      "key": "serre1977",
+      "citation": "Serre, Jean-Pierre. *Linear Representations of Finite Groups*. Springer, 1977."
+    },
+    {
+      "key": "mena2018",
+      "citation": "Mena, Gonzalo, David Belanger, Scott Linderman, and Jasper Snoek. \"Learning Latent Permutations with Gumbel-Sinkhorn Networks.\" *ICLR*, 2018."
+    },
+    {
+      "key": "knapp2002",
+      "citation": "Knapp, Anthony W. *Lie Groups Beyond an Introduction*. 2nd ed. Birkhauser, 2002."
+    },
+    {
+      "key": "finzi2021b",
+      "citation": "Finzi, Marc, Gregory Benton, and Andrew Gordon Wilson. \"Residual Pathway Priors for Soft Equivariance Constraints.\" *NeurIPS*, 2021."
+    }
+  ],
+  "stats": {
+    "total_claims": 16,
+    "by_status": {
+      "fact": 4,
+      "interpretation": 1,
+      "definition": 1,
+      "derived": 4,
+      "model": 1,
+      "hypothesis": 5
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}

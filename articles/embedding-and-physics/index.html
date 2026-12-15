@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="embeddings, lorentzian-geometry, causality, partial-orders, retrieval, representation-learning, signature, indefinite-quadratic-form, null-cone, scale-invariance, curvature, hyperbolic-embeddings, order-dimension, sphere-orders, mips-lifting, accessibility-search, optimization-paradox, penrose-diamond" />
+    <meta name="description" content="Argues that ML embeddings for causal data should use flat indefinite signature and convex cones—not distance or hyperbolic curvature—to make scale-free…" />
+    <title>Embeddings from a Physicist — Cognotik Essays</title>
+    <link rel="canonical" href="https://essays.cognotik.com/articles/embedding-and-physics/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="Embeddings from a Physicist — Cognotik Essays" />
+    <meta property="og:description" content="Argues that ML embeddings for causal data should use flat indefinite signature and convex cones—not distance or hyperbolic curvature—to make scale-free…" />
+    <meta property="og:url" content="https://essays.cognotik.com/articles/embedding-and-physics/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Embeddings from a Physicist — Cognotik Essays" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2025-01-01" />
+    <meta property="article:modified_time" content="2025-01-01" />
+    <meta property="article:section" content="Physics &amp; Computation" />
+    <meta property="article:tag" content="embeddings" />
+    <meta property="article:tag" content="lorentzian-geometry" />
+    <meta property="article:tag" content="causality" />
+    <meta property="article:tag" content="partial-orders" />
+    <meta property="article:tag" content="retrieval" />
+    <meta property="article:tag" content="representation-learning" />
+    <meta property="article:tag" content="signature" />
+    <meta property="article:tag" content="indefinite-quadratic-form" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Embeddings from a Physicist — Cognotik Essays" />
+    <meta name="twitter:description" content="Argues that ML embeddings for causal data should use flat indefinite signature and convex cones—not distance or hyperbolic curvature—to make scale-free…" />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Embeddings from a Physicist — Cognotik Essays" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/essay-page.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(window.renderMathInElement){renderMathInElement(document.getElementById('essay-body'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://essays.cognotik.com/articles/embedding-and-physics/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://essays.cognotik.com/articles/embedding-and-physics/"},"url":"https://essays.cognotik.com/articles/embedding-and-physics/","headline":"Embeddings from a Physicist","alternativeHeadline":"Signature, Causality, and the Case Against Distance as a Primitive","description":"Argues that ML embeddings for causal data should use flat indefinite signature and convex cones—not distance or hyperbolic curvature—to make scale-free…","abstract":"This essay argues that machine learning has borrowed Lorentzian geometry primarily as computational scaffolding for hyperbolic curvature while overlooking its deeper gift: an indefinite quadratic form whose signature provides scale-free classification and a native reachability partial order without choosing a ruler. Separating metric, signature, and curvature—and drawing on general relativity's causal-structure theorems (Hawking-King-McCarthy, Malament) and causal set theory—it makes the case that causal and dependency data should be modeled with reachability as the primitive. Moving beyond physics' (3,1) signature to products of non-polyhedral Lorentzian blocks (n >= 2) and discrete admissibility gates, the essay lays out a concrete research program including MIPS-lifted accessibility retrieval and a scale-invariant angular-margin resolution of the optimization paradox.","inLanguage":"en","datePublished":"2025-01-01","dateModified":"2025-01-01","wordCount":8284,"timeRequired":"PT36M","articleSection":"Physics & Computation","keywords":"embeddings, lorentzian-geometry, causality, partial-orders, retrieval, representation-learning, signature, indefinite-quadratic-form, null-cone, scale-invariance, curvature, hyperbolic-embeddings, order-dimension, sphere-orders, mips-lifting, accessibility-search, optimization-paradox, penrose-diamond, causal-sets, dag-embeddings","image":["https://essays.cognotik.com/og-image.png"],"author":[{"@type":"Organization","name":"SimiaCryptus","url":"https://essays.cognotik.com/"}],"publisher":{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"}},"isPartOf":{"@id":"https://essays.cognotik.com/#website"}},{"@type":"BreadcrumbList","@id":"https://essays.cognotik.com/articles/embedding-and-physics/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Essays","item":"https://essays.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Essays","item":"https://essays.cognotik.com/articles/"},{"@type":"ListItem","position":3,"name":"Embeddings from a Physicist","item":"https://essays.cognotik.com/articles/embedding-and-physics/"}]}]}</script>
+  </head>
+  <body style="--entry-accent: #a78bfa">
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a class="reader-brand" href="../../?essay=embedding-and-physics">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="../">All Essays</a>
+        <span class="reader-meta-pill">36 min read · 8,284 words</span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+      <div class="reader-bar-actions">
+        
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="typo-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="typo-popout-menu" title="Typography &amp; layout settings">Aa ▾</button>
+          <div class="reader-popout-panel" id="typo-popout-menu" role="dialog" aria-label="Typography settings" hidden>
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="theme-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-popout-menu" title="Colour theme">Theme ▾</button>
+          <div class="reader-popout-panel" id="theme-popout-menu" role="dialog" aria-label="Colour theme" hidden>
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">⇪ Share</button>
+        <a class="reader-nav-link" href="essay.md" download="embedding-and-physics.md">.md ↓</a>
+        <a class="reader-nav-link" href="essay.json" target="_blank" rel="noopener">essay.json ↗</a>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Cognotik Essays</a></li>
+        <li><a href="../">Archive</a></li>
+        <li><a href="../#physics-and-cs">Physics &amp; Computation</a></li>
+        <li aria-current="page">Embeddings from a Physicist</li>
+      </ol>
+    </nav>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header class="essay-header">
+            <div class="essay-eyebrow">
+              <a class="domain-badge" href="../#physics-and-cs">Physics &amp; Computation</a>
+              <span class="meta-chip">36 min read</span>
+              <span class="meta-chip">8,284 words</span>
+              <span class="meta-chip">40 tracked claims</span>
+              <time class="meta-chip" datetime="2025-01-01">2025-01-01</time>
+            </div>
+            <h1 class="essay-title">Embeddings from a Physicist</h1>
+            <p class="essay-subtitle">Signature, Causality, and the Case Against Distance as a Primitive</p>
+            <div class="essay-abstract-box">
+              <span class="essay-abstract-label">Summary</span>
+              This essay argues that machine learning has borrowed Lorentzian geometry primarily as computational scaffolding for hyperbolic curvature while overlooking its deeper gift: an indefinite quadratic form whose signature provides scale-free classification and a native reachability partial order without choosing a ruler. Separating metric, signature, and curvature—and drawing on general relativity&#39;s causal-structure theorems (Hawking-King-McCarthy, Malament) and causal set theory—it makes the case that causal and dependency data should be modeled with reachability as the primitive. Moving beyond physics&#39; (3,1) signature to products of non-polyhedral Lorentzian blocks (n &gt;= 2) and discrete admissibility gates, the essay lays out a concrete research program including MIPS-lifted accessibility retrieval and a scale-invariant angular-margin resolution of the optimization paradox.
+            </div>
+            <div class="essay-tags" aria-label="Topics and tags"><span class="essay-tag">embeddings</span><span class="essay-tag">lorentzian-geometry</span><span class="essay-tag">causality</span><span class="essay-tag">partial-orders</span><span class="essay-tag">retrieval</span><span class="essay-tag">representation-learning</span><span class="essay-tag">signature</span><span class="essay-tag">indefinite-quadratic-form</span><span class="essay-tag">null-cone</span><span class="essay-tag">scale-invariance</span></div>
+          </header>
+
+          
+          <details class="essay-toc">
+        <summary>Table of Contents (14 sections)</summary>
+        <nav aria-label="Table of contents">
+          <ol>
+            <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#i-three-structures-that-are-not-the-same-thing">I. Three Structures That Are Not the Same Thing</a></li>
+          <li><a href="#ii-what-a-signed-form-actually-buys-you">II. What a Signed Form Actually Buys You</a></li>
+          <li><a href="#iii-order-before-measurement">III. Order Before Measurement</a></li>
+          <li><a href="#iv-why-causal-data-is-the-natural-home">IV. Why Causal Data Is the Natural Home</a></li>
+          <li><a href="#v-why-the-physical-signature-is-irrelevant">V. Why the Physical Signature Is Irrelevant</a></li>
+          <li><a href="#vi-what-the-field-has-actually-done">VI. What the Field Has Actually Done</a></li>
+          <li><a href="#vii-why-the-gap-exists">VII. Why the Gap Exists</a></li>
+          <li><a href="#viii-a-research-program">VIII. A Research Program</a></li>
+          <li><a href="#ix-caveats-and-the-optimization-paradox">IX. Caveats and the Optimization Paradox</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#appendix-a-symbol-table">Appendix A: Symbol Table</a></li>
+          <li><a href="#references">References</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+          </ol>
+        </nav>
+      </details>
+
+          <div id="essay-body" class="essay-body md2-surface" data-md-src="essay.md">
+            <p><em>Signature, Causality, and the Case Against Distance as a Primitive</em></p>
+<h2 id="introduction">Introduction</h2>
+<p>Most embedding methods are built around one question: <em>how far apart are these two things?</em> Word vectors, sentence encoders, retrieval indices, graph embeddings, and recommendation towers almost all reduce meaning to proximity. Related things are close. Unrelated things are far. Retrieval means looking up nearest neighbors.</p>
+<p>This works well when the relationship you care about is resemblance. A great deal of the data you most want to model is not organized by resemblance, though. It is organized by <em>influence</em>: what can cause what, what must happen before what, what depends on what, and what is forbidden from following what. For that kind of data, the right question is not &quot;how far is B from A?&quot; It is &quot;can B be reached from A?&quot;</p>
+<p>These are different mathematical objects. Distance is a function to the non-negative reals. Reachability is a relation, specifically a <strong>partial order</strong> (a relation that is reflexive, antisymmetric, and transitive). You can try to recover one from the other, and the field has worked hard at that. But a physicist will notice that physics found, about a century ago, a geometric structure that gives you the order <em>first</em> and the measurement <em>second</em>. That structure is the indefinite quadratic form, the signature of a space. Machine learning (ML) has borrowed it only narrowly and, I will argue, for mostly the wrong reasons.</p>
+<p>This essay tries to state the borrowing correctly. The argument has five parts:</p>
+<ol>
+<li>ML geometry routinely conflates three distinct structures: metric, signature, and curvature.</li>
+<li>A signed quadratic form provides scale-free classification and, under the right conditions, a reachability order. Neither depends on choosing a ruler.</li>
+<li>Causal data is the domain where this is structurally correct rather than merely convenient.</li>
+<li>Physics&#39; particular choice of <span class="math-inline">$(3,1)$</span> is irrelevant to embeddings. The real design space is <span class="math-inline">$(p,q)$</span>, and it is richer than the literature has explored, though it also has some sharp edges.</li>
+<li>This suggests a concrete research program that replaces nearest-neighbor semantics with reachability semantics.</li>
+</ol>
+<hr />
+<h2 id="i-three-structures-that-are-not-the-same-thing">I. Three Structures That Are Not the Same Thing</h2>
+<p>A great deal of the confusion in &quot;geometric deep learning for embeddings&quot; goes away once you separate three structures that are often treated as interchangeable settings.</p>
+<h3 id="metric-measurement">Metric: Measurement</h3>
+<p>A <strong>metric</strong> <span class="math-inline">$d(x,y)$</span> assigns a non-negative number to every pair of points. It is symmetric, <span class="math-inline">$d(x,y) = d(y,x)$</span>, and it satisfies the triangle inequality. It answers &quot;how much?&quot; questions.</p>
+<p>Symmetry is the first warning sign for causal data. If <span class="math-inline">$A$</span> causes <span class="math-inline">$B$</span>, it is generally false that <span class="math-inline">$B$</span> causes <span class="math-inline">$A$</span>. A symmetric function cannot represent an asymmetric relation without extra machinery added on top, such as a separate direction vector, an asymmetric scoring head, or a norm-based ordering trick.</p>
+<h3 id="signature-classification">Signature: Classification</h3>
+<p>Consider the quadratic form defined by a diagonal matrix <span class="math-inline">$G$</span> with <span class="math-inline">$p$</span> entries equal to <span class="math-inline">$+1$</span> followed by <span class="math-inline">$q$</span> entries equal to <span class="math-inline">$-1$</span>:</p>
+<p class="math-block">$$
+Q(\mathbf{x}) = \mathbf{x}^\top G \mathbf{x}, \qquad G = \mathrm{diag}(\underbrace{+1,\dots,+1}_{p}, \underbrace{-1,\dots,-1}_{q})
+$$</p>
+<p>This form does not measure in the same sense. Its most important output is a <strong>sign</strong>:</p>
+<p class="math-block">$$
+Q(\mathbf{x}) &gt; 0, \qquad Q(\mathbf{x}) = 0, \qquad Q(\mathbf{x}) &lt; 0.
+$$</p>
+<p>Every displacement vector falls into exactly one of three classes: in physics language, spacelike, null, or timelike. In this essay a negative value of <span class="math-inline">$Q$</span> means timelike. The pair <span class="math-inline">$(p,q)$</span> is the <strong>signature</strong>. Sylvester&#39;s law of inertia guarantees that it is an invariant: no linear change of basis can change the number of positive and negative directions.</p>
+<h3 id="curvature-an-intrinsic-scale">Curvature: An Intrinsic Scale</h3>
+<p><strong>Curvature</strong> is a bending of the space itself, and when it is nonzero it introduces an intrinsic length scale. A sphere of radius <span class="math-inline">$r$</span> has curvature <span class="math-inline">$1/r^2$</span>. A hyperbolic space of curvature <span class="math-inline">$-1/\ell^2$</span> has a characteristic length <span class="math-inline">$\ell$</span>. Below that scale the space looks flat. Above it, the exponential growth of volume (in the hyperbolic case) takes over.</p>
+<p>Curvature is what makes hyperbolic embeddings good at trees: volume grows exponentially with radius, just as the number of nodes does in a branching hierarchy. It also means <em>the geometry contains information that the data did not put there</em>: a preferred radius against which every structure is implicitly compared.</p>
+<h3 id="why-the-distinction-matters">Why the Distinction Matters</h3>
+<p>The ML literature&#39;s path into these ideas has mostly run through hyperbolic space, and the hyperboloid model of hyperbolic space is built <em>inside</em> a Lorentzian space. So signature arrived as a computational convenience for implementing curvature. It was not treated as an object in its own right. The Lorentzian form became scaffolding, and the cone structure it carries was largely ignored.</p>
+<p>The point of this essay is that the scaffolding is the interesting part.</p>
+<hr />
+<h2 id="ii-what-a-signed-form-actually-buys-you">II. What a Signed Form Actually Buys You</h2>
+<h3 id="classification-without-a-threshold">Classification Without a Threshold</h3>
+<p>Consider how a Euclidean embedding decides that two items are &quot;related.&quot; It needs a threshold: an <span class="math-inline">$\varepsilon$</span>-ball, a <span class="math-inline">$k$</span> in <span class="math-inline">$k$</span>-nearest-neighbors, or a cosine cutoff. Flat Euclidean space is scale-covariant, since dilating everything preserves the <em>ranking</em> of distances. But any binary decision about relatedness requires picking a number, and that number is a ruler imposed from outside.</p>
+<p>A signed form needs no such number. Under dilation the form scales quadratically:</p>
+<p class="math-block">$$
+Q(\lambda \mathbf{x}) = \lambda^2 Q(\mathbf{x}), \qquad \lambda &gt; 0.
+$$</p>
+<p>In plain terms, the sign of <span class="math-inline">$Q$</span> is exactly invariant under rescaling. Whether a displacement is timelike, null, or spacelike does not depend on how large it is. A relationship spanning a millimeter and one spanning a light-year are classified by the same rule.</p>
+<p>This is the precise sense in which signature is <em>scale-free</em>. Flat Euclidean space has no intrinsic scale either, but it has nothing to classify with except magnitude, and magnitude needs a threshold. Signature provides a qualitative partition, and that partition is preserved under every rescaling.</p>
+<h3 id="from-classification-to-order">From Classification to Order</h3>
+<p>In Lorentzian signature <span class="math-inline">$(n,1)$</span> with <span class="math-inline">$n \ge 1$</span>, the timelike vectors <span class="math-inline">$\{\mathbf{v} : Q(\mathbf{v}) &lt; 0\}$</span> form two disjoint solid cones, a future cone and a past cone. Choose one as &quot;future&quot; (a <strong>time orientation</strong>) and define</p>
+<p class="math-block">$$
+\mathbf{x} \preceq \mathbf{y} \iff \mathbf{y} - \mathbf{x} \in \overline{C^+},
+$$</p>
+<p>where <span class="math-inline">$\overline{C^+}$</span> is the closed future cone. Because <span class="math-inline">$\overline{C^+}$</span> is a <em>convex cone</em>, closed under addition and positive scaling and containing no line, this relation is:</p>
+<ul>
+<li><strong>reflexive</strong>: <span class="math-inline">$\mathbf{0} \in \overline{C^+}$</span>;</li>
+<li><strong>transitive</strong>: if <span class="math-inline">$\mathbf{y} - \mathbf{x} \in \overline{C^+}$</span> and <span class="math-inline">$\mathbf{z} - \mathbf{y} \in \overline{C^+}$</span>, then <span class="math-inline">$\mathbf{z} - \mathbf{x}$</span> is their sum and therefore also in the cone;</li>
+<li><strong>antisymmetric</strong>: the cone contains no nonzero vector together with its negative.</li>
+</ul>
+<p>That is a partial order, which is the mathematical structure of reachability. It arrives with the geometry rather than being trained on afterward, and it inherits the scale invariance above. It is also invariant under translations and under the orthochronous Lorentz group, the linear maps that preserve <span class="math-inline">$Q$</span> and the time orientation.</p>
+<p>Two features deserve emphasis.</p>
+<p><strong>Asymmetry is native.</strong> <span class="math-inline">$\mathbf{x} \preceq \mathbf{y}$</span> and <span class="math-inline">$\mathbf{y} \preceq \mathbf{x}$</span> together force <span class="math-inline">$\mathbf{x} = \mathbf{y}$</span>. Direction is not a feature attached to a symmetric similarity. It is part of the geometry.</p>
+<p><strong>Sparsity is native.</strong> Given a point <span class="math-inline">$\mathbf{x}$</span>, the set of points it can reach is not &quot;everything nearby.&quot; It is the specific region <span class="math-inline">$\mathbf{x} + \overline{C^+}$</span>. Two points can be arbitrarily close in coordinates and still be causally unrelated (spacelike separated). Two points can be enormously far apart in coordinates and still be causally related. Proximity and accessibility come apart. That is exactly the decoupling causal data needs.</p>
+<h3 id="the-boundary-is-meaningful">The Boundary Is Meaningful</h3>
+<p>The <strong>null cone</strong> <span class="math-inline">$Q(\mathbf{v}) = 0$</span> is not just the edge between two classes. It is a distinguished set in its own right, preserved by all the symmetries, and it marks the limit of reachability. In data terms, it is the natural home for <em>boundary cases</em>: transitions that are only just admissible, dependencies that are tight, constraints that are exactly saturated. A metric space has no comparable intrinsic boundary. Any boundary you draw is a level set you chose.</p>
+<hr />
+<h2 id="iii-order-before-measurement">III. Order Before Measurement</h2>
+<p>A physicist would treat what comes next as the strongest argument. Inside general relativity, it turned out that <em>the causal order carries most of the geometry</em>.</p>
+<p>Results by Hawking, King, and McCarthy (1976) [@hawking1976] and Malament (1977) [@malament1977] established that, for well-behaved spacetimes, the causal relation alone (which events can influence which) determines the spacetime&#39;s topology and its metric <em>up to a conformal factor</em>. Conformal structure means angles and light cones. The only thing missing is a local scale: a single function saying how many units of proper time each causal interval contains.</p>
+<p>Put plainly, the reachability relation determines everything about the geometry except the ruler.</p>
+<p>The <strong>causal set</strong> program, launched by Bombelli, Lee, Meyer, and Sorkin in 1987 [@bombelli1987], takes this to its logical end. Spacetime is modeled as a discrete partially ordered set, and the missing volume information is supplied by <em>counting elements</em>. Their slogan is &quot;order + number = geometry.&quot;</p>
+<p>This reverses the usual design of embeddings. Standard practice starts from measurement (a distance or inner product) and hopes structure emerges. The physics tradition shows that structure can come first, with measurement as an optional extra layer. If your data is fundamentally about what can reach what, you should want a representation in which reachability is the primitive and distance is derived, or even dropped.</p>
+<hr />
+<h2 id="iv-why-causal-data-is-the-natural-home">IV. Why Causal Data Is the Natural Home</h2>
+<h3 id="correlation-versus-accessibility">Correlation Versus Accessibility</h3>
+<p>There are two different relations one might want to encode:</p>
+<ul>
+<li><strong>Correlation or resemblance</strong>: <span class="math-inline">$A \sim B$</span>. Symmetric, graded, naturally metric.</li>
+<li><strong>Causal accessibility</strong>: <span class="math-inline">$A \to B$</span>. Asymmetric, transitive, naturally an order.</li>
+</ul>
+<p>Current embeddings mostly encode the first and try to recover the second through asymmetric heads, link-prediction losses, or post-hoc graph reasoning. A causal geometry would encode the second directly and treat the first as secondary, if it needs it at all.</p>
+<h3 id="how-practitioners-already-reason-about-causal-systems">How Practitioners Already Reason About Causal Systems</h3>
+<p>Look at the fields that work with causal structure every day:</p>
+<ul>
+<li><strong>Distributed systems</strong> use Lamport&#39;s <em>happens-before</em> relation (1978) [@lamport1978], a partial order on events defined by message passing and local sequencing. Vector clocks implement it as a product order. Nobody debugging a distributed computation asks for the cosine similarity between two states. They ask which states can follow which, which messages must arrive first, and which interleavings are forbidden.</li>
+<li><strong>Version control</strong> organizes history as commit ancestry, a directed acyclic graph (DAG) whose reachability relation <em>is</em> the meaning of &quot;contains this change.&quot;</li>
+<li><strong>Build systems and package managers</strong> are dependency DAGs. The central question is always transitive: does changing X affect Y?</li>
+<li><strong>Provenance systems</strong> track derivation: which inputs could have contributed to this output?</li>
+<li><strong>Compilers and schedulers</strong> based on the Program Evaluation and Review Technique and Critical Path Method (PERT/CPM) reason about data dependencies and critical paths, preserving prerequisite order while reordering independent tasks freely.</li>
+</ul>
+<p>All of these are partial orders that people already handle through causal partitions rather than metric neighborhoods. The light cone is the continuous, symmetry-rich generalization of the structure these engineers rebuild by hand.</p>
+<p>A practical caveat belongs here. When an engineer already has the exact, deterministic DAG in memory, as in a clean Git history or a local Bazel build, nobody should replace fast, exact graph traversal or two-hop cover indices with an approximate embedding where a false negative breaks a build. Fully observed deterministic graphs are noise-free testbeds for validating the mathematics, not targets for replacing exact algorithms. The production case for learned causal geometry arises when the dependency structure is <em>partially observed, implicit, or predictive</em>: inferring missing spans in distributed OpenTelemetry traces, predictive test selection in continuous integration and delivery (CI/CD) before full dependency resolution, premise selection in formal theorem proving, or prerequisite planning for large language model (LLM) agents.</p>
+<h3 id="hidden-constraints-not-large-distances">Hidden Constraints, Not Large Distances</h3>
+<p>When one event fails to cause another in a real system, the explanation is rarely &quot;they were too far apart.&quot; It is usually that a constraint prevented the transition: a missing resource, a violated invariant, an absent permission, an incompatible mechanism, a conservation law.</p>
+<p>The only native way a metric embedding expresses &quot;unrelated&quot; is as &quot;distant.&quot; A cone structure expresses it as &quot;outside the admissible region.&quot; Those are different explanations, and the second matches how causal systems actually fail.</p>
+<h3 id="scale-freedom-and-why-curvature-is-the-wrong-bias-here">Scale-Freedom and Why Curvature Is the Wrong Bias Here</h3>
+<p>The block below is illustrative text, not code. It lists three causal chains from different domains that share one pattern at scales many orders of magnitude apart.</p>
+<pre><code class="language-text">gene -&gt; protein -&gt; cell behavior -&gt; tissue behavior -&gt; organism behavior
+developer -&gt; team -&gt; company -&gt; market -&gt; economy
+function -&gt; module -&gt; service -&gt; system -&gt; ecosystem</code></pre>
+<p>The same pattern of regulation, feedback, or dependency appears at levels separated by many orders of magnitude. A mechanism does not care how big it is.</p>
+<p>A curved embedding space does care. With a built-in radius of curvature, every structure is implicitly placed in a regime: small relative to the curvature scale (where the space looks flat), comparable (where things bend), or large (where exponential growth dominates). The same motif embedded at two different scales sees two different geometries. For a hierarchy of known depth, that can be acceptable or even helpful. For a scale-free causal system it is a mis-specified prior.</p>
+<p>The signed flat space <span class="math-inline">$\mathbb{R}^{p,q}$</span> has no curvature and therefore no preferred scale, yet it still provides the cone partition. It offers the property hierarchy-minded hyperbolic work wants, an asymmetric containment structure, without the property scale-free data does not want.</p>
+<hr />
+<h2 id="v-why-the-physical-signature-is-irrelevant">V. Why the Physical Signature Is Irrelevant</h2>
+<h3 id="two-physics-questions-neither-relevant-here">Two Physics Questions, Neither Relevant Here</h3>
+<p>Physical spacetime appears to have signature <span class="math-inline">$(3,1)$</span>. Two separate questions are bundled in that fact:</p>
+<ul>
+<li><em>Why three spatial dimensions?</em> Proposed answers involve stability of orbits and atoms, the behavior of wave propagation, knot theory, anthropic selection, and string compactification.</li>
+<li><em>Why one time dimension?</em> The answers here are of a different kind entirely: well-posedness of the initial value problem, predictability, the existence of a consistent causal order, and the stability of physical fields.</li>
+</ul>
+<p>These questions have <em>completely different answers</em>, and neither answer has anything to do with representation learning. An embedding space is not subject to the dynamical, stability, or anthropic constraints that select <span class="math-inline">$(3,1)$</span> in nature. When ML papers say &quot;Minkowski space&quot; and then quietly think in terms of &quot;space&quot; and &quot;time,&quot; they inherit an interpretation they have no reason to want.</p>
+<p>What embeddings need is the <em>mechanism</em>: positive sectors, negative sectors, and the null boundaries between them. The numbers three and one have no special status. The design parameter is <span class="math-inline">$(p,q)$</span>.</p>
+<h3 id="what-changes-beyond-lorentzian-signature">What Changes Beyond Lorentzian Signature</h3>
+<p>This is where a physicist has to be careful, because taking the generalization naively breaks things.</p>
+<p><em>With <span class="math-inline">$q \ge 2$</span>, the timelike region no longer gives a causal order by itself.</em> In Lorentzian signature, the timelike set splits into two components (future and past), and each is convex. In signature <span class="math-inline">$(p,q)$</span> with <span class="math-inline">$q \ge 2$</span> and <span class="math-inline">$p \ge 1$</span>, the set <span class="math-inline">$\{\mathbf{v} : Q(\mathbf{v}) &lt; 0\}$</span> is <em>connected</em>, so there is no global future/past split. It is also <em>not convex</em>: you can add two timelike vectors and get a spacelike one. The transitivity argument from Section II fails. A single <span class="math-inline">$(p,q)$</span> form with <span class="math-inline">$q \ge 2$</span> does not, on its own, define a reachability order.</p>
+<p>This is not a dead end. It is a sign that the design space has more structure than &quot;pick two numbers.&quot; Several constructions recover an order:</p>
+<ul>
+<li><strong>Convex subcones.</strong> Inside a higher-<span class="math-inline">$q$</span> space, choose a convex cone compatible with <span class="math-inline">$Q$</span> (for example, one cut out by several linear time functions) and use it as the order cone.</li>
+<li><strong>Products of Lorentzian blocks.</strong> Take <span class="math-inline">$\mathbb{R}^{n_1,1} \oplus \mathbb{R}^{n_2,1}$</span> and define <span class="math-inline">$\mathbf{x} \preceq \mathbf{y}$</span> iff <span class="math-inline">$\mathbf{y} - \mathbf{x}$</span> lies in the future cone of <em>both</em> blocks: <span class="math-inline">$C = \overline{C_1^+} \times \overline{C_2^+}$</span>. The intersection of convex cones is a convex cone, so this is a genuine partial order. Each block is a separate <em>constraint family</em>, and reachability requires satisfying all of them. A transition can be admissible with respect to resources but forbidden with respect to permissions. Note the distinction from a single form: <span class="math-inline">$Q_1(\mathbf{v}_1) \le 0$</span> and <span class="math-inline">$Q_2(\mathbf{v}_2) \le 0$</span> together imply <span class="math-inline">$Q_1(\mathbf{v}_1) + Q_2(\mathbf{v}_2) \le 0$</span> but not the converse, and the symmetry group shrinks from <span class="math-inline">$O(n_1+n_2, 2)$</span> to <span class="math-inline">$O^+(n_1,1) \times O^+(n_2,1)$</span>. Strictly speaking, this construction abandons the single total quadratic form <span class="math-inline">$Q = Q_1 + Q_2$</span> in favor of a product of <span class="math-inline">$(n_i,1)$</span> Lorentzian spaces.</li>
+<li><strong>Weighted block intersections.</strong> The signature <span class="math-inline">$(p,q)$</span> is a discrete invariant under Sylvester&#39;s law, so attempting to learn eigenvalue signs dynamically through zero creates degenerate gradients and dead dimensions. A better mechanism fixes an explicit architecture of <span class="math-inline">$k$</span> Lorentzian blocks <span class="math-inline">$\mathbb{R}^{n,1}$</span> and learns the projection into those blocks, using a smooth soft-min (such as LogSumExp annealing) across block constraints during early training so the intersection of <span class="math-inline">$k$</span> cones does not starve the model of gradients at initialization.</li>
+</ul>
+<p>The block construction makes the earlier intuition precise. A causal system with several independent kinds of constraint (resource, informational, dependency, authority) has no reason to collapse them into a single &quot;time&quot; direction. A single <span class="math-inline">$(n,1)$</span> cone forces a scalar notion of &quot;later.&quot; A product of Lorentzian cones allows several, which is a much better fit for systems where something can be &quot;ahead&quot; in one respect and &quot;behind&quot; in another.</p>
+<h3 id="neutral-signature">Neutral Signature</h3>
+<p>The neutral signature <span class="math-inline">$(2,2)$</span> shows how qualitatively different these spaces are. Its null set</p>
+<p class="math-block">$$
+a_1^2 + a_2^2 - b_1^2 - b_2^2 = 0
+$$</p>
+<p>is not a pair of cones over a sphere, as in Lorentzian signature. It is a cone over a torus <span class="math-inline">$S^1 \times S^1$</span>. The symmetry group <span class="math-inline">$SO(2,2)$</span> is locally isomorphic to <span class="math-inline">$SL(2,\mathbb{R}) \times SL(2,\mathbb{R})$</span>, so it factorizes into two independent pieces. The form itself can be rewritten, up to a change of coordinates, as the determinant of a <span class="math-inline">$2 \times 2$</span> real matrix, so its null vectors are rank-one matrices. That is a natural algebraic home for <em>factorized</em> relationships.</p>
+<p>At this point &quot;time&quot; is plainly the wrong word. What <span class="math-inline">$(2,2)$</span> describes is interacting pairs of constraint directions with a large, structured family of boundary configurations. Whether that is useful for a given dataset is an empirical question that I did not find asked in the literature.</p>
+<h3 id="capacity-order-dimension">Capacity: Order Dimension</h3>
+<p>There is one more physics-to-combinatorics link that matters for practitioners, and it exposes an algebraic trap. In <span class="math-inline">$1+1$</span> dimensions, light-cone coordinates <span class="math-inline">$u = t + s$</span> and <span class="math-inline">$w = t - s$</span> map the Lorentzian future cone isomorphically to the positive quadrant, so the causal order is <em>exactly</em> the product order on <span class="math-inline">$\mathbb{R}^2$</span>: <span class="math-inline">$\mathbf{x} \preceq \mathbf{y}$</span> iff <span class="math-inline">$u_x \le u_y$</span> and <span class="math-inline">$w_x \le w_y$</span>. So <span class="math-inline">$\mathbb{R}^{1,1}$</span> represents precisely the posets of order dimension at most two, in the Dushnik-Miller sense [@dushnik1941].</p>
+<p>Consequently, a product of <span class="math-inline">$k$</span> two-dimensional Lorentzian cones (<span class="math-inline">$\bigoplus_{i=1}^k \mathbb{R}^{1,1}$</span>) is mathematically identical to the product order on <span class="math-inline">$\mathbb{R}^{2k}$</span>. That is simply the axis-aligned order embedding of Vendrov et al. [@vendrov2016], or a <span class="math-inline">$2k$</span>-dimensional vector clock. The genuine geometric novelty of Lorentzian cones is what the combinatorics literature calls &quot;sphere orders&quot; or &quot;circle orders,&quot; which possess continuous <span class="math-inline">$SO(n)$</span> rotational symmetry in their spatial cross-sections and infinitely many extreme rays. That novelty only emerges when the spatial dimension of a block is <span class="math-inline">$n \ge 2$</span>. Any test of non-polyhedral Lorentzian structure must therefore use blocks of size at least <span class="math-inline">$\mathbb{R}^{2,1}$</span>.</p>
+<p>So the choice of <span class="math-inline">$(p,q)$</span> and of cone construction is a real capacity question: which partial orders can be embedded faithfully, and in how many dimensions? This is a theoretical lever for choosing signatures, and the embedding literature has mostly left it unused.</p>
+<h3 id="hidden-sectors-and-discrete-gates">Hidden Sectors and Discrete Gates</h3>
+<p>Physics offers one more idea: dimensions that exist but are not directly observed. Kaluza-Klein theory and its descendants use compact directions whose geometry shapes what happens in the visible dimensions.</p>
+<p>For causal embeddings, the analogue is <em>latent sectors that govern admissibility without appearing in the observed similarity structure</em>: mechanism class, hidden context, conservation laws, resource budgets. Two events can look identical in every observed coordinate yet differ in a hidden sector that determines whether one can reach the other. This captures, geometrically, the common situation in which a transition is blocked by something you were not measuring.</p>
+<p>One sharp edge here is that literally adding a continuous compact manifold like <span class="math-inline">$S^1$</span> creates severe problems. A compact timelike dimension introduces closed timelike curves, immediately destroying antisymmetry and the partial order. A compact spacelike dimension of radius <span class="math-inline">$R$</span> breaks scale invariance and washes out constraints over long intervals (<span class="math-inline">$\Delta t &gt; \pi R$</span>), because paths wrap around the cylinder. It also creates phase-wrapping local minima under gradient descent. Rather than continuous <span class="math-inline">$S^1$</span> manifolds, hidden admissibility constraints such as discrete permissions, types, or conservation sectors are better modeled as <em>discrete fiber bundles or categorical Gumbel-Softmax gates</em> paired with the scale-free non-compact cone structure.</p>
+<hr />
+<h2 id="vi-what-the-field-has-actually-done">VI. What the Field Has Actually Done</h2>
+<p>Machine learning has not ignored these ideas. The useful question is how far it has gone, and in which direction. Roughly, the territory has four layers, explored to decreasing degrees.</p>
+<p><strong>Layer 1: hyperbolic and Lorentzian geometry for hierarchy (well explored).</strong> Poincare embeddings [@nickel2017] and their Lorentz-model successors made hyperbolic space standard for tree-like data. Lorentzian signature appears here mainly as an implementation detail of the hyperboloid model. The motivating story is volume growth, not causality.</p>
+<p><strong>Layer 2: explicit partial-order embeddings (moderately explored).</strong> <em>Order embeddings</em> (Vendrov et al., 2016) [@vendrov2016] encode entailment as the reverse product order on the positive orthant. <em>Hyperbolic entailment cones</em> (Ganea et al., 2018) [@ganea2018] attach cones to points in hyperbolic space. <em>Box embeddings</em> [@vilnis2018] represent concepts as axis-aligned boxes whose containment is the order. These are genuine order-first methods and deserve credit. Their cones, however, are axis-aligned (order and box embeddings) or tied to curved geometry (entailment cones). None treats the Lorentz-invariant cone of a flat signed space as the primitive.</p>
+<p><strong>Layer 3: spacetime causal structure for directed graphs (uncommon).</strong> <em>Spacetime Representation Learning</em> (Law and Lucas, ICLR 2023) [@law2023] represents directed graphs as events in a spacetime and uses the causal ordering of events to represent edge direction. This is a real conceptual step: it says directed relations can live in causal structure, not merely that trees fit curved space. <em>Neural Spacetimes for DAG Representation Learning</em> (Borde et al., 2024) [@borde2024] goes further, combining a quasi-metric spatial component with a partial-order temporal component. The authors note explicitly that prior work tends to encode graph geometry and causality separately and set out to encode both together.</p>
+<p><strong>Layer 4: signature as a design space (sparse, and still tied to curvature).</strong> Some work does go beyond <span class="math-inline">$(n,1)$</span>. <em>Ultrahyperbolic Representation Learning</em> (Law and Stam, NeurIPS 2020) [@law2020] and pseudo-Riemannian graph networks (Xiong et al., NeurIPS 2022) [@xiong2022] use pseudo-hyperboloids of general signature, and older work on pseudo-Euclidean and Krein-space embeddings handles non-metric similarity data. These are real contributions. What stands out is their framing: general signature is used mainly to give curved manifolds more flexibility (fitting hierarchies and cycles together, absorbing negative eigenvalues of a similarity matrix). It is not used as a scale-free source of reachability classes. Curvature is still the main structure, and signature is still in a supporting role.</p>
+<p>I found no work that brings these together, though my search was informal and not systematic. The missing combination has four parts:</p>
+<ul>
+<li><strong>flat</strong> signed spaces, chosen precisely <em>because</em> they have no curvature scale;</li>
+<li>the <strong>cone order</strong> as the primary representational object, with reachability as the training signal;</li>
+<li><strong>null structure</strong> used deliberately as the home for boundary cases;</li>
+<li><strong>hidden sectors</strong> as carriers of admissibility.</li>
+</ul>
+<p>There are also scattered recent preprints arguing that semantic hierarchy can be encoded in Minkowski causal relations, and proposing retrieval governed by causal accessibility rather than proximity. Their claims are not yet established, but the direction (replacing similarity search with accessibility search) points to the transition this essay argues for.</p>
+<p>The overall picture is that the field&#39;s center of gravity is still &quot;Lorentzian spaces are good for hierarchies.&quot; The stronger hypothesis, that a large class of meaningful data is organized by reachability rather than resemblance, sits on the fringe. The strongest version, that indefinite signature supplies scale-free classification structure more basic than curvature, is almost unexplored in ML. It is familiar ground for causal set theorists, Lorentzian geometers, conformal and twistor geometers, and order theorists. Those communities have thought in terms of null structure and reachability classes for decades.</p>
+<hr />
+<h2 id="vii-why-the-gap-exists">VII. Why the Gap Exists</h2>
+<p>It would be easy to explain this gap as a matter of who works in the field, and that explanation would be lazy. The structural reasons are more instructive.</p>
+<p><strong>Incentives reward benchmarks over unification.</strong> A paper that shows hyperbolic space improves link prediction on WordNet gets published. A paper that classifies which invariant structures survive under which geometric constraints, and predicts which data each suits, is harder to evaluate and harder to fit into a results table.</p>
+<p><strong>The entry point shaped the framing.</strong> ML met spacetime geometry through the problem that &quot;trees are hard to embed in Euclidean space.&quot; Starting there, Lorentzian geometry looks like a tool for hierarchy, and its cones look like an implementation detail. Starting from physics instead, the cone <em>is</em> the geometry, and hierarchy is one consequence among many.</p>
+<p><strong>Mathematical timescales differ.</strong> Hyperbolic geometry dates from the 19th century. Lorentzian geometry, conformal geometry, and the relevant causal-structure theorems date from the 20th century, the decisive results only from the 1970s and 1980s. By mathematical standards, a century is recent. Ideas of that age are still being absorbed even within mathematics, and ML usually adopts them one benchmark-sized piece at a time.</p>
+<p>The typical paper asks, &quot;How can embeddings use spacetime ideas?&quot; The better question is, &quot;What does signature buy an embedding, independent of spacetime?&quot;</p>
+<hr />
+<h2 id="viii-a-research-program">VIII. A Research Program</h2>
+<p>Here is what it would take to test the thesis rather than just argue for it.</p>
+<h3 id="formalize">Formalize</h3>
+<ol>
+<li><strong>Representation theorems.</strong> For each cone construction (single Lorentzian cone, product of <span class="math-inline">$k$</span> Lorentzian blocks, polyhedral subcones of <span class="math-inline">$\mathbb{R}^{p,q}$</span>), characterize which finite posets embed faithfully and in what minimum dimension. Relate this to order dimension and known results on sphere orders.</li>
+<li><strong>Invariance accounting.</strong> For each candidate geometry, state precisely which transformations preserve the order: translations, dilations, the relevant indefinite orthogonal group, and conformal maps. Make &quot;scale-free&quot; a checkable property.</li>
+<li><strong>Separating examples.</strong> Construct families of DAGs, especially self-similar and multi-scale ones, on which curved embeddings provably need distortion that grows with scale range while flat cone embeddings do not.</li>
+<li><strong>Signature selection.</strong> Treat block-Lorentzian <span class="math-inline">$(n_i,1)$</span> products and cone constructions (with <span class="math-inline">$n_i \ge 2$</span>) as an inductive-bias choice selected by the data&#39;s constraint structure. Develop diagnostics that estimate the number of independent constraint families <span class="math-inline">$k$</span> from data before training. One example is lower bounds on the order dimension of sampled subposets; exact computation is NP-hard beyond dimension two [@yannakakis1982], but crowns and standard examples give cheap certificates.</li>
+</ol>
+<h3 id="compare-signatures-directly">Compare Signatures Directly</h3>
+<p>Hold the total ambient dimension <span class="math-inline">$D$</span> fixed, choosing <span class="math-inline">$D \ge 6$</span> so that multi-block Lorentzian spaces have spatial dimension <span class="math-inline">$n_i \ge 2$</span> per block and do not collapse into axis-aligned order embeddings, and vary only the structure:</p>
+<p>Table 1: Candidate geometries for a fixed-dimension comparison.</p>
+<div class="table-wrap"><table><thead><tr><th>Geometry</th><th>Order mechanism</th><th>Intrinsic scale</th></tr></thead><tbody><tr><td>Euclidean <span class="math-inline">$\mathbb{R}^D$</span> + asymmetric head</td><td>learned</td><td>none, but needs a threshold</td></tr>
+<tr><td>Hyperbolic <span class="math-inline">$\mathbb{H}^D$</span> + entailment cones</td><td>cones in curved space</td><td>curvature radius</td></tr>
+<tr><td>Order / box embeddings</td><td>axis-aligned product order</td><td>none</td></tr>
+<tr><td>Flat Lorentzian <span class="math-inline">$\mathbb{R}^{5,1}$</span></td><td>single convex light cone (sphere order)</td><td>none</td></tr>
+<tr><td>Product <span class="math-inline">$\mathbb{R}^{2,1} \oplus \mathbb{R}^{2,1}$</span></td><td>intersection of non-polyhedral cones</td><td>none</td></tr>
+<tr><td>Neutral <span class="math-inline">$\mathbb{R}^{3,3}$</span> with chosen subcone</td><td>constructed convex cone</td><td>none</td></tr>
+<tr><td>Any of the above + discrete fiber / gate</td><td>as above, gated by categorical sector</td><td>none</td></tr></tbody></table></div>
+<p>Comparing <span class="math-inline">$\mathbb{R}^{5,1}$</span> with <span class="math-inline">$\mathbb{R}^{2,1} \oplus \mathbb{R}^{2,1}$</span> at fixed dimension six (alongside the product order on <span class="math-inline">$\mathbb{R}^6$</span>) is designed to isolate two questions: whether continuous sphere orders beat axis-aligned orthants, and whether multiple independent constraint families help.</p>
+<h3 id="choose-data-where-reachability-is-the-ground-truth">Choose Data Where Reachability Is the Ground Truth</h3>
+<p>Benchmarks should avoid graphs dominated by topical homophily (like citation networks) or homeostatic feedback loops (like cyclic gene regulatory networks, which violate partial-order antisymmetry). Instead, evaluation should center on high-signal causal and dependency structures:</p>
+<ul>
+<li><strong>Synthetic multi-scale Kronecker and fractal posets:</strong> train hyperbolic entailment cones (<span class="math-inline">$\mathbb{H}^D$</span>) and flat Lorentzian cones (<span class="math-inline">$\mathbb{R}^{n,1}$</span>) on hierarchy depths <span class="math-inline">$1, \dots, L-1$</span> and test zero-shot scale transfer at depth <span class="math-inline">$L+2$</span>, testing whether curved spaces fail outside their radius of curvature <span class="math-inline">$\ell$</span> while flat cones generalize.</li>
+<li><strong>PERT/CPM scheduling and compiler DAGs:</strong> graphs where ground-truth slack (float) time is known exactly, providing a direct test for null-boundary calibration.</li>
+<li><strong>Premise selection (Lean/Coq) and predictive test selection (CI/CD):</strong> software, build, and formal-proof dependency graphs evaluated under <em>partial observability</em> (for example, training on 70% of edges or on incomplete distributed OpenTelemetry trace spans and predicting transitive reachability on the held-out 30%).</li>
+<li><strong>Version-control and data provenance DAGs:</strong> exact ancestry structures used as noise-free ground truth for capacity and distortion stress tests.</li>
+</ul>
+<h3 id="measure-reachability-not-proximity">Measure Reachability, Not Proximity</h3>
+<ul>
+<li><strong>Transitive-closure precision and recall:</strong> does <span class="math-inline">$\mathbf{x} \preceq \mathbf{y}$</span> in the embedding match reachability in the graph, including pairs never seen in training?</li>
+<li><strong>Scale transfer:</strong> train on motifs at one scale and test at another.</li>
+<li><strong>Antichain fidelity:</strong> quantify native sparsity (Section II) by reporting the false positive rate at the <span class="math-inline">$k$</span> closest Euclidean-coordinate neighbors, written <span class="math-inline">$\text{FPR}@k_{\text{coord}}$</span>. This measures how accurately the cone order excludes causally incomparable sibling nodes that sit immediately adjacent to the query in ambient coordinate space.</li>
+<li><strong>Boundary calibration:</strong> in PERT/CPM scheduling DAGs, measure Spearman&#39;s rank correlation <span class="math-inline">$\rho$</span> between <span class="math-inline">$|Q(\mathbf{y}-\mathbf{x})|$</span> and ground-truth slack time. Showing that zero-slack critical paths cluster on the null boundary (<span class="math-inline">$Q(\mathbf{y}-\mathbf{x}) = 0$</span>) directly tests the physics thesis.</li>
+<li><strong>Constraint disentanglement:</strong> in multi-block <span class="math-inline">$\bigoplus_{i=1}^k \mathbb{R}^{n_i,1}$</span> models, test whether individual blocks align with distinct ground-truth constraint families (such as resource versus permission dependencies).</li>
+</ul>
+<h3 id="retrieval-by-accessibility">Retrieval by Accessibility</h3>
+<p>Finally, build the operation the whole argument points toward: a retrieval primitive that returns <em>the future cone of a query</em>, or its past cone, or its null boundary, instead of its <span class="math-inline">$k$</span> nearest neighbors.</p>
+<p>This requires solving a real systems bottleneck. Standard sub-linear vector indices (HNSW graphs, inverted-file partitions, and similar) are tuned for metric proximity or inner-product ranking, and they prune on that basis. Indefinite quadratic forms violate metric proximity: points arbitrarily far apart in Euclidean coordinates lie inside the future cone, while points infinitesimally close to the query sit outside it (spacelike separated). Furthermore, unlike <span class="math-inline">$k$</span>-NN, a raw future-cone query is an unbounded semi-algebraic range query that could return most of the database (such as the future cone of a root commit).</p>
+<p>I propose three engineering choices to make accessibility search practical.</p>
+<ol>
+<li><strong>Sub-linear indexing via maximum inner product search (MIPS) lifting or two-stage filtering.</strong> Rather than a linear scan over all items testing <span class="math-inline">$Q(\mathbf{y}-\mathbf{x}) \le 0$</span>, cone membership can be lifted into <span class="math-inline">$(D+2)$</span>-dimensional vectors <span class="math-inline">$\phi(\mathbf{x})$</span> and <span class="math-inline">$\psi(\mathbf{y})$</span> so that it becomes an asymmetric MIPS threshold <span class="math-inline">$\langle \phi(\mathbf{x}), \psi(\mathbf{y}) \rangle \ge 0$</span>, accelerated by FAISS and filtered by <span class="math-inline">$t_y \ge t_x$</span>. The lift is given below. Alternatively, a standard vector database can index the timelike coordinate <span class="math-inline">$t$</span> as a scalar payload filter (<span class="math-inline">$t_y &gt; t_x$</span>) paired with bounded Euclidean ball queries (radius <span class="math-inline">$T_{\max}$</span> in the spatial coordinates), followed by an exact cone check.</li>
+<li><strong>Bounded sub-query ranking modes.</strong> To prevent unbounded transitive-closure blowup, the retrieval API should expose three structured queries: - <code>cone_nearest(x, k)</code>: minimizes <span class="math-inline">$\Delta t &gt; 0$</span> inside the cone to retrieve immediate next-hop dependencies (an approximate transitive reduction); - <code>cone_critical(x, eps)</code>: retrieves boundary transitions with <span class="math-inline">$|Q(\mathbf{y}-\mathbf{x})| &lt; \varepsilon$</span> to surface zero-slack critical paths and tight bottlenecks; - <code>cone_interior(x, k)</code>: maximizes proper time <span class="math-inline">$\tau = \sqrt{-Q(\mathbf{y}-\mathbf{x})}$</span> within a bounded horizon <span class="math-inline">$T_{\max}$</span> to find the most robust downstream impacts.</li>
+<li><strong>Hybrid &quot;foliated&quot; retrieval for retrieval-augmented generation (RAG) and agents.</strong> Practical systems such as LLM agent planning and code retrieval care about both prerequisites and semantic similarity. A foliated architecture uses both geometries: the Lorentzian cone order acts as a hard causal filter (<span class="math-inline">$A \to B$</span>), while the spatial Euclidean norm on spacelike antichains ranks semantic resemblance (<span class="math-inline">$A \sim B$</span>).</li>
+</ol>
+<p>Write each event as <span class="math-inline">$\mathbf{x} = (t_x, \mathbf{s}_x)$</span>, with time coordinate <span class="math-inline">$t_x$</span> and spatial part <span class="math-inline">$\mathbf{s}_x$</span>. The lift in item 1 is the polarization identity for <span class="math-inline">$Q$</span>:</p>
+<p class="math-block">$$
+Q(\mathbf{y} - \mathbf{x}) = Q(\mathbf{y}) - 2\,\mathbf{x}^\top G \mathbf{y} + Q(\mathbf{x}),
+$$</p>
+<p>so with</p>
+<p class="math-block">$$
+\phi(\mathbf{x}) = \big(2G\mathbf{x},\; -Q(\mathbf{x}),\; -1\big), \qquad \psi(\mathbf{y}) = \big(\mathbf{y},\; 1,\; Q(\mathbf{y})\big) \in \mathbb{R}^{D+2},
+$$</p>
+<p>one has <span class="math-inline">$\langle \phi(\mathbf{x}), \psi(\mathbf{y})\rangle = -Q(\mathbf{y}-\mathbf{x})$</span> exactly.</p>
+<p>The condition <span class="math-inline">$\langle\phi(\mathbf{x}),\psi(\mathbf{y})\rangle \ge 0$</span> selects the closed <em>double</em> cone, both future and past. The time-orientation filter <span class="math-inline">$t_y \ge t_x$</span> is therefore not optional.</p>
+<p>Three practical notes follow:</p>
+<ul>
+<li><strong>Thresholds versus top-<span class="math-inline">$k$</span>.</strong> MIPS libraries answer top-<span class="math-inline">$k$</span> queries, not thresholds. A cone query is therefore run as a top-<span class="math-inline">$k$</span> search with geometrically increasing <span class="math-inline">$k$</span>, stopping once the <span class="math-inline">$k$</span>-th score falls below zero.</li>
+<li><strong>Norm equalization.</strong> The sign of the score does not depend on <span class="math-inline">$\|\psi(\mathbf{y})\|$</span>, but approximate-search ranking does. Apply the standard norm-equalizing augmentation for asymmetric MIPS before indexing, so the index does not favor high-norm entries.</li>
+<li><strong>Product cones need one lift per block.</strong> For <span class="math-inline">$\bigoplus_{i=1}^k \mathbb{R}^{n_i,1}$</span>, membership is a <em>conjunction</em> of <span class="math-inline">$k$</span> sign conditions, and a single inner product does not express a conjunction: the summed score is implied by the conjunction but does not imply it (Section V). Lift each block separately into its own <span class="math-inline">$(n_i+3)$</span>-dimensional index, query the most selective block first (typically the one with the narrowest aperture around the query), and verify the remaining <span class="math-inline">$k-1$</span> conditions exactly on the candidates. This is the same plan a relational engine uses for a multi-predicate range query: one index-driven predicate, the rest as residual filters.</li>
+</ul>
+<hr />
+<h2 id="ix-caveats-and-the-optimization-paradox">IX. Caveats and the Optimization Paradox</h2>
+<p>A physicist should end with error bars.</p>
+<h3 id="caveats">Caveats</h3>
+<ul>
+<li><strong>Not all data is causal.</strong> For pure resemblance tasks, such as finding near-duplicate images or paraphrases, metric embeddings are the right tool and signature adds nothing. The claim here is about a specific and important class of data, not all of it.</li>
+<li><strong>Higher <span class="math-inline">$q$</span> is not automatically better.</strong> Adding timelike directions destroys the naive order. Every move beyond Lorentzian signature has to come with an explicit cone construction. Without one, the result is a space with no causal structure at all.</li>
+<li><strong>Cone orders are rigid.</strong> A convex cone order is transitive and antisymmetric by construction. Real data has noise, missing edges, and spurious ones. A single false-positive edge that creates a cycle forces an exact cone order to collapse the entire strongly connected component to a point. Angular softening around the cone boundary and soft-min annealing across product cones are essential to keep noisy edges from warping the global geometry.</li>
+<li><strong>Continuous compact sectors reintroduce scale and closed loops.</strong> Continuous <span class="math-inline">$S^1$</span> sectors either break causality (if timelike) or break scale invariance and suffer from phase-wrapping (if spacelike). Discrete categorical fibers or gates are the cleaner mechanism.</li>
+</ul>
+<h3 id="the-scale-free-softening-paradox">The Scale-Free Softening Paradox</h3>
+<p>This is the sharpest technical hurdle in the proposal. At test time, the sign of <span class="math-inline">$Q(\mathbf{y}-\mathbf{x})$</span> is projective and scale-invariant, because <span class="math-inline">$Q(\lambda \mathbf{v}) = \lambda^2 Q(\mathbf{v})$</span>, which gives a threshold-free binary decision boundary. However, binary step functions have zero gradients almost everywhere, and training with stochastic gradient descent requires a smooth surrogate loss.</p>
+<p>Introducing a standard hinge margin <span class="math-inline">$\max(0, Q(\mathbf{y}-\mathbf{x}) + m)$</span> with <span class="math-inline">$m &gt; 0$</span>, a sigmoid temperature <span class="math-inline">$\sigma(-\beta Q(\mathbf{y}-\mathbf{x}))$</span>, or <span class="math-inline">$L_2$</span> weight decay immediately breaks scale invariance and sneaks a characteristic ruler back into the optimization landscape. Setting <span class="math-inline">$m = 0$</span> avoids the ruler but permits trivial collapse <span class="math-inline">$\mathbf{x} \to \mathbf{0}$</span> or runaway explosion along null rays.</p>
+<p>To preserve the no-ruler thesis during training, the loss must be invariant under <span class="math-inline">$\mathbf{v} \mapsto \lambda \mathbf{v}$</span> for <span class="math-inline">$\mathbf{v} = \mathbf{y} - \mathbf{x}$</span>. That means formulating it on a homogeneous degree-zero ratio. Two examples are the causal cosine <span class="math-inline">$\mathcal{S}$</span> and the cone aperture ratio <span class="math-inline">$\theta$</span>:</p>
+<p class="math-block">$$
+\mathcal{S}(\mathbf{x}, \mathbf{y}) = \frac{Q(\mathbf{y}-\mathbf{x})}{\|\mathbf{y}-\mathbf{x}\|_E^2} \in [-1, 1],
+$$</p>
+<p class="math-block">$$
+\theta(\mathbf{x},\mathbf{y}) = \frac{\|\Delta\mathbf{s}\|_2}{\Delta t + \varepsilon}, \qquad \Delta t = t_y - t_x, \quad \Delta\mathbf{s} = \mathbf{s}_y - \mathbf{s}_x.
+$$</p>
+<p>Both are invariant under rescaling, apart from the <span class="math-inline">$\varepsilon$</span> guard in <span class="math-inline">$\theta$</span>, which breaks exact homogeneity and should be treated as a numerical safeguard rather than a modeling parameter. Applying a dimensionless angular margin <span class="math-inline">$\delta$</span> around the null boundary (<span class="math-inline">$\mathcal{S} = 0$</span> or <span class="math-inline">$\theta = 1$</span>) provides smooth gradients while keeping the objective strictly invariant under rescaling.</p>
+<p>To prevent coordinates from drifting to infinity along null directions without adding a scale-breaking <span class="math-inline">$L_2$</span> penalty, embeddings could be mapped into a bounded Penrose-style conformal diamond, since that map is conformal and so preserves causal and null structure.</p>
+<hr />
+<h2 id="conclusion">Conclusion</h2>
+<p>Machine learning borrowed Lorentzian geometry because trees look good in it. That was a reasonable thing to borrow, but it was the wrong lesson. What spacetime is exceptionally good at is not hierarchy. It is representing an enormous, scale-free set of states together with an invariant classification of which transitions are <em>allowed</em>, <em>forbidden</em>, or <em>borderline</em>, without ever choosing a ruler.</p>
+<p>That is close to a textbook description of causal data.</p>
+<p>Stated without physics, the reusable idea is this:</p>
+<ol>
+<li>A signed quadratic form partitions displacements into invariant classes.</li>
+<li>The partition is exactly scale-free.</li>
+<li>Null boundaries are intrinsically meaningful.</li>
+<li>With a convex cone, whether a single Lorentzian cone or an intersection of several, the partition becomes a reachability order.</li>
+<li>None of this requires a single distinguished &quot;time&quot; direction, and none of it requires curvature.</li>
+</ol>
+<p>Once stated this way, the spacetime analogy becomes almost incidental. Physics&#39; <span class="math-inline">$(3,1)$</span> is one highly successful member of a large family. It is not a template. The open territory is the whole family: <span class="math-inline">$(p,q)$</span> signatures, product and polyhedral cone constructions, learned constraint splittings, and hidden admissibility sectors, all evaluated on data where reachability is the ground truth.</p>
+<p>The proposal is to move from</p>
+<p class="math-block">$$
+\text{meaning} \approx \text{distance}
+$$</p>
+<p>to</p>
+<p class="math-block">$$
+\text{meaning} \approx \text{position within a reachability structure}.
+$$</p>
+<p>Mathematics has had the tools for this for about a century. Relative to that history, the embedding literature has explored very little of what is available.</p>
+<h2 id="appendix-a-symbol-table">Appendix A: Symbol Table</h2>
+<p>Table 2: Symbols used in this essay.</p>
+<div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="math-inline">$\mathbf{x}, \mathbf{y}, \mathbf{v}$</span></td><td>Points and displacement vectors in a signed space</td></tr>
+<tr><td><span class="math-inline">$G$</span></td><td>Diagonal matrix with <span class="math-inline">$p$</span> entries <span class="math-inline">$+1$</span> and <span class="math-inline">$q$</span> entries <span class="math-inline">$-1$</span></td></tr>
+<tr><td><span class="math-inline">$Q(\mathbf{x})$</span></td><td>Quadratic form <span class="math-inline">$\mathbf{x}^\top G \mathbf{x}$</span>; negative means timelike</td></tr>
+<tr><td><span class="math-inline">$(p,q)$</span></td><td>Signature: numbers of positive and negative directions</td></tr>
+<tr><td><span class="math-inline">$D$</span></td><td>Total ambient dimension <span class="math-inline">$p+q$</span></td></tr>
+<tr><td><span class="math-inline">$n, n_i$</span></td><td>Spatial dimension of a Lorentzian block <span class="math-inline">$\mathbb{R}^{n,1}$</span></td></tr>
+<tr><td><span class="math-inline">$k$</span></td><td>Number of Lorentzian blocks (constraint families)</td></tr>
+<tr><td><span class="math-inline">$\overline{C^+}$</span></td><td>Closed future cone</td></tr>
+<tr><td><span class="math-inline">$\preceq$</span></td><td>Reachability order defined by the cone</td></tr>
+<tr><td><span class="math-inline">$\lambda$</span></td><td>Positive scaling factor</td></tr>
+<tr><td><span class="math-inline">$t, \mathbf{s}$</span></td><td>Time coordinate and spatial part of an event</td></tr>
+<tr><td><span class="math-inline">$\Delta t, \Delta\mathbf{s}$</span></td><td>Differences of time and spatial parts between <span class="math-inline">$\mathbf{y}$</span> and <span class="math-inline">$\mathbf{x}$</span></td></tr>
+<tr><td><span class="math-inline">$\tau$</span></td><td>Proper time <span class="math-inline">$\sqrt{-Q(\mathbf{y}-\mathbf{x})}$</span></td></tr>
+<tr><td><span class="math-inline">$T_{\max}$</span></td><td>Bounded retrieval horizon</td></tr>
+<tr><td><span class="math-inline">$\phi, \psi$</span></td><td>Asymmetric lifts for MIPS cone-membership tests</td></tr>
+<tr><td><span class="math-inline">$\mathcal{S}$</span></td><td>Causal cosine, <span class="math-inline">$Q(\mathbf{y}-\mathbf{x})$</span> divided by squared Euclidean norm</td></tr>
+<tr><td><span class="math-inline">$\theta$</span></td><td>Cone aperture ratio</td></tr>
+<tr><td><span class="math-inline">$\varepsilon$</span></td><td>Small numerical guard or neighborhood radius</td></tr>
+<tr><td><span class="math-inline">$\delta$</span></td><td>Dimensionless angular margin</td></tr>
+<tr><td><span class="math-inline">$m, \beta$</span></td><td>Hinge margin and sigmoid temperature (scale-breaking)</td></tr>
+<tr><td><span class="math-inline">$\ell$</span></td><td>Characteristic length of a hyperbolic space</td></tr>
+<tr><td><span class="math-inline">$\rho$</span></td><td>Spearman rank correlation</td></tr>
+<tr><td><span class="math-inline">$L$</span></td><td>Hierarchy depth in the scale-transfer benchmark</td></tr></tbody></table></div>
+<h2 id="references">References</h2>
+<ul>
+<li>[@bombelli1987] Bombelli, Luca, Joohan Lee, David Meyer, and Rafael D. Sorkin. &quot;Space-Time as a Causal Set.&quot; <em>Physical Review Letters</em> 59(5), 1987.</li>
+<li>[@borde2024] Borde, Haitz Saez de Ocariz, et al. &quot;Neural Spacetimes for DAG Representation Learning.&quot; arXiv preprint, 2024.</li>
+<li>[@dushnik1941] Dushnik, Ben, and E. W. Miller. &quot;Partially Ordered Sets.&quot; <em>American Journal of Mathematics</em> 63(3), 1941.</li>
+<li>[@ganea2018] Ganea, Octavian-Eugen, Gary Becigneul, and Thomas Hofmann. &quot;Hyperbolic Entailment Cones for Learning Hierarchical Embeddings.&quot; <em>International Conference on Machine Learning</em>, 2018.</li>
+<li>[@hawking1976] Hawking, S. W., A. R. King, and P. J. McCarthy. &quot;A New Topology for Curved Space-Time Which Incorporates the Causal, Differential, and Conformal Structures.&quot; <em>Journal of Mathematical Physics</em> 17(2), 1976.</li>
+<li>[@lamport1978] Lamport, Leslie. &quot;Time, Clocks, and the Ordering of Events in a Distributed System.&quot; <em>Communications of the ACM</em> 21(7), 1978.</li>
+<li>[@law2020] Law, Marc T., and Jos Stam. &quot;Ultrahyperbolic Representation Learning.&quot; <em>Advances in Neural Information Processing Systems</em>, 2020.</li>
+<li>[@law2023] Law, Marc T., and James Lucas. &quot;Spacetime Representation Learning.&quot; <em>International Conference on Learning Representations</em>, 2023.</li>
+<li>[@malament1977] Malament, David B. &quot;The Class of Continuous Timelike Curves Determines the Topology of Spacetime.&quot; <em>Journal of Mathematical Physics</em> 18(7), 1977.</li>
+<li>[@nickel2017] Nickel, Maximilian, and Douwe Kiela. &quot;Poincare Embeddings for Learning Hierarchical Representations.&quot; <em>Advances in Neural Information Processing Systems</em>, 2017.</li>
+<li>[@vendrov2016] Vendrov, Ivan, Ryan Kiros, Sanja Fidler, and Raquel Urtasun. &quot;Order-Embeddings of Images and Language.&quot; <em>International Conference on Learning Representations</em>, 2016.</li>
+<li>[@vilnis2018] Vilnis, Luke, et al. &quot;Probabilistic Embedding of Knowledge Graphs with Box Lattice Measures.&quot; <em>Annual Meeting of the Association for Computational Linguistics</em>, 2018.</li>
+<li>[@xiong2022] Xiong, Bo, et al. &quot;Pseudo-Riemannian Graph Convolutional Networks.&quot; <em>Advances in Neural Information Processing Systems</em>, 2022.</li>
+<li>[@yannakakis1982] Yannakakis, Mihalis. &quot;The Complexity of the Partial Order Dimension Problem.&quot; <em>SIAM Journal on Algebraic and Discrete Methods</em> 3(3), 1982.</li>
+</ul>
+<h2 id="changelog">Changelog</h2>
+<ul>
+<li>2025-01-01: Restructured to the site style guide. Filled in the missing polarization identity in Section VIII, moved two stray bullets into the sections they belong to, and added claim tags, a claim ledger, a symbol table, and references.</li>
+</ul>
+          </div>
+
+          <section class="essay-dossier-section" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Structured Essay Dossier</h2>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+          <h3>Central Question</h3>
+          <p>What does indefinite signature buy machine learning embeddings—independent of physical spacetime and hyperbolic curvature—when data is governed by causal reachability rather than symmetric resemblance?</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Thesis <span class="meta-chip">[interpretation]</span></h3>
+          <p>For causal and dependency data, machine learning should shift from distance-based resemblance embeddings to flat indefinite-signature spaces whose convex cones make scale-free reachability—rather than metric proximity or hyperbolic curvature—the representational primitive.</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Key Arguments (10)</h3>
+          <ul>
+            <li>Geometric deep learning routinely conflates three distinct structures—metric (symmetric measurement), signature (scale-free classification into spacelike/null/timelike), and curvature (intrinsic length scale)—treating Lorentzian signature merely as scaffolding for hyperbolic curvature.</li>
+            <li>Because Q(lambda x) = lambda^2 Q(x), an indefinite quadratic form yields an exactly scale-free partition without thresholds; in Lorentzian signature (n,1), its closed future cone defines a native partial order with built-in asymmetry, sparsity (decoupling proximity from accessibility), and an intrinsically meaningful null boundary.</li>
+            <li>General relativity (Hawking-King-McCarthy 1976; Malament 1977) and causal set theory show that causal reachability alone determines topology and conformal geometry up to a local scale factor, reversing ML&#39;s standard distance-first design.</li>
+            <li>Practitioners in distributed systems, version control, build graphs, provenance, and scheduling already reason via partial orders and blocking constraints rather than distances, and multi-scale causal chains make curvature&#39;s built-in radius a mis-specified prior.</li>
+            <li>Physics&#39; (3,1) signature has no special status for ML; while a single (p,q) form with q &gt;= 2 loses convexity and transitivity, products of Lorentzian blocks (each with spatial dimension n_i &gt;= 2 so they do not degenerate into axis-aligned order embeddings) model multiple independent constraint families.</li>
+            <li>Hidden admissibility sectors (permissions, conservation laws, mechanism classes) should be modeled via discrete fiber bundles or categorical Gumbel-Softmax gates rather than continuous S^1 compact dimensions, which either create closed timelike curves or break scale invariance.</li>
+            <li>Existing ML work explores hyperbolic hierarchy, axis-aligned/hyperbolic order embeddings, and curved pseudo-Riemannian manifolds, but almost never combines flat signed spaces, native cone orders, deliberate null boundaries, and hidden admissibility sectors—largely due to benchmark incentives, tree-first entry points, and mathematical timescales.</li>
+            <li>Testing the thesis requires fixed-dimension signature comparisons (D &gt;= 6) on reachability-native benchmarks (fractal posets, PERT/CPM slack graphs, Lean/Coq premise selection, CI/CD test selection) evaluated by transitive-closure recall, scale transfer, antichain FPR, and null-boundary slack correlation.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>Counterpoints &amp; Limits (6)</h3>
+          <ul>
+            <li>Not all data is causal: pure resemblance tasks (near-duplicate images, paraphrases) are symmetric and metric embeddings remain the right tool.</li>
+            <li>On fully observed, deterministic DAGs (clean Git histories, local Bazel builds), exact graph traversal and two-hop cover indices beat approximate geometric embeddings where false negatives break builds.</li>
+            <li>Exact convex cone orders are rigid: a single noisy false-positive edge creating a cycle collapses an entire strongly connected component to a single point.</li>
+            <li>The optimization paradox is stated rather than solved: standard losses break scale invariance, an exactly scale-invariant angular loss may still be hard to train, and a Penrose-diamond compactification does not commute with dilations of the original coordinates.</li>
+            <li>Rival methods—hyperbolic entailment cones, box embeddings, or well-tuned asymmetric heads—may already capture nearly all practical gains on noisy real-world graphs, leaving little margin for Lorentz-invariant cones.</li>
+            <li>The claimed literature gap in Section VI rests on an informal search and may overlook existing work combining flat signed spaces and causal retrieval.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>What Would Falsify This (4)</h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+        </article>
+
+        <section class="related-section" aria-labelledby="related-heading">
+        <h2 id="related-heading">Cross-Referenced Essays</h2>
+        <div class="related-grid">
+          <a class="related-card" href="../local-physics/">
+          <span class="related-card-title">Spacetime as Precipitate</span>
+          <span class="related-card-meta">42 min read · 9,732 words</span>
+          <span class="related-card-summary">Proposes a constraint-network ontology where physical reality is partially determined and spacetime, history, and decoherence…</span>
+        </a>
+        </div>
+      </section>
+        <nav class="reading-pager" aria-label="Reading order navigation">
+        <a class="pager-link" href="../local-physics/">
+          <span class="pager-dir">← Previous Essay</span>
+          <span class="pager-title">Spacetime as Precipitate</span>
+        </a>
+        <a class="pager-link pager-link-next" href="../the-aggregated-b-tree-implementing-native-prefix-aggregate-indexes-in/">
+          <span class="pager-dir">Next Essay →</span>
+          <span class="pager-title">The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL</span>
+        </a>
+      </nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+          <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Previous: Cognotik Tools">← Tools</a>
+          <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+          <span class="cognotik-ring-footer-nodes">
+            <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+            <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+            <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+            <a class="cognotik-ring-footer-link is-current" href="https://essays.cognotik.com/" aria-current="page"><span aria-hidden="true">§</span> Essays</a>
+          </span>
+          <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Next: Cognotik Games">Games →</a>
+        </nav>
+        <div>
+          <strong>Cognotik Essays</strong> · Systems, Incentives, and the Things We Build
+        </div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="../../">3D Library</a>
+          <a href="../../articles/">All Essays</a>
+          <a href="../../feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/themes.js"></script>
+    <script type="module">
+      import { enhanceStaticEssayPage } from '../../js/md2-reader.js';
+      enhanceStaticEssayPage();
+    </script>
+  </body>
+</html>

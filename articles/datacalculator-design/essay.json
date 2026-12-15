@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "datacalculator-design",
+  "title": "DataCalculator: Design",
+  "subtitle": "A typed, relational, reactive workbook with forms and grids as views",
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2026-12-19",
+  "date_updated": "2026-12-19",
+  "classification": {
+    "type": "technical",
+    "mode": "expository",
+    "voice": "author",
+    "persona": null,
+    "numbering": "decimal",
+    "ledger": "none",
+    "math": false,
+    "code_languages": ["javascript", "html", "json"],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "DataCalculator is an embeddable, typed, relational, reactive data-and-expression runtime designed to add spreadsheet-style live formulas to HTML forms, Markdown documents, and standalone workbooks without A1 coordinates or imperative JavaScript. It separates the underlying data-and-formula model from views (forms, grids, cards, charts, diagrams) using named references, exact decimal money, linear dimensional analysis, and a pure, gas-metered JavaScript-subset expression language compiled into flat instructions. By keeping formulas pure, deterministic, and non-evaled, DataCalculator enables zero-trust embedding of AI-authored micro-applications and leaves the document model ready for future relational solving.",
+  "one_line_summary": "Design specification for DataCalculator, a typed, relational, reactive workbook runtime that replaces A1 spreadsheet coordinates with named schemas, pure expressions, and embeddable HTML/Markdown views.",
+  "central_question": "How can we bridge HTML forms and spreadsheet computation into a safe, embeddable, typed, relational workbook model suitable for both human authors and AI agents?",
+  "topics": [
+    "reactive-programming",
+    "end-user-programming",
+    "spreadsheets-and-workbooks",
+    "programming-language-design",
+    "ai-assisted-authoring"
+  ],
+  "tags": [
+    "datacalculator",
+    "typed-workbooks",
+    "relational-spreadsheets",
+    "dimensional-analysis",
+    "incremental-recalculation",
+    "html-forms",
+    "markdown2",
+    "zero-trust-execution",
+    "gas-metering",
+    "early-cutoff",
+    "a1-migration",
+    "declarative-ui"
+  ],
+  "thesis": {
+    "statement": "Separating spreadsheet computation from 2D grid coordinates into a typed, relational, pure-expression workbook model—with HTML forms, grids, and a minimal fixed view vocabulary as projections—yields an embeddable, zero-trust runtime that prevents silent spreadsheet bugs and serves as a high-leverage target for AI-assisted authoring.",
+    "epistemic_status": "normative",
+    "qualifiers": [
+      "Presented as a v1 design specification; actual implementation benchmarks, A1 migration accuracy, and adoption remain to be built and measured.",
+      "Restricts v1 to directional evaluation (inputs -> formulas -> outputs) and linear multiplicative units, deferring relational solving, affine/logarithmic units, and CRDT collaboration to later versions.",
+      "Keeps A1 spreadsheet migration outside the runtime via an external LLM-assisted conversion tool rather than supporting a hybrid A1 compatibility mode."
+    ],
+    "underlying_assumptions": [
+      "Most interactive web calculators and micro-apps are pure deterministic functions y = f(x) better expressed declaratively than as imperative React/JS apps.",
+      "Language models and human authors reason more reliably over semantic names, typed schemas, and relational collections than over spatial A1 cell coordinates.",
+      "A neutered, non-evaled JavaScript-syntax subset with gas metering and whitelisted DOM bindings can safely execute untrusted or AI-generated workbooks without an iframe."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "role": "premise",
+      "statement": "HTML already provides rich form controls and validation constraints, lacking only declarative reactive formulas, while traditional spreadsheets conflate data model, layout, coordinates, formulas, computation graph, and persistence.",
+      "epistemic_status": "interpretation",
+      "section_ref": "2. Where It Comes From",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C1", "C2"]
+    },
+    {
+      "id": "P2",
+      "role": "definition",
+      "statement": "DataCalculator models workbooks as named scalar params and typed, relational sheets (stored columns, computed columns, key/ref links, ordered prev/next, overridable cells, and InvalidInput preservation) evaluated in a strict five-layer downward-dependency architecture.",
+      "epistemic_status": "definition",
+      "section_ref": "5. The Workbook Data Model",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C3", "C4"]
+    },
+    {
+      "id": "P3",
+      "role": "mechanism",
+      "statement": "Exact scaled-integer decimal money, linear dimensional analysis, identity-based row references, and mandatory disambiguation of colliding predicate names prevent silent spreadsheet errors before runtime.",
+      "epistemic_status": "derived",
+      "section_ref": "6. The Type System",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C5", "C6"]
+    },
+    {
+      "id": "P4",
+      "role": "mechanism",
+      "statement": "Compiling pure JavaScript-syntax expressions to flat instruction arrays with gas metering, two-level dependency graphs, relation hash indexes, and early-cutoff incremental recalculation achieves deterministic, sub-frame, zero-trust execution.",
+      "epistemic_status": "derived",
+      "section_ref": "8. The Evaluation Engine",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C7", "C8"]
+    },
+    {
+      "id": "P5",
+      "role": "prescription",
+      "statement": "Keeping A1 migration in an external LLM-assisted converter rather than a runtime compatibility mode prevents hybrid 60%-relational/40%-coordinate workbooks.",
+      "epistemic_status": "normative",
+      "section_ref": "7.8 Migrating from A1 spreadsheets",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C9"]
+    },
+    {
+      "id": "P6",
+      "role": "sub_thesis",
+      "statement": "Because workbooks are semantic, pure, and statically checked via structured diagnostics, AI agents can author and verify interactive micro-apps in ten-line blocks without needing an iframe sandbox.",
+      "epistemic_status": "hypothesis",
+      "section_ref": "13.1 Agents",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C10"]
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "kind": "limit",
+      "targets": ["P2", "P3"],
+      "statement": "Strict schemas clash with messy real-world inputs (single-row exceptions and 'TBD'/'n/a' draft values), tempting users to abandon computed columns.",
+      "author_response": "Provides explicit opt-in `{ overridable }` columns (`override ?? formula`) and preserves unparseable entries as typed `InvalidInput` error values rather than aborting imports.",
+      "resolution": "rebutted",
+      "section_ref": "5.8 Exceptions and draft data"
+    },
+    {
+      "id": "K2",
+      "kind": "limit",
+      "targets": ["P5"],
+      "statement": "Deterministically decompiling real-world spreadsheets with merged cells, ragged headers, and horizontal time series is a research project in disguise.",
+      "author_response": "Explicitly isolates A1 migration outside the runtime in an LLM-assisted tool that flags untranslatable structures for human review before conversion.",
+      "resolution": "scoped",
+      "section_ref": "7.8 Migrating from A1 spreadsheets"
+    },
+    {
+      "id": "K3",
+      "kind": "limit",
+      "targets": ["THESIS"],
+      "statement": "Directed calculation (inputs -> formulas -> outputs) cannot answer inverse questions like goal seek, optimization, or bidirectional editing.",
+      "author_response": "Stores formulas as named equations and preserves `constraint`, `variable`, and `goal` declarations in the format without baking acyclicity into storage, keeping the door open for a future solver.",
+      "resolution": "scoped",
+      "section_ref": "12. Solving: Out of Scope, Not Precluded"
+    },
+    {
+      "id": "K4",
+      "kind": "limit",
+      "targets": ["P3"],
+      "statement": "Named helper functions (`fn bmi(w, h)`) risk heavy compiler complexity for polymorphic unit/record type inference, and 'DataCalculator' sounds like a legacy utility.",
+      "author_response": "Proposes restricting v1 helpers to explicitly typed non-recursive scalar functions (or hygienic AST macros) and leaves final product naming open (e.g., Sheetless, CalcML, LiveModel).",
+      "resolution": "open",
+      "section_ref": "15. Open Questions and Proposed Resolutions"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "kind": "pseudocode",
+      "title": "Mortgage Calculator (Params + HTML Form + Markdown2 Fenced Block)",
+      "summary": "Demonstrates identical mortgage formulas (`monthlyRate`, `n`, `payment`) across text syntax, plain HTML `<form data-calc>` with `data-type=\"percent\"`, and a Markdown2 ```datacalc fenced block.",
+      "illustrates": ["P1", "P2"],
+      "limitations": "Scalar-only example; does not exercise relational sheets or index performance.",
+      "section_ref": "9.2 Binding to plain HTML"
+    },
+    {
+      "id": "E2",
+      "kind": "pseudocode",
+      "title": "Customers / Orders / OrderLines Relational Schema",
+      "summary": "Models many-to-one forward references (`customer: ref Customers`), one-to-many reverse relations (`lines = OrderLines[order == this]`), and rollups (`SUM(lines.total)`) replacing VLOOKUP and SUMIF.",
+      "illustrates": ["P2", "P4"],
+      "limitations": "Requires equality predicates on ref/key columns to trigger hash indexing rather than O(N*M) scans.",
+      "section_ref": "5.4 References between sheets"
+    },
+    {
+      "id": "E3",
+      "kind": "pseudocode",
+      "title": "Ordered Ledger Running Balance and Employee Hierarchy",
+      "summary": "Shows the two bounded self-reference exceptions: `prev?.balance` in an ordered sheet (statically acyclic) and `manager?.depth` in a self-referential sheet (checked dynamically for `CycleDetected`).",
+      "illustrates": ["P2", "P4"],
+      "limitations": "Editing an early row in an ordered ledger still requires O(N) downstream recalculation.",
+      "section_ref": "8.3 Cycles"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "In practice, real-world spreadsheet migration fails on too many horizontal time series and ragged layouts, or users refuse to adopt named schemas over A1 grids.",
+      "targets": ["P5", "THESIS"],
+      "outcome_status": "untested",
+      "section_ref": "7.8 Migrating from A1 spreadsheets"
+    },
+    {
+      "criterion": "The fixed three-element view vocabulary (`form`, `table`, `value`) proves insufficient for common Markdown/chat micro-apps, forcing DataCalculator to grow into a full widget framework.",
+      "targets": ["THESIS"],
+      "outcome_status": "untested",
+      "section_ref": "9.5 The fixed view vocabulary"
+    },
+    {
+      "criterion": "The flat-instruction interpreter cannot hit sub-frame (<16ms) recalculation on workbooks with thousands of rows across relational sheets.",
+      "targets": ["P4"],
+      "outcome_status": "untested",
+      "section_ref": "8.8 Performance targets"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Workbook",
+      "definition": "The unit of authoring, storage, and embedding containing params, typed sheets, columns (stored or computed), rows, constraints, views, and metadata.",
+      "section_ref": "5.1 Top-level structure"
+    },
+    {
+      "term": "Overridable computed column",
+      "definition": "A computed column opting into per-row manual exceptions that evaluates as `override ?? formula` while visibly flagging overridden cells.",
+      "section_ref": "5.8 Exceptions and draft data"
+    },
+    {
+      "term": "Gas metering",
+      "definition": "Counting deterministic instruction steps against a fixed evaluation budget so hostile workbooks halt at the exact same point across machines without wall-clock nondeterminism.",
+      "section_ref": "8.7 Execution model"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Traditional spreadsheets merge six concerns into one surface: data model, UI layout, coordinate/addressing system, formula language, computation graph, and persistence.",
+      "status": "interpretation",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "DataCalculator's v1 engine targets workbooks with thousands of rows across a handful of sheets, recalculating in well under a frame for typical edits.",
+      "status": "estimate",
+      "evidence_kind": "projected",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "An independent six-perspective design review found the reactive relational model sound with ~0.91 agreement against a 0.70 threshold.",
+      "status": "needs-source",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "A DataCalculator workbook from an untrusted source is safe to evaluate without an iframe due to language restrictions, null-prototype records, bytecode interpretation, gas metering, and whitelisted DOM writes.",
+      "status": "derived",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "DataCalculator should never support arbitrary JavaScript, side effects, A1 coordinates inside the runtime, or a general-purpose layout/widget language.",
+      "status": "normative",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "P5", "to": "THESIS", "relation": "supports" },
+    { "from": "P6", "to": "THESIS", "relation": "supports" },
+    { "from": "K1", "to": "P2", "relation": "qualifies" },
+    { "from": "K2", "to": "P5", "relation": "qualifies" },
+    { "from": "K3", "to": "THESIS", "relation": "qualifies" },
+    { "from": "K4", "to": "P3", "relation": "undercuts" },
+    { "from": "E1", "to": "P1", "relation": "illustrates" },
+    { "from": "E2", "to": "P2", "relation": "illustrates" },
+    { "from": "E3", "to": "P4", "relation": "illustrates" }
+  ],
+  "tables": [
+    { "title": "Workbook Top-Level Elements", "columns": ["Element", "Purpose"], "summary": "Defines params, sheets, columns, rows, constraints, views, and metadata.", "section_ref": "5.1 Top-level structure" },
+    { "title": "Core Type System", "columns": ["Type", "Notes"], "summary": "Lists number, integer, decimal(p,s), money(CUR), percent, boolean, string, enum, date/time types, ref Sheet, list<T>, and record.", "section_ref": "6.2 Core types" },
+    { "title": "Collection Operations", "columns": ["Form", "Meaning"], "summary": "Summarizes Sheet, Sheet[pred], projection, where, map, SORT, UNIQUE, GROUP, FIRST/ONE, and LOOKUP.", "section_ref": "7.4 Collections" }
+  ],
+  "artifacts": [
+    { "kind": "diagram", "title": "Five-Layer Architecture Stack", "summary": "ASCII diagram showing downward-only dependencies across Model, Language, Engine, Views, and Hosts.", "section_ref": "4. Architecture Overview" },
+    { "kind": "api", "title": "DataCalc Embedding API", "language": "javascript", "summary": "Public JS surface: load, diagnostics, get, set, on('change'), inspect, and mount.", "runnable": false, "section_ref": "10.1 Library first" },
+    { "kind": "code", "title": "Canonical JSON Serialization Sketch", "language": "json", "summary": "JSON interchange format storing formulas as canonical source text alongside typed columns and rows.", "runnable": false, "section_ref": "11.2 Canonical JSON sketch" }
+  ],
+  "open_problems": [
+    { "id": "O1", "statement": "Whether individual ref columns may opt in to restrict or nullify on row deletion (cascade remains excluded).", "status": "open", "section_ref": "15. Open Questions and Proposed Resolutions" },
+    { "id": "O2", "statement": "How to support user-defined units and affine/logarithmic units (Celsius offsets, decibels) beyond v1 linear multiplicative units.", "status": "open", "section_ref": "15. Open Questions and Proposed Resolutions" },
+    { "id": "O3", "statement": "Final product name (candidates include Sheetless, CalcML, Formulas, and LiveModel) replacing the working name DataCalculator.", "status": "open", "section_ref": "15. Open Questions and Proposed Resolutions" }
+  ],
+  "sections": [
+    { "index": 1, "heading": "1. What DataCalculator Is", "level": 2, "summary": "Defines DataCalculator as a typed, relational, reactive data-and-expression model with forms and grids as views.", "point_ids": [] },
+    { "index": 2, "heading": "2. Where It Comes From", "level": 2, "summary": "Shows how HTML forms lack reactive formulas and spreadsheets conflate six distinct concerns into A1 coordinates.", "point_ids": ["P1"] },
+    { "index": 3, "heading": "3. Design Principles", "level": 2, "summary": "Establishes eight principles including pure expressions, semantic names, first-class schemas, embeddability, and directional-now/relational-later.", "point_ids": [] },
+    { "index": 4, "heading": "4. Architecture Overview", "level": 2, "summary": "Presents the five downward-only layers: Model, Language, Engine, Views, and Hosts.", "point_ids": [] },
+    { "index": 5, "heading": "5. The Workbook Data Model", "level": 2, "summary": "Specifies params, typed sheets, forward/reverse relations, identity keys, ordered sheets, overrides, and InvalidInput draft preservation.", "point_ids": ["P2"] },
+    { "index": 6, "heading": "6. The Type System", "level": 2, "summary": "Covers core types, exact scaled-integer money, nullability, and linear dimensional analysis.", "point_ids": ["P3"] },
+    { "index": 7, "heading": "7. The Expression Language", "level": 2, "summary": "Details the pure JS-compatible subset, three formula levels, predicate disambiguation, collections, aliases, and external A1 migration.", "point_ids": ["P5"] },
+    { "index": 8, "heading": "8. The Evaluation Engine", "level": 2, "summary": "Describes the compilation pipeline, two-level dependency graph, cycle rules, early-cutoff recalculation, hash indexes, and gas metering.", "point_ids": ["P4"] },
+    { "index": 9, "heading": "9. Views", "level": 2, "summary": "Explains HTML control binding, grids/templates, formatting, the fixed form/table/value vocabulary, and third-party adapters.", "point_ids": [] },
+    { "index": 10, "heading": "10. Embedding", "level": 2, "summary": "Covers the JS library API, deployment modes, Markdown2 fenced blocks, and the six-layer zero-trust security model.", "point_ids": [] },
+    { "index": 11, "heading": "11. Serialization", "level": 2, "summary": "Specifies lossless round-tripping between text syntax and canonical JSON plus external data loading.", "point_ids": [] },
+    { "index": 12, "heading": "12. Solving: Out of Scope, Not Precluded", "level": 2, "summary": "Preserves constraint, variable, and goal nodes without baking acyclicity into storage so future solvers can be added.", "point_ids": [] },
+    { "index": 13, "heading": "13. The Workbook as a Semantic Object", "level": 2, "summary": "Shows multi-format projections (MathJax, Mermaid, WaveDrom, docs) and why AI agents author DataCalculator cleanly.", "point_ids": ["P6"] },
+    { "index": 14, "heading": "14. Scope", "level": 2, "summary": "Partitions features into Version 1, Later, and Never.", "point_ids": [] },
+    { "index": 15, "heading": "15. Open Questions and Proposed Resolutions", "level": 2, "summary": "Records seven design questions and proposed resolutions following a six-perspective review.", "point_ids": [] },
+    { "index": 16, "heading": "16. Summary", "level": 2, "summary": "Recaps the ten core properties of the DataCalculator model.", "point_ids": [] }
+  ],
+  "citations": [],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [],
+    "mentions_missing_works": []
+  },
+  "source": {
+    "original_path": "input/DataCalculator.md",
+    "format": "markdown",
+    "sha256": "3fbd3715898dafa9d5ba0069fb40f06e90e68a2a17b2d5229c4ea187a604fe02",
+    "ingested_at": "2026-12-19T00:27:39.798Z",
+    "word_count": 8225,
+    "auto_name_source": "detected-title",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "clean",
+    "notes": "Software architecture/design spec maps cleanly using v1.1.0 tables[], artifacts[], and open_problems[].",
+    "deficiencies": [],
+    "unmapped_elements": []
+  }
+}

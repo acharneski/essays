@@ -1,0 +1,1111 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "right-to-be-recomputed",
+  "title": "The Right to Be Recomputed",
+  "subtitle": "Reputation, Records, and the Algebra of Who You Are Allowed to Become",
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2025-01-01",
+  "date_updated": "2025-01-01",
+  "classification": {
+    "type": "essay",
+    "mode": "argumentative",
+    "voice": "author",
+    "persona": null,
+    "numbering": "roman",
+    "ledger": "required",
+    "math": true,
+    "code_languages": [
+      "sql"
+    ],
+    "lifecycle": "review",
+    "content_flags": [
+      "child-subjects"
+    ]
+  },
+  "abstract": "Using the engineering design of an Aggregated B-Tree as a moral lens, this essay examines how human institutions summarize people at scale through records, scores, and reputations. It maps database primitives—monoid selection (SUM, windowed SUM, MAX), payload columns (INCLUDE), stale aggregates and VACUUM reconciliation, the Visibility Map's frozen-page precondition, and the Split Invariant—onto institutional failures in criminal records, credit reporting, child support, and family law. Because living persons are never frozen and stale summaries actively alter the lives they describe, the essay argues for explicit and invertible or windowed aggregation algebras, automatic reconciliation, fallback to current evidence when stakes are high, and a right for living subjects to inspect and challenge their own summaries.",
+  "one_line_summary": "Applies Aggregated B-Tree database invariants as a moral lens on institutional records, arguing that living people are never frozen and deserve invertible algebras, automatic reconciliation, and inspectable summaries.",
+  "central_question": "What do the correctness invariants of aggregated database indexes reveal about how institutions summarize living people—and how those summaries should be governed?",
+  "topics": [
+    "reputation",
+    "records",
+    "expungement",
+    "data-structures",
+    "justice",
+    "institutions",
+    "family-law",
+    "privacy"
+  ],
+  "tags": [
+    "aggregated-b-tree",
+    "monoid",
+    "max-monoid",
+    "vacuum",
+    "visibility-map",
+    "split-invariant",
+    "stale-aggregate",
+    "expungement",
+    "clean-slate",
+    "redemption",
+    "data-brokers",
+    "socrates-dialogue",
+    "physics-ledger"
+  ],
+  "thesis": {
+    "statement": "The engineering invariants of aggregated database indexes expose structural moral failures in how institutions summarize living people, implying that institutions must choose explicit and ideally invertible or windowed aggregation algebras, reconcile stale records automatically, fall back to present-tense evidence for consequential decisions, and let living subjects inspect and contest their own summaries.",
+    "epistemic_status": "model",
+    "qualifiers": [
+      "Offered as a lens, not a doctrine; where the database analogy claims too much, its limits are stated explicitly.",
+      "Applies to institutions that must judge people at scale using cached summaries rather than full-history scans.",
+      "Does not eliminate legitimate cases where persistent summaries (even MAX) are retained deliberately for the protection of victims or communities, provided retention has explicit reasons and a review date."
+    ],
+    "underlying_assumptions": [
+      "No large institution can function without summaries; the moral question is how summaries are constructed and maintained, not whether they exist.",
+      "A living person is continuously capable of change—a write in progress whose history is not yet committed.",
+      "Correctness in judgment should take precedence over institutional speed when stakes are high."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Institutions cannot operate at scale without summaries, so the decisive moral questions are which payload is aggregated, which monoid combines it, when it is recomputed, and when the summary is safe to trust.",
+      "role": "premise",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C2",
+        "C3",
+        "E1"
+      ],
+      "section_ref": "I. Everyone Is Stored in an Index",
+      "source_quote": "Summaries are not a corruption of judgment. At scale they are the only form judgment can take."
+    },
+    {
+      "id": "P2",
+      "statement": "The choice of aggregation monoid encodes a theory of moral history: invertible SUM allows repair, windowed SUM lets past events age out, and non-invertible MAX makes redemption structurally inexpressible.",
+      "role": "sub_thesis",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "E2"
+      ],
+      "section_ref": "II. Which Monoid Are You Stored In",
+      "source_quote": "Put plainly: under the MAX monoid, redemption is not merely discouraged but not expressible."
+    },
+    {
+      "id": "P3",
+      "statement": "Institutions should explicitly choose, publish, and defend the aggregation monoid they apply to people rather than hiding MAX behind a configuration default.",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C9"
+      ],
+      "section_ref": "II. Which Monoid Are You Stored In",
+      "source_quote": "the monoid an institution uses to summarize people should be chosen explicitly, published, and defended"
+    },
+    {
+      "id": "P4",
+      "statement": "Whatever dimension of a person is omitted from the schema's payload column (the INCLUDE clause) becomes completely invisible at every decision-making level above the leaves.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C10",
+        "C11",
+        "C12",
+        "E3"
+      ],
+      "section_ref": "III. Choosing the Payload Column",
+      "source_quote": "what is not in the payload is not merely undervalued but invisible at every level above the leaves."
+    },
+    {
+      "id": "P5",
+      "statement": "When underlying facts change or are cleared, failure to run automatic VACUUM and propagate corrections to unlinked replicas (data brokers, caches, vendors) leaves stale aggregates that permanently violate the Conservation Invariant.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "E4"
+      ],
+      "section_ref": "IV. The Stale Aggregate",
+      "source_quote": "automatic reconciliation should be the default, and staleness should be treated as a bug, not as a feature of justice."
+    },
+    {
+      "id": "P6",
+      "statement": "Because a living person is never frozen, the Visibility Map precondition for using cached subtree summaries is never satisfied for the living; consequential decisions must fall back to recent, leaf-level evidence, trading speed rather than correctness.",
+      "role": "sub_thesis",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "E5"
+      ],
+      "section_ref": "V. The Visibility Map, or: Only the Finished May Be Summarized",
+      "source_quote": "A living person is never frozen. ... It follows, by the same logic that governs the index, that the only people it is fully safe to judge by their summary are the dead."
+    },
+    {
+      "id": "P7",
+      "statement": "Tree-structured partition algorithms like the Split Invariant inflict structural harm on entities that belong to two parents simultaneously, such as children in divorce, who require a graph rather than a tree.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C25",
+        "C26",
+        "C27",
+        "E6"
+      ],
+      "section_ref": "VI. The Split Invariant and the Child Who Cannot Be Partitioned",
+      "source_quote": "Systems built around clean partitions will always do their worst damage to whatever cannot be partitioned, because they handle the unpartitionable by force."
+    },
+    {
+      "id": "P8",
+      "statement": "No summary of a living person should be hidden from the person it summarizes; subjects must be able to read, dispute, and force recomputation of their own summaries from the leaves.",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C28",
+        "E7"
+      ],
+      "section_ref": "VII. Interlude: The Philosopher Asks for the Schema",
+      "source_quote": "No summary of a living person may be hidden from the person it summarizes. A summary its subject cannot read is not a record. It is a verdict in a sealed room."
+    },
+    {
+      "id": "P9",
+      "statement": "Unlike human institutions that cache stale judgments, physical reality acts solely on the present causally active state without indexing past failures—suggesting that the most just ledger lets the past weigh only insofar as it remains causally present.",
+      "role": "warrant",
+      "epistemic_status": "normative",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C29",
+        "C30",
+        "C31",
+        "E8"
+      ],
+      "section_ref": "VIII. The Database With No Internal Nodes",
+      "source_quote": "The most just ledger is neither the one that remembers most nor the one that forgets most. It is the one that, like reality, lets the present state carry the past only to the extent the past is still actually present in it."
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Institutions cannot function if they must inspect full life histories for every decision; abolishing summaries altogether is impossible at scale.",
+      "kind": "concession",
+      "targets": [
+        "THESIS"
+      ],
+      "author_response": "Granted at the outset: summaries are necessary at scale, so the argument targets how summaries are aggregated, vacuumed, inspected, and overridden rather than demanding their abolition.",
+      "resolution": "conceded",
+      "section_ref": "I. Everyone Is Stored in an Index"
+    },
+    {
+      "id": "K2",
+      "statement": "Some summaries must persist to protect victims and communities—for example, identifying people who have repeatedly endangered children—so the right to be recomputed collides with the right of the injured to be remembered.",
+      "kind": "limit",
+      "targets": [
+        "THESIS",
+        "P2",
+        "P5"
+      ],
+      "author_response": "Acknowledged as an unresolved tension; MAX is sometimes the only honest summary of ongoing danger, but deliberate retention with explicit reasons and a review date is a policy, whereas retention by default is negligence.",
+      "resolution": "scoped",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K3",
+      "statement": "Clearing or recomputing a record is not the same as moral forgiveness and cannot make an injured party whole.",
+      "kind": "limit",
+      "targets": [
+        "P5",
+        "THESIS"
+      ],
+      "author_response": "Explicitly conceded: vacuuming a record is institutional housekeeping that restores accuracy, not forgiveness, which only the injured can perform.",
+      "resolution": "conceded",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K4",
+      "statement": "People are not inert database rows; unlike heap tuples, human beings experience being summarized, so stale aggregates actively reshape the leaves through despair, exclusion, and self-fulfilling labeling.",
+      "kind": "undercutter",
+      "targets": [
+        "C1",
+        "THESIS"
+      ],
+      "author_response": "Accepted as a place where the database analogy breaks down—but in a direction that makes the human bug strictly worse than the database bug, strengthening rather than weakening the case for recomputation.",
+      "resolution": "scoped",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K5",
+      "statement": "If empirical comparisons across jurisdictions showed that permanent, hidden, MAX-aggregated summaries produce better long-run outcomes (including for the summarized) in reoffense, employment, and predictive conduct, the essay's central model would be wrong.",
+      "kind": "falsifier",
+      "targets": [
+        "THESIS",
+        "C35"
+      ],
+      "author_response": "Accepted as an explicit falsification condition: if careful comparisons show the opposite, the stale cache was doing uncredited work and the essay was wrong.",
+      "resolution": "open",
+      "section_ref": "Limits"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "PostgreSQL-Style Reputation Execution Plan",
+      "kind": "thought_experiment",
+      "summary": "An invented EXPLAIN-style query plan on citizen_ledger showing 14,600 days bypassed via a cached MAX(worst_known_event) summary, 0 leaf rows evaluated, Last Vacuum: never, returning in 0.8 ms.",
+      "illustrates": [
+        "THESIS",
+        "P1",
+        "P2",
+        "P5"
+      ],
+      "limitations": "Explicitly flagged as an invented sketch, not real PostgreSQL output or runnable code.",
+      "section_ref": "Introduction"
+    },
+    {
+      "id": "E2",
+      "title": "US Credit Reporting Seven-Year Window",
+      "kind": "empirical",
+      "summary": "Under the Fair Credit Reporting Act (15 U.S.C. § 1681c), most negative credit items age off after roughly seven years, illustrating a windowed SUM monoid where past events fall outside the frame without being forgiven.",
+      "illustrates": [
+        "P2"
+      ],
+      "limitations": "Aging out of a window is distinct from moral forgiveness or restitution.",
+      "section_ref": "II. Which Monoid Are You Stored In"
+    },
+    {
+      "id": "E3",
+      "title": "US Child Support Enforcement Payload Schema",
+      "kind": "case_study",
+      "summary": "Child support systems aggregate only payment amounts to the cent (enforced via license suspension and passport denial), while omitting unschematized parental care such as bedtime stories, rides to practice, and nights awake with fever.",
+      "illustrates": [
+        "P4"
+      ],
+      "limitations": "The hypothetical INCLUDE SQL sketch with care columns is illustrative and not runnable in any real schema.",
+      "section_ref": "III. Choosing the Payload Column"
+    },
+    {
+      "id": "E4",
+      "title": "Michigan Expungement Study and Pennsylvania Clean Slate",
+      "kind": "empirical",
+      "summary": "Prescott and Starr (2020) found Michigan expungement recipients reoffended at low rates and saw wage gains, yet only a small fraction of eligible people ever applied; Pennsylvania and other states have begun automatic record clearance ('autovacuum').",
+      "illustrates": [
+        "P5"
+      ],
+      "limitations": "Even when courts vacuum original records, unlinked replicas at data brokers and screening vendors often retain stale copies.",
+      "section_ref": "IV. The Stale Aggregate"
+    },
+    {
+      "id": "E5",
+      "title": "Solon's Warning to Croesus in Herodotus",
+      "kind": "historical",
+      "summary": "Herodotus reports Solon telling Croesus to 'call no man happy until he is dead,' reinterpreted through the Visibility Map as a concurrency-control rule: a life may only be summarized safely once no further writes are possible.",
+      "illustrates": [
+        "P6"
+      ],
+      "limitations": "Reinterpretation of a classical remark about fortune as a concurrency-control metaphor; institutions cannot literally wait until death to make decisions.",
+      "section_ref": "V. The Visibility Map, or: Only the Finished May Be Summarized"
+    },
+    {
+      "id": "E6",
+      "title": "Divorce Property Partition vs. Child Custody",
+      "kind": "analogy",
+      "summary": "Divorce courts partition assets and debts cleanly under a Split Invariant, but because a child belongs fully to both parents and cannot live on a single B-tree page, tree-structured family law forces perpetual week-on/week-off tuple migration instead of using a graph structure.",
+      "illustrates": [
+        "P7"
+      ],
+      "limitations": "Analogy between B-tree page splits and family-court custody schedules; does not specify the legal mechanics of a graph-based family-law institution.",
+      "section_ref": "VI. The Split Invariant and the Child Who Cannot Be Partitioned"
+    },
+    {
+      "id": "E7",
+      "title": "Socrates and the Guide on Priya's Learner Model",
+      "kind": "fictional",
+      "summary": "A fictional dialogue in which Socrates questions an AI Guide about Priya's learner model; because the Guide decays old evidence and lets Priya inspect and dispute her own model, Socrates formulates the rule that no summary of a living person may be hidden from its subject.",
+      "illustrates": [
+        "P8"
+      ],
+      "limitations": "Explicitly marked as fiction; statements inside the dialogue are not asserted by the author except the final rule adopted in prose.",
+      "section_ref": "VII. Interlude: The Philosopher Asks for the Schema"
+    },
+    {
+      "id": "E8",
+      "title": "Physics and the Falling Apple vs. Black Hole Information",
+      "kind": "analogy",
+      "summary": "Classical dynamics judges a falling apple solely by its present mass, position, and velocity, not its past falls; even if microscopic physics preserves unitarity (unlike Hawking's 1976 argument), nature never builds cached reputation indexes on top of the log.",
+      "illustrates": [
+        "P9"
+      ],
+      "limitations": "Idealization from classical dynamics; physical systems with memory effects and contested microscopic information conservation complicate the metaphor.",
+      "section_ref": "VIII. The Database With No Internal Nodes"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Careful empirical comparisons across jurisdictions show that permanent, hidden, MAX-aggregated summary systems produce better long-run outcomes (in reoffense, employment, and predictive conduct, including for the summarized) than systems using invertible or windowed algebras, automatic reconciliation, and inspectable summaries.",
+      "targets": [
+        "THESIS",
+        "C35"
+      ],
+      "section_ref": "Limits"
+    },
+    {
+      "criterion": "Identification of a large-scale human institution that operates effectively without any summaries.",
+      "targets": [
+        "P1",
+        "C2"
+      ],
+      "section_ref": "Claim Ledger"
+    },
+    {
+      "criterion": "Identification of an Aggregated B-Tree failure mode with no meaningful counterpart in institutional record-keeping.",
+      "targets": [
+        "C1"
+      ],
+      "section_ref": "Claim Ledger"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Monoid",
+      "definition": "A set equipped with an associative binary operation and an identity element, used by an aggregated index to combine row payloads into summaries.",
+      "section_ref": "II. Which Monoid Are You Stored In"
+    },
+    {
+      "term": "Stale aggregate",
+      "definition": "A cached summary in an internal index node (or institutional record/reputation) that still includes dead tuples or superseded facts and therefore describes a world that no longer exists.",
+      "section_ref": "IV. The Stale Aggregate"
+    },
+    {
+      "term": "Ascending Delta Walk",
+      "definition": "The reconciliation step in which a page-level correction after VACUUM is propagated upward through every ancestor node until the root summary agrees with the leaves.",
+      "section_ref": "IV. The Stale Aggregate"
+    },
+    {
+      "term": "Conservation Invariant",
+      "definition": "The requirement that an aggregated summary must equal the combination of the true underlying leaf records beneath it.",
+      "section_ref": "IV. The Stale Aggregate"
+    },
+    {
+      "term": "Visibility Map (all-visible and all-frozen)",
+      "definition": "The index precondition permitting fast-path reads of cached subtree summaries only when every underlying page is all-visible and all-frozen, meaning no in-flight transaction can still modify those rows.",
+      "section_ref": "V. The Visibility Map, or: Only the Finished May Be Summarized"
+    },
+    {
+      "term": "Split Invariant",
+      "definition": "The B-tree page-split requirement that Agg(C) = Agg(C_left) ⊕ Agg(C_right), preserving the exact total by assigning every entry to exactly one side without loss or duplication.",
+      "section_ref": "VI. The Split Invariant and the Child Who Cannot Be Partitioned"
+    },
+    {
+      "term": "Person (operational definition)",
+      "definition": "An entry whose history is still being written while the system reads it; a write in progress whose snapshot is not frozen.",
+      "section_ref": "Conclusion"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Every failure mode the aggregated B-tree guards against has a human counterpart in how institutions summarize people",
+      "status": "model",
+      "status_note": null,
+      "basis": "Analogy between index maintenance and record-keeping",
+      "check": "Look for a failure mode with no counterpart",
+      "referenced_inline": true
+    },
+    {
+      "id": "C2",
+      "claim": "No institution can function without summaries",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Scale of the records institutions must judge",
+      "check": "Find a large institution that operates without summaries",
+      "referenced_inline": true
+    },
+    {
+      "id": "C3",
+      "claim": "Human institutions rarely choose how they summarize people deliberately or openly",
+      "status": "guess",
+      "status_note": "thin support",
+      "basis": "Author's observation",
+      "check": "Survey the published record-keeping policies of institutions",
+      "referenced_inline": true
+    },
+    {
+      "id": "C4",
+      "claim": "Most negative items in United States credit reports age off after about seven years",
+      "status": "fact",
+      "status_note": null,
+      "basis": "Fair Credit Reporting Act [@fcra1970]",
+      "check": "Read Section 1681c of the Act",
+      "referenced_inline": true
+    },
+    {
+      "id": "C5",
+      "claim": "Registries, permanent labels, viral videos, and 'high conflict' court files act as MAX aggregates of a person",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Reading of how such records persist",
+      "check": "Test whether later conduct changes how these records are used",
+      "referenced_inline": true
+    },
+    {
+      "id": "C6",
+      "claim": "No element combined with a maximum under MAX can lower it",
+      "status": "derived",
+      "status_note": null,
+      "basis": "Definition of a maximum: the result is never less than the original value",
+      "check": "Check the definition of the max operation",
+      "referenced_inline": true
+    },
+    {
+      "id": "C7",
+      "claim": "Under the MAX monoid, redemption is not expressible",
+      "status": "model",
+      "status_note": null,
+      "basis": "Follows from C6 applied to a person's history as a lens",
+      "check": "Find a MAX-based system that registers later conduct",
+      "referenced_inline": true
+    },
+    {
+      "id": "C8",
+      "claim": "Arguments about second chances often stall because the sides use different algebras of history",
+      "status": "guess",
+      "status_note": null,
+      "basis": "Author's observation",
+      "check": "Code real debates by the implicit aggregation rule each side uses",
+      "referenced_inline": true
+    },
+    {
+      "id": "C9",
+      "claim": "Institutions should choose, publish, and defend the monoid used to summarize people",
+      "status": "normative",
+      "status_note": null,
+      "basis": "Moral weight of the choice",
+      "check": "Not empirically checkable; argue the premises",
+      "referenced_inline": true
+    },
+    {
+      "id": "C10",
+      "claim": "The INCLUDE clause decides which parts of a person appear, as membership decides who appears",
+      "status": "model",
+      "status_note": null,
+      "basis": "Analogy to the membership argument in a sibling essay",
+      "check": "Compare with the sibling essay's argument",
+      "referenced_inline": true
+    },
+    {
+      "id": "C11",
+      "claim": "US child support enforcement tracks payments to the cent and enforces arrears through license suspension and passport denial",
+      "status": "fact",
+      "status_note": null,
+      "basis": "Federal and state enforcement rules",
+      "check": "Read federal and state child support statutes",
+      "referenced_inline": true
+    },
+    {
+      "id": "C12",
+      "claim": "What is not in the payload is invisible at every level above the leaves",
+      "status": "derived",
+      "status_note": null,
+      "basis": "Internal nodes store only the aggregated column",
+      "check": "Read the design document's node layout",
+      "referenced_inline": true
+    },
+    {
+      "id": "C13",
+      "claim": "Records are copied into broker files, caches, screening vendors, and archives that are not linked back to the source",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Reading of data broker and archive practice",
+      "check": "Trace one record across vendors after a correction",
+      "referenced_inline": true
+    },
+    {
+      "id": "C14",
+      "claim": "The Conservation Invariant is permanently violated for records with unlinked replicas",
+      "status": "model",
+      "status_note": null,
+      "basis": "Analogy between replicas and stale internal nodes",
+      "check": "Check whether corrections reach replicas",
+      "referenced_inline": true
+    },
+    {
+      "id": "C15",
+      "claim": "Michigan expungement recipients reoffended at low rates and gained wages, and few eligible people applied",
+      "status": "fact",
+      "status_note": null,
+      "basis": "[@prescott2020]",
+      "check": "Read the study",
+      "referenced_inline": true
+    },
+    {
+      "id": "C16",
+      "claim": "Automatic reconciliation of records should be the default",
+      "status": "normative",
+      "status_note": null,
+      "basis": "Correctness argument from the index analogy",
+      "check": "Not empirically checkable; argue the premises",
+      "referenced_inline": true
+    },
+    {
+      "id": "C17",
+      "claim": "Pennsylvania and other jurisdictions have begun automatic record clearance",
+      "status": "fact",
+      "status_note": null,
+      "basis": "Pennsylvania Clean Slate Act (2018) and later state laws",
+      "check": "Read the state statutes",
+      "referenced_inline": true
+    },
+    {
+      "id": "C18",
+      "claim": "A living person is never frozen",
+      "status": "model",
+      "status_note": null,
+      "basis": "Premise of the lens: lives remain open to change",
+      "check": "Not applicable to a lens; test the conclusions instead",
+      "referenced_inline": true
+    },
+    {
+      "id": "C19",
+      "claim": "Only the dead can be fully and safely judged by a cached summary",
+      "status": "derived",
+      "status_note": "conditional on C18",
+      "basis": "Follows from the Visibility Map rule and C18",
+      "check": "Check the derivation from C18",
+      "referenced_inline": true
+    },
+    {
+      "id": "C20",
+      "claim": "Herodotus reports Solon telling Croesus to call no man happy until he is dead",
+      "status": "secondhand",
+      "status_note": null,
+      "basis": "Herodotus, Histories, Book 1",
+      "check": "Read the passage",
+      "referenced_inline": true
+    },
+    {
+      "id": "C21",
+      "claim": "Solon's remark is, read through the Visibility Map, a remark about concurrency control",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Author's reading",
+      "check": "Compare with other readings of the passage",
+      "referenced_inline": true
+    },
+    {
+      "id": "C22",
+      "claim": "When a decision about a person matters, decision makers should consult recent evidence and not only the cached total",
+      "status": "normative",
+      "status_note": null,
+      "basis": "Fallback rule from the design document",
+      "check": "Not empirically checkable; argue the premises",
+      "referenced_inline": true
+    },
+    {
+      "id": "C23",
+      "claim": "Institutions should be required to match the design's guarantee of losing speed and never correctness",
+      "status": "normative",
+      "status_note": null,
+      "basis": "Guarantee stated in the design document",
+      "check": "Not empirically checkable; argue the premises",
+      "referenced_inline": true
+    },
+    {
+      "id": "C24",
+      "claim": "Human systems usually keep speed and give up correctness",
+      "status": "guess",
+      "status_note": null,
+      "basis": "Author's observation",
+      "check": "Audit error rates against turnaround times in screening systems",
+      "referenced_inline": true
+    },
+    {
+      "id": "C25",
+      "claim": "A divorce is a page split, and courts run something like the Split Invariant",
+      "status": "model",
+      "status_note": null,
+      "basis": "Analogy between asset partition and page split",
+      "check": "Compare with how divorce property rules work",
+      "referenced_inline": true
+    },
+    {
+      "id": "C26",
+      "claim": "The child is the one entry a clean-partition algorithm was not designed for",
+      "status": "model",
+      "status_note": null,
+      "basis": "Analogy to a tuple that must live on exactly one page",
+      "check": "Compare with joint-custody arrangements",
+      "referenced_inline": true
+    },
+    {
+      "id": "C27",
+      "claim": "Family law was built as a tree, not a graph",
+      "status": "model",
+      "status_note": null,
+      "basis": "Analogy to single-parent entries per page",
+      "check": "Compare with legal treatment of two-parent custody",
+      "referenced_inline": true
+    },
+    {
+      "id": "C28",
+      "claim": "No summary of a living person should be hidden from the person it summarizes",
+      "status": "normative",
+      "status_note": null,
+      "basis": "Dialogue in Section VII",
+      "check": "Not empirically checkable; argue the premises",
+      "referenced_inline": true
+    },
+    {
+      "id": "C29",
+      "claim": "The current state of a physical system is a sufficient statistic for its future",
+      "status": "model",
+      "status_note": null,
+      "basis": "Idealization from classical dynamics",
+      "check": "Compare with physical systems that show memory effects",
+      "referenced_inline": true
+    },
+    {
+      "id": "C30",
+      "claim": "Microscopic physics preserves information",
+      "status": "contested",
+      "status_note": "Hawking 1976 vs. unitarity view",
+      "basis": "Black hole information debate",
+      "check": "Review the literature on the black hole information paradox",
+      "referenced_inline": true
+    },
+    {
+      "id": "C31",
+      "claim": "The most just ledger lets the present state carry the past only as far as the past is still present in it",
+      "status": "normative",
+      "status_note": null,
+      "basis": "Reframe drawn from the physics contrast",
+      "check": "Not empirically checkable; argue the premises",
+      "referenced_inline": true
+    },
+    {
+      "id": "C32",
+      "claim": "A stale cache kept on purpose, with reasons and a review date, is a policy, and one kept by default is negligence",
+      "status": "normative",
+      "status_note": null,
+      "basis": "Distinction between deliberate and default retention",
+      "check": "Not empirically checkable; argue the premises",
+      "referenced_inline": true
+    },
+    {
+      "id": "C33",
+      "claim": "Vacuuming a record is housekeeping and not forgiveness",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Link to forgiveness argument in a sibling essay",
+      "check": "Compare with the forgiveness argument in the sibling essay",
+      "referenced_inline": true
+    },
+    {
+      "id": "C34",
+      "claim": "Being judged by a stale aggregate changes the person judged",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Reading of exclusion and labeling effects",
+      "check": "Study the effect of labels on later conduct",
+      "referenced_inline": true
+    },
+    {
+      "id": "C35",
+      "claim": "Systems with invertible or windowed algebras, automatic reconciliation, and visible summaries produce better long-run outcomes than MAX, never-vacuumed, hidden systems",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Prediction of the model",
+      "check": "Compare outcomes across jurisdictions with different record policies",
+      "referenced_inline": true
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Because summaries are unavoidable at scale, the moral stakes lie in how summaries are parameterized and maintained."
+    },
+    {
+      "from": "P2",
+      "to": "P3",
+      "relation": "supports",
+      "warrant": "Because non-invertible MAX renders redemption inexpressible, monoid choice is a weighty moral decision that must be explicit."
+    },
+    {
+      "from": "P3",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": null
+    },
+    {
+      "from": "P4",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Omitted dimensions vanish above the leaves, distorting institutional judgment."
+    },
+    {
+      "from": "P5",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Staleness is a correctness bug requiring automatic reconciliation rather than manual petition."
+    },
+    {
+      "from": "P6",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Because living people are unfrozen, high-stakes judgments must fall back to leaf-level evidence."
+    },
+    {
+      "from": "P7",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Structural mismatches in data representation (trees vs. graphs) harm unpartitionable human relationships."
+    },
+    {
+      "from": "P8",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Hidden summaries cannot be contested or corrected by their subjects."
+    },
+    {
+      "from": "P9",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Physical dynamics provides a normative ideal where only causally active past state weighs on the present."
+    },
+    {
+      "from": "E2",
+      "to": "P2",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "E3",
+      "to": "P4",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "E4",
+      "to": "P5",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "E5",
+      "to": "P6",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "E6",
+      "to": "P7",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "E7",
+      "to": "P8",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "E8",
+      "to": "P9",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "K1",
+      "to": "THESIS",
+      "relation": "qualifies",
+      "warrant": null
+    },
+    {
+      "from": "K2",
+      "to": "P2",
+      "relation": "qualifies",
+      "warrant": "Legitimate ongoing protection of victims can justify deliberate MAX retention with review dates."
+    },
+    {
+      "from": "K3",
+      "to": "P5",
+      "relation": "qualifies",
+      "warrant": "Record reconciliation is housekeeping, not moral forgiveness."
+    },
+    {
+      "from": "K4",
+      "to": "C1",
+      "relation": "undercuts",
+      "warrant": "Stale summaries alter human leaves in ways database indexes do not."
+    },
+    {
+      "from": "K5",
+      "to": "C35",
+      "relation": "falsifies",
+      "warrant": null
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "Introduction",
+      "level": 2,
+      "summary": "Introduces institutional evaluation at scale via an invented PostgreSQL-style execution plan on citizen_ledger and frames The Aggregated B-Tree design document as a moral lens on how institutions remember people.",
+      "point_ids": []
+    },
+    {
+      "index": 2,
+      "heading": "I. Everyone Is Stored in an Index",
+      "level": 2,
+      "summary": "Concedes that no large institution can function without summaries and poses four structural questions: payload column, monoid, recomputation schedule, and fast-path safety.",
+      "point_ids": [
+        "P1"
+      ]
+    },
+    {
+      "index": 3,
+      "heading": "II. Which Monoid Are You Stored In",
+      "level": 2,
+      "summary": "Compares SUM, windowed SUM (US credit reporting), and non-invertible MAX (registries, permanent labels), showing that redemption is structurally inexpressible under MAX and arguing that monoids should be chosen and published explicitly.",
+      "point_ids": [
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "index": 4,
+      "heading": "III. Choosing the Payload Column",
+      "level": 2,
+      "summary": "Examines the SQL INCLUDE clause via US child support enforcement, deriving the law that anything omitted from the payload column is invisible at every decision level above the leaves.",
+      "point_ids": [
+        "P4"
+      ]
+    },
+    {
+      "index": 5,
+      "heading": "IV. The Stale Aggregate",
+      "level": 2,
+      "summary": "Maps dead tuples, VACUUM, and Ascending Delta Walks onto expungement and unlinked data-broker replicas, citing Michigan expungement research and Pennsylvania Clean Slate to argue for automatic reconciliation as the default.",
+      "point_ids": [
+        "P5"
+      ]
+    },
+    {
+      "index": 6,
+      "heading": "V. The Visibility Map, or: Only the Finished May Be Summarized",
+      "level": 2,
+      "summary": "Presents the essay's core argument: because living people are never frozen, fast-path summaries are never strictly safe for the living (reinterpreting Solon's advice to Croesus), so consequential decisions must fall back to leaf-level evidence.",
+      "point_ids": [
+        "P6"
+      ]
+    },
+    {
+      "index": 7,
+      "heading": "VI. The Split Invariant and the Child Who Cannot Be Partitioned",
+      "level": 2,
+      "summary": "Applies the B-tree Split Invariant to divorce, arguing that tree-structured family law harms children by forcing perpetual migration between single-parent pages instead of modeling two-parent belonging as a graph.",
+      "point_ids": [
+        "P7"
+      ]
+    },
+    {
+      "index": 8,
+      "heading": "VII. Interlude: The Philosopher Asks for the Schema",
+      "level": 2,
+      "summary": "Presents a fictional dialogue between Socrates and an AI Guide about a student's editable learner model, concluding with the author's adopted rule that no summary of a living person should be hidden from its subject.",
+      "point_ids": [
+        "P8"
+      ]
+    },
+    {
+      "index": 9,
+      "heading": "VIII. The Database With No Internal Nodes",
+      "level": 2,
+      "summary": "Contrasts institutional reputation caches with physical dynamics, which acts solely on present state without building reputation indexes, reframing justice as letting the past weigh only insofar as it remains causally present.",
+      "point_ids": [
+        "P9"
+      ]
+    },
+    {
+      "index": 10,
+      "heading": "Conclusion",
+      "level": 2,
+      "summary": "Defines a person as an entry still being written while read, offers a five-question diagnostic exercise for auditing any institutional summary, and closes on the consolation that no one else can issue a living person's COMMIT.",
+      "point_ids": []
+    },
+    {
+      "index": 11,
+      "heading": "Limits",
+      "level": 2,
+      "summary": "Catalogs three structural leaks in the analogy—legitimate persistence for victim/community protection, the distinction between housekeeping and forgiveness, and the feedback loop where stale summaries alter human lives—and states an explicit falsifiable hypothesis.",
+      "point_ids": []
+    },
+    {
+      "index": 12,
+      "heading": "Claim Ledger",
+      "level": 2,
+      "summary": "Enumerates claims C1 through C35 with epistemic status, basis, and verification check.",
+      "point_ids": []
+    },
+    {
+      "index": 13,
+      "heading": "References",
+      "level": 2,
+      "summary": "Lists formal bibliographic citations for the Fair Credit Reporting Act and Prescott & Starr (2020).",
+      "point_ids": []
+    }
+  ],
+  "citations": [
+    {
+      "key": "fcra1970",
+      "title": "Fair Credit Reporting Act, 15 U.S.C. Section 1681c",
+      "authors": [],
+      "year": 1970,
+      "publisher": "United States Congress",
+      "url": null,
+      "accessed": null,
+      "raw": "[@fcra1970] Fair Credit Reporting Act, 15 U.S.C. Section 1681c, 1970."
+    },
+    {
+      "key": "prescott2020",
+      "title": "Expungement of Criminal Convictions: An Empirical Study",
+      "authors": [
+        "J. J. Prescott",
+        "Sonja B. Starr"
+      ],
+      "year": 2020,
+      "publisher": "Harvard Law Review 133",
+      "url": null,
+      "accessed": null,
+      "raw": "[@prescott2020] Prescott, J. J., and Sonja B. Starr. \"Expungement of Criminal Convictions: An Empirical Study.\" Harvard Law Review 133 (2020)."
+    },
+    {
+      "key": null,
+      "title": "Histories, Book 1",
+      "authors": [
+        "Herodotus"
+      ],
+      "year": null,
+      "publisher": null,
+      "url": null,
+      "accessed": null,
+      "raw": "Herodotus, Histories, Book 1 (Solon telling Croesus to call no man happy until he is dead)."
+    },
+    {
+      "key": null,
+      "title": "Pennsylvania Clean Slate Act",
+      "authors": [],
+      "year": 2018,
+      "publisher": "Commonwealth of Pennsylvania",
+      "url": null,
+      "accessed": null,
+      "raw": "Pennsylvania Clean Slate Act (2018)."
+    },
+    {
+      "key": null,
+      "title": "Breakdown of Predictability in Gravitational Collapse (referenced as Hawking 1976)",
+      "authors": [
+        "Stephen Hawking"
+      ],
+      "year": 1976,
+      "publisher": null,
+      "url": null,
+      "accessed": null,
+      "raw": "Stephen Hawking argued in 1976 that black holes destroy information."
+    }
+  ],
+  "cross_references": {
+    "responds_to": [
+      "The Aggregated B-Tree"
+    ],
+    "see_also": [
+      "The Conservation of Blame",
+      "Who Decides Who Counts",
+      "How I Learned to Stop Worrying and Love the Maths",
+      "Socratic Education"
+    ],
+    "mentions_missing_works": []
+  },
+  "source": {
+    "original_path": "markdown/right-to-be-recomputed.md",
+    "format": "markdown",
+    "sha256": "f90d1f50828d38a9c9ba3a63be69db98e843e362b3eedef439fec257e15ddcc2",
+    "ingested_at": "2026-12-15T12:30:00.266Z",
+    "word_count": 5214,
+    "auto_name_source": "frontmatter-slug",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "minor_gaps",
+    "notes": "The essay maps very cleanly onto Toulmin/AIF argumentation, epistemic Claim Ledger entries (C1–C35), limits, and falsifiers. Minor friction arises from an embedded fictional dialogue interlude inside an author-voice argumentative essay and a closing reader diagnostic exercise.",
+    "deficiencies": [
+      {
+        "category": "missing_field",
+        "field_path": "$.sections[]",
+        "description": "The essay contains an embedded fictional dialogue interlude (Section VII: Socrates and the Guide) whose voice is explicitly marked as 'fiction' inside an otherwise 'author'-voiced argumentative essay. Neither classification nor sections[] can represent a per-section voice or genre shift.",
+        "evidence_in_text": "Section VII: 'A second fragment from the pilot classroom where the revived Socrates was permitted to speak with the Guide. The fragment is fiction, and statements inside it are not asserted by the author.'",
+        "proposed_change": "Add optional 'voice' (author|persona|fiction) and 'kind' (prose|dialogue|interlude|exercise|ledger|references) fields to $.sections[] items.",
+        "severity": "medium"
+      },
+      {
+        "category": "missing_field",
+        "field_path": "$",
+        "description": "The Conclusion includes a structured five-question reader diagnostic exercise / audit checklist for evaluating institutional summaries, which has no dedicated field in the schema.",
+        "evidence_in_text": "Conclusion: 'So, a closing exercise in the manner of the earlier essays. Pick any institution that holds a summary of you... Ask five questions: ...'",
+        "proposed_change": "Add an optional top-level 'exercises' or 'diagnostic_frameworks' array of { title, prompts[], section_ref } for recurring reader exercises across essays.",
+        "severity": "low"
+      }
+    ],
+    "unmapped_elements": [
+      {
+        "kind": "fictional_dialogue_interlude",
+        "summary": "Section VII ('Interlude: The Philosopher Asks for the Schema') is a 10-turn dramatic dialogue between Socrates and an AI Guide about a student's learner model.",
+        "reason": "Captured only as a summary in examples[] (E7) and sections[7]; turn-level dialogue structure and speaker attribution have no schema fields."
+      },
+      {
+        "kind": "reader_diagnostic_exercise",
+        "summary": "Five-question closing audit checklist in the Conclusion for evaluating any institutional summary (payload, monoid, vacuum schedule, fast-path safety, subject inspectability).",
+        "reason": "No dedicated field for structured reader exercises or diagnostic checklists."
+      }
+    ]
+  }
+}

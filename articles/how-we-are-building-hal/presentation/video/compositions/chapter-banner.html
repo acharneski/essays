@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .banner-pill {
+      position: absolute;
+      left: 96px;
+      bottom: 84px;
+      padding: 16px 26px;
+      border-radius: 14px;
+      background: color-mix(in oklch, var(--bgSurface, #1b2030) 90%, transparent);
+      border-left: 5px solid var(--brandColor, #e0845c);
+      color: var(--textColor, #f3f1ec);
+    }
+    .banner-eyebrow {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brandColor, #e0845c);
+      margin-bottom: 4px;
+    }
+    .banner-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="chapter-banner" data-width="1920" data-height="1080">
+    <div class="banner-pill">
+      <div class="banner-eyebrow"></div>
+      <div class="banner-title"></div>
+    </div>
+  </div>
+  <script>
+    const hostRoot = document.currentScript.parentElement.querySelector('#root');
+    const vars = window.__hyperframes?.getVariables?.() || {};
+    hostRoot.querySelector('.banner-eyebrow').textContent = vars.eyebrow || '';
+    hostRoot.querySelector('.banner-title').textContent = vars.title || '';
+
+    const pill = hostRoot.querySelector('.banner-pill');
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(pill, { opacity: 0, x: -32 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, 0.05)
+      .to(pill, { opacity: 0, x: -20, duration: 0.28, ease: 'power2.in' }, 2.35);
+    window.__timelines['chapter-banner'] = tl;
+  </script>
+</template>

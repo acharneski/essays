@@ -1,0 +1,721 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://essays.cognotik.com/schema/essay-ingest.schema.json",
+  "title": "Cognotik Essay Ingest Document (v1.1.0)",
+  "description": "Structured representation of an ingested essay combining Schema.org ScholarlyArticle metadata, Toulmin/AIF argumentation structure, CSL-JSON citations, Cognotik STYLE_GUIDE.md epistemic ledgers, optional narrative/formal/technical/procedural extensions, and schema deficiency feedback.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "slug",
+    "title",
+    "classification",
+    "abstract",
+    "topics",
+    "tags",
+    "thesis",
+    "points",
+    "counterpoints",
+    "examples",
+    "claims",
+    "sections",
+    "source",
+    "schema_feedback"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "epistemicStatus": {
+      "type": "string",
+      "description": "Epistemic status vocabulary from STYLE_GUIDE.md Table 4.",
+      "enum": [
+        "fact",
+        "estimate",
+        "secondhand",
+        "interpretation",
+        "contested",
+        "hypothesis",
+        "conjecture",
+        "guess",
+        "derived",
+        "definition",
+        "model",
+        "normative",
+        "in-world",
+        "needs-source"
+      ]
+    },
+    "pieceType": {
+      "type": "string",
+      "enum": [
+        "essay",
+        "technical",
+        "fiction",
+        "poem",
+        "dialogue",
+        "reply",
+        "reference",
+        "note",
+        "guide",
+        "manifesto"
+      ]
+    },
+    "kebabSlug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "isoDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "crossRefItem": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "required": ["label"],
+          "additionalProperties": false,
+          "properties": {
+            "slug": { "type": ["string", "null"] },
+            "label": { "type": "string", "minLength": 1 },
+            "relation": { "type": ["string", "null"] },
+            "section_ref": { "type": ["string", "null"] },
+            "linked_ids": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "slug": {
+      "$ref": "#/$defs/kebabSlug",
+      "description": "Auto-generated or normalized lowercase ASCII kebab-case identifier matching the article directory name."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display title of the piece (matches H1)."
+    },
+    "subtitle": {
+      "type": ["string", "null"],
+      "description": "Single-line subtitle or deck."
+    },
+    "authors": {
+      "type": "array",
+      "description": "Author(s) and AI authorship/prompting disclosures if stated in the text.",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "role": {
+            "type": "string",
+            "enum": ["author", "co-author", "ai-author", "ai-co-author", "prompter", "editor", "persona"]
+          },
+          "disclosure": { "type": "string" }
+        }
+      }
+    },
+    "in_language": {
+      "type": "string",
+      "default": "en"
+    },
+    "date_created": {
+      "oneOf": [{ "$ref": "#/$defs/isoDate" }, { "type": "null" }]
+    },
+    "date_updated": {
+      "oneOf": [{ "$ref": "#/$defs/isoDate" }, { "type": "null" }]
+    },
+    "classification": {
+      "type": "object",
+      "description": "Structural metadata aligned with STYLE_GUIDE.md §3 and §9.",
+      "required": ["type", "mode", "voice", "lifecycle"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "$ref": "#/$defs/pieceType" },
+        "secondary_types": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/pieceType" }
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["argumentative", "expository", "formal", "narrative", "exploratory"]
+        },
+        "voice": {
+          "type": "string",
+          "enum": ["author", "persona", "fiction"]
+        },
+        "persona": { "type": ["string", "null"] },
+        "audience": { "type": ["string", "null"] },
+        "framing_device": { "type": ["string", "null"] },
+        "numbering": {
+          "type": "string",
+          "enum": ["roman", "decimal", "part", "none"]
+        },
+        "ledger": {
+          "type": "string",
+          "enum": ["required", "optional", "none"]
+        },
+        "math": { "type": "boolean" },
+        "code_languages": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "lifecycle": {
+          "type": "string",
+          "enum": ["ingested", "draft", "review", "published", "revised"]
+        },
+        "content_flags": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/kebabSlug" }
+        }
+      }
+    },
+    "abstract": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Concise 2-4 sentence summary of the essay."
+    },
+    "one_line_summary": {
+      "type": "string",
+      "description": "Single-sentence catalog blurb suitable for README.md and index views."
+    },
+    "central_question": {
+      "type": ["string", "null"],
+      "description": "The primary question the essay investigates."
+    },
+    "topics": {
+      "type": "array",
+      "description": "Normalized lowercase kebab-case subject taxonomy.",
+      "items": { "$ref": "#/$defs/kebabSlug" }
+    },
+    "tags": {
+      "type": "array",
+      "description": "Free-form discovery keywords, motifs, metaphors, and domain terms.",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "thesis": {
+      "type": ["object", "null"],
+      "description": "Primary thesis or organizing claim (null permitted for pure fiction/poem/reference).",
+      "required": ["statement", "epistemic_status"],
+      "additionalProperties": false,
+      "properties": {
+        "statement": { "type": "string", "minLength": 1 },
+        "epistemic_status": { "$ref": "#/$defs/epistemicStatus" },
+        "qualifiers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "underlying_assumptions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "points": {
+      "type": "array",
+      "description": "Supporting arguments, premises, warrants, and mechanisms (Toulmin/AIF I-nodes).",
+      "items": {
+        "type": "object",
+        "required": ["id", "statement", "role", "epistemic_status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^P\\d+$" },
+          "statement": { "type": "string", "minLength": 1 },
+          "role": {
+            "type": "string",
+            "enum": ["sub_thesis", "premise", "warrant", "mechanism", "inference", "definition", "prescription"]
+          },
+          "epistemic_status": { "$ref": "#/$defs/epistemicStatus" },
+          "epistemic_layer": { "type": ["string", "null"] },
+          "attributed_to": { "type": ["string", "null"] },
+          "supports": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "section_ref": { "type": ["string", "null"] },
+          "source_quote": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "counterpoints": {
+      "type": "array",
+      "description": "Objections, rebuttals, undercutters, rival accounts, concessions, self-retractions, and acknowledged limits (AIF CA-nodes).",
+      "items": {
+        "type": "object",
+        "required": ["id", "statement", "kind", "resolution"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^K\\d+$" },
+          "statement": { "type": "string", "minLength": 1 },
+          "kind": {
+            "type": "string",
+            "enum": ["rebuttal", "undercutter", "rival_account", "limit", "concession", "falsifier", "self_retraction"]
+          },
+          "targets": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "author_response": { "type": ["string", "null"] },
+          "resolution": {
+            "type": "string",
+            "enum": ["rebutted", "conceded", "partially_conceded", "mixed", "scoped", "open", "unaddressed"]
+          },
+          "section_ref": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "description": "Concrete illustrations, case studies, analogies/lenses, historical events, simulations, pseudocode sketches, and worked transcripts.",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "kind", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^E\\d+$" },
+          "title": { "type": "string", "minLength": 1 },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "case_study",
+              "historical",
+              "analogy",
+              "thought_experiment",
+              "empirical",
+              "formal_derivation",
+              "personal",
+              "fictional",
+              "pseudocode",
+              "simulation"
+            ]
+          },
+          "summary": { "type": "string", "minLength": 1 },
+          "illustrates": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "limitations": { "type": ["string", "null"] },
+          "transcript": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["speaker", "utterance"],
+              "additionalProperties": false,
+              "properties": {
+                "speaker": { "type": "string", "minLength": 1 },
+                "utterance": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "section_ref": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "falsifiers": {
+      "type": "array",
+      "description": "Explicit testable predictions or falsification criteria that would confirm or count against claims.",
+      "items": {
+        "type": "object",
+        "required": ["criterion"],
+        "additionalProperties": false,
+        "properties": {
+          "criterion": { "type": "string", "minLength": 1 },
+          "targets": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "outcome_status": {
+            "type": ["string", "null"],
+            "enum": ["confirmed", "partially_confirmed", "falsified", "untested", null]
+          },
+          "evidence": { "type": ["string", "null"] },
+          "section_ref": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "definitions": {
+      "type": "array",
+      "description": "Key terms stipulated or defined in the essay.",
+      "items": {
+        "type": "object",
+        "required": ["term", "definition"],
+        "additionalProperties": false,
+        "properties": {
+          "term": { "type": "string", "minLength": 1 },
+          "definition": { "type": "string", "minLength": 1 },
+          "section_ref": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "description": "Structured Claim Ledger entries (C1..) and optional unnumbered inline epistemic claims (U1..).",
+      "items": {
+        "type": "object",
+        "required": ["id", "claim", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^(?:C|U)\\d+$" },
+          "claim": { "type": "string", "minLength": 1 },
+          "status": { "$ref": "#/$defs/epistemicStatus" },
+          "status_note": { "type": ["string", "null"] },
+          "inner_frame_status": {
+            "oneOf": [{ "$ref": "#/$defs/epistemicStatus" }, { "type": "null" }]
+          },
+          "evidence_kind": {
+            "type": ["string", "null"],
+            "enum": ["measured", "projected", "illustrative", "cited", "derived", null]
+          },
+          "attributed_to": { "type": ["string", "null"] },
+          "basis": { "type": ["string", "null"] },
+          "check": { "type": ["string", "null"] },
+          "referenced_inline": { "type": "boolean" },
+          "ledgered": { "type": "boolean" }
+        }
+      }
+    },
+    "argument_graph": {
+      "type": "array",
+      "description": "Optional lightweight AIF-inspired directed edges between THESIS, P*, K*, E*, C*, U*, F*, and O* nodes.",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "relation"],
+        "additionalProperties": false,
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "relation": {
+            "type": "string",
+            "enum": ["supports", "attacks", "undercuts", "illustrates", "defines", "qualifies", "falsifies"]
+          },
+          "warrant": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "narrative": {
+      "type": ["object", "null"],
+      "description": "Optional narrative/literary structure for fiction, dialogue, poem, or story-driven essays.",
+      "additionalProperties": false,
+      "properties": {
+        "setting": { "type": ["string", "null"] },
+        "pov": { "type": ["string", "null"] },
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "role": { "type": ["string", "null"] },
+              "arc": { "type": ["string", "null"] },
+              "pov": { "type": "boolean" }
+            }
+          }
+        },
+        "themes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "motifs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "plot_beats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["index", "summary"],
+            "additionalProperties": false,
+            "properties": {
+              "index": { "type": "integer", "minimum": 1 },
+              "summary": { "type": "string", "minLength": 1 },
+              "section_ref": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "formal_results": {
+      "type": "array",
+      "description": "Optional formal propositions, theorems, invariants, axioms, or algorithms.",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "title", "statement"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^F\\d+$" },
+          "kind": {
+            "type": "string",
+            "enum": ["proposition", "theorem", "lemma", "corollary", "invariant", "axiom", "algorithm"]
+          },
+          "title": { "type": "string", "minLength": 1 },
+          "statement": { "type": "string", "minLength": 1 },
+          "proof_or_complexity": { "type": ["string", "null"] },
+          "section_ref": { "type": ["string", "null"] },
+          "claim_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "symbols": {
+      "type": "array",
+      "description": "Optional mathematical symbol table or correspondence glossary.",
+      "items": {
+        "type": "object",
+        "required": ["symbol", "meaning"],
+        "additionalProperties": false,
+        "properties": {
+          "symbol": { "type": "string", "minLength": 1 },
+          "meaning": { "type": "string", "minLength": 1 },
+          "section_ref": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "Optional embedded technical/visual artifacts (code structs, APIs, SQL, simulations, pseudocode, ASCII diagrams).",
+      "items": {
+        "type": "object",
+        "required": ["kind", "title", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["code", "pseudocode", "sql", "api", "simulation", "diagram", "rubric", "checklist", "other"]
+          },
+          "title": { "type": "string", "minLength": 1 },
+          "language": { "type": ["string", "null"] },
+          "summary": { "type": "string", "minLength": 1 },
+          "runnable": { "type": ["boolean", "null"] },
+          "section_ref": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "description": "Optional structured summary of non-ledger comparison matrices, rubrics, or data tables.",
+      "items": {
+        "type": "object",
+        "required": ["title", "columns", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "columns": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "summary": { "type": "string", "minLength": 1 },
+          "row_count": { "type": ["integer", "null"], "minimum": 0 },
+          "section_ref": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "timelines": {
+      "type": "array",
+      "description": "Optional chronological timeline entries aligned with STYLE_GUIDE.md §8.2.",
+      "items": {
+        "type": "object",
+        "required": ["date", "event"],
+        "additionalProperties": false,
+        "properties": {
+          "date": { "type": "string", "minLength": 1 },
+          "event": { "type": "string", "minLength": 1 },
+          "section_ref": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "open_problems": {
+      "type": "array",
+      "description": "Optional numbered open problems or research questions (O1..).",
+      "items": {
+        "type": "object",
+        "required": ["id", "statement"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^O\\d+$" },
+          "statement": { "type": "string", "minLength": 1 },
+          "status": { "type": ["string", "null"] },
+          "section_ref": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "procedures": {
+      "type": "array",
+      "description": "Optional ordered workflows, instructional guides, or reader diagnostic exercises.",
+      "items": {
+        "type": "object",
+        "required": ["title", "steps"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "mode_or_level": { "type": ["string", "null"] },
+          "steps": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "section_ref": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "description": "Ordered structural outline of the extracted essay.",
+      "items": {
+        "type": "object",
+        "required": ["index", "heading", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "index": { "type": "integer", "minimum": 1 },
+          "heading": { "type": ["string", "null"] },
+          "heading_inferred": { "type": "boolean" },
+          "level": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "parent_index": { "type": ["integer", "null"], "minimum": 1 },
+          "voice": {
+            "type": ["string", "null"],
+            "enum": ["author", "persona", "fiction", null]
+          },
+          "frame": { "type": ["string", "null"] },
+          "summary": { "type": "string", "minLength": 1 },
+          "point_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "description": "CSL-JSON–aligned bibliographic references cited or mentioned in the text.",
+      "items": {
+        "type": "object",
+        "required": ["raw"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "type": ["string", "null"] },
+          "title": { "type": ["string", "null"] },
+          "authors": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "year": { "type": ["integer", "string", "null"] },
+          "publisher": { "type": ["string", "null"] },
+          "url": { "type": ["string", "null"] },
+          "accessed": {
+            "oneOf": [{ "$ref": "#/$defs/isoDate" }, { "type": "null" }]
+          },
+          "raw": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "cross_references": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "responds_to": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/crossRefItem" }
+        },
+        "see_also": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/crossRefItem" }
+        },
+        "mentions_missing_works": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/crossRefItem" }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "description": "Ingest provenance and auto-naming audit trail.",
+      "required": ["original_path", "format", "sha256", "ingested_at", "word_count"],
+      "additionalProperties": false,
+      "properties": {
+        "original_path": { "type": "string", "minLength": 1 },
+        "format": {
+          "type": "string",
+          "enum": ["markdown", "html", "text", "pdf", "docx", "rtf", "directory", "other"]
+        },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "ingested_at": { "type": "string" },
+        "word_count": { "type": "integer", "minimum": 0 },
+        "auto_name_source": { "type": "string" },
+        "extracted_text_path": { "type": "string" }
+      }
+    },
+    "schema_feedback": {
+      "type": "object",
+      "description": "Ingest agent's assessment of how well this schema fit the essay and any apparent schema deficiencies.",
+      "required": ["fit_rating", "deficiencies"],
+      "additionalProperties": false,
+      "properties": {
+        "fit_rating": {
+          "type": "string",
+          "enum": ["clean", "minor_gaps", "significant_gaps", "poor_fit"]
+        },
+        "notes": { "type": ["string", "null"] },
+        "deficiencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["category", "field_path", "description", "proposed_change", "severity"],
+            "additionalProperties": false,
+            "properties": {
+              "category": {
+                "type": "string",
+                "enum": [
+                  "missing_field",
+                  "rigid_enum",
+                  "structural_mismatch",
+                  "ambiguity",
+                  "redundancy",
+                  "taxonomy_gap",
+                  "non_argumentative_form"
+                ]
+              },
+              "field_path": {
+                "type": "string",
+                "description": "JSONPath or top-level field where friction occurred."
+              },
+              "description": { "type": "string", "minLength": 1 },
+              "evidence_in_text": { "type": ["string", "null"] },
+              "proposed_change": { "type": "string", "minLength": 1 },
+              "severity": {
+                "type": "string",
+                "enum": ["low", "medium", "high"]
+              }
+            }
+          }
+        },
+        "unmapped_elements": {
+          "type": "array",
+          "description": "Content structures in the source essay that could not be represented cleanly in existing schema fields.",
+          "items": {
+            "type": "object",
+            "required": ["kind", "summary"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "type": "string", "minLength": 1 },
+              "summary": { "type": "string", "minLength": 1 },
+              "reason": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

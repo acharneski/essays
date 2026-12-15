@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="computational-social-science, probabilistic-programming, geopolitical-modeling, ai-architecture, epistemology-of-modeling, executable-theories, waragent, jax, numpyro, stan, partial-observability, theory-of-mind, bayesian-regime-switching, sobol-sensitivity, counterfactual-phase-diagrams, anonymization-firewall, provenance, literate-modeling" />
+    <meta name="description" content="A technical blueprint for an agentic executable-model laboratory where LLMs compile competing strategic theories into differentiable probabilistic programs…" />
+    <title>The Executable Theory Laboratory — Cognotik Essays</title>
+    <link rel="canonical" href="https://essays.cognotik.com/articles/the-executable-theory-laboratory/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="The Executable Theory Laboratory — Cognotik Essays" />
+    <meta property="og:description" content="A technical blueprint for an agentic executable-model laboratory where LLMs compile competing strategic theories into differentiable probabilistic programs…" />
+    <meta property="og:url" content="https://essays.cognotik.com/articles/the-executable-theory-laboratory/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Executable Theory Laboratory — Cognotik Essays" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2026-12-19" />
+    <meta property="article:modified_time" content="2026-12-19" />
+    <meta property="article:section" content="Physics &amp; Computation" />
+    <meta property="article:tag" content="computational-social-science" />
+    <meta property="article:tag" content="probabilistic-programming" />
+    <meta property="article:tag" content="geopolitical-modeling" />
+    <meta property="article:tag" content="ai-architecture" />
+    <meta property="article:tag" content="epistemology-of-modeling" />
+    <meta property="article:tag" content="executable-theories" />
+    <meta property="article:tag" content="waragent" />
+    <meta property="article:tag" content="jax" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Executable Theory Laboratory — Cognotik Essays" />
+    <meta name="twitter:description" content="A technical blueprint for an agentic executable-model laboratory where LLMs compile competing strategic theories into differentiable probabilistic programs…" />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="The Executable Theory Laboratory — Cognotik Essays" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/essay-page.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(window.renderMathInElement){renderMathInElement(document.getElementById('essay-body'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","@id":"https://essays.cognotik.com/articles/the-executable-theory-laboratory/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://essays.cognotik.com/articles/the-executable-theory-laboratory/"},"url":"https://essays.cognotik.com/articles/the-executable-theory-laboratory/","headline":"The Executable Theory Laboratory","alternativeHeadline":"A Project Plan for a Geopolitical Scenario Mapper Built on Competing, Calibrated, Agent-Authored Models","description":"A technical blueprint for an agentic executable-model laboratory where LLMs compile competing strategic theories into differentiable probabilistic programs…","abstract":"This design document proposes an Executable Theory Laboratory for geopolitics and strategic systems in which LLMs act not as role-playing country agents, but as compilers and scientists that translate natural-language theories into inspectable, versioned, differentiable probabilistic programs. A deliberately unintelligent mechanical engine executes these artifacts—separating objective world state, noisy observation, filtered belief, actor goals/models/policies, and transition physics—so parameters and competing structures can be fitted against historical trajectories. Counterfactuals operate as typed version-control branches producing Sobol-attributed phase diagrams and ensemble uncertainty rather than single synthetic stories, backed by compile-time parameter provenance, an anonymization firewall against hindsight leakage, and architectural guardrails against offensive deception optimization.","inLanguage":"en","datePublished":"2026-12-19","dateModified":"2026-12-19","wordCount":7878,"timeRequired":"PT34M","articleSection":"Physics & Computation","keywords":"computational-social-science, probabilistic-programming, geopolitical-modeling, ai-architecture, epistemology-of-modeling, executable-theories, waragent, jax, numpyro, stan, partial-observability, theory-of-mind, bayesian-regime-switching, sobol-sensitivity, counterfactual-phase-diagrams, anonymization-firewall, provenance, literate-modeling, ontology-discovery","image":["https://essays.cognotik.com/og-image.png"],"author":[{"@type":"Organization","name":"SimiaCryptus","url":"https://essays.cognotik.com/"}],"publisher":{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"}},"isPartOf":{"@id":"https://essays.cognotik.com/#website"}},{"@type":"BreadcrumbList","@id":"https://essays.cognotik.com/articles/the-executable-theory-laboratory/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Essays","item":"https://essays.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Essays","item":"https://essays.cognotik.com/articles/"},{"@type":"ListItem","position":3,"name":"The Executable Theory Laboratory","item":"https://essays.cognotik.com/articles/the-executable-theory-laboratory/"}]}]}</script>
+  </head>
+  <body style="--entry-accent: #a78bfa">
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a class="reader-brand" href="../../?essay=the-executable-theory-laboratory">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="../">All Essays</a>
+        <span class="reader-meta-pill">34 min read · 7,878 words</span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+      <div class="reader-bar-actions">
+        
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="typo-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="typo-popout-menu" title="Typography &amp; layout settings">Aa ▾</button>
+          <div class="reader-popout-panel" id="typo-popout-menu" role="dialog" aria-label="Typography settings" hidden>
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="theme-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-popout-menu" title="Colour theme">Theme ▾</button>
+          <div class="reader-popout-panel" id="theme-popout-menu" role="dialog" aria-label="Colour theme" hidden>
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">⇪ Share</button>
+        <a class="reader-nav-link" href="essay.md" download="the-executable-theory-laboratory.md">.md ↓</a>
+        <a class="reader-nav-link" href="essay.json" target="_blank" rel="noopener">essay.json ↗</a>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Cognotik Essays</a></li>
+        <li><a href="../">Archive</a></li>
+        <li><a href="../#physics-and-cs">Physics &amp; Computation</a></li>
+        <li aria-current="page">The Executable Theory Laboratory</li>
+      </ol>
+    </nav>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header class="essay-header">
+            <div class="essay-eyebrow">
+              <a class="domain-badge" href="../#physics-and-cs">Physics &amp; Computation</a>
+              <span class="meta-chip">34 min read</span>
+              <span class="meta-chip">7,878 words</span>
+              <span class="meta-chip">5 tracked claims</span>
+              <time class="meta-chip" datetime="2026-12-19">2026-12-19</time>
+            </div>
+            <h1 class="essay-title">The Executable Theory Laboratory</h1>
+            <p class="essay-subtitle">A Project Plan for a Geopolitical Scenario Mapper Built on Competing, Calibrated, Agent-Authored Models</p>
+            <div class="essay-abstract-box">
+              <span class="essay-abstract-label">Summary</span>
+              This design document proposes an Executable Theory Laboratory for geopolitics and strategic systems in which LLMs act not as role-playing country agents, but as compilers and scientists that translate natural-language theories into inspectable, versioned, differentiable probabilistic programs. A deliberately unintelligent mechanical engine executes these artifacts—separating objective world state, noisy observation, filtered belief, actor goals/models/policies, and transition physics—so parameters and competing structures can be fitted against historical trajectories. Counterfactuals operate as typed version-control branches producing Sobol-attributed phase diagrams and ensemble uncertainty rather than single synthetic stories, backed by compile-time parameter provenance, an anonymization firewall against hindsight leakage, and architectural guardrails against offensive deception optimization.
+            </div>
+            <div class="essay-tags" aria-label="Topics and tags"><span class="essay-tag">computational-social-science</span><span class="essay-tag">probabilistic-programming</span><span class="essay-tag">geopolitical-modeling</span><span class="essay-tag">ai-architecture</span><span class="essay-tag">epistemology-of-modeling</span><span class="essay-tag">executable-theories</span><span class="essay-tag">waragent</span><span class="essay-tag">jax</span><span class="essay-tag">numpyro</span><span class="essay-tag">stan</span></div>
+          </header>
+
+          
+          <details class="essay-toc">
+        <summary>Table of Contents (15 sections)</summary>
+        <nav aria-label="Table of contents">
+          <ol>
+            <li><a href="#a-project-plan-for-a-geopolitical-scenario-mapper-built-on-competing-calibrated-agent-authored-models">A Project Plan for a Geopolitical Scenario Mapper Built on Competing, Calibrated, Agent-Authored Models</a></li>
+          <li><a href="#1-the-idea-in-one-paragraph">1. The Idea in One Paragraph</a></li>
+          <li><a href="#2-why-this-is-worth-building">2. Why This Is Worth Building</a></li>
+          <li><a href="#3-the-formal-structure">3. The Formal Structure</a></li>
+          <li><a href="#4-architecture-the-llm-as-model-compiler">4. Architecture: The LLM as Model Compiler</a></li>
+          <li><a href="#5-the-fundamental-saved-object">5. The Fundamental Saved Object</a></li>
+          <li><a href="#6-algorithms">6. Algorithms</a></li>
+          <li><a href="#7-counterfactuals-as-branches">7. Counterfactuals as Branches</a></li>
+          <li><a href="#8-the-interface-from-modelers-workbench-to-briefing">8. The Interface: From Modeler&#39;s Workbench to Briefing</a></li>
+          <li><a href="#9-use-cases">9. Use Cases</a></li>
+          <li><a href="#10-sustaining-the-project">10. Sustaining the Project</a></li>
+          <li><a href="#11-the-minimal-demonstration">11. The Minimal Demonstration</a></li>
+          <li><a href="#12-risks-failure-modes-and-safeguards">12. Risks, Failure Modes, and Safeguards</a></li>
+          <li><a href="#13-open-questions">13. Open Questions</a></li>
+          <li><a href="#14-summary">14. Summary</a></li>
+          </ol>
+        </nav>
+      </details>
+
+          <div id="essay-body" class="essay-body md2-surface" data-md-src="essay.md">
+            <h2 id="a-project-plan-for-a-geopolitical-scenario-mapper-built-on-competing-calibrated-agent-authored-models">A Project Plan for a Geopolitical Scenario Mapper Built on Competing, Calibrated, Agent-Authored Models</h2>
+<hr />
+<h2 id="1-the-idea-in-one-paragraph">1. The Idea in One Paragraph</h2>
+<p>The project is a system for building, testing, and comparing <strong>executable theories</strong> of how strategic actors behave in a shared, changing world. Geopolitics is the first and hardest application. The system can model historical counterfactuals (&quot;what if Russia had not mobilized in 1914?&quot;), explore future scenarios, and, most importantly, tune and criticize the explanatory models that produce those answers.</p>
+<p>Language models are not the actors here. They act as <strong>modelers</strong>. They read natural-language theories and evidence. Then they compile them into inspectable, versioned, executable artifacts written in a restricted, differentiable modeling language:</p>
+<ul>
+<li>world schemas</li>
+<li>actor goal functions</li>
+<li>actor world-models</li>
+<li>observation functions</li>
+<li>transition rules</li>
+</ul>
+<p>A deliberately unintelligent engine runs those artifacts. Historical trajectories are the dataset against which the theories are fitted, falsified, and revised.</p>
+<p>The output is not one synthetic history. It is a map of outcomes over uncertain assumptions. It shows which conclusions are robust, which depend on fragile or hard-to-observe parameters, and where rival theories disagree.</p>
+<hr />
+<h2 id="2-why-this-is-worth-building">2. Why This Is Worth Building</h2>
+<h3 id="21-the-problem-with-llm-pretends-to-be-a-country">2.1 The problem with &quot;LLM pretends to be a country&quot;</h3>
+<p>The conventional way to use language models for geopolitical simulation is role-play. Each country is an LLM agent with a profile, an action space, and a series of rounds. In each round, agents read the situation, decide, and see consequences. Work such as WarAgent formalizes this pattern well. It separates country profiles, action spaces, interaction mechanisms, and simulation rounds.</p>
+<p>The approach has structural weaknesses that no amount of prompt engineering fixes:</p>
+<ul>
+<li><strong>The model is the physics.</strong> An LLM may decide what a country does and also, implicitly or explicitly, what happens as a result. Then there is no separable causal model to inspect. The theory of the world is buried in weights and prompts.</li>
+<li><strong>Model choice leaks into outcomes.</strong> Different underlying models show different strategic temperaments and risk biases, and these can compound over repeated rounds. A simulated escalation may reflect a quirk of the model rather than anything about the actors being modeled.</li>
+<li><strong>Nothing is falsifiable.</strong> A narrative produced by role-play cannot be fitted to history, so it cannot be shown wrong. It can only be judged plausible or implausible. Agent-based simulation of this kind drifts toward interactive fiction.</li>
+<li><strong>Counterfactuals are mushy.</strong> &quot;What if Kennedy had been more aggressive?&quot; has no precise meaning when &quot;Kennedy&quot; is a prompt.</li>
+<li><strong>The economics do not scale.</strong> An honest answer to a counterfactual needs thousands of stochastic rollouts. If every actor decision in every step of every rollout is a language-model call, a single phase diagram costs as much as a research grant.</li>
+</ul>
+<h3 id="22-the-reframing">2.2 The reframing</h3>
+<p>The underlying object is not a geopolitics game. It is a <strong>partially observed, heterogeneous-model dynamical system whose parameters, and even whose structure, can be inferred from history.</strong></p>
+<p>That reframing has three consequences:</p>
+<ol>
+<li>The actual world dynamics must be separated from each actor&#39;s <em>belief</em> about those dynamics.</li>
+<li>The world dynamics must be an explicit, editable, testable object, not an emergent property of a chat transcript.</li>
+<li>The language model&#39;s role moves from runtime performer to <strong>author and critic of models</strong>. It replaces the modeler, not the model.</li>
+</ol>
+<p>Each consequence is scientific and practical at once:</p>
+<ul>
+<li><strong>Structural causal discipline.</strong> Separating world physics, observation, and belief is what makes models falsifiable.</li>
+<li><strong>Cheap runs.</strong> Compiling theories ahead of time into a mechanical runtime means ten thousand Monte Carlo rollouts cost arithmetic, not token inference.</li>
+</ul>
+<hr />
+<h2 id="3-the-formal-structure">3. The Formal Structure</h2>
+<p>The system rests on a small set of components. Each one is separate on purpose, because each separation creates a class of experiment that would otherwise be impossible.</p>
+<h3 id="31-time">3.1 Time</h3>
+<p>A shared scenario evolves along a discrete time axis. The size of a time step depends on the model: days for a crisis, years for a structural rivalry. Every model declares its own time semantics, and a model&#39;s step size counts as a model assumption.</p>
+<h3 id="32-the-objective-world-state">3.2 The objective world state</h3>
+<p>At each time <em>t</em> there is a canonical world state <strong>W_t</strong>, a deliberately limited vector of quantities. Example variables:</p>
+<ul>
+<li>military capability</li>
+<li>territorial control</li>
+<li>industrial capacity</li>
+<li>fiscal condition</li>
+<li>trade dependencies</li>
+<li>commodity availability</li>
+<li>domestic stability</li>
+<li>alliance relationships</li>
+<li>technological capability</li>
+<li>population sentiment</li>
+</ul>
+<p>The correct set of variables is <strong>not known in advance</strong>. The initial ontology is a hypothesis. Part of the system&#39;s job is to discover which variables are missing, which are redundant, and which are mis-specified (Section 6.4).</p>
+<p>Because the ontology will change, W_t is represented as a typed <strong>entity–component store</strong>, not a fixed vector. Each variable is a named, typed component with a declared range, meaning, and default fallback. When a new latent variable is proposed, existing actor models that never reference it keep compiling unchanged. Ontology growth then becomes a local edit, not a brittle rewrite across the whole repository.</p>
+<p>One component group is not optional. Every geopolitical or macroeconomic template carries a non-deletable <strong>Human Cost Vector</strong>: civilian mortality, displacement, and resource deprivation. Modeled actors may assign these quantities zero weight in their goals, as real actors sometimes do. The world still tracks them, and every output displays them. Leaders can be indifferent to human suffering in the model; the model itself cannot be.</p>
+<h3 id="33-observation-actors-do-not-see-the-world">3.3 Observation: actors do not see the world</h3>
+<p>No actor observes W_t directly. Actor <em>i</em> receives an observation:</p>
+<blockquote><p>O_{i,t} ~ S_i(W_t)</p></blockquote>
+<p>Here S_i is that actor&#39;s <strong>sensing apparatus</strong>. It may be noisy, delayed, partial, biased, or manipulated.</p>
+<p>This separation matters a great deal. A superpower, a rebel movement, an electorate, an intelligence service, and an oil company can live in exactly the same objective world while holding radically different information about it. The chain is:</p>
+<blockquote><p><strong>world truth → observation → belief</strong> W_t → O_{i,t} → B_{i,t}</p></blockquote>
+<p>With this structure, the system can model the following without corrupting the underlying world:</p>
+<ul>
+<li>secrecy</li>
+<li>propaganda</li>
+<li>intelligence quality</li>
+<li>information delay</li>
+<li>deception</li>
+<li>plain epistemic failure</li>
+</ul>
+<p>Espionage needs no special mechanic. An intercepted document is simply an observation that becomes available to another actor. Deception is an action that changes another actor&#39;s sensing function. Information topology replaces scripted intrigue.</p>
+<p>The step from observation to belief is standardized in the platform runtime, not hand-written by each model author. Belief updating uses well-understood filters, such as particle filters or ensemble Kalman filters, configured by the actor&#39;s declared priors and sensing model. Authors decide <em>what</em> an actor believes initially and <em>how noisy</em> its sensing is. The inference machinery that turns observations into beliefs is shared, tested, and identical across actors. This removes a large class of subtle bugs and makes belief trajectories comparable between models.</p>
+<h3 id="34-actors-goals-model-policy">3.4 Actors: goals, model, policy</h3>
+<p>It is tempting to give each actor one large &quot;personality&quot; vector. The design resists that. Each actor decomposes into three separable parts:</p>
+<blockquote><p>A_i = (G_i, M_i, P_i)</p></blockquote>
+<ul>
+<li><strong>Goals (G_i):</strong> what outcomes the actor values, and how it trades them off.</li>
+<li><strong>World model (M_i):</strong> what the actor believes causes what. This includes its own predictive transition function F̂_i, which can and usually will differ from the true transition F.</li>
+<li><strong>Policy (P_i):</strong> given beliefs and goals, how the actor actually chooses. Options include expected-utility maximization, lexicographic priorities, satisficing, and rule-following.</li>
+</ul>
+<p>Because the three are separable, the system can express situations that a personality vector blurs together:</p>
+<ul>
+<li>Two actors want the same thing but disagree about how to get it (same G, different M).</li>
+<li>Two actors understand reality the same way but want different outcomes (same M, different G).</li>
+<li>Two actors agree on both but behave differently because one is risk-seeking (same G and M, different P).</li>
+</ul>
+<p>An actor can therefore be <strong>perfectly rational relative to a catastrophically wrong model</strong>. The simulator never has to &quot;act irrational.&quot; It only has to give the actor a bad map.</p>
+<h3 id="35-theory-of-mind-as-an-explicit-bounded-recursion">3.5 Theory of mind as an explicit, bounded recursion</h3>
+<p>Each actor holds a model of the world and also models of other actors:</p>
+<blockquote><p>M_{ij}: actor i&#39;s model of actor j</p></blockquote>
+<p>These are parameters and distributions, not prose. Take a generated model of the Cuban Missile Crisis. It might encode that the American leadership believes the Soviet leadership:</p>
+<ul>
+<li>places extreme weight on regime survival</li>
+<li>finds nuclear exchange extremely costly</li>
+</ul>
+<p>It might also encode that the American leadership is uncertain how much control Moscow has over its field commanders. Each of those beliefs is a distribution that can be edited.</p>
+<p>The recursion is bounded: <em>i</em>&#39;s model of <em>j</em>&#39;s model of <em>i</em>, to a declared depth. The default cap is depth <em>k</em> ≤ 2. Deeper recursion multiplies parameters rapidly while adding little that historical evidence can constrain. Depth remains a declared model assumption, and testing whether a deeper level ever earns its keep is itself an experiment.</p>
+<p>This makes a new kind of counterfactual possible. The question shifts from</p>
+<blockquote><p><em>What if Kennedy were more aggressive?</em></p></blockquote>
+<p>to</p>
+<blockquote><p><em>What if Kennedy underestimated Khrushchev&#39;s aversion to nuclear exchange by 30%?</em></p></blockquote>
+<p>The second question is a precise intervention on a specific, inspectable quantity.</p>
+<h3 id="36-decisions-as-typed-interventions">3.6 Decisions as typed interventions</h3>
+<p>Actors choose from <strong>typed interventions</strong>, not free-form prose:</p>
+<ul>
+<li>sanction (target, intensity)</li>
+<li>mobilize (region, magnitude)</li>
+<li>subsidize (sector, amount)</li>
+<li>signal (target, message)</li>
+<li>form alliance (partner)</li>
+<li>change interest rate (delta)</li>
+</ul>
+<p>A decision is drawn from the actor&#39;s policy:</p>
+<blockquote><p>D_{i,t} ~ P_i(B_{i,t}, G_i, M_i)</p></blockquote>
+<p>The decision logic chooses <em>which</em> intervention to make. The engine alone defines <em>what the intervention means</em>. This separates decision intelligence from physics. Nothing an actor says can change what a sanction does in the world. It can only change whether a sanction is imposed.</p>
+<h3 id="37-reintegration-the-transition-function">3.7 Reintegration: the transition function</h3>
+<p>All simultaneous decisions, plus exogenous shocks, feed into the world transition:</p>
+<blockquote><p>W_{t+1} ~ F(W_t, D_{1,t}, …, D_{k,t}, E_t; θ)</p></blockquote>
+<p>Here F is the <strong>geopolitical physics engine</strong>, E_t is exogenous noise and events, and θ is the parameter vector.</p>
+<p>The central claim of the project is that <strong>θ, and eventually the structure of F, should be learned rather than simply authored.</strong> Historical trajectories become training and validation data. Given an observed path W_0, D_0, W_1, D_1, …, W_T, find parameters that make that path reasonably probable. Then check whether those parameters hold up on <em>other</em> historical episodes.</p>
+<p>At that point the software stops being a scenario generator and becomes an experimental laboratory for explanatory models.</p>
+<hr />
+<h2 id="4-architecture-the-llm-as-model-compiler">4. Architecture: The LLM as Model Compiler</h2>
+<h3 id="41-two-layers">4.1 Two layers</h3>
+<p><strong>Authoring / compilation layer.</strong> Natural-language theory and evidence go in. For example: <em>&quot;Model the Cuban Missile Crisis. Treat regime survival, escalation risk, alliance credibility, and domestic political cost as strategic values. The American leadership has imperfect estimates of Soviet willingness to escalate…&quot;</em></p>
+<p>Executable artifacts come out:</p>
+<ul>
+<li>world schema</li>
+<li>actor schemas</li>
+<li>observation functions</li>
+<li>utility (goal) functions</li>
+<li>actor predictive models</li>
+<li>decision / policy functions</li>
+<li>transition functions</li>
+<li>initial state</li>
+<li>parameter priors</li>
+<li>measurement models linking latent state to observable evidence</li>
+<li>invariants</li>
+<li>exogenous event processes</li>
+</ul>
+<p><strong>Simulation layer.</strong> The compiled model runs mechanically:</p>
+<blockquote><p>state → observations → belief filtering → actor calculations → actions → transition with noise → next state</p></blockquote>
+<p>The runtime contains <strong>no language-model reasoning at all</strong>. Every behavior in a run traces back to an inspectable artifact.</p>
+<h3 id="42-the-pipeline-primitive">4.2 The pipeline primitive</h3>
+<p>The primitive operation is not <em>prompt → simulation</em>. It is:</p>
+<blockquote><p><strong>description + evidence → executable model → tests → simulation</strong></p></blockquote>
+<p>Every run leaves a concrete, diffable, reproducible artifact. One distinction runs through the whole design. An actor&#39;s <em>predict</em> function encodes what that actor thinks will happen. The world&#39;s <em>transition</em> function determines what does happen. Keeping these as separate objects is what makes misperception, miscalculation, and surprise representable.</p>
+<h3 id="43-the-compilation-target-a-restricted-differentiable-modeling-language">4.3 The compilation target: a restricted, differentiable modeling language</h3>
+<p>It would be easy to let authoring agents emit arbitrary general-purpose code. The design rejects that. Compilation targets a <strong>strictly typed, differentiable probabilistic programming language</strong>: a domain-specific modeling language built on an established probabilistic-programming and array-computation stack such as JAX with NumPyro, or Stan. The restriction is load-bearing, for three reasons.</p>
+<p><strong>Calibration needs gradients.</strong></p>
+<ul>
+<li>The inner loop (Section 6.2) fits high-dimensional posteriors with gradient-based methods such as Hamiltonian Monte Carlo or variational inference.</li>
+<li>Arbitrary code full of hard branches breaks automatic differentiation, and those methods become intractable.</li>
+<li>The language therefore provides smooth primitives in place of discontinuous switches. Examples are sigmoids for thresholds and softmax for discrete choice.</li>
+<li>A rule such as &quot;mobilize if threat exceeds 0.7&quot; becomes a steep but differentiable response curve. Its steepness is itself a parameter that can be fitted.</li>
+</ul>
+<p><strong>The referee must be fast.</strong> A model written in the restricted language compiles into vectorized kernels (for example, batched with <code>jax.vmap</code> and compiled through XLA). The unintelligent referee can then run very large ensembles of rollouts in parallel on commodity accelerators, on the order of 10^8 rollout steps for a single phase diagram. Interactive robustness maps become practical rather than overnight batch jobs.</p>
+<p><strong>Arbitrary code is a security and validity hazard.</strong></p>
+<ul>
+<li>Generated general-purpose code invites sandbox escape and infinite loops.</li>
+<li>Most insidiously, it invites <em>reward hacking</em>: a coding agent can win by exploiting edge cases in the referee&#39;s software rather than by finding valid strategic logic.</li>
+<li>A closed, typed language with a finite set of primitives removes those attack surfaces.</li>
+</ul>
+<h3 id="44-the-authoring-firewall">4.4 The authoring firewall</h3>
+<p>Frontier language models have memorized the historical record. A model asked to author the &quot;reality&quot; of July 1914 already knows how July 1914 ends. It will tend to encode that hindsight into functional forms and thresholds, sometimes subtly. That would quietly invalidate any claim of out-of-sample fit.</p>
+<p>The system therefore places a <strong>symbolic anonymization firewall</strong>, an ontology obfuscator, between historical material and the authoring agents. Before historical observations or residuals reach a compiler or scientist agent, real-world entity names, dates, and identifying details are stripped and replaced with neutral symbols. &quot;1962, Cuba&quot; becomes &quot;Actor Alpha, Asset Vector 3.&quot; Authors build theories of structure without knowing whose history they are explaining. The firewall cannot remove every clue; distinctive shapes of trajectories can still be recognized. It does sharply reduce the easiest path to leakage, and its effectiveness is itself tested (Section 11).</p>
+<h3 id="45-roles-in-the-agent-ecology">4.5 Roles in the agent ecology</h3>
+<p>The system has several distinct agent roles. Several are adversarial on purpose.</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Owns</th><th>Does not do</th></tr></thead><tbody><tr><td><strong>Referee</strong></td><td>Mechanical execution of the current rules: resolving simultaneous actions, applying noise, running belief filters, enforcing invariants, producing observations</td><td>Decide what &quot;realistically&quot; happens. The referee is deliberately unintelligent.</td></tr>
+<tr><td><strong>Reality-model authors</strong> (several)</td><td>Competing hypotheses for the transition function F and its parameters</td><td>Get to be authoritative. Each proposal is a hypothesis under test.</td></tr>
+<tr><td><strong>Actor-model authors</strong> (one per actor)</td><td>That actor&#39;s private workspace: priors, goals, world model, models of others, strategy</td><td>See canonical reality. They receive only their own observations.</td></tr>
+<tr><td><strong>Evaluator</strong></td><td>Scoring of models against held-out history and robustness tests</td><td>Author models.</td></tr>
+<tr><td><strong>Scientist panel</strong></td><td>Residual analysis and proposals for structural changes to the ontology</td><td>Adopt its own proposals. The evaluator decides.</td></tr></tbody></table></div>
+<p>The referee must stay unintelligent. If a central LLM &quot;adjudicates what realistically happens,&quot; the whole system collapses back into role-play with an extra step. Reality is one more hypothesis, proposed by agents and judged by evidence.</p>
+<h3 id="46-actors-as-sovereign-model-builders">4.6 Actors as sovereign model builders</h3>
+<p>Each actor is a private workspace owned by an actor-model author, a coding agent that maintains:</p>
+<blockquote><p>(Ŵ_{i,t}, G_i, F̂<em>i, M</em>{ij}, π_i)</p></blockquote>
+<p>These are the actor&#39;s inferred state, goals, predictive world model, models of other actors, and policy. The agent can only use the actor&#39;s observations. It may change its own implementation only within a defined interface and only between runs, never during one.</p>
+<p>Compare the two approaches:</p>
+<ul>
+<li><strong>A role-play actor</strong> might write &quot;France becomes concerned.&quot;</li>
+<li><strong>An actor-model author</strong> works on structure. It notices that its model keeps underpredicting German escalation. It adds a latent estimate of the adversary&#39;s risk tolerance, which the runtime filter then updates from observed actions. Then it re-tests its strategy.</li>
+</ul>
+<p>The interaction boundary between actors and reality is an interface, not a conversation:</p>
+<blockquote><p>Reality → <em>observe(actor)</em> → Actor workspace → <em>decide</em> → Action → Reality → <em>reconcile actions</em> → <em>transition</em> → <em>advance time</em></p></blockquote>
+<p>This has a useful consequence: <strong>nobody has to agree on what the world means.</strong></p>
+<ul>
+<li>One actor&#39;s model can say economic interdependence strongly suppresses conflict.</li>
+<li>Another&#39;s can say the opposite under certain security conditions.</li>
+<li>The reality model can implement a third relationship.</li>
+<li>Each actor can also hold inaccurate models of the others&#39; inaccurate models.</li>
+</ul>
+<h3 id="47-actors-that-learn-during-the-simulation">4.7 Actors that learn during the simulation</h3>
+<p>Actor models need not be fixed. The tempting implementation is to let a language model rewrite an actor&#39;s strategy code mid-run after a surprise. The design deliberately avoids this. Code that changes in the middle of a trajectory destroys the mathematical tractability of the dynamical system. It cannot be differentiated through, cannot be batched across thousands of rollouts, and cannot be reproduced exactly.</p>
+<p>Instead, learning is <strong>pre-compiled as Bayesian regime switching</strong>. Each actor carries a bank of candidate internal models, for example:</p>
+<ul>
+<li>&quot;the adversary is bluffing&quot;</li>
+<li>&quot;the adversary is committed&quot;</li>
+<li>&quot;the adversary&#39;s field commanders are out of control&quot;</li>
+</ul>
+<p>The actor holds a weight on each candidate. When observations surprise it, the runtime shifts those weights mechanically according to Bayes factors. Policy then follows from the reweighted mixture. The sequence becomes:</p>
+<blockquote><p>surprising observation → likelihood under each candidate model → reweighting → policy shift</p></blockquote>
+<p>An actor can still move from &quot;strategy version 17&quot; to &quot;version 18&quot; after a shock. The difference is that both versions, and the rule for moving between them, exist before the run starts. <strong>Learning itself becomes historically observable and counterfactually manipulable.</strong> The system can ask:</p>
+<ul>
+<li>What evidence did an actor need before its policy changed?</li>
+<li>What happens if it learns more slowly, faster, or the wrong lesson?</li>
+</ul>
+<p>The bank of candidates is editable, so &quot;the wrong lesson&quot; is a precise intervention. Authoring agents still revise actor models freely, but between runs, as hypotheses to be tested.</p>
+<hr />
+<h2 id="5-the-fundamental-saved-object">5. The Fundamental Saved Object</h2>
+<p>The basic unit of the system is not a scenario. It is:</p>
+<blockquote><p><strong>World Schema + Actor Models + Transition Model + Evidence + Interventions</strong></p></blockquote>
+<p>A scenario is just one execution trace through that object.</p>
+<h3 id="51-inspectability">5.1 Inspectability</h3>
+<p>If the generated artifact is opaque, the system has only moved the unjustified assumptions from runtime prompting into invisible code generation. Every model must therefore expose a readable structure:</p>
+<ul>
+<li><strong>World:</strong> declared variables, their ranges, and their meanings</li>
+<li><strong>Actors:</strong> observation, belief, utility, prediction, and choice components</li>
+<li><strong>World transition:</strong> the rules, readable as rules</li>
+<li><strong>Exogenous processes:</strong> what can happen that no actor controls</li>
+<li><strong>Initialization:</strong> where every starting value came from</li>
+<li><strong>Measurement:</strong> how each latent quantity connects to observable evidence</li>
+<li><strong>Uncertain parameters:</strong> priors and fitted posteriors</li>
+<li><strong>Evidence:</strong> the historical data each component was checked against</li>
+</ul>
+<p>Model criticism then becomes part of experimentation:</p>
+<ul>
+<li><em>Why does this actor have an alliance-credibility term?</em></li>
+<li><em>Why is this relationship linear?</em></li>
+<li><em>Where did the initial value of 0.72 come from?</em></li>
+<li><em>Delete domestic politics entirely and rerun.</em></li>
+<li><em>Replace expected utility with lexicographic regime-survival-first behavior and fit both versions against Cold War crises.</em></li>
+</ul>
+<h3 id="52-provenance-all-the-way-down">5.2 Provenance all the way down</h3>
+<p>Generated equations quickly acquire authority they have not earned. To counter this, every parameter carries metadata:</p>
+<ul>
+<li>value</li>
+<li>type (estimated, assumed, fitted, sourced)</li>
+<li>source references</li>
+<li>which agent generated it</li>
+<li>confidence</li>
+<li>derivation</li>
+<li>alternatives considered</li>
+</ul>
+<p>Every <em>structural</em> assumption carries the same. A rule such as &quot;inflation responds to energy price with coefficient 0.31&quot; must be able to answer: <strong>why are you in the model?</strong></p>
+<p>Provenance is not an optional annotation layer. It is a mandatory compile-time type in the modeling language&#39;s syntax tree. A parameter is a tracked value (a <code>TrackedParam[T]</code>, not a bare number), and a model whose parameters lack provenance does not compile.</p>
+<p>Adjacent research on political agents already treats provenance as a concern. Some systems trace generated text back to its source documents. This project pushes the principle further, from generated language down into executable causal structure.</p>
+<h3 id="53-storage-branching-and-the-audit-trail">5.3 Storage, branching, and the audit trail</h3>
+<p>The saved object has two very different kinds of content, and they are stored differently:</p>
+<ul>
+<li><strong>Structure.</strong> Schemas, modeling-language source, and counterfactual branches are small, textual, and diffable. They live in a version-control graph (a Git-style DAG), so every theory and every branch has a history and an ancestry.</li>
+<li><strong>Outputs.</strong> Trajectory ensembles, posterior samples, and phase-diagram grids are large numerical arrays. They live in columnar and chunked array stores (Parquet, Zarr), keyed by content hashes of the exact model version that produced them. Any result can be traced back to the precise structure that generated it.</li>
+</ul>
+<p>The object also records what was <em>not</em> kept. An append-only, cryptographically chained manifest logs:</p>
+<ul>
+<li>every discarded model</li>
+<li>every failed parameter sweep</li>
+<li>every historical episode excluded from calibration</li>
+</ul>
+<p>An analyst who tried eleven theories and published the one that supported a preferred policy leaves a visible trail. The audit log turns &quot;policy-based evidence making&quot; from an invisible temptation into a detectable act.</p>
+<hr />
+<h2 id="6-algorithms">6. Algorithms</h2>
+<h3 id="61-the-core-simulation-loop">6.1 The core simulation loop</h3>
+<p>At each time step:</p>
+<ol>
+<li>The referee computes each actor&#39;s observation from the canonical state using that actor&#39;s sensing function. This includes noise, delays, and any information-altering actions from the previous step.</li>
+<li>The runtime updates each actor&#39;s beliefs from its observations using the standardized filter configured for that actor. This step also reweights the actor&#39;s bank of candidate internal models.</li>
+<li>Each actor evaluates candidate interventions. It predicts consequences with its <em>own</em> world model and its models of other actors, scores them with its goals, and selects using its policy.</li>
+<li>The referee collects all simultaneous actions and resolves conflicts and interactions according to the active transition model.</li>
+<li>Exogenous events are sampled.</li>
+<li>The transition model produces the next canonical state, including the Human Cost Vector.</li>
+<li>Invariants are checked. A violation is a model bug, not a historical event.</li>
+</ol>
+<p>Thousands of stochastic runs from the same initial conditions give a <strong>distribution over trajectories</strong>, not a single story. Because the whole loop is compiled into vectorized kernels, those runs execute in parallel rather than one at a time.</p>
+<h3 id="62-inner-loop-parameter-calibration">6.2 Inner loop: parameter calibration</h3>
+<p>Given a fixed ontology and model structure, tune θ so that observed historical trajectories are probable under the model. Typical questions:</p>
+<ul>
+<li>How strongly does an oil shock pass through to inflation?</li>
+<li>How sensitive is political instability to unemployment?</li>
+<li>What is the effective deterrence coefficient in a given dyad?</li>
+</ul>
+<p>Calibration should produce <strong>posterior distributions</strong>, not point estimates. Partial observability makes many parameters weakly identified, and that weakness is information the user needs to see. Calibration is cross-validated across historical episodes: fit on some crises, test on others.</p>
+<p>The central hazard is a <strong>small-data, high-parameter trap</strong>. Geopolitical crises are rare, low-frequency events, so the number of episodes is small. A full model may contain hundreds of parameters. These span state transitions, noisy sensing, utility weights, and recursive theory of mind. With far more parameters than data points, naive calibration overfits, fails to converge, or returns vast flat ridges of equally good fits.</p>
+<p>Two disciplines keep this tractable:</p>
+<ul>
+<li><strong>Explicit measurement models.</strong> Historical prose is never treated as a direct observation of latent state. A quantity like &quot;alliance credibility&quot; is not read off a historian&#39;s paragraph. Every latent variable must be linked, through a declared measurement model, to hard empirical proxies. Examples include troop movements, bond yields, trade flows, and event-coded conflict indices. The measurement model has its own noise and its own uncertainty. This is what lets the data constrain anything at all.</li>
+<li><strong>Hierarchical structure.</strong> Parameters that should be similar across episodes are drawn from shared population-level distributions, so each crisis borrows strength from the others. One example is a dyad&#39;s baseline deterrence sensitivity across successive crises.</li>
+</ul>
+<h3 id="63-actor-calibration-inverse-inference-on-goals-and-beliefs">6.3 Actor calibration: inverse inference on goals and beliefs</h3>
+<p>Actor parameters can be calibrated too, by asking what goal weights and beliefs make an actor&#39;s observed historical choices rational under its modeled information. This is a form of inverse decision-making. The system infers preferences and world models from revealed behavior.</p>
+<p>There is an identifiability trap here. A given behavior can often be explained equally well by different goals, by different beliefs, or by a different policy. The system should report that equivalence class rather than hide it, because this ambiguity is often exactly what historians argue about.</p>
+<p>To keep inverse inference from dissolving into that equivalence class, the system enforces a <strong>&quot;fix two, infer one&quot;</strong> discipline. Of goals (G_i), world model (F̂_i), and policy (P_i), two are anchored, from independent evidence or as explicit stated assumptions. Only the third is inferred. Rotating which component is inferred makes the trade-offs between explanations visible rather than letting the optimizer slide silently among them. For example, the system can show how much of a choice is explained by aggressive goals under accurate beliefs versus moderate goals under a mistaken threat estimate.</p>
+<h3 id="64-outer-loop-ontology-discovery">6.4 Outer loop: ontology discovery</h3>
+<p>Calibration answers &quot;what are the parameters, given the structure?&quot; The outer loop asks <strong>&quot;why does this structure systematically fail?&quot;</strong></p>
+<ol>
+<li>Fit the current model across a set of historical episodes.</li>
+<li>Collect residuals, the places where predicted states diverge from historical states.</li>
+<li>Look for <em>systematic</em> residuals: failures that no setting of θ removes. Example: no single parameterization explains the 1973, 1991, and 2022 energy shocks together.</li>
+<li>Pass the residuals and the model structure through the authoring firewall to the scientist panel, with the task: <em>propose the smallest structural change that would explain these errors.</em></li>
+<li>Candidate additions might include energy substitutability, elite cohesion, mobilization latency, credible commitment, shipping capacity, or information latency.</li>
+<li>Separate implementing agents build each candidate. The entity–component world state lets each new variable slot in without breaking actor models that ignore it.</li>
+<li>Re-fit and cross-validate. A new variable <strong>earns its place only if it improves held-out fit more than it costs in complexity and fragility.</strong></li>
+</ol>
+<p>The scientist role is deliberately a <strong>panel, not a single agent</strong>. A lone scientist agent will propose structure in the image of whatever theoretical tradition dominates its training. The panel is configured adversarially across epistemological traditions. It pairs realist and neoclassical priors with institutional, ecological, and subaltern perspectives. Each proposes candidate structures, and each criticizes the others&#39; proposals. Evidence still decides. The panel only widens the space of hypotheses that evidence gets to judge.</p>
+<p>The loop is computational theory-building:</p>
+<blockquote><p>structure → fit → counterfactual → residual → hypothesis → new structure</p></blockquote>
+<h3 id="65-competing-reality-models-and-structural-uncertainty">6.5 Competing reality models and structural uncertainty</h3>
+<p>No single agent writes &quot;reality&quot; unchallenged. Several reality-model authors independently formalize competing explanations. As purely illustrative labels, these might be a security-competition-centric model, an institution-centric model, and a domestic-politics-centric model. The evaluator scores each against withheld history.</p>
+<p>The result need not be one winner. The system keeps an <strong>ensemble weighted by evidence</strong>:</p>
+<blockquote><p>P(F_k | H)</p></blockquote>
+<p>Counterfactual uncertainty then splits into three distinct sources:</p>
+<blockquote><p><strong>aleatoric uncertainty</strong> (irreducible randomness) <strong>+ parameter uncertainty</strong> (we don&#39;t know θ precisely) <strong>+ structural uncertainty</strong> (we don&#39;t know which F is right)</p></blockquote>
+<p>This changes what an answer looks like. Instead of &quot;removing NATO expansion produces X,&quot; the system can say: <em>&quot;Three explanatory models predict X, two predict Y. The disagreement comes mainly from how they treat security dilemmas versus domestic political incentives.&quot;</em></p>
+<h3 id="66-theory-discrimination-finding-the-decisive-experiment">6.6 Theory discrimination: finding the decisive experiment</h3>
+<p>With competing reality models in hand, the system can search for the <strong>minimum counterfactual intervention that makes their predictions diverge most.</strong></p>
+<p>This turns the system from a predictor into an experiment designer. It points to the historical episodes, archival questions, or measurable quantities that would best discriminate between rival theories. The system can also diff two theories of history the way one diffs two implementations of a protocol.</p>
+<h3 id="67-adversarial-testing-of-actor-models">6.7 Adversarial testing of actor models</h3>
+<p>Actor models face adversarial stress tests, not just one historical replay:</p>
+<ul>
+<li>unseen historical windows</li>
+<li>perturbed initial conditions</li>
+<li>information deprivation</li>
+<li>deceptive signals</li>
+<li>competing implementations of the opposing actors</li>
+<li>parameter sweeps over uncertain physics</li>
+</ul>
+<p>The actor-model author&#39;s objective is: <em>produce decision logic that maximizes my specified strategic value across the distribution of worlds I believe possible.</em> That is automated strategy-model engineering, not role-play. Because that logic is written in the restricted modeling language, it cannot win by exploiting bugs in the referee. It can only win by being strategically sound within the declared physics.</p>
+<h3 id="68-two-fitness-functions-kept-separate">6.8 Two fitness functions, kept separate</h3>
+<p>Two quantities are easy to confuse, and the system must not confuse them.</p>
+<p><strong>Actor fitness</strong>, which is strategic success inside the simulation:</p>
+<blockquote><p>J_i = E[ Σ_t γ^t · U_i(W_t) ]</p></blockquote>
+<p><strong>Model fitness</strong>, which is explanatory adequacy against evidence:</p>
+<blockquote><p>J_M = − (historical prediction error) − λ₁ · (complexity) − λ₂ · (fragility)</p></blockquote>
+<p>A brilliant strategy is not evidence of a correct model of history. Two adversarial games therefore run at once:</p>
+<ul>
+<li><strong>Inside the simulation:</strong> actors optimize against each other.</li>
+<li><strong>Outside the simulation:</strong> actor and reality implementations compete to survive empirical testing.</li>
+</ul>
+<p>This exposes a valuable failure mode. Suppose a strategy works only because the reality model assumes sanctions cut an opponent&#39;s industrial output by 40% in a single step. Suppose also that historical calibration rules that parameter region out. The system can report exactly that.</p>
+<h3 id="69-robustness-and-phase-diagrams">6.9 Robustness and phase diagrams</h3>
+<p>For any counterfactual conclusion, the system sweeps the uncertain parameters it depends on and produces a <strong>counterfactual phase diagram</strong>. The axes are not dates. They are contested model quantities, such as &quot;Russian mobilization sensitivity&quot; against &quot;German perception of encirclement.&quot; Color shows the probability of an outcome such as general war. A companion layer shows the Human Cost Vector across the same region. The diagram therefore never displays escalation odds without also displaying who pays for them.</p>
+<p>On such a diagram, historiographical positions become <strong>regions in parameter space</strong>:</p>
+<ul>
+<li>&quot;Under these assumptions, one interpretive school&#39;s account wins.&quot;</li>
+<li>&quot;Over here, a structural explanation dominates.&quot;</li>
+<li>&quot;This counterfactual is not robust. Shift this almost-unobservable parameter by 8% and the conclusion reverses.&quot;</li>
+</ul>
+<p>This is more honest about what is known than a single synthetic history. The system can also report fragility directly: <em>Model A reproduces this trajectory only in a tiny parameter region; Model B reproduces it across a broad region.</em></p>
+<p>Diagrams are not built by brute-force sweeping alone. The system decomposes the variance of each outcome across its uncertain inputs using <strong>Sobol sensitivity indices</strong>. It also uses exact adjoint gradients with respect to θ, made available by the differentiable modeling language, to locate the steepest boundaries. The answer to &quot;which assumption is this conclusion really resting on?&quot; is then computed, not eyeballed.</p>
+<p>Phase diagrams also carry a hazard. A clean two-dimensional map labeled with an exact number such as P(war) = 0.61 creates an illusion of objective precision about dynamics that are deeply under-determined. Section 8 describes how the interface counters that illusion, and Section 12 describes the safeguards against deliberately exploiting it.</p>
+<hr />
+<h2 id="7-counterfactuals-as-branches">7. Counterfactuals as Branches</h2>
+<p>Counterfactuals work like branches in version control. A calibrated historical baseline is the main line. Any point in it can be cloned and a precise intervention applied.</p>
+<p><strong>Example.</strong> In the 1914 baseline: Austrian ultimatum, Russian mobilization, German mobilization, and so on.</p>
+<ol>
+<li>Clone at the step before Russian mobilization.</li>
+<li>Change exactly one thing: Russia does not mobilize.</li>
+<li>Run ten thousand stochastic continuations.</li>
+</ol>
+<p>The answer is a distribution over outcomes. It might include probabilities of a general European war within two years, a limited Austro-Serbian war, or a negotiated settlement. It comes with a list of the assumptions that would flip the result.</p>
+<p>Not all counterfactuals are the same kind. The system enforces a taxonomy:</p>
+<div class="table-wrap"><table><thead><tr><th>Branch type</th><th>What changes</th><th>Example</th></tr></thead><tbody><tr><td><strong>State branch</strong></td><td>What happened</td><td>A decision or event is altered</td></tr>
+<tr><td><strong>Information branch</strong></td><td>What someone knew</td><td>An intelligence report arrives, or arrives earlier</td></tr>
+<tr><td><strong>Preference branch</strong></td><td>What someone valued</td><td>A leader weighs domestic cost less heavily</td></tr>
+<tr><td><strong>Theory-of-mind branch</strong></td><td>What someone thought someone else valued</td><td>One side misjudges the other&#39;s risk aversion</td></tr>
+<tr><td><strong>Physics branch</strong></td><td>The causal model itself</td><td>A different transition model or structural assumption</td></tr></tbody></table></div>
+<p>This taxonomy replaces the usual vague &quot;what if X were different?&quot; with interventions that have a defined meaning and a defined locus in the model.</p>
+<p>Information branches are explicitly allowed as <em>forward</em> experiments, such as &quot;what if this side had been deceived?&quot; or &quot;what if this warning had arrived late?&quot;. These identify intelligence vulnerabilities and de-escalation opportunities. What the system does not offer is the reverse: automated search for the deceptive input that would most effectively corrupt a real, contemporary actor&#39;s sensing (Section 12.8).</p>
+<hr />
+<h2 id="8-the-interface-from-modelers-workbench-to-briefing">8. The Interface: From Modeler&#39;s Workbench to Briefing</h2>
+<p>The machinery above is only valuable if people can use it without being either crushed or misled by it. Two failure modes pull in opposite directions:</p>
+<ul>
+<li><strong>The math and code wall.</strong> Raw posteriors, equivalence classes, and code diffs will overwhelm the large majority of executives, policy analysts, and humanities students.</li>
+<li><strong>False clarity.</strong> Polished outputs that hide uncertainty launder authority.</li>
+</ul>
+<p>There is a genuine tension here. The system&#39;s scientific value lies in <em>exposing</em> ambiguity: non-identifiable explanations, disagreeing models, fragile conclusions. People who make decisions, however, adopt tools to <em>reduce</em> ambiguity and act. An interface that only says &quot;five models disagree and the key parameters are unidentifiable&quot; will be abandoned. An interface that hides those facts will be dangerous.</p>
+<p>The resolution is not to choose between the two. Each audience gets a view designed for it, and uncertainty is translated rather than suppressed.</p>
+<h3 id="81-progressive-disclosure-in-three-tiers">8.1 Progressive disclosure in three tiers</h3>
+<ul>
+<li><strong>Tier 1: Explorer / Principal Briefing.</strong></li>
+<li>Pre-calibrated baseline models.</li>
+<li>Plain-language strategic takeaways.</li>
+<li>A small set of counterfactual levers, one for each branch type in Section 7.</li>
+<li>Structural disagreement is expressed as decision-relevant guidance. That includes early-warning indicators (&quot;if this quantity moves past here, the models that predict escalation gain weight&quot;) and hedging strategies that perform acceptably across the ensemble.</li>
+<li>Uncertainty becomes something to act on, not a disclaimer.</li>
+<li><strong>Tier 2: Critic / Educator.</strong></li>
+<li>Model diffing.</li>
+<li>Equivalence classes made explorable.</li>
+<li>Socratic &quot;archival detective&quot; prompts that ask the user what evidence would separate two explanations of the same choice.</li>
+<li><strong>Tier 3: Architect / Modeler IDE.</strong></li>
+<li>Full access to modeling-language compilation, calibration diagnostics, residual analysis, and ontology evolution.</li>
+</ul>
+<h3 id="82-visual-friction-by-design">8.2 Visual friction by design</h3>
+<p>Across all tiers, the interface refuses to render uncertain things as crisp:</p>
+<ul>
+<li>Weakly identified or uncalibrated parameters appear as fuzzy, sketched, or hatched elements.</li>
+<li>Phase-diagram regions supported by thin evidence look visibly provisional.</li>
+<li>Exact probabilities appear only alongside their spread across the model ensemble.</li>
+</ul>
+<p>The friction is deliberate. A viewer should <em>feel</em> the difference between a well-constrained conclusion and a guess before reading any caveat.</p>
+<h3 id="83-literate-modeling-prose-and-structure-linked-both-ways">8.3 Literate modeling: prose and structure, linked both ways</h3>
+<p>Reducing a crisis to normalized quantities can strip out the human reality of what is being modeled. A variable such as &quot;domestic stability in [0, 1]&quot; is an example. That reduction can induce moral detachment, a gamification of catastrophe, and it can alienate the qualitative historians whose judgment the system most needs. The differentiable engine stays. It is paired with two bridges back to human meaning:</p>
+<ul>
+<li><strong>A bi-directional literate modeling workbench.</strong> A split-pane view sets the model&#39;s natural-language assumptions beside the modeling-language structure. Hovering over a sentence highlights the exact equations and provenance records that implement it. Selecting an equation highlights the prose claim it encodes. Historians can criticize the model in their own language and see precisely what their criticism touches.</li>
+<li><strong>Constrained narrative playbacks.</strong> Users can select any point on a phase diagram and request a narrated &quot;play-by-play&quot; of a single trajectory from that region. A language model writes the narration, but under tight constraints. It may only describe events, observations, beliefs, and choices actually present in the mechanical trace, and every sentence links back to the step that justifies it. The narrative is a rendering of the computation, never an addition to it.</li>
+</ul>
+<hr />
+<h2 id="9-use-cases">9. Use Cases</h2>
+<h3 id="91-historical-counterfactual-analysis">9.1 Historical counterfactual analysis</h3>
+<p>Rigorous what-if analysis of pivotal episodes such as the July Crisis, the Cuban Missile Crisis, and oil shocks. Results come as distributions with robustness maps, not narratives.</p>
+<h3 id="92-historiographical-argument-mapping">9.2 Historiographical argument mapping</h3>
+<p>Competing interpretive schools are encoded as competing executable models. The system shows where they agree, where they diverge, and which evidence would discriminate between them. Debates become regions and boundaries in parameter space.</p>
+<h3 id="93-scenario-planning-and-strategic-foresight">9.3 Scenario planning and strategic foresight</h3>
+<p>Forward scenarios from present conditions, presented as ensembles across parameter and structural uncertainty. Emphasis falls on which assumptions drive which branches, not on point forecasts. Results are delivered as indicators to watch and hedges to hold.</p>
+<h3 id="94-misperception-and-intelligence-analysis">9.4 Misperception and intelligence analysis</h3>
+<p>Because sensing, belief, and theory of mind are explicit, analysts can test how outcomes depend on what each party knew, believed, or believed the other believed. The orientation is defensive. The system can test resilience against deception campaigns, expose intelligence blind spots, and find signals that would have de-escalated a crisis. It is not a tool for engineering deception against real actors.</p>
+<h3 id="95-policy-stress-testing">9.5 Policy stress testing</h3>
+<p>A proposed intervention, such as a sanctions regime, deterrence posture, or alliance commitment, is evaluated across the full ensemble of plausible world models. The result is a policy assessment that is robust to model uncertainty, not tuned to one theory. It always reports the intervention&#39;s projected human cost alongside its strategic effect.</p>
+<h3 id="96-education-and-training">9.6 Education and training</h3>
+<p>Students edit actor models, theory-of-mind beliefs, or transition rules and watch the consequences. This teaches <em>why</em> explanations work, not just <em>what</em> happened. A diff between two models becomes a teaching object. Archival-detective exercises turn non-identifiability into a lesson in historical method.</p>
+<h3 id="97-social-science-methodology-research">9.7 Social-science methodology research</h3>
+<p>A testbed for questions about identifiability, model complexity, and out-of-sample validity in strategic systems. It also offers a concrete setting to study what automated model discovery can and cannot achieve.</p>
+<h3 id="98-beyond-geopolitics">9.8 Beyond geopolitics</h3>
+<p>The abstraction is a system where partially informed actors with heterogeneous goals and world models act on a shared evolving state. It applies without architectural change to:</p>
+<ul>
+<li>corporate strategy and competitive dynamics</li>
+<li>markets and macroeconomic policy</li>
+<li>organizational and institutional dynamics</li>
+<li>technology adoption</li>
+<li>ecology and resource competition</li>
+<li>epidemiology with behavioral response</li>
+<li>revolutions and social movements</li>
+</ul>
+<p>Geopolitics is the best torture test: high stakes, scarce data, deep partial observability, and fierce interpretive disagreement. It is the first application, not the definition. For that reason the underlying engine should not have a geopolitical name. It is closer to an <strong>agentic executable-model laboratory</strong>.</p>
+<hr />
+<h2 id="10-sustaining-the-project">10. Sustaining the Project</h2>
+<p>An empty modeling tool is a hard thing to adopt. Few buyers want to start from a blank schema. The project&#39;s sustainability strategy follows from that.</p>
+<p><strong>Dual-track funding.</strong></p>
+<ul>
+<li><strong>Public research funding.</strong> Core research, including the modeling language, calibration machinery, and identifiability tooling, is well matched to non-dilutive defense and intelligence research programs of the DARPA and IARPA kind. Their interest in wargaming, red-teaming, and analytic rigor aligns with the scientific agenda.</li>
+<li><strong>Commercial revenue.</strong> The commercial wedge lies with users who already reason in ensembles and scenarios and pay well for structural insight: quantitative macro funds and corporate strategy teams.</li>
+<li><strong>The constraint.</strong> Both tracks operate within the safeguards in Section 12. The defensive-only constraint on information optimization is not negotiable for any customer.</li>
+</ul>
+<p><strong>Calibrated cartridges, not blank canvases.</strong> The primary offering is a library of <strong>continuously calibrated baseline cartridges</strong>: maintained, evidence-backed models of specific domains, such as global energy and producer cartels, or semiconductor supply chains. Each comes with competing reality models, current posteriors, and full provenance. Subscribers explore and branch these baselines from the briefing view. Heavy work such as outer-loop ontology discovery, large re-calibrations, and custom model compilation is offered as metered compute.</p>
+<p>The cartridge model also serves the science. Each cartridge is a continuously tested theory, re-fitted as new data arrive, with its failures logged.</p>
+<hr />
+<h2 id="11-the-minimal-demonstration">11. The Minimal Demonstration</h2>
+<p>The first build should be small, not planetary. The aim is to show that the whole loop works, not to model the world.</p>
+<p><strong>Setup:</strong></p>
+<ul>
+<li>two actors</li>
+<li>about eight world variables</li>
+<li>about four typed actions per actor</li>
+<li>about twenty time steps</li>
+<li>one trajectory, synthetic first, then historical</li>
+</ul>
+<p><strong>Protocol:</strong></p>
+<ol>
+<li>Give several independent coding agents the anonymized observations from steps 0 to 10. Task: <em>construct the smallest executable models you can that explain them, then predict steps 11 to 20.</em></li>
+<li>Score the predictions on held-out steps.</li>
+<li>Allow each agent to introduce <strong>one new latent variable</strong>. Re-fit and re-score. Did the new variable earn its complexity?</li>
+<li>Change one historical decision at step 7. Show where the competing models&#39; predictions diverge, and identify which structural difference causes the divergence.</li>
+</ol>
+<p>Suppose this produces interesting behavior: meaningful disagreement, measurable improvement from structural revision, and interpretable divergence under counterfactuals. Then the core machine is shown to work:</p>
+<blockquote><p>natural language → competing executable theories → empirical discrimination → counterfactual experiment → theory revision</p></blockquote>
+<p>The order of validation matters. The system should first prove itself on <strong>synthetic ground-truth recovery benchmarks</strong>: trajectories generated from a <em>known</em> hidden model, which the system must recover. Real history never allows that test. Only after the system reliably recovers planted structure, parameters, and latent variables should it make claims about historical episodes. The same benchmarks also test the authoring firewall. Agents given a disguised historical episode should perform no better than they do on a synthetic episode of matching shape. If they do better, hindsight is leaking.</p>
+<hr />
+<h2 id="12-risks-failure-modes-and-safeguards">12. Risks, Failure Modes, and Safeguards</h2>
+<h3 id="121-laundered-authority">12.1 Laundered authority</h3>
+<p><strong>Risk:</strong> Generated equations look rigorous and gain credibility they have not earned. Clean phase diagrams with exact probabilities make under-determined dynamics look like settled science. Motivated users can also game the specification. They can cherry-pick episodes, priors, or model variants until the diagram supports a predetermined policy, then present it as &quot;scientifically validated.&quot; <strong>Safeguard:</strong></p>
+<ul>
+<li>Provenance as a compile-time requirement on every parameter and structural assumption.</li>
+<li>Mandatory display of uncertainty, with visual friction for weakly identified quantities.</li>
+<li>Refusal to present any counterfactual without its robustness map.</li>
+<li>The append-only audit log of discarded models, failed sweeps, and excluded episodes, which travels with every published result.</li>
+</ul>
+<h3 id="122-the-omniscient-referee">12.2 The omniscient referee</h3>
+<p><strong>Risk:</strong> One central agent quietly decides what &quot;really&quot; happens, turning the system back into role-play. <strong>Safeguard:</strong> An unintelligent referee compiled from a restricted language, competing reality-model authors, and an independent evaluator.</p>
+<h3 id="123-overfitting-history">12.3 Overfitting history</h3>
+<p><strong>Risk:</strong> With enough latent variables, any trajectory can be reproduced, and nothing is explained. The risk is acute because parameters vastly outnumber historical episodes. <strong>Safeguard:</strong></p>
+<ul>
+<li>Complexity penalties.</li>
+<li>Hierarchical priors.</li>
+<li>Explicit measurement models tying latent state to hard proxies.</li>
+<li>Cross-episode validation and held-out time windows.</li>
+<li>Fragility scoring. A model that fits only inside a tiny parameter region is flagged.</li>
+</ul>
+<h3 id="124-non-identifiability">12.4 Non-identifiability</h3>
+<p><strong>Risk:</strong> Goals, beliefs, and policies can trade off so that many models explain the same behavior. <strong>Safeguard:</strong></p>
+<ul>
+<li>&quot;Fix two, infer one&quot; anchoring.</li>
+<li>Explicit reporting of equivalence classes as findings.</li>
+<li>Theory-discrimination search (Section 6.6) to identify evidence that would separate them.</li>
+</ul>
+<h3 id="125-sparse-and-contested-data">12.5 Sparse and contested data</h3>
+<p><strong>Risk:</strong> Historical state variables are often unmeasured, measured inconsistently, or disputed. <strong>Safeguard:</strong> Treat historical data as observations with their own uncertainty and sensing models, formalized as measurement models. In effect, the historian is one more imperfect observer of W_t.</p>
+<h3 id="126-leakage-of-llm-priors">12.6 Leakage of LLM priors</h3>
+<p><strong>Risk:</strong> Authoring agents bring in their own historical knowledge and biases. For example, they may &quot;know&quot; how the episode ends when building models meant to predict it. <strong>Safeguard:</strong></p>
+<ul>
+<li>The symbolic anonymization firewall on all historical inputs and residuals.</li>
+<li>Diverse authoring agents and a pluralistic scientist panel.</li>
+<li>Validation on synthetic ground-truth benchmarks before historical claims.</li>
+<li>Held-out evaluation on obscure episodes.</li>
+<li>Audits of generated structure for hindsight-encoded assumptions.</li>
+</ul>
+<h3 id="127-unsafe-generated-code">12.7 Unsafe generated code</h3>
+<p><strong>Risk:</strong> Agents generating general-purpose code can escape sandboxes, hang the runtime, or reward-hack by exploiting referee bugs instead of finding real strategy. <strong>Safeguard:</strong> All authored artifacts compile to a closed, typed, differentiable modeling language with a finite set of primitives. No agent-authored general-purpose code ever runs.</p>
+<h3 id="128-dual-use-weaponization">12.8 Dual-use weaponization</h3>
+<p><strong>Risk:</strong> The features that make the system valuable for defense analysis can turn it into an automated deception, coercion, or counter-insurgency engine. Examples include optimizing actions that corrupt an adversary&#39;s sensing function, or running inverse preference inference on real social movements. <strong>Safeguard:</strong> Architectural guardrails on the solver, not just usage policies.</p>
+<ul>
+<li>Forward counterfactual sweeps over sensing functions are permitted, so analysts can find vulnerabilities and de-escalation signals.</li>
+<li>Automated search and gradient-based optimization aimed at crafting deceptive inputs or coercion traps against contemporary actor profiles are blocked at the solver level.</li>
+<li>The Human Cost Vector cannot be removed from any geopolitical schema.</li>
+</ul>
+<h3 id="129-cognitive-overload-and-moral-detachment">12.9 Cognitive overload and moral detachment</h3>
+<p><strong>Risk:</strong> Two failures can push users away from good judgment:</p>
+<ul>
+<li>Raw mathematical output drives non-specialists away or into misreading.</li>
+<li>Abstract quantities make catastrophe feel like a game.</li>
+</ul>
+<p><strong>Safeguard:</strong></p>
+<ul>
+<li>Tiered progressive disclosure.</li>
+<li>Uncertainty translated into indicators and hedges.</li>
+<li>Literate modeling that keeps prose and structure linked.</li>
+<li>Constrained narrative playbacks.</li>
+<li>Human cost permanently on the display.</li>
+</ul>
+<h3 id="1210-misuse-and-false-confidence">12.10 Misuse and false confidence</h3>
+<p><strong>Risk:</strong> Outputs presented as forecasts are used to justify real-world decisions. <strong>Safeguard:</strong> Present results as conditional explorations of model space, never as predictions without qualification. Expose structural disagreement prominently, even in the briefing view.</p>
+<hr />
+<h2 id="13-open-questions">13. Open Questions</h2>
+<ul>
+<li><strong>Ontology granularity.</strong> How coarse can the world state be while still capturing the dynamics that matter? Is there a principled stopping rule for ontology growth beyond complexity penalties?</li>
+<li><strong>Theory-of-mind depth.</strong> The default cap is depth two. Do actor models ever change predicted behavior beyond it? Is the effective depth itself an interesting fitted quantity?</li>
+<li><strong>Simultaneity and timing.</strong> How should actions within a step be ordered or resolved? How sensitive are results to step size?</li>
+<li><strong>Policy families.</strong> Which decision procedures should be first-class: expected utility, lexicographic, satisficing, bounded lookahead, rule-based, learned? How large should an actor&#39;s bank of candidate internal models be, and how should the system choose among them?</li>
+<li><strong>Smoothness versus fidelity.</strong> Differentiable primitives replace hard thresholds. When does smoothing a genuinely discrete decision, such as a declaration of war, distort the dynamics it is meant to capture?</li>
+<li><strong>Firewall effectiveness.</strong> How much hindsight survives anonymization through the recognizable shape of famous trajectories? How should residual leakage be measured?</li>
+<li><strong>Evaluation of counterfactuals.</strong> Counterfactuals cannot be directly validated. What indirect evidence, such as cross-episode consistency or structural plausibility, should count?</li>
+<li><strong>Human-in-the-loop modeling.</strong> How should domain experts edit, veto, or propose structure alongside authoring agents, and how should their contributions carry provenance?</li>
+<li><strong>Ensemble weighting.</strong> How should evidence weights over competing transition models be computed when episodes differ in data quality and relevance?</li>
+<li><strong>Where the guardrails sit.</strong> How precisely can &quot;defensive&quot; and &quot;offensive&quot; use of information modeling be distinguished in the solver, and who should govern that line?</li>
+</ul>
+<hr />
+<h2 id="14-summary">14. Summary</h2>
+<p>The project is not a geopolitical role-playing game, and it is not a forecasting engine. It is a <strong>workbench for executable theories</strong>. Language models author and criticize models. Simple, inspectable machinery runs them. History serves as the evidence that fits and falsifies them.</p>
+<p>Its distinctive commitments:</p>
+<ol>
+<li><strong>Separate truth from observation from belief</strong>, so information, secrecy, and misperception are structural.</li>
+<li><strong>Decompose actors into goals, world models, and policies</strong>, so counterfactuals have precise meaning.</li>
+<li><strong>Make the transition model an explicit, competing, learnable hypothesis</strong>, never an unexamined authority.</li>
+<li><strong>Treat the language model as compiler and scientist, not as actor</strong>, compiling into a restricted, differentiable modeling language rather than arbitrary code, behind a firewall against hindsight.</li>
+<li><strong>Fit, then criticize, then revise structure</strong>, with measurement models, anchored inference, and a pluralistic scientist panel, so the system performs computational theory-building.</li>
+<li><strong>Report distributions, robustness regions, and structural disagreement</strong>, not single stories, through interfaces that make uncertainty both visible and usable.</li>
+<li><strong>Build the safeguards into the architecture</strong>, through provenance as a type, audit logs of what was discarded, a permanent human-cost ledger, and a solver that will not optimize deception against real actors.</li>
+</ol>
+<p>Independent reviews from technical, scientific, ethical, commercial, and educational perspectives converged strongly on this design, with a consensus level around 0.91. They agreed that it is conceptually sound and a real advance over role-play frameworks. They attached one condition: the design must commit to a constrained, vectorized probabilistic modeling language and to the epistemic, ethical, and interface guardrails described above.</p>
+<p>If it works, the most valuable output will not be any single prediction. It will be disagreement between theories made executable, inspectable, and testable, so that rival explanations of history can be run, compared, and checked against evidence.</p>
+          </div>
+
+          <section class="essay-dossier-section" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Structured Essay Dossier</h2>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+          <h3>Central Question</h3>
+          <p>How can we replace unfalsifiable, expensive LLM role-play simulations with an inspectable, calibrated, and falsifiable workbench for competing strategic and geopolitical theories?</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Thesis <span class="meta-chip">[normative]</span></h3>
+          <p>Geopolitical and strategic simulation should shift LLMs from runtime role-players to offline model compilers and critics that produce inspectable, differentiable probabilistic programs executed by an unintelligent engine, enabling empirical calibration, structural competition, and robust counterfactual mapping.</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Key Arguments (6)</h3>
+          <ul>
+            <li>LLM role-play simulations (e.g., WarAgent) conflate actor decision with world physics, leak model temperament into outcomes, cannot be falsified against history, and are too token-expensive for thousands of rollouts.</li>
+            <li>The formal architecture separates objective world state (W_t), noisy sensing (O_{i,t}), standardized belief filtering (B_{i,t}), decomposed actor state (G_i, M_i, P_i), bounded theory-of-mind (k &lt;= 2), typed interventions, and learnable transition physics (F).</li>
+            <li>Compiling theories into a restricted, typed, differentiable probabilistic programming language (e.g., JAX/NumPyro or Stan) enables HMC/VI gradient calibration, 10^8-step vectorized phase diagrams, and prevents sandbox escape or reward hacking.</li>
+            <li>An outer ontology-discovery loop uses an adversarially pluralistic scientist panel behind an entity/date anonymization firewall to propose latent variables from systematic residuals, accepting additions only if held-out fit outweighs complexity and fragility penalties.</li>
+            <li>Keeping competing reality models in an evidence-weighted ensemble decomposes counterfactual uncertainty into aleatoric, parameter, and structural components, enabling theory-discrimination experiment design and Sobol-attributed phase diagrams.</li>
+            <li>Epistemic and ethical safety must be enforced architecturally via compile-time TrackedParam[T] provenance, append-only discarded-model manifests, a non-deletable Human Cost Vector, and solver-level blocks on offensive deception optimization.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>Counterpoints &amp; Limits (4)</h3>
+          <ul>
+            <li>Geopolitical crises are rare, creating a small-data, high-parameter trap where hundreds of parameters overfit history or yield non-identifiable equivalence classes across goals, beliefs, and policies.</li>
+            <li>Frontier LLMs have memorized historical outcomes (like July 1914) and can recognize distinctive trajectory shapes even after entity and date anonymization, leaking hindsight into out-of-sample tests.</li>
+            <li>Smoothing discontinuous geopolitical decisions (like declaring war) into sigmoids and softmaxes for differentiability may distort genuine threshold dynamics.</li>
+            <li>Clean 2D phase diagrams and exact probabilities risk laundering authority and inducing moral detachment by reducing human catastrophe to normalized variables.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>What Would Falsify This (3)</h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+        </article>
+
+        
+        <nav class="reading-pager" aria-label="Reading order navigation">
+        <a class="pager-link" href="../the-ethics-of-wealth/">
+          <span class="pager-dir">← Previous Essay</span>
+          <span class="pager-title">The Ethics of Wealth: Control, Capture, and the Story We Tell Ourselves</span>
+        </a>
+        <a class="pager-link pager-link-next" href="../the-fire-hawk-problem-beneficiaries-causes-and-the-management-of-a/">
+          <span class="pager-dir">Next Essay →</span>
+          <span class="pager-title">The Fire Hawk Problem: Beneficiaries, Causes, and the Management of a Burning Forest</span>
+        </a>
+      </nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+          <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Previous: Cognotik Tools">← Tools</a>
+          <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+          <span class="cognotik-ring-footer-nodes">
+            <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+            <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+            <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+            <a class="cognotik-ring-footer-link is-current" href="https://essays.cognotik.com/" aria-current="page"><span aria-hidden="true">§</span> Essays</a>
+          </span>
+          <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Next: Cognotik Games">Games →</a>
+        </nav>
+        <div>
+          <strong>Cognotik Essays</strong> · Systems, Incentives, and the Things We Build
+        </div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="../../">3D Library</a>
+          <a href="../../articles/">All Essays</a>
+          <a href="../../feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/themes.js"></script>
+    <script type="module">
+      import { enhanceStaticEssayPage } from '../../js/md2-reader.js';
+      enhanceStaticEssayPage();
+    </script>
+  </body>
+</html>

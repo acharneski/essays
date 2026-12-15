@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="group-theory, representation-learning, equivariance, symmetry-discovery, group-typed-tensors, cayley-table, irreducible-representations, intertwiners, schurs-lemma, character-theory, lie-algebra, gumbel-sinkhorn, cyclic-group, disentanglement, pytorch" />
+    <meta name="description" content="A formal research plan for learning group laws and per-block representation types via soft Cayley tables, differentiable axiom penalties, and…" />
+    <title>Group-Typed Tensors and Relaxed Representations: A Research Plan — Cognotik Essays</title>
+    <link rel="canonical" href="https://essays.cognotik.com/articles/group-typed-tensors-research-plan/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="Group-Typed Tensors and Relaxed Representations: A Research Plan — Cognotik Essays" />
+    <meta property="og:description" content="A formal research plan for learning group laws and per-block representation types via soft Cayley tables, differentiable axiom penalties, and…" />
+    <meta property="og:url" content="https://essays.cognotik.com/articles/group-typed-tensors-research-plan/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Group-Typed Tensors and Relaxed Representations: A Research Plan — Cognotik Essays" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2025-01-01" />
+    <meta property="article:modified_time" content="2025-01-01" />
+    <meta property="article:section" content="Physics &amp; Computation" />
+    <meta property="article:tag" content="group-theory" />
+    <meta property="article:tag" content="representation-learning" />
+    <meta property="article:tag" content="equivariance" />
+    <meta property="article:tag" content="symmetry-discovery" />
+    <meta property="article:tag" content="group-typed-tensors" />
+    <meta property="article:tag" content="cayley-table" />
+    <meta property="article:tag" content="irreducible-representations" />
+    <meta property="article:tag" content="intertwiners" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Group-Typed Tensors and Relaxed Representations: A Research Plan — Cognotik Essays" />
+    <meta name="twitter:description" content="A formal research plan for learning group laws and per-block representation types via soft Cayley tables, differentiable axiom penalties, and…" />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Group-Typed Tensors and Relaxed Representations: A Research Plan — Cognotik Essays" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/essay-page.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(window.renderMathInElement){renderMathInElement(document.getElementById('essay-body'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","@id":"https://essays.cognotik.com/articles/group-typed-tensors-research-plan/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://essays.cognotik.com/articles/group-typed-tensors-research-plan/"},"url":"https://essays.cognotik.com/articles/group-typed-tensors-research-plan/","headline":"Group-Typed Tensors and Relaxed Representations: A Research Plan","alternativeHeadline":"Typing tensor blocks by group representations and learning the groups themselves","description":"A formal research plan for learning group laws and per-block representation types via soft Cayley tables, differentiable axiom penalties, and…","abstract":"This research plan formalizes group-typed tensors and relaxed group representations, combining per-block representation typing with a differentiable relaxation of group laws via learned element matrices and a soft Cayley table. Differentiable axiom penalties (homomorphism, identity, inverses, table associativity, and entropy sharpness) plus non-degeneracy constraints allow gradient descent to discover both the group law and its irreducible representation decomposition. The plan specifies a staged experimental roadmap starting from a cyclic-symmetry toy problem evaluated with basis-independent character invariants and scaling to product groups, Lie algebras, and typed equivariant network layers.","inLanguage":"en","datePublished":"2025-01-01","dateModified":"2025-01-01","wordCount":4397,"timeRequired":"PT19M","articleSection":"Physics & Computation","keywords":"group-theory, representation-learning, equivariance, symmetry-discovery, group-typed-tensors, cayley-table, irreducible-representations, intertwiners, schurs-lemma, character-theory, lie-algebra, gumbel-sinkhorn, cyclic-group, disentanglement, pytorch","image":["https://essays.cognotik.com/og-image.png"],"author":[{"@type":"Organization","name":"SimiaCryptus","url":"https://essays.cognotik.com/"}],"publisher":{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"}},"isPartOf":{"@id":"https://essays.cognotik.com/#website"}},{"@type":"BreadcrumbList","@id":"https://essays.cognotik.com/articles/group-typed-tensors-research-plan/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Essays","item":"https://essays.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Essays","item":"https://essays.cognotik.com/articles/"},{"@type":"ListItem","position":3,"name":"Group-Typed Tensors and Relaxed Representations: A Research Plan","item":"https://essays.cognotik.com/articles/group-typed-tensors-research-plan/"}]}]}</script>
+  </head>
+  <body style="--entry-accent: #a78bfa">
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a class="reader-brand" href="../../?essay=group-typed-tensors-research-plan">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="../">All Essays</a>
+        <span class="reader-meta-pill">19 min read · 4,397 words</span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+      <div class="reader-bar-actions">
+        
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="typo-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="typo-popout-menu" title="Typography &amp; layout settings">Aa ▾</button>
+          <div class="reader-popout-panel" id="typo-popout-menu" role="dialog" aria-label="Typography settings" hidden>
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="theme-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-popout-menu" title="Colour theme">Theme ▾</button>
+          <div class="reader-popout-panel" id="theme-popout-menu" role="dialog" aria-label="Colour theme" hidden>
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">⇪ Share</button>
+        <a class="reader-nav-link" href="essay.md" download="group-typed-tensors-research-plan.md">.md ↓</a>
+        <a class="reader-nav-link" href="essay.json" target="_blank" rel="noopener">essay.json ↗</a>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Cognotik Essays</a></li>
+        <li><a href="../">Archive</a></li>
+        <li><a href="../#physics-and-cs">Physics &amp; Computation</a></li>
+        <li aria-current="page">Group-Typed Tensors and Relaxed Representations: A Research Plan</li>
+      </ol>
+    </nav>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header class="essay-header">
+            <div class="essay-eyebrow">
+              <a class="domain-badge" href="../#physics-and-cs">Physics &amp; Computation</a>
+              <span class="meta-chip">19 min read</span>
+              <span class="meta-chip">4,397 words</span>
+              <span class="meta-chip">16 tracked claims</span>
+              <time class="meta-chip" datetime="2025-01-01">2025-01-01</time>
+            </div>
+            <h1 class="essay-title">Group-Typed Tensors and Relaxed Representations: A Research Plan</h1>
+            <p class="essay-subtitle">Typing tensor blocks by group representations and learning the groups themselves</p>
+            <div class="essay-abstract-box">
+              <span class="essay-abstract-label">Summary</span>
+              This research plan formalizes group-typed tensors and relaxed group representations, combining per-block representation typing with a differentiable relaxation of group laws via learned element matrices and a soft Cayley table. Differentiable axiom penalties (homomorphism, identity, inverses, table associativity, and entropy sharpness) plus non-degeneracy constraints allow gradient descent to discover both the group law and its irreducible representation decomposition. The plan specifies a staged experimental roadmap starting from a cyclic-symmetry toy problem evaluated with basis-independent character invariants and scaling to product groups, Lie algebras, and typed equivariant network layers.
+            </div>
+            <div class="essay-tags" aria-label="Topics and tags"><span class="essay-tag">group-theory</span><span class="essay-tag">representation-learning</span><span class="essay-tag">equivariance</span><span class="essay-tag">symmetry-discovery</span><span class="essay-tag">group-typed-tensors</span><span class="essay-tag">cayley-table</span><span class="essay-tag">irreducible-representations</span><span class="essay-tag">intertwiners</span><span class="essay-tag">schurs-lemma</span><span class="essay-tag">character-theory</span></div>
+          </header>
+
+          
+          <details class="essay-toc">
+        <summary>Table of Contents (12 sections)</summary>
+        <nav aria-label="Table of contents">
+          <ol>
+            <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#1-positioning-what-exists-and-what-this-plan-adds">1. Positioning: What Exists and What This Plan Adds</a></li>
+          <li><a href="#2-mathematical-specification">2. Mathematical Specification</a></li>
+          <li><a href="#3-toy-problem-recovering-a-hidden-cyclic-symmetry">3. Toy Problem: Recovering a Hidden Cyclic Symmetry</a></li>
+          <li><a href="#4-staged-roadmap">4. Staged Roadmap</a></li>
+          <li><a href="#5-implementation-sketch">5. Implementation Sketch</a></li>
+          <li><a href="#6-risks-and-mitigations">6. Risks and Mitigations</a></li>
+          <li><a href="#7-open-questions">7. Open Questions</a></li>
+          <li><a href="#8-immediate-next-actions">8. Immediate Next Actions</a></li>
+          <li><a href="#appendix-a-symbol-table">Appendix A: Symbol Table</a></li>
+          <li><a href="#references">References</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+          </ol>
+        </nav>
+      </details>
+
+          <div id="essay-body" class="essay-body md2-surface" data-md-src="essay.md">
+            <p><em>Typing tensor blocks by group representations and learning the groups themselves</em></p>
+<h2 id="introduction">Introduction</h2>
+<p>This document turns an informal idea into a plan with concrete mathematical specifications. The idea has two parts:</p>
+<ol>
+<li><strong>Group-typed dimensions.</strong> Treat a block of coordinates in a tensor (an activation or a weight) as a representation space of a group <span class="math-inline">$G_i$</span>, not as an untyped slice of <span class="math-inline">$\mathbb{R}^d$</span>. Each block then has legal transformations, invariants, and orbit structure.</li>
+<li><strong>Relaxed groups.</strong> Do not fix the groups and representations by hand. Parameterize group elements as learnable matrices, express the group axioms as differentiable penalties, and let gradient descent search the space of representations.</li>
+</ol>
+<p>The plan starts with a toy problem that can be fully inspected: recovering a hidden cyclic symmetry. It then scales in stages to unknown groups, product groups, and typed layers inside a working network.</p>
+<p>The plan also covers what it would take to test the idea honestly. That includes the prior work it builds on, the failure modes to watch for, and metrics that cannot be fooled by the arbitrary choice of basis. Symbols are collected in Appendix A.</p>
+<hr />
+<h2 id="1-positioning-what-exists-and-what-this-plan-adds">1. Positioning: What Exists and What This Plan Adds</h2>
+<p>The informal discussion suggested this territory is unexplored. That is not accurate. Several strands of existing work touch it directly, and the plan should build on them rather than ignore them.</p>
+<p>Table 1: Existing lines of work and the gap this plan targets.</p>
+<div class="table-wrap"><table><thead><tr><th>Existing line of work</th><th>What it does</th><th>Gap this plan targets</th></tr></thead><tbody><tr><td>Learning irreps of commutative Lie groups [@cohen2014]</td><td>Learns toroidal group representations from transformed image pairs</td><td>Single abelian group; no mixed typing across blocks</td></tr>
+<tr><td>Equivariant MLPs for arbitrary groups [@finzi2021a]; tensor field networks and e3nn [@thomas2018; @geiger2022]</td><td>Solve for equivariant linear maps between declared representations, including mixed irreps and product groups</td><td>The group and its representations are <em>declared</em>, not learned</td></tr>
+<tr><td>Symmetry discovery: Augerino [@benton2020], Lie algebra convolutional networks [@dehmamy2021], LieGAN [@yang2023], meta-learned symmetries [@zhou2021]</td><td>Learn which transformations or generators the data respects</td><td>Usually learns a transformation family; rarely recovers a full group law plus a typed decomposition</td></tr>
+<tr><td>Symmetry-based disentanglement [@higgins2018]</td><td>Defines disentangled representations as products of group representations</td><td>Mostly definitional; weak training recipes</td></tr>
+<tr><td>Sinkhorn and Gumbel-Sinkhorn [@mena2018]</td><td>Continuous relaxation of permutations into doubly stochastic matrices</td><td>Covers only <span class="math-inline">$S_n$</span>, and relaxes elements rather than group structure</td></tr></tbody></table></div>
+<p><strong>Contribution of this plan.</strong> It combines three pieces into one testable pipeline:</p>
+<ul>
+<li>a <strong>soft Cayley table</strong>, a learned array of distributions over slots, so the group law itself is learned and not just the matrices that act on data;</li>
+<li><strong>per-block typing</strong>, so that the latent space is a product of learned representation spaces;</li>
+<li><strong>character-based evaluation</strong>, so that the claim &quot;the model learned group <span class="math-inline">$G$</span> with irreps <span class="math-inline">$\{V_\alpha\}$</span>&quot; can be checked independently of the basis the model happens to choose.</li>
+</ul>
+<p>To our knowledge, no single work in Table 1 combines all three pieces.</p>
+<hr />
+<h2 id="2-mathematical-specification">2. Mathematical Specification</h2>
+<h3 id="21-group-typed-tensor">2.1 Group-Typed Tensor</h3>
+<p>A <strong>typed latent space</strong> is a direct sum of <span class="math-inline">$B$</span> blocks:</p>
+<p class="math-block">$$
+X \;=\; \bigoplus_{i=1}^{B} V_i, \qquad V_i \cong \mathbb{R}^{d_i}, \qquad \sum_i d_i = d,
+$$</p>
+<p>where each block <span class="math-inline">$V_i$</span> carries a representation <span class="math-inline">$\rho_i : G_i \to GL(V_i)$</span>. The full symmetry acting on <span class="math-inline">$X$</span> is the product group</p>
+<p class="math-block">$$
+G = G_1 \times \cdots \times G_B, \qquad \rho(g_1,\dots,g_B) = \operatorname{diag}\big(\rho_1(g_1),\dots,\rho_B(g_B)\big).
+$$</p>
+<p>In words: each block is transformed only by its own group factor, and the blocks do not mix. Each block decomposes into irreducible representations (<strong>irreps</strong>) <span class="math-inline">$V_\alpha$</span>, each appearing <span class="math-inline">$m_{i\alpha}$</span> times:</p>
+<p class="math-block">$$
+V_i \;\cong\; \bigoplus_{\alpha \in \widehat{G_i}} m_{i\alpha}\, V_\alpha .
+$$</p>
+<p>The trivial group acts as the identity, so a block typed by the trivial group is exactly a standard embedding dimension. The framework therefore strictly generalizes the usual untyped setup.</p>
+<p><strong>Terminology note:</strong> The set of <em>points</em> in a representation space is still a vector space. The manifold structure lives in the space of <em>representations</em> (group homomorphisms modulo conjugation) and in the <em>orbits</em> <span class="math-inline">$G\cdot \mathbf{x} \subset V$</span>. Statements like &quot;the tensor is a product of group manifolds&quot; are to be read in that sense.</p>
+<p>Notation: in this section <span class="math-inline">$G_i$</span> is the group attached to block <span class="math-inline">$i$</span>. From §2.4 onward, <span class="math-inline">$G_k$</span> is the matrix assigned to group-element slot <span class="math-inline">$k$</span>.</p>
+<h3 id="22-typed-linear-maps-intertwiners">2.2 Typed Linear Maps (Intertwiners)</h3>
+<p>A linear map <span class="math-inline">$W: V_i \to V_j$</span> is <strong>legal</strong> if it commutes with the group action. This only makes sense when both blocks carry the same group, or when the group action has been pulled back along a homomorphism:</p>
+<p class="math-block">$$
+W \rho_i(g) \;=\; \rho_j(g)\, W \qquad \forall g \in G .
+$$</p>
+<p>By Schur&#39;s lemma, the dimension of the space of such maps is determined by the irrep multiplicities:</p>
+<p class="math-block">$$
+\dim \operatorname{Hom}_G(V_i, V_j) \;=\; \sum_\alpha m_{i\alpha}\, m_{j\alpha}\, \dim \operatorname{End}_G(V_\alpha).
+$$</p>
+<p>Over <span class="math-inline">$\mathbb{R}$</span>, the factor <span class="math-inline">$\dim \operatorname{End}_G(V_\alpha)$</span> equals 1, 2, or 4 depending on whether <span class="math-inline">$V_\alpha$</span> is of real, complex, or quaternionic type.</p>
+<p>There are two ways to enforce legality:</p>
+<ul>
+<li><strong>Hard:</strong> parameterize <span class="math-inline">$W$</span> in a basis of the null space of <span class="math-inline">$W \mapsto W\rho_i(g) - \rho_j(g)W$</span> over the group generators, as in EMLP [@finzi2021a].</li>
+<li><strong>Soft:</strong> add the penalty below, where <span class="math-inline">$S$</span> is a set of group generators.</li>
+</ul>
+<p class="math-block">$$
+\mathcal{L}_{\text{equiv}} = \sum_{g \in S} \big\|W\rho_i(g) - \rho_j(g)W\big\|_F^2 .
+$$</p>
+<p>In words: the soft penalty is zero exactly when <span class="math-inline">$W$</span> commutes with every generator. The hard version is the right choice when <span class="math-inline">$\rho$</span> is known. Once <span class="math-inline">$\rho$</span> is being learned, the soft version is required.</p>
+<h3 id="23-typed-nonlinearities-normalization-and-attention">2.3 Typed Nonlinearities, Normalization, and Attention</h3>
+<p>Assume the representations are orthogonal, <span class="math-inline">$\rho_i(g)^\top\rho_i(g)=I$</span>. This is always achievable for finite and compact groups, by averaging an inner product over the group.</p>
+<p><strong>Normalization:</strong> rescale each irrep component by its norm, <span class="math-inline">$\mathbf{v}_\alpha \mapsto \mathbf{v}_\alpha / \|\mathbf{v}_\alpha\|$</span>. This is invariant under the group action.</p>
+<p><strong>Gated nonlinearity:</strong> scale each irrep component by a function of an invariant scalar <span class="math-inline">$s_\alpha$</span> (a norm, or a trivial-irrep channel):</p>
+<p class="math-block">$$
+\mathbf{v}_\alpha \mapsto \sigma(s_\alpha)\, \mathbf{v}_\alpha .
+$$</p>
+<p><strong>Attention:</strong> compute scores from invariant inner products, with queries <span class="math-inline">$\mathbf{q}$</span> and keys <span class="math-inline">$\mathbf{k}$</span>:</p>
+<p class="math-block">$$
+a_{tu} = \operatorname{softmax}_u \Big(\textstyle\sum_\alpha \langle \mathbf{q}_{t,\alpha}, \mathbf{k}_{u,\alpha}\rangle\Big).
+$$</p>
+<p>Values are mixed only through intertwiners. These are standard constructions from equivariant networks [@thomas2018; @geiger2022], applied block by block.</p>
+<h3 id="24-relaxed-group-the-core-mechanism">2.4 Relaxed Group (the Core Mechanism)</h3>
+<p>Fix a budget of <span class="math-inline">$K$</span> group-element slots. We learn three things:</p>
+<ul>
+<li>element matrices <span class="math-inline">$\{G_k\}_{k=1}^{K} \subset \mathbb{R}^{d\times d}$</span>, which together form a representation;</li>
+<li>a soft Cayley table <span class="math-inline">$P \in \Delta^{K\times K\times K}$</span>, where <span class="math-inline">$P_{ij\cdot}$</span> is a distribution over slots;</li>
+<li>an identity index <span class="math-inline">$e$</span>. This is either fixed to slot 1, or represented as a learnable distribution <span class="math-inline">$\pi_e \in \Delta^K$</span>.</li>
+</ul>
+<h3 id="25-axiom-penalties">2.5 Axiom Penalties</h3>
+<p>Write <span class="math-inline">$\bar G_{ij} = \sum_k P_{ijk}\, G_k$</span> for the soft product of slots <span class="math-inline">$i$</span> and <span class="math-inline">$j$</span>, and <span class="math-inline">$\delta_i$</span> for the one-hot distribution on slot <span class="math-inline">$i$</span>. The penalties are:</p>
+<p class="math-block">$$
+\begin{aligned}
+\mathcal{L}_{\text{hom}} &amp;= \tfrac{1}{K^2}\sum_{i,j} \big\| G_i G_j - \bar G_{ij} \big\|_F^2 &amp;&amp;\text{(homomorphism / closure)}\\[2pt]
+\mathcal{L}_{\text{id}} &amp;= \big\| G_e - I \big\|_F^2 + \tfrac{1}{K}\sum_i \big\| P_{ei\cdot} - \delta_i \big\|^2 &amp;&amp;\text{(identity)}\\[2pt]
+\mathcal{L}_{\text{inv}} &amp;= \tfrac{1}{K}\sum_i \min_j \big\| G_i G_j - I \big\|_F^2 &amp;&amp;\text{(inverses)}\\[2pt]
+\mathcal{L}_{\text{assoc}} &amp;= \tfrac{1}{K^3}\sum_{i,j,l} \big\| \textstyle\sum_{k,m} P_{ijk}P_{klm}\delta_m - \sum_{k,m} P_{jlk}P_{ikm}\delta_m \big\|^2 &amp;&amp;\text{(associativity of the table)}\\[2pt]
+\mathcal{L}_{\text{sharp}} &amp;= \tfrac{1}{K^2}\sum_{i,j} H(P_{ij\cdot}) &amp;&amp;\text{(push table toward discrete)}
+\end{aligned}
+$$</p>
+<p>In words: the first four penalties vanish exactly when the slots and the table form a group acting by the given matrices, and the last pushes the table toward a discrete one. Here <span class="math-inline">$H$</span> is Shannon entropy. In practice, the <span class="math-inline">$\min_j$</span> in <span class="math-inline">$\mathcal{L}_{\text{inv}}$</span> is replaced by a softmin.</p>
+<p>Associativity of the <em>matrices</em> follows automatically, because matrix multiplication is associative. Associativity of the <em>table</em> does not, because <span class="math-inline">$P$</span> is unconstrained. <span class="math-inline">$\mathcal{L}_{\text{assoc}}$</span> ensures that the discrete group recovered by taking <span class="math-inline">$\operatorname{arg\,max} P$</span> is actually a group.</p>
+<h3 id="26-non-degeneracy">2.6 Non-Degeneracy</h3>
+<p>The axiom penalties alone have trivial minimizers. Setting <span class="math-inline">$G_k = 0$</span> for all <span class="math-inline">$k$</span> satisfies the homomorphism penalty, and setting <span class="math-inline">$G_k = I$</span> for all <span class="math-inline">$k$</span> (the trivial representation) satisfies every axiom penalty when the table is a valid group table.</p>
+<p>Three mechanisms rule these out:</p>
+<ol>
+<li><strong>Identity anchoring.</strong> <span class="math-inline">$G_e = I$</span> is enforced, not just encouraged. This excludes the zero solution.</li>
+<li><strong>Orthogonality</strong> for compact or finite targets:</li>
+</ol>
+<p class="math-block">$$
+\mathcal{L}_{\text{orth}}=\sum_k\|G_k^\top G_k - I\|_F^2 .
+$$</p>
+<ol>
+<li><strong>Task pressure plus distinctness.</strong> The task loss (§3) is unsatisfiable under the trivial representation. In addition, a margin <span class="math-inline">$\tau$</span> keeps slots apart:</li>
+</ol>
+<p class="math-block">$$
+\mathcal{L}_{\text{dist}} = \sum_{i\neq j}\max\big(0,\; \tau - \|G_i - G_j\|_F\big)^2 .
+$$</p>
+<h3 id="27-parameterization-ladder">2.7 Parameterization Ladder</h3>
+<p>The relaxation can be implemented at several levels of strength, from most constrained to least.</p>
+<p>Table 2: Parameterization ladder from most to least constrained.</p>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Parameterization</th><th>What is learned</th><th>Built-in guarantees</th></tr></thead><tbody><tr><td>L0</td><td><span class="math-inline">$G_k = R^k$</span> with <span class="math-inline">$R$</span> known</td><td>nothing (sanity check)</td><td>everything</td></tr>
+<tr><td>L1</td><td><span class="math-inline">$G_k = \exp(kA)$</span>, <span class="math-inline">$A$</span> skew-symmetric</td><td>one generator</td><td>orthogonality, abelian, <span class="math-inline">$G_0=I$</span>; only <span class="math-inline">$\exp(nA)=I$</span> must be learned</td></tr>
+<tr><td>L2</td><td><span class="math-inline">$G_k$</span> free, <span class="math-inline">$P$</span> fixed to the true table</td><td>the representation</td><td>none; the axiom penalties do the work</td></tr>
+<tr><td>L3</td><td><span class="math-inline">$G_k$</span> free, <span class="math-inline">$P$</span> learned</td><td>the group law and the representation</td><td>none</td></tr>
+<tr><td>L4</td><td><span class="math-inline">$G = \exp\!\big(\sum_a \theta_a A_a\big)$</span>, <span class="math-inline">$[A_a,A_b]=\sum_c f_{ab}^c A_c$</span> softly enforced, <span class="math-inline">$f$</span> learned</td><td>a Lie algebra</td><td>the Jacobi identity must be added as a penalty</td></tr></tbody></table></div>
+<p>Orthogonal matrices can be parameterized exactly via <span class="math-inline">$\exp$</span> of skew-symmetric matrices or via Cayley transforms. This keeps <span class="math-inline">$\mathcal{L}_{\text{orth}}=0$</span> by construction from L1 onward.</p>
+<h3 id="28-full-objective">2.8 Full Objective</h3>
+<p class="math-block">$$
+\mathcal{L} = \mathcal{L}_{\text{task}} + \lambda_{\text{hom}}\mathcal{L}_{\text{hom}} + \lambda_{\text{id}}\mathcal{L}_{\text{id}} + \lambda_{\text{inv}}\mathcal{L}_{\text{inv}} + \lambda_{\text{assoc}}\mathcal{L}_{\text{assoc}} + \lambda_{\text{orth}}\mathcal{L}_{\text{orth}} + \lambda_{\text{dist}}\mathcal{L}_{\text{dist}} + \lambda_{\text{sharp}}(t)\,\mathcal{L}_{\text{sharp}} .
+$$</p>
+<p>In words: the objective is the task loss plus a weighted sum of the axiom and non-degeneracy penalties. The weight <span class="math-inline">$\lambda_{\text{sharp}}(t)$</span> is annealed upward over training. The softmax temperature on <span class="math-inline">$P$</span> is annealed downward. This is the same continuation strategy used for Gumbel-Sinkhorn [@mena2018], used here as a lens and not as a proven equivalence.</p>
+<hr />
+<h2 id="3-toy-problem-recovering-a-hidden-cyclic-symmetry">3. Toy Problem: Recovering a Hidden Cyclic Symmetry</h2>
+<h3 id="31-data">3.1 Data</h3>
+<p><strong>Ground truth (hidden from the model).</strong> The group is the cyclic group <span class="math-inline">$C_n$</span> of order <span class="math-inline">$n$</span>, acting on <span class="math-inline">$\mathbb{R}^2$</span> through the rotation matrices</p>
+<p class="math-block">$$
+R_k = \begin{pmatrix}\cos\frac{2\pi k}{n} &amp; -\sin\frac{2\pi k}{n}\\ \sin\frac{2\pi k}{n} &amp; \cos\frac{2\pi k}{n}\end{pmatrix},\quad k = 0,\dots,n-1 .
+$$</p>
+<p><strong>Sampling.</strong> Draw base points <span class="math-inline">$\mathbf{x} \sim \mathcal{N}(0, I_2)$</span>, then form observations</p>
+<p class="math-block">$$
+\mathbf{y}_k = R_k \mathbf{x} + \varepsilon, \qquad \varepsilon\sim\mathcal{N}(0,\sigma^2 I).
+$$</p>
+<p>The default settings are <span class="math-inline">$n=4$</span>, noise scale <span class="math-inline">$\sigma=0.01$</span>, and <span class="math-inline">$N=10^4$</span> orbits.</p>
+<p><strong>Harder variant.</strong> Use a non-faithful or reducible action, so that the model must discover a nontrivial irrep decomposition. For example, act on <span class="math-inline">$\mathbb{R}^5$</span> by</p>
+<p class="math-block">$$
+\rho_{\text{true}} = \mathbf{1}\oplus R^{(1)}\oplus R^{(2)},
+$$</p>
+<p>where <span class="math-inline">$R^{(m)}_k$</span> denotes rotation by <span class="math-inline">$2\pi mk/n$</span>. Then mix the coordinates with a fixed random orthogonal matrix <span class="math-inline">$Q$</span>, so that the irreps are not axis-aligned.</p>
+<h3 id="32-model">3.2 Model</h3>
+<p>The model has three parts:</p>
+<ul>
+<li>an encoder <span class="math-inline">$E:\mathbb{R}^{2}\to\mathbb{R}^{d}$</span> and a decoder <span class="math-inline">$D:\mathbb{R}^{d}\to\mathbb{R}^{2}$</span>, either linear or as small MLPs;</li>
+<li>the relaxed group slots <span class="math-inline">$\{G_k\}_{k=1}^K$</span> acting on the latent space <span class="math-inline">$\mathbb{R}^d$</span>;</li>
+<li>the prediction rule below.</li>
+</ul>
+<p class="math-block">$$
+\hat{\mathbf{y}}_k = D\big(G_k\,E(\mathbf{x})\big).
+$$</p>
+<p>In words: encode the base point, apply slot <span class="math-inline">$k$</span> in latent space, and decode. The latent dimension <span class="math-inline">$d$</span> is deliberately larger than the minimum needed, for example <span class="math-inline">$d=6$</span>. Recovering which irreps the model actually uses is then part of the result.</p>
+<h3 id="33-task-variants-increasing-difficulty">3.3 Task Variants (Increasing Difficulty)</h3>
+<p>Table 3: Task variants, their supervision, and their losses.</p>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Supervision</th><th>Task loss</th></tr></thead><tbody><tr><td>T1 indexed transition</td><td><span class="math-inline">$(\mathbf{x}, k, \mathbf{y}_k)$</span>; index <span class="math-inline">$k$</span> given</td><td><span class="math-inline">$\lVert \hat{\mathbf{y}}_k - \mathbf{y}_k\rVert^2$</span></td></tr>
+<tr><td>T2 unindexed orbit</td><td>the set <span class="math-inline">$\{\mathbf{y}_k\}$</span>, with no index</td><td>Chamfer distance between <span class="math-inline">$\{\hat{\mathbf{y}}_j\}_{j=1}^K$</span> and <span class="math-inline">$\{\mathbf{y}_k\}$</span></td></tr>
+<tr><td>T3 pairwise</td><td>pairs <span class="math-inline">$(\mathbf{y}_a, \mathbf{y}_b)$</span> from the same orbit, offset unknown</td><td><span class="math-inline">$\min_k \lVert D(G_k E(\mathbf{y}_a)) - \mathbf{y}_b\rVert^2$</span> (with a softmin)</td></tr>
+<tr><td>T4 unknown order</td><td>as T2, but <span class="math-inline">$K &gt; n$</span> and <span class="math-inline">$n$</span> is unknown</td><td>as T2, plus a usage-sparsity penalty on the slots</td></tr></tbody></table></div>
+<p>Each task is paired with a level from the parameterization ladder (Table 2):</p>
+<ul>
+<li><strong>T1 + L2</strong> answers: can a representation be learned when the group law is known?</li>
+<li><strong>T2/T3 + L3</strong> answers: can the group law itself be learned?</li>
+<li><strong>T4</strong> answers: can the order of the group be discovered?</li>
+</ul>
+<h3 id="34-basis-independent-evaluation">3.4 Basis-Independent Evaluation</h3>
+<p>A learned representation is only identifiable up to conjugation, <span class="math-inline">$G_k \mapsto S G_k S^{-1}$</span> for an invertible matrix <span class="math-inline">$S$</span>. Raw matrices therefore cannot be compared to ground truth directly. Evaluation uses invariants instead.</p>
+<p><strong>Recovered group.</strong> Discretize the table, <span class="math-inline">$\hat\mu(i,j) = \operatorname{arg\,max}_k P_{ijk}$</span>, and check the group axioms exactly. Test isomorphism to <span class="math-inline">$C_n$</span> through its order, its element orders, and whether it is cyclic, meaning some element has order <span class="math-inline">$n$</span>.</p>
+<p><strong>Characters.</strong> Compute the <strong>character</strong> <span class="math-inline">$\chi(k) = \operatorname{tr} G_k$</span>. It is invariant under conjugation, because <span class="math-inline">$\operatorname{tr}(S G_k S^{-1}) = \operatorname{tr} G_k$</span>. Irrep multiplicities follow from character orthogonality, where <span class="math-inline">$\chi_\alpha$</span> is the character of irrep <span class="math-inline">$\alpha$</span> and <span class="math-inline">$|G|$</span> is the group order:</p>
+<p class="math-block">$$
+\hat m_\alpha = \frac{1}{|G|}\sum_{k} \chi(k)\,\overline{\chi_\alpha(k)} .
+$$</p>
+<p>In words: the estimated multiplicity of an irrep is the average of the learned character weighted by that irrep&#39;s character. For real representations of <span class="math-inline">$C_n$</span>, the relevant irreps are the trivial irrep, the sign irrep (when <span class="math-inline">$n$</span> is even), and the 2D rotations <span class="math-inline">$R^{(m)}$</span> for <span class="math-inline">$1\le m&lt;n/2$</span>. A clean result gives near-integer <span class="math-inline">$\hat m_\alpha$</span> that match <span class="math-inline">$\rho_{\text{true}}$</span> on the subspace the decoder actually reads from.</p>
+<p><strong>Homomorphism residual.</strong> Report <span class="math-inline">$\max_{i,j}\|G_iG_j - G_{\hat\mu(i,j)}\|_F$</span> on the discretized table.</p>
+<p><strong>Generalization.</strong> Measure extrapolation error on compositions never seen during training. For example, train T1 only on <span class="math-inline">$k\in\{0,1\}$</span> and test on all <span class="math-inline">$k$</span>, predicting via <span class="math-inline">$G_1^k$</span>. This tests whether the model learned the structure or memorized transitions.</p>
+<p><strong>Visualization.</strong> Plot the eigenvalue spectra of the <span class="math-inline">$G_k$</span> on the unit circle. They should be <span class="math-inline">$n$</span>-th roots of unity.</p>
+<h3 id="35-baselines">3.5 Baselines</h3>
+<ul>
+<li>An unconstrained MLP <span class="math-inline">$f(\mathbf{x},k)$</span> with one-hot <span class="math-inline">$k$</span> (no group structure).</li>
+<li>Unconstrained slots <span class="math-inline">$G_k$</span> with all axiom penalties set to zero.</li>
+<li>The oracle L0.</li>
+</ul>
+<h3 id="36-success-criteria">3.6 Success Criteria</h3>
+<p>The pipeline is expected to meet the criteria in Table 4 on the toy problem. No experiment has been run yet.</p>
+<p>Table 4: Success criteria by test.</p>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>Criterion</th></tr></thead><tbody><tr><td>T1/L2 recovered multiplicities</td><td>Each <span class="math-inline">$\hat m_\alpha$</span> is within 0.05 of the true integer</td></tr>
+<tr><td>T1/L2 homomorphism residual</td><td>Below <span class="math-inline">$10^{-3}$</span></td></tr>
+<tr><td>T1/L2 extrapolation error</td><td>Within <span class="math-inline">$2\times$</span> the oracle&#39;s error</td></tr>
+<tr><td>T2/L3 group recovery</td><td>Discretized table is a valid group isomorphic to <span class="math-inline">$C_n$</span> in at least 80% of random seeds</td></tr>
+<tr><td>T4 order discovery</td><td>Number of used slots equals <span class="math-inline">$n$</span>, for <span class="math-inline">$n\in\{3,\dots,8\}$</span></td></tr></tbody></table></div>
+<hr />
+<h2 id="4-staged-roadmap">4. Staged Roadmap</h2>
+<p>Table 5: Staged roadmap with exit criteria.</p>
+<div class="table-wrap"><table><thead><tr><th>Phase</th><th>Goal</th><th>Groups</th><th>Key new component</th><th>Exit criterion</th></tr></thead><tbody><tr><td>0</td><td>Infrastructure</td><td><span class="math-inline">$C_n$</span> (oracle)</td><td>Character evaluator, data generator</td><td>L0 passes all metrics</td></tr>
+<tr><td>1</td><td>Learn a representation</td><td><span class="math-inline">$C_n$</span>, known table</td><td><span class="math-inline">$\mathcal{L}_{\text{hom}}$</span>, <span class="math-inline">$\mathcal{L}_{\text{orth}}$</span></td><td>§3.6 T1 criteria</td></tr>
+<tr><td>2</td><td>Learn the group law</td><td><span class="math-inline">$C_n$</span>, then <span class="math-inline">$D_n$</span> (non-abelian)</td><td>Soft Cayley table, annealing, <span class="math-inline">$\mathcal{L}_{\text{assoc}}$</span></td><td>Correct group recovered, including non-commutativity for <span class="math-inline">$D_n$</span></td></tr>
+<tr><td>3</td><td>Typed product blocks</td><td><span class="math-inline">$C_n\times C_m$</span>, <span class="math-inline">$C_n\times S_3$</span></td><td>Block-diagonal <span class="math-inline">$G=\operatorname{diag}(G^{(1)},G^{(2)})$</span>; learned block assignment</td><td>Each block&#39;s character identifies the correct factor</td></tr>
+<tr><td>4</td><td>Continuous groups</td><td><span class="math-inline">$SO(2)$</span>, <span class="math-inline">$SO(3)$</span></td><td>L4 Lie algebra relaxation, Jacobi penalty</td><td>Recovered structure constants match <span class="math-inline">$\mathfrak{so}(3)$</span> up to change of basis</td></tr>
+<tr><td>5</td><td>Typed layers in a real model</td><td>Learned from data</td><td>Soft intertwiner penalty (§2.2) between learned block representations</td><td>Matches or beats a hand-specified equivariant baseline on rotated MNIST / periodic time series, with less prior specification</td></tr></tbody></table></div>
+<h3 id="41-learned-block-assignment-phase-3-detail">4.1 Learned Block Assignment (Phase 3 Detail)</h3>
+<p>When the block structure is unknown, allow a learned orthogonal change of basis <span class="math-inline">$U$</span> followed by a fixed block template:</p>
+<p class="math-block">$$
+G_k = U^\top \operatorname{diag}\big(G_k^{(1)},\dots,G_k^{(B)}\big)\, U .
+$$</p>
+<p>Add a penalty on the off-block energy of <span class="math-inline">$U G_k U^\top$</span>. Alternatively, recover the blocks after training by simultaneously block-diagonalizing <span class="math-inline">$\{G_k\}$</span>: compute the commutant, then take the eigenspaces of a random element of it.</p>
+<h3 id="42-typed-weights-phase-5-detail">4.2 Typed Weights (Phase 5 Detail)</h3>
+<p>Each typed block <span class="math-inline">$V_i$</span> carries its own learned slot set <span class="math-inline">$\{G^{(i)}_k\}$</span>. A linear layer <span class="math-inline">$W$</span> between blocks <span class="math-inline">$i$</span> and <span class="math-inline">$j$</span> that share a group factor is trained with the following penalty, applied with stop-gradient alternation:</p>
+<p class="math-block">$$
+\mathcal{L}_{\text{equiv}}(W) = \sum_{k\in S}\|W G^{(i)}_k - G^{(j)}_k W\|_F^2 .
+$$</p>
+<p>Alternating which side is held fixed is expected to prevent the collapse in which <span class="math-inline">$G\to I$</span> trivially satisfies the constraint.</p>
+<hr />
+<h2 id="5-implementation-sketch">5. Implementation Sketch</h2>
+<p>The following Python code is a sketch, not runnable as written (imports and device handling are omitted). It shows an orthogonal-by-construction parameterization of the slots, a soft table, and the homomorphism loss.</p>
+<p>&lt;!-- @code runnable=false lang=python --&gt;</p>
+<pre><code class="language-python">class RelaxedGroup(nn.Module):
+    def __init__(self, K, d, learn_table=True):
+        super().__init__()
+        self.A = nn.Parameter(0.1 * torch.randn(K, d, d))      # skew generators
+        self.logits = nn.Parameter(torch.zeros(K, K, K)) if learn_table else None
+
+    def elements(self):
+        S = self.A - self.A.transpose(-1, -2)
+        G = torch.matrix_exp(S)                                   # orthogonal by construction
+        G = torch.cat([torch.eye(G.shape[-1])[None], G[1:]], 0)   # anchor identity at slot 0
+        return G
+
+    def table(self, temp):
+        return torch.softmax(self.logits / temp, dim=-1)          # P[i, j, k]
+
+    def hom_loss(self, G, P):
+        prod = torch.einsum(&#39;iab,jbc-&gt;ijac&#39;, G, G)                # G_i G_j
+        soft = torch.einsum(&#39;ijk,kac-&gt;ijac&#39;, P, G)                # sum_k P_ijk G_k
+        return ((prod - soft) ** 2).mean()</code></pre>
+<p>Training loop outline:</p>
+<ol>
+<li>Sample a batch from the T1-T4 generator.</li>
+<li>Compute the task loss through <span class="math-inline">$D(G_k E(\mathbf{x}))$</span>.</li>
+<li>Add the axiom penalties.</li>
+<li>Anneal the table temperature downward and <span class="math-inline">$\lambda_{\text{sharp}}$</span> upward.</li>
+<li>Evaluate characters every epoch.</li>
+</ol>
+<hr />
+<h2 id="6-risks-and-mitigations">6. Risks and Mitigations</h2>
+<p>Table 6: Risks, their symptoms, and mitigations.</p>
+<div class="table-wrap"><table><thead><tr><th>Risk</th><th>Symptom</th><th>Mitigation</th></tr></thead><tbody><tr><td>Trivial / zero representation</td><td>All <span class="math-inline">$\chi(k)\approx d$</span> or <span class="math-inline">$\approx 0$</span></td><td>Identity anchoring, orthogonal parameterization, distinctness margin, a task that requires nontrivial action</td></tr>
+<tr><td>Table stuck in soft mixture</td><td>High entropy of <span class="math-inline">$P$</span> at the end of training</td><td>Temperature annealing, entropy penalty, straight-through discretization late in training</td></tr>
+<tr><td>Learns a quotient group</td><td>Recovered order <span class="math-inline">$&lt; n$</span> (e.g. <span class="math-inline">$C_2$</span> instead of <span class="math-inline">$C_4$</span>)</td><td>T4 sparsity tuning; check faithfulness via <span class="math-inline">$\ker\rho$</span>; increase task resolution</td></tr>
+<tr><td>Penalty / task imbalance</td><td>Low task loss but large axiom residual, or the reverse</td><td>Adaptive weights (e.g. GradNorm [@chen2018]), or a constrained-optimization formulation (augmented Lagrangian)</td></tr>
+<tr><td><span class="math-inline">$O(K^3)$</span> table cost</td><td>Slow beyond <span class="math-inline">$K\approx 64$</span></td><td>Sample the triples used in <span class="math-inline">$\mathcal{L}_{\text{assoc}}$</span> and pairs in <span class="math-inline">$\mathcal{L}_{\text{hom}}$</span>; for large groups, learn generators plus relations instead of full tables</td></tr>
+<tr><td>Results that are not identifiable</td><td>Seeds disagree on matrices</td><td>Expected: compare only invariants (characters, table up to isomorphism)</td></tr>
+<tr><td>Overclaiming novelty</td><td>Reviewers point to prior work</td><td>Position explicitly against §1; the claimed contribution is the combination plus the evaluation protocol</td></tr></tbody></table></div>
+<hr />
+<h2 id="7-open-questions">7. Open Questions</h2>
+<ol>
+<li><strong>Non-compact groups.</strong> Non-compact simple Lie groups such as the Lorentz group have no nontrivial finite-dimensional orthogonal representations. The non-degeneracy tools in §2.6 must therefore be replaced, for example by preserving an indefinite metric <span class="math-inline">$\eta$</span> via the constraint <span class="math-inline">$G^\top\eta G=\eta$</span>.</li>
+<li><strong>Approximate symmetry in real data.</strong> A relaxed group with a nonzero residual may act as a useful inductive bias, analogous to residual pathway priors [@finzi2021b]. The alternative is that it simply degrades into an unconstrained model.</li>
+<li><strong>Group discovery versus data augmentation.</strong> Training with a recovered group outperforms training with hand-picked augmentations.</li>
+<li><strong>Scaling.</strong> A single network can maintain many typed blocks, each with its own learned group, without the blocks collapsing to the trivial type.</li>
+</ol>
+<hr />
+<h2 id="8-immediate-next-actions">8. Immediate Next Actions</h2>
+<p>Table 7: Immediate milestones and deliverables.</p>
+<div class="table-wrap"><table><thead><tr><th>Milestone</th><th>Deliverable</th></tr></thead><tbody><tr><td>Phase 0 infrastructure</td><td>Data generator (including the mixed-irrep variant) and the character-based evaluator</td></tr>
+<tr><td>Phase 1 run</td><td>T1 + L2 on <span class="math-inline">$C_4$</span> with <span class="math-inline">$d=6$</span>, with sweeps over <span class="math-inline">$\lambda_{\text{hom}}$</span> and <span class="math-inline">$\sigma$</span></td></tr>
+<tr><td>Phase 2 run</td><td>T2 + L3 on <span class="math-inline">$C_4$</span>, then <span class="math-inline">$D_4$</span>, with the group-recovery rate measured over 20 seeds</td></tr>
+<tr><td>Write-up</td><td>Phase 1-2 results against the baselines in §3.5, before moving on to product groups</td></tr></tbody></table></div>
+<h2 id="appendix-a-symbol-table">Appendix A: Symbol Table</h2>
+<p>Table 8: Symbols used in this plan.</p>
+<div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="math-inline">$X$</span></td><td>Typed latent space, a direct sum of blocks</td></tr>
+<tr><td><span class="math-inline">$V_i$</span>, <span class="math-inline">$d_i$</span></td><td>Block <span class="math-inline">$i$</span> and its dimension</td></tr>
+<tr><td><span class="math-inline">$B$</span></td><td>Number of blocks</td></tr>
+<tr><td><span class="math-inline">$d$</span></td><td>Total latent dimension</td></tr>
+<tr><td><span class="math-inline">$G_i$</span> (§2.1)</td><td>Group attached to block <span class="math-inline">$i$</span></td></tr>
+<tr><td><span class="math-inline">$G$</span></td><td>Product group <span class="math-inline">$G_1 \times \cdots \times G_B$</span></td></tr>
+<tr><td><span class="math-inline">$\rho_i$</span></td><td>Representation of <span class="math-inline">$G_i$</span> on <span class="math-inline">$V_i$</span></td></tr>
+<tr><td><span class="math-inline">$V_\alpha$</span>, <span class="math-inline">$m_{i\alpha}$</span></td><td>Irrep <span class="math-inline">$\alpha$</span> and its multiplicity in block <span class="math-inline">$i$</span></td></tr>
+<tr><td><span class="math-inline">$W$</span></td><td>Linear map between blocks</td></tr>
+<tr><td><span class="math-inline">$S$</span></td><td>Set of group generators (§2.2), or an invertible change of basis (§3.4)</td></tr>
+<tr><td><span class="math-inline">$K$</span></td><td>Number of group-element slots</td></tr>
+<tr><td><span class="math-inline">$G_k$</span> (§2.4 on)</td><td>Matrix assigned to slot <span class="math-inline">$k$</span></td></tr>
+<tr><td><span class="math-inline">$P$</span></td><td>Soft Cayley table, <span class="math-inline">$P_{ijk}$</span> is the weight of slot <span class="math-inline">$k$</span> in the product of slots <span class="math-inline">$i$</span> and <span class="math-inline">$j$</span></td></tr>
+<tr><td><span class="math-inline">$e$</span>, <span class="math-inline">$\pi_e$</span></td><td>Identity slot index and its distribution</td></tr>
+<tr><td><span class="math-inline">$\bar G_{ij}$</span></td><td>Soft product of slots <span class="math-inline">$i$</span> and <span class="math-inline">$j$</span></td></tr>
+<tr><td><span class="math-inline">$\delta_i$</span></td><td>One-hot distribution on slot <span class="math-inline">$i$</span></td></tr>
+<tr><td><span class="math-inline">$\tau$</span></td><td>Margin for slot distinctness</td></tr>
+<tr><td><span class="math-inline">$\lambda_{\cdot}$</span></td><td>Weight on the corresponding penalty</td></tr>
+<tr><td><span class="math-inline">$E$</span>, <span class="math-inline">$D$</span></td><td>Encoder and decoder</td></tr>
+<tr><td><span class="math-inline">$R_k$</span>, <span class="math-inline">$R^{(m)}_k$</span></td><td>Rotation by <span class="math-inline">$2\pi k/n$</span> and by <span class="math-inline">$2\pi mk/n$</span></td></tr>
+<tr><td><span class="math-inline">$n$</span>, <span class="math-inline">$\sigma$</span>, <span class="math-inline">$N$</span></td><td>Group order, noise scale, number of orbits</td></tr>
+<tr><td><span class="math-inline">$Q$</span></td><td>Fixed random orthogonal mixing matrix</td></tr>
+<tr><td><span class="math-inline">$\chi$</span>, <span class="math-inline">$\hat m_\alpha$</span></td><td>Character and estimated irrep multiplicity</td></tr>
+<tr><td><span class="math-inline">$U$</span></td><td>Learned orthogonal change of basis</td></tr></tbody></table></div>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li>[@benton2020] Benton, Gregory, Marc Finzi, Pavel Izmailov, and Andrew Gordon Wilson. &quot;Learning Invariances in Neural Networks from Training Data.&quot; <em>NeurIPS</em>, 2020.</li>
+<li>[@chen2018] Chen, Zhao, Vijay Badrinarayanan, Chen-Yu Lee, and Andrew Rabinovich. &quot;GradNorm: Gradient Normalization for Adaptive Loss Balancing in Deep Multitask Networks.&quot; <em>ICML</em>, 2018.</li>
+<li>[@cohen2014] Cohen, Taco, and Max Welling. &quot;Learning the Irreducible Representations of Commutative Lie Groups.&quot; <em>ICML</em>, 2014.</li>
+<li>[@dehmamy2021] Dehmamy, Nima, Robin Walters, Yanchen Liu, Dashun Wang, and Rose Yu. &quot;Automatic Symmetry Discovery with Lie Algebra Convolutional Network.&quot; <em>NeurIPS</em>, 2021.</li>
+<li>[@finzi2021a] Finzi, Marc, Max Welling, and Andrew Gordon Wilson. &quot;A Practical Method for Constructing Equivariant Multilayer Perceptrons for Arbitrary Matrix Groups.&quot; <em>ICML</em>, 2021.</li>
+<li>[@finzi2021b] Finzi, Marc, Gregory Benton, and Andrew Gordon Wilson. &quot;Residual Pathway Priors for Soft Equivariance Constraints.&quot; <em>NeurIPS</em>, 2021.</li>
+<li>[@geiger2022] Geiger, Mario, and Tess Smidt. &quot;e3nn: Euclidean Neural Networks.&quot; arXiv:2207.09453, 2022.</li>
+<li>[@higgins2018] Higgins, Irina, David Amos, David Pfau, Sebastien Racaniere, Loic Matthey, Danilo Rezende, and Alexander Lerchner. &quot;Towards a Definition of Disentangled Representations.&quot; arXiv:1812.02230, 2018.</li>
+<li>[@knapp2002] Knapp, Anthony W. <em>Lie Groups Beyond an Introduction</em>. 2nd ed. Birkhauser, 2002.</li>
+<li>[@mena2018] Mena, Gonzalo, David Belanger, Scott Linderman, and Jasper Snoek. &quot;Learning Latent Permutations with Gumbel-Sinkhorn Networks.&quot; <em>ICLR</em>, 2018.</li>
+<li>[@serre1977] Serre, Jean-Pierre. <em>Linear Representations of Finite Groups</em>. Springer, 1977.</li>
+<li>[@thomas2018] Thomas, Nathaniel, Tess Smidt, Steven Kearnes, Lusann Yang, Li Li, Kai Kohlhoff, and Patrick Riley. &quot;Tensor Field Networks: Rotation- and Translation-Equivariant Neural Networks for 3D Point Clouds.&quot; arXiv:1802.08219, 2018.</li>
+<li>[@yang2023] Yang, Jianke, Robin Walters, Nima Dehmamy, and Rose Yu. &quot;Generative Adversarial Symmetry Discovery.&quot; <em>ICML</em>, 2023.</li>
+<li>[@zhou2021] Zhou, Allan, Tom Knowles, and Chelsea Finn. &quot;Meta-Learning Symmetries by Reparameterization.&quot; <em>ICLR</em>, 2021.</li>
+</ul>
+<hr />
+<h2 id="changelog">Changelog</h2>
+<ul>
+<li>2025-01-01: Restructured to the site style guide: added front matter, reader note, claim tags, claim ledger, symbol table, and references; renamed the file to kebab-case.</li>
+</ul>
+          </div>
+
+          <section class="essay-dossier-section" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Structured Essay Dossier</h2>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+          <h3>Central Question</h3>
+          <p>Can neural networks learn both group laws and per-block group representations via differentiable axiom penalties and soft Cayley tables, verified through basis-independent character invariants?</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Thesis <span class="meta-chip">[hypothesis]</span></h3>
+          <p>Combining per-block group-representation typing, a soft Cayley table with differentiable group-axiom and non-degeneracy penalties, and basis-independent character evaluation provides a testable pipeline for discovering both group laws and irreducible representation decompositions from data.</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Key Arguments (7)</h3>
+          <ul>
+            <li>Existing work covers equivariant maps for declared groups, symmetry discovery without full group laws, or disentanglement definitions, but no single prior line combines a soft Cayley table, per-block typing, and character-based evaluation.</li>
+            <li>Decomposing latent space as a direct sum of group-typed blocks strictly generalizes standard untyped embeddings because a block typed by the trivial group acts as an ordinary embedding dimension.</li>
+            <li>Legal linear maps between typed blocks are intertwiners governed by Schur&#39;s lemma, and soft equivariance penalties allow learning intertwiners jointly with unknown representations.</li>
+            <li>Parameterizing K element matrices alongside a soft Cayley table P and enforcing homomorphism, identity, inverse, and table-associativity penalties ensures that the discretized table forms a valid group.</li>
+            <li>Identity anchoring, orthogonal parameterization, task pressure, and a pairwise distinctness margin rule out the zero-matrix and trivial-representation minimizers of the axiom penalties.</li>
+            <li>Evaluating learned representations via trace characters, irrep multiplicity projection, homomorphism residuals, and composition extrapolation avoids conjugation unidentifiability.</li>
+            <li>A five-phase roadmap scales the mechanism from known-table cyclic representations to unknown non-abelian group laws, product blocks, Lie algebras, and typed network layers with stop-gradient alternation.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>Counterpoints &amp; Limits (5)</h3>
+          <ul>
+            <li>The literature positioning rests on a non-systematic reading, so a prior work combining all three pieces may already exist in fast-moving symmetry discovery research.</li>
+            <li>When the symmetry group is known in advance, hard-constrained equivariant architectures may match or outperform the relaxed approach.</li>
+            <li>Toy-problem success on small, abelian, faithful cyclic groups may not transfer to non-abelian groups, noisy real data, or multi-block networks.</li>
+            <li>The soft Cayley table scales cubically O(K^3) in slot count, which becomes slow beyond K ~ 64 and may force switching to generators-plus-relations.</li>
+            <li>Non-compact simple Lie groups (such as the Lorentz group) have no nontrivial finite-dimensional orthogonal representations, breaking the orthogonalization assumption.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>What Would Falsify This (3)</h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+        </article>
+
+        
+        <nav class="reading-pager" aria-label="Reading order navigation">
+        <a class="pager-link" href="../good-and-evil-a-structural-essay/">
+          <span class="pager-dir">← Previous Essay</span>
+          <span class="pager-title">Good and Evil: A Structural Essay</span>
+        </a>
+        <a class="pager-link pager-link-next" href="../how-not-to-end-a-war-appomattox-versailles/">
+          <span class="pager-dir">Next Essay →</span>
+          <span class="pager-title">How Not to End a War: Appomattox, Versailles, and the Politics of Unfinished Peace</span>
+        </a>
+      </nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+          <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Previous: Cognotik Tools">← Tools</a>
+          <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+          <span class="cognotik-ring-footer-nodes">
+            <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+            <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+            <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+            <a class="cognotik-ring-footer-link is-current" href="https://essays.cognotik.com/" aria-current="page"><span aria-hidden="true">§</span> Essays</a>
+          </span>
+          <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Next: Cognotik Games">Games →</a>
+        </nav>
+        <div>
+          <strong>Cognotik Essays</strong> · Systems, Incentives, and the Things We Build
+        </div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="../../">3D Library</a>
+          <a href="../../articles/">All Essays</a>
+          <a href="../../feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/themes.js"></script>
+    <script type="module">
+      import { enhanceStaticEssayPage } from '../../js/md2-reader.js';
+      enhanceStaticEssayPage();
+    </script>
+  </body>
+</html>

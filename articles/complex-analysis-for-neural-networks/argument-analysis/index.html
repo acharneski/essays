@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — Complex Analysis for Neural Networks</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>Complex Analysis for Neural Networks</h1>
+      <p class="subtitle">A Closure-Based Derivation of the Generating Algebra of Neural Signal Transformations</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "complex-analysis-for-neural-networks",
+  "title": "Complex Analysis for Neural Networks",
+  "subtitle": "A Closure-Based Derivation of the Generating Algebra of Neural Signal Transformations",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T00:40:00Z"
+  },
+  "thesis": {
+    "statement": "Deriving the minimal generating algebra of neural signal transformations from operational closure over a recursively function-valued Hilbert continuum—using Ore extensions, degree-truncated noncommutative completion, and an event projection–lift adjunction—will unify analog, spiking, operator, and hypercomplex networks and test whether algebraic closure requires an undiscovered computational primitive.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "The proposal is a 24-month research programme whose central hypotheses (H1–H3) remain untested.",
+      "The memristor table is used strictly as a methodological template; a blank cell counts as a prediction only if graded algebraic closure requires a generator.",
+      "To avoid universal-approximation collapse and free-algebra explosion, closure is computed algebraically inside a fixed degree-k filtration rather than topologically."
+    ],
+    "underlying_assumptions": [
+      "A graded projective limit of vector-valued RKHSs or Sobolev spaces with decaying weights is isometrically isomorphic to H(X; C) and supports Fréchet differentiation.",
+      "Nonlinear neural primitives can be projected onto a graded associative quotient via Carleman, jet, or Volterra truncation within pre-registered spectral-norm error bounds.",
+      "Order-invariant noncommutative Gröbner-basis completion under 100+ randomized monomial orderings eliminates researcher confirmation bias in identifying primitive generators."
+    ]
+  },
+  "limits": {
+    "summary": "As an unexecuted research proposal, the programme's core mathematical existence theorem, associative-quotient tractability, and empirical utility remain unproven, and its central Ore-extension framing relies on linearizing intrinsically nonlinear neural operations.",
+    "paragraphs": [
+      "The proposal's primary structural vulnerability is the gap between its exact mathematical setting and its trainable engineering quotient. Nonlinear neural operations (rectification, thresholding, saturation) do not distribute over addition and form a composition near-ring or coloured operad rather than an Ore extension. Linearizing them via Carleman or Volterra truncation up to degree k = 2, 3, 4 risks either losing essential non-polynomial behavior or introducing Gibbs-like oscillations near sharp thresholds, even with temperature-relaxed eventization.",
+      "Second, automated noncommutative Gröbner-basis completion is undecidable in general and doubly exponential in worst-case complexity. While degree-k truncation guarantees termination in principle, the compute budget may still be exhausted for realistic operator catalogues at k >= 3, leaving the invariant generating core undetermined or biased toward low-degree fragments.",
+      "Third, the overarching hypothesis H3—that algebraic closure will reveal a missing neural primitive analogous to Chua's memristor—depends sensitively on how the initial overcomplete catalogue and rewriting rules are formalized at Gate 1. Even with pre-registration and 100+ randomized monomial orderings, the choice of primitive operational definitions and filtration degree still shapes which commutators appear irreducible.",
+      "Finally, the proposal explicitly defers empirical validation to two domains (neuromorphic event perception and 1D/2D PDEs with discontinuities) and has not yet demonstrated that iso-FLOP and iso-latency Pareto improvements materialize over strong continuous-time baselines such as Mamba and Neural CDEs."
+    ],
+    "rival_accounts": [
+      "Universal-approximation / architectural pragmatism account: Neural expressivity and inductive bias are governed primarily by architectural topology, normalization, and optimization dynamics rather than an underlying algebraic number system.",
+      "Operadic / categorical composition account: Neural computation is fundamentally a typed nonlinear composition operad or monoidal category; forcing it into a graded associative Ore-extension quotient discards the very nonlinearities that matter most.",
+      "Closed-catalogue account: The existing repertoire of linear maps, pointwise nonlinearities, delays, integration, and threshold-reset already closes algebraically up to equivalence, meaning H3 is false and no missing primitive exists."
+    ],
+    "falsifiers": [
+      "Phase 2 Gröbner-basis reduction collapses the catalogue to generators of an existing finite-dimensional algebra with scalar coefficients.",
+      "No graded associative quotient approximates the exact nonlinear/history-dependent composition structure within the pre-registered Gate 2 spectral-norm tolerance.",
+      "Spiking networks (including LIF with reset) cannot be recovered as a projection (Pi, R) of the derived structure (falsifying H1), or [Pi, M] vanishes / lacks STDP-like timing asymmetry (falsifying H2).",
+      "Degree-k algebraic closure requires no new generator outside the initial catalogue (falsifying H3), or a predicted generator fails to beat a blinded sham primitive at matched compute."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Most useful loss functions for complex-valued neural networks are real-valued and therefore non-holomorphic, requiring Wirtinger (CR) calculus for backpropagation.",
+      "status": "fact",
+      "basis": "Standard result in complex-valued neural network literature (Kreutz-Delgado 2009; Trabelsi et al. 2018).",
+      "check": "Verify Cauchy-Riemann conditions on real-valued scalar losses of complex arguments.",
+      "section": "2. Background and Related Work",
+      "quote": "Most useful loss functions are real-valued functions of complex arguments, so they are not holomorphic."
+    },
+    {
+      "id": "C2",
+      "claim": "By Liouville's theorem, no activation function can be both bounded and everywhere holomorphic over the complex numbers.",
+      "status": "fact",
+      "basis": "Classical theorem of complex analysis.",
+      "check": "Consult any standard complex analysis text for Liouville's theorem.",
+      "section": "2. Background and Related Work",
+      "quote": "Liouville's theorem says every bounded entire function is constant, so no activation can be both bounded and holomorphic everywhere."
+    },
+    {
+      "id": "C3",
+      "claim": "Chua predicted the memristor in 1971 from an empty cell in the pairwise constitutive relation table of voltage, current, charge, and flux linkage.",
+      "status": "fact",
+      "basis": "Cited to Chua (1971) IEEE Transactions on Circuit Theory.",
+      "check": "Verify Chua (1971) and Strukov et al. (2008) Nature.",
+      "section": "1. Motivation",
+      "quote": "Its best-known instance is Chua's 1971 prediction of the memristor."
+    },
+    {
+      "id": "C4",
+      "claim": "Neural signal variables (amplitude, event, phase, state, transport) are not bound by conservation laws or dimensional analysis, so an empty cell in their table is not automatically a physical prediction.",
+      "status": "interpretation",
+      "basis": "Methodological critique distinguishing circuit theory's physical constraints from neural taxonomy.",
+      "check": "Compare dimensional constraints in Maxwell/circuit equations with neural signal representations.",
+      "section": "1. Motivation",
+      "quote": "They are not physically orthogonal and are not bounded by any conservation law. A blank in a table built from them could easily be a linguistic artefact of our own taxonomy."
+    },
+    {
+      "id": "C5",
+      "claim": "No existing literature combines recursively function-valued coefficients, operational neural generators, and a closure-derived multiplication table.",
+      "status": "interpretation",
+      "basis": "Literature survey across hypercomplex NNs, neural operators, SNNs, rough paths/SSMs, and VSAs.",
+      "check": "Survey recent ML theory papers for intersections of Ore extensions, RKHS neural operators, and Gröbner-basis closure.",
+      "section": "1. Motivation",
+      "quote": "As far as our survey has found, no work combines these."
+    },
+    {
+      "id": "C6",
+      "claim": "Time-encoding machines show that a bandlimited signal can be perfectly recovered from its spike times if spike density exceeds a Nyquist-type bound.",
+      "status": "fact",
+      "basis": "Cited to Lazar & Tóth (2004) IEEE Transactions on Circuits and Systems I.",
+      "check": "Verify Theorem 1 of Lazar & Tóth (2004).",
+      "section": "2. Background and Related Work",
+      "quote": "Time-encoding machines (Lazar and collaborators) show that a bandlimited signal can be perfectly recovered from its spike times if spike density exceeds a Nyquist-type bound."
+    },
+    {
+      "id": "C7",
+      "claim": "Parameterised hypercomplex multiplication (PHM) layers learn the structure tensor for performance rather than deriving it from operational closure, leaving the result uninterpretable as an operator algebra.",
+      "status": "interpretation",
+      "basis": "Assessment of Zhang et al. (2021) PHM layers relative to the proposal's algebraic goals.",
+      "check": "Inspect Zhang et al. (2021) ICLR to confirm structure tensors are unconstrained learned parameters.",
+      "section": "2. Background and Related Work",
+      "quote": "However, it is learned for performance, not derived from operational closure. The result is generally not interpretable as an algebra of operations."
+    },
+    {
+      "id": "C8",
+      "claim": "Vector symbolic architectures choose their binding, bundling, and permutation operations for symbolic composition over scalar coefficients rather than deriving them from neural operations over function-valued coefficients.",
+      "status": "fact",
+      "basis": "Standard definition of HRR (Plate 1995) and HDC (Kanerva 2009).",
+      "check": "Verify Plate (1995) and Kanerva (2009).",
+      "section": "2. Background and Related Work",
+      "quote": "Their operations are chosen for symbolic composition, not derived from the operations neurons perform."
+    },
+    {
+      "id": "C9",
+      "claim": "Naive set-theoretic solutions to C ~ F(X, C) fail by Cantor's theorem whenever |X| >= 2, and Scott domains lack subtraction and Fréchet or Gateaux derivatives.",
+      "status": "derived",
+      "basis": "Cantor's cardinality theorem and topological/order-theoretic properties of T_0 Scott domains.",
+      "check": "Verify Cantor's theorem and standard domain theory (Scott 1976; Smyth & Plotkin 1982).",
+      "section": "4. Formal Framework",
+      "quote": "Scott domains are ordered by information content and carry T_0 topologies. They have no subtraction and no notion of Fréchet or Gateaux derivative."
+    },
+    {
+      "id": "C10",
+      "claim": "A projective limit of vector-valued RKHSs or Sobolev spaces with decaying weights satisfies C ~ H(X; C) isometrically and supports Fréchet differentiation and graceful finite truncation.",
+      "status": "hypothesis",
+      "basis": "Proposed as the first theorem to be proved in Phase 0 for a stated kernel family.",
+      "check": "Verify the Phase 0 proof of projective-limit existence, isometric isomorphism, and weight-decay convergence.",
+      "section": "4. Formal Framework",
+      "quote": "In this space, C ~ H(X; C) should hold as an isometric isomorphism. Proving this for a usable family of kernels is the first theorem of Phase 0."
+    },
+    {
+      "id": "C11",
+      "claim": "Because neural generators like differentiation and delay act on coefficient functions and do not commute with them, the signal space is an Ore-type skew extension rather than a bilinear scalar algebra.",
+      "status": "derived",
+      "basis": "Follows from Leibniz rule (d f = f' + f d) and time-shift action (tau_s f = f(. - s) tau_s).",
+      "check": "Check Ore extension axioms (alpha_i endomorphism, delta_i alpha_i-derivation) for linear neural operators.",
+      "section": "4. Formal Framework",
+      "quote": "The right linear framework is a skew polynomial ring, or Ore extension"
+    },
+    {
+      "id": "C12",
+      "claim": "Nonlinear primitives such as rectification and saturation form a composition near-ring or coloured operad, requiring Carleman/Volterra linearisation into a graded associative quotient for GPU execution.",
+      "status": "model",
+      "basis": "Right-distributivity of nonlinear composition and Carleman linearization on monomial vectors up to degree k.",
+      "check": "Verify Carleman linearization error bounds and spectral-norm convergence for smooth vs. sharp nonlinearities.",
+      "section": "4. Formal Framework",
+      "quote": "The exact structure of nonlinear composition is near-ring- or operad-like."
+    },
+    {
+      "id": "C13",
+      "claim": "Spiking is the image of a stateful projection-reset operator (Pi, R) paired with a continuous lift Lambda forming an adjunction or Galois connection.",
+      "status": "hypothesis",
+      "basis": "Working hypothesis H1 unifying analog, spiking, and operator networks.",
+      "check": "Test whether LIF and graded-spike models are recovered as projections of the derived structure in Phase 6.",
+      "section": "3. Research Questions and Hypotheses",
+      "quote": "Spiking is not a separate computational paradigm. It is the image of a stateful projection from continuous structure to events"
+    },
+    {
+      "id": "C14",
+      "claim": "Surrogate gradients and eligibility traces for spiking networks arise as the formal adjoint of the temperature-smoothed projection-lift system (Pi_tau, Lambda).",
+      "status": "conjecture",
+      "basis": "Centrepiece conjecture of Phase 5, not yet proved.",
+      "check": "Derive the formal adjoint of (Pi_tau, Lambda) and test whether it reproduces standard surrogate gradient forms (Neftci et al. 2019).",
+      "section": "4. Formal Framework",
+      "quote": "surrogate gradients and eligibility traces arise as the formal adjoint of the smoothed system (Pi_tau, Lambda)."
+    },
+    {
+      "id": "C15",
+      "claim": "Separating algebraic closure inside a degree-k graded filtration from topological closure avoids both universal-approximation collapse and free-algebra explosion.",
+      "status": "derived",
+      "basis": "Universal approximation collapses topological closures to {+, scaling, sigma}, whereas unquotiented algebraic composition yields an infinite free monoid.",
+      "check": "Verify finite-dimensionality of the degree-k quotient at fixed k.",
+      "section": "4. Formal Framework",
+      "quote": "We avoid both by separating algebraic closure from topological closure"
+    },
+    {
+      "id": "C16",
+      "claim": "Running automated noncommutative Gröbner-basis completion across 100+ randomized monomial orderings and taking the intersection isolates an order-invariant minimal generating core.",
+      "status": "normative",
+      "basis": "Methodological safeguard against path-dependent reduction order and researcher confirmation bias.",
+      "check": "Inspect Gate 1 protocol, ordering-sampling distribution, and compute-budget exclusion rules.",
+      "section": "5. Methodology",
+      "quote": "The minimal generating set is defined strictly as an intersection: the generators that are irreducible under every ordering."
+    },
+    {
+      "id": "C17",
+      "claim": "The memory-event commutator [Pi, M] is nonzero and reproduces refractory, adaptation, and STDP-like asymmetric plasticity dynamics.",
+      "status": "hypothesis",
+      "basis": "Working hypothesis H2 with explicit failure criteria if [Pi, M] vanishes or lacks timing asymmetry.",
+      "check": "Compute [Pi, M] normal form in Phase 4 and evaluate against pre-registered STDP kernel criteria.",
+      "section": "3. Research Questions and Hypotheses",
+      "quote": "the commutator of eventization with memory, [Pi, M], is nonzero and is not an arbitrary new element. It reproduces refractory and adaptation dynamics."
+    },
+    {
+      "id": "C18",
+      "claim": "Closure of the neural transformation catalogue inside the degree-k graded filtration requires at least one new generator outside the current architectural catalogue.",
+      "status": "hypothesis",
+      "basis": "Working hypothesis H3—the primary falsifiable prediction of the research programme.",
+      "check": "Check whether Phase 4 completion at degree k requires adjoining a new generator across all completed orderings.",
+      "section": "3. Research Questions and Hypotheses",
+      "quote": "Within the graded filtration fixed in Phase 0, closure requires at least one generator that is outside the span of the catalogue and has no current named architectural counterpart."
+    },
+    {
+      "id": "C19",
+      "claim": "Over noncommutative algebras such as the quaternions, the naive difference-quotient definition of holomorphy forces functions to be affine (Fueter's obstruction).",
+      "status": "fact",
+      "basis": "Classical result in quaternionic/Clifford analysis (Fueter 1934; Brackx et al. 1982).",
+      "check": "Verify Fueter (1934) and Brackx, Delanghe & Sommen (1982).",
+      "section": "5. Methodology",
+      "quote": "Over noncommutative algebras such as the quaternions, the naive definition of holomorphy forces functions to be affine."
+    },
+    {
+      "id": "C20",
+      "claim": "Retreating to a bare category or semigroupoid without a graded associative quotient within pre-registered error tolerance would count as evidence against the programme's thesis.",
+      "status": "normative",
+      "basis": "Pre-registered methodological commitment preventing unfalsifiable post-hoc reframing.",
+      "check": "Verify Gate 2 projection-error threshold and Phase 3 reporting commitments.",
+      "section": "5. Methodology",
+      "quote": "If no associative quotient approximates the exact structure within that tolerance, count this as evidence against the programme's central thesis, not as a reframed success."
+    }
+  ],
+  "references": [
+    {
+      "key": "chua1971",
+      "citation": "Chua, L. O. (1971). Memristor — The missing circuit element. *IEEE Transactions on Circuit Theory*, 18(5), 507–519."
+    },
+    {
+      "key": "fueter1934",
+      "citation": "Fueter, R. (1934). Die Funktionentheorie der Differentialgleichungen Δu = 0 und ΔΔu = 0 mit vier reellen Variablen. *Commentarii Mathematici Helvetici*, 7, 307–330."
+    },
+    {
+      "key": "lazar2004",
+      "citation": "Lazar, A. A., & Tóth, L. T. (2004). Perfect recovery and sensitivity analysis of time encoded bandlimited signals. *IEEE Transactions on Circuits and Systems I*, 51(10), 2060–2073."
+    },
+    {
+      "key": "neftci2019",
+      "citation": "Neftci, E. O., Mostafa, H., & Zenke, F. (2019). Surrogate gradient learning in spiking neural networks. *IEEE Signal Processing Magazine*, 36(6), 51–63."
+    },
+    {
+      "key": "ore1933",
+      "citation": "Ore, O. (1933). Theory of non-commutative polynomials. *Annals of Mathematics*, 34(3), 480–508."
+    }
+  ],
+  "stats": {
+    "total_claims": 20,
+    "by_status": {
+      "fact": 6,
+      "interpretation": 3,
+      "derived": 3,
+      "hypothesis": 4,
+      "model": 1,
+      "conjecture": 1,
+      "normative": 2
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

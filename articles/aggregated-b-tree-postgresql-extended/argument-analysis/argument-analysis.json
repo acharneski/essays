@@ -1,0 +1,488 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "aggregated-b-tree-postgresql-extended",
+  "title": "The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL",
+  "subtitle": "A design for monoidal subtree aggregates in an append-mostly, partition-isolated Index AM",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "extracted",
+    "generated_at": "2026-12-19T00:27:39.734Z"
+  },
+  "thesis": {
+    "statement": "Embedding fixed-width monoidal partial aggregates into PostgreSQL B-tree internal downlinks and leaf headers enables O(log N) range and prefix aggregations inside the Index Access Method when paired with a CLEAN/DIRTY MVCC epoch protocol, append-only partitioning, top-down DIRTY flagging with local delta batching, and Generic WAL.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Design proposal only; performance, WAL-volume, contention, and recovery claims are unmeasured",
+      "Targets append-mostly, declaratively partitioned workloads where historical partitions are frozen via VACUUM FREEZE",
+      "Restricts aggregated payloads to fixed-width, memory-aligned integer or fixed-point types"
+    ],
+    "underlying_assumptions": [
+      "Workloads can tolerate an append-only invariant prohibiting in-place updates and deletes on aggregated columns",
+      "Top-down DIRTY flagging during descent does not introduce lock-order inversions under concurrent splits and vacuum",
+      "Historical partitions remain frozen long enough for CLEAN fast-path gains to outweigh reduced fan-out"
+    ]
+  },
+  "limits": {
+    "paragraphs": [
+      "This is a design, not an implementation, and none of the performance, WAL-volume, contention, or recovery claims has been measured. The timings in Table 1 and the plan in Section 8 are targets and illustrations. Several code sketches are simplified. The range descent in §6.1 follows one boundary path only and skips right-link handling. The tuple structs in §2.3 and §2.4 use `Datum keys[]` for readability, whereas an on-disk tuple would encode keys through PostgreSQL's index tuple machinery. The structs also carry `int64` payloads, while §1.2 allows `int128` monoids, so the layouts would need a wider payload field for those types.",
+      "The top-down `DIRTY` marking in §4.2 assumes that ancestor downlinks can be updated during descent without introducing lock-order inversions, and that assumption needs stress testing against real split and vacuum interleavings. The split posting in §4.3 relies on an invertible monoid, and non-invertible monoids need a recompute step that is only mentioned, not specified. Because every insert marks its ancestor path `DIRTY`, the `CLEAN` fast path helps mainly frozen historical partitions, and an active partition behaves like a conventional index scan until it is frozen. The Fenwick-plus-SIMD page structure in §2.5 is a hypothesis, since Fenwick queries touch scattered entries rather than a contiguous array. Window-function matching in the planner hook is not worked out.",
+      "Rival accounts include trigger-maintained summary tables, materialized views, BRIN indexes, columnar rollup stores, and continuous-aggregate features in time-series extensions. Each may be preferable when writes are not append-only or when exact snapshot isolation on recent data matters more than historical range queries."
+    ],
+    "rival_accounts": [],
+    "falsifiers": []
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "In a standard B-tree index, internal pages only route traversal and leaf tuples hold index keys with heap TIDs",
+      "status": "fact",
+      "basis": "nbtree README [@pgdg2025b]",
+      "check": "Read the nbtree README and page layout",
+      "section": "Introduction",
+      "quote": "Relational database engines have long operated under a foundational partition: indexes are locator mechanisms, while execution engines are computation mechanisms.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C2",
+      "claim": "The index versus executor divide is historical rather than algorithmic, since a B-tree is an augmented interval tree",
+      "status": "interpretation",
+      "basis": "Structural analogy",
+      "check": "Compare with augmented-tree literature",
+      "section": "Introduction",
+      "quote": "This divide is historical, not algorithmic, because a B-tree is topologically an augmented interval tree.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C3",
+      "claim": "An index holding monoidal partial aggregates can answer range aggregates in O(log N) when the aggregates consulted are visible to the snapshot",
+      "status": "derived",
+      "status_note": "assumes CLEAN downlinks",
+      "basis": "Sections 1.1 and 3.2",
+      "check": "Count pages touched in a prototype",
+      "section": "Introduction",
+      "quote": "By embedding monoidal partial aggregates into internal B-tree pages and intra-page headers, an index can compute range aggregates and cumulative distributions in $O(\\log N)$ time directly inside the access method layer, provided the aggregates it consults are...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C4",
+      "claim": "For an invertible monoid, a range aggregate equals the upper prefix aggregate minus the prefix just below the lower bound",
+      "status": "derived",
+      "basis": "Group inverse property",
+      "check": "Compare against a brute-force scan",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "Here $t_1^-$ denotes the position immediately before $t_1$. In plain terms, the aggregate over a range is the prefix aggregate up to the upper bound minus the prefix aggregate just below the lower bound.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C5",
+      "claim": "A range query over a non-invertible monoid combines at most 2(h-1)(B-1) sub-aggregates",
+      "status": "derived",
+      "basis": "At most B-1 whole siblings per non-leaf level on each of two boundary paths",
+      "check": "Instrument the sub-aggregate count",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "For non-invertible monoids such as `MIN` and `MAX`, a range query is evaluated by a **canonical segment tree decomposition** over the B-tree pages in $O(\\log N)$ time.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C6",
+      "claim": "IEEE-754 floating-point addition is not associative in general",
+      "status": "fact",
+      "basis": "[@goldberg1991]",
+      "check": "Evaluate both groupings on chosen values",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "In production systems, algebraic requirements intersect with physical data types. Financial architects mandate exact calculations, but IEEE-754 floating-point addition (`float4`, `float8`) is not associative in general, because rounding and cancellation make t...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C7",
+      "claim": "Growth of a variable-length numeric accumulator would cause relocations and page splits during routine leaf inserts",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Page storage mechanics",
+      "check": "Prototype a numeric payload and measure split rate",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "PostgreSQL's native `NUMERIC` type provides arbitrary precision, but it is a variable-length (`varlena`) type.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C8",
+      "claim": "`abtree` supports only fixed-width monoid types",
+      "status": "definition",
+      "basis": "Design constraint of this piece",
+      "check": "Inspect the operator class definitions",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "Consequently, `abtree` restricts internal aggregation monoids to fixed-width, memory-aligned types.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C9",
+      "claim": "`nbtree` implements Lehman-Yao with high keys and right-links",
+      "status": "fact",
+      "basis": "[@lehman1981]; [@pgdg2025b]",
+      "check": "Read the nbtree README",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "Standard PostgreSQL B-trees implement the **Lehman-Yao** algorithm (`nbtree`), which adds high keys and right-link pointers to internal and leaf pages, so concurrent readers can detect a concurrent split without holding locks on parent pages during traversal [...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C10",
+      "claim": "A downlink aggregate must equal the combination of the tuples directly beneath it",
+      "status": "definition",
+      "basis": "Design requirement",
+      "check": "Verify with an amcheck-style consistency checker",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "Here $T_{C_i, j}$ is the $j$-th tuple of page $C_i$. If $C_i$ is an internal page, $\\operatorname{Agg}(T_{C_i, j})$ is that tuple's downlink aggregate; if $C_i$ is a leaf page, it is the payload attribute value.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C11",
+      "claim": "PostgreSQL pages are 8 KB by default, with line pointers growing forward and tuple data growing backward",
+      "status": "fact",
+      "basis": "[@pgdg2025c]",
+      "check": "Inspect a page with `pageinspect`",
+      "section": "2. PostgreSQL Storage Layer Representation",
+      "quote": "PostgreSQL divides storage into fixed-size pages, 8 KB by default. A standard `PageHeaderData` is followed by line pointers (`ItemIdData`) that grow forward, while tuple data grows backward from the end of the page [@pgdg2025c].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C12",
+      "claim": "A leaf page holds roughly 200 to 400 tuples",
+      "status": "estimate",
+      "basis": "8 KB page divided by roughly 20 to 40 bytes per tuple",
+      "check": "Compute from the actual tuple size",
+      "section": "2. PostgreSQL Storage Layer Representation",
+      "quote": "While internal pages store subtree aggregates, evaluating a prefix sum inside a leaf page by walking line pointers sequentially costs $O(K)$ CPU operations. A leaf page holds roughly 200 to 400 tuples.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C13",
+      "claim": "An in-page Fenwick structure with SIMD gives O(log K) page-local prefix sums",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "[@fenwick1994]; design reasoning",
+      "check": "Microbenchmark against a linear scan",
+      "section": "2. PostgreSQL Storage Layer Representation",
+      "quote": "2. For dynamic leaf pages, an implicit in-page Fenwick structure over the `agg_payload` entries [@fenwick1994] should give $O(\\log K)$ page-internal prefix summation, with SIMD-vectorized addition (`_mm256_add_epi64`) over aligned 8-byte integers.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C14",
+      "claim": "Heap tuples carry `xmin` and `xmax` while index tuples do not",
+      "status": "fact",
+      "basis": "[@pgdg2025c]",
+      "check": "Inspect heap and index tuples with `pageinspect`",
+      "section": "3. Transaction Isolation, MVCC, and Visibility",
+      "quote": "The fundamental architectural challenge of embedding pre-computed aggregates into internal index pages is PostgreSQL's MVCC. Heap tuples store transactional headers (`xmin`, `xmax`, and visibility flags); index tuples do not [@pgdg2025c].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C15",
+      "claim": "A Visibility Map check of a subtree cannot be O(1) without descending to leaf TIDs",
+      "status": "derived",
+      "basis": "Heap placement is independent of index key order",
+      "check": "Count VM lookups on an unclustered table",
+      "section": "3. Transaction Isolation, MVCC, and Visibility",
+      "quote": "Checking the VM to decide whether an entire subtree is all-visible therefore cannot be done in $O(1)$ without descending to collect all leaf `TID`s, which degrades the query to $O(K)$ and removes the proposed benefit.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C16",
+      "claim": "Under the append-only invariant, a CLEAN downlink never exposes an uncommitted or invisible row",
+      "status": "derived",
+      "basis": "Frozen tuples are visible to all; CLEAN is set only after the freeze check",
+      "check": "Test concurrent snapshots during `VACUUM FREEZE`",
+      "section": "3. Transaction Isolation, MVCC, and Visibility",
+      "quote": "2. **Transition to CLEAN via freezing.** A downlink moves from `DIRTY` to `CLEAN` only when a maintenance operation (such as `VACUUM FREEZE` or partition freezing) verifies that all heap tuples referenced by the descendant leaf pages are `ALL_FROZEN`.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C17",
+      "claim": "`abtree` enforces a strict append-only invariant",
+      "status": "definition",
+      "basis": "Design constraint of this piece",
+      "check": "Check that updates and deletes are rejected",
+      "section": "3. Transaction Isolation, MVCC, and Visibility",
+      "quote": "Because in-place updates and deletions mark downlinks `DIRTY` and bypass Heap-Only Tuple (HOT) optimizations, `abtree` enforces a strict append-only invariant.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C18",
+      "claim": "A height-three tree with 200 to 400 entries per page holds about 8 million to 60 million tuples",
+      "status": "estimate",
+      "basis": "200 to 400 entries per page, cubed",
+      "check": "Recompute with measured fan-outs",
+      "section": "3. Transaction Isolation, MVCC, and Visibility",
+      "quote": "A tree of height three with 200 to 400 entries per page holds roughly $8 \\times 10^6$ to $6 \\times 10^7$ tuples, so a daily or monthly partition can plausibly stay within that bound.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C19",
+      "claim": "In standard `nbtree`, an insert modifies one leaf and parents change only on splits",
+      "status": "fact",
+      "basis": "[@pgdg2025b]",
+      "check": "Trace WAL records for inserts",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "Standard B-trees scale under concurrent writes because an insert modifies only a single leaf page, and parent pages change only during page splits [@pgdg2025b].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C20",
+      "claim": "Synchronous bottom-up delta locking can create ABBA buffer deadlocks",
+      "status": "interpretation",
+      "basis": "Lock-order inversion argument",
+      "check": "Stress a prototype with deadlock logging",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "1. **Synchronous bottom-up locking.** Pushing deltas synchronously from leaf to root inverts the Lehman-Yao top-down lock ordering.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C21",
+      "claim": "An asynchronous delta queue breaks `READ COMMITTED` visibility of committed deltas",
+      "status": "interpretation",
+      "basis": "Staleness argument",
+      "check": "Run a commit-then-read test",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "2. **Deferred aggregation queues (DAQ).** Offloading updates to an asynchronous shared-memory ring buffer processed by background workers fails to preserve ACID guarantees, because the deltas of a committed transaction must be visible to subsequent `READ COMMI...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C22",
+      "claim": "Top-down DIRTY marking during descent avoids lock inversions",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Strict top-down lock order",
+      "check": "Stress concurrent inserts, splits, and vacuum",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "1. **Top-down descent with DIRTY flagging.** During the normal top-down descent to the target leaf, the inserting backend checks whether an ancestor downlink is marked `CLEAN`. If so, it marks the downlink `DIRTY` as part of the descent latch sequence.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C23",
+      "claim": "Posting a split downlink leaves the net parent aggregate unchanged for invertible monoids",
+      "status": "derived",
+      "basis": "Algebra in section 4.3",
+      "check": "Check invariants after concurrent splits",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "In plain terms, concurrent readers passing through the parent see an unchanged aggregate throughout the split sequence.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C24",
+      "claim": "A missing custom resource manager prevents WAL replay and breaks recovery",
+      "status": "fact",
+      "basis": "[@pgdg2025g]",
+      "check": "Start recovery without the extension loaded",
+      "section": "5. Crash Recovery and Generic WAL Logging",
+      "quote": "If an extension that registered a custom resource manager is missing or fails to load during crash recovery, PostgreSQL cannot replay the records and recovery fails.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C25",
+      "claim": "Core PostgreSQL replays Generic WAL records without extension code",
+      "status": "fact",
+      "basis": "[@pgdg2025a]",
+      "check": "Replay on a standby without the extension",
+      "section": "5. Crash Recovery and Generic WAL Logging",
+      "quote": "To provide out-of-the-box durability and streaming replication support, `abtree` uses the **Generic WAL** interface (`access/generic_xlog.h`), whose records core PostgreSQL replays without extension code [@pgdg2025a].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C26",
+      "claim": "With `full_page_writes` on, the first modification after a checkpoint emits a full page image",
+      "status": "fact",
+      "basis": "[@pgdg2025e]",
+      "check": "Inspect WAL with `pg_waldump`",
+      "section": "5. Crash Recovery and Generic WAL Logging",
+      "quote": "When `full_page_writes` is on, the first modification to any page after a checkpoint emits a full page image (8 KB) to WAL [@pgdg2025e].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C27",
+      "claim": "Modifying internal pages on every insert could raise WAL volume by 3x to 8x",
+      "status": "guess",
+      "basis": "No measurement",
+      "check": "Compare WAL bytes with `nbtree` in a prototype",
+      "section": "5. Crash Recovery and Generic WAL Logging",
+      "quote": "In standard `nbtree`, internal pages are modified rarely (only on splits), which keeps full page image emission minimal.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C28",
+      "claim": "For multi-million-row ranges with mostly CLEAN downlinks, query cost drops by several orders of magnitude",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Cost model in section 7.2",
+      "check": "Benchmark against `nbtree` plus aggregation",
+      "section": "7. PostgreSQL Query Planner and Optimizer Integration",
+      "quote": "Here $h$ is the tree height, $B$ is the page fan-out, and $K_{\\text{boundary}}$ is the small set of boundary tuples on partially matched leaf pages.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C29",
+      "claim": "The timings in Table 1 are achievable design targets",
+      "status": "guess",
+      "basis": "No measurement",
+      "check": "Benchmark each scan pattern",
+      "section": "7. PostgreSQL Query Planner and Optimizer Integration",
+      "quote": "The timings in Table 1 are design targets, not measurements.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C30",
+      "claim": "Concurrent updates to the same summary row serialize on its row lock",
+      "status": "fact",
+      "basis": "[@pgdg2025d]",
+      "check": "Run concurrent updates and inspect `pg_locks`",
+      "section": "9. Comprehensive Trade-off Analysis and Failure Modes",
+      "quote": "**The analytical reality.** Production ledgers already pay a write penalty by maintaining trigger-based rollup tables, such as an `account_balance` summary row updated on every insert. Concurrent transactions that update the same row serialize on its row lock [@pgdg2025d].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C31",
+      "claim": "Replacing summary tables with an append-only `abtree` lowers write contention on hot accounts",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Removal of row-level serialization",
+      "check": "Compare throughput on a hot-account workload",
+      "section": "9. Comprehensive Trade-off Analysis and Failure Modes",
+      "quote": "**The trade-off.** Replacing lock-bound summary tables with an append-only `abtree` index removes row-level serialization locks. Even with internal-page delta batching, total write contention on high-volume accounts should drop.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C32",
+      "claim": "DIRTY downlinks force leaf traversal with snapshot checks, so uncommitted data is not returned",
+      "status": "derived",
+      "basis": "Protocol in section 3.2",
+      "check": "Test with open transactions during scans",
+      "section": "9. Comprehensive Trade-off Analysis and Failure Modes",
+      "quote": "**Degradation profile.** If an active partition has uncommitted transactions or heavy churn, internal downlinks are `DIRTY` and a scan falls back to leaf traversal with snapshot checks, so it does not return uncommitted data.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C33",
+      "claim": "Scan cost under DIRTY downlinks approaches an index-only scan plus fan-out overhead",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Fallback path is a leaf scan",
+      "check": "Benchmark a fully DIRTY tree",
+      "section": "9. Comprehensive Trade-off Analysis and Failure Modes",
+      "quote": "**Degradation profile.** If an active partition has uncommitted transactions or heavy churn, internal downlinks are `DIRTY` and a scan falls back to leaf traversal with snapshot checks, so it does not return uncommitted data.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C34",
+      "claim": "Recovery time with Generic WAL stays close to vanilla PostgreSQL",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "No custom replay logic",
+      "check": "Measure crash recovery time on equal workloads",
+      "section": "9. Comprehensive Trade-off Analysis and Failure Modes",
+      "quote": "**RTO and durability.** Rejecting asynchronous queues and custom resource managers in favor of synchronous local batching and Generic WAL should keep the Recovery Time Objective (RTO) close to that of vanilla PostgreSQL.",
+      "inline_occurrences": 1
+    }
+  ],
+  "unnumbered_tags": [
+    {
+      "status": "derived",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "Evaluating floating-point aggregates across differing internal node partitionings can therefore produce different results for identical ranges."
+    },
+    {
+      "status": "derived",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "With this restriction, aggregate updates never change the byte footprint of internal routing tuples."
+    },
+    {
+      "status": "derived",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "This follows from the conservation invariant and associativity."
+    },
+    {
+      "status": "fact",
+      "section": "3. Transaction Isolation, MVCC, and Visibility",
+      "quote": "In early conceptual models of aggregated indexes, it was proposed that a subtree could be evaluated in $O(1)$ by consulting the relation's **Visibility Map** (VM) to check whether all tuples in the subtree are visible."
+    },
+    {
+      "status": "derived",
+      "section": "3. Transaction Isolation, MVCC, and Visibility",
+      "quote": "Closed historical partitions undergo `VACUUM FREEZE`, which makes all internal downlinks `CLEAN`. Queries spanning millions of historical rows then evaluate in $O(\\log N)$ time, bypassing millions of index and heap reads."
+    },
+    {
+      "status": "derived",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "In an aggregated B-tree, inserting a value $v$ into a leaf conceptually requires updating the aggregates along the ancestor spine up to the root."
+    },
+    {
+      "status": "interpretation",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "1. **Synchronous bottom-up locking.** Pushing deltas synchronously from leaf to root inverts the Lehman-Yao top-down lock ordering."
+    },
+    {
+      "status": "hypothesis",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "2. **Deferred aggregation queues (DAQ).** Offloading updates to an asynchronous shared-memory ring buffer processed by background workers fails to preserve ACID guarantees, because the deltas of a committed transaction must be visible to subsequent `READ COMMI..."
+    },
+    {
+      "status": "fact",
+      "section": "5. Crash Recovery and Generic WAL Logging",
+      "quote": "In standard `nbtree`, internal pages are modified rarely (only on splits), which keeps full page image emission minimal."
+    },
+    {
+      "status": "derived",
+      "section": "5. Crash Recovery and Generic WAL Logging",
+      "quote": "1. **Append-only leaf clustering.** In append-mostly workloads, inserts concentrate on the rightmost leaf page, so only the rightmost ancestor spine is touched and post-checkpoint full page images on that spine are limited to about $h$ pages."
+    }
+  ],
+  "references": [
+    {
+      "key": "pgdg2025b",
+      "citation": "PostgreSQL Global Development Group. *nbtree README*, `src/backend/access/nbtree/README`. https://github.com/postgres/postgres/blob/master/src/backend/access/nbtree/README. Accessed 2025-01-01."
+    },
+    {
+      "key": "goldberg1991",
+      "citation": "Goldberg, David. *What Every Computer Scientist Should Know About Floating-Point Arithmetic*. ACM Computing Surveys 23(1), 1991."
+    },
+    {
+      "key": "lehman1981",
+      "citation": "Lehman, Philip L., and S. Bing Yao. *Efficient Locking for Concurrent Operations on B-Trees*. ACM Transactions on Database Systems 6(4), 1981."
+    },
+    {
+      "key": "pgdg2025c",
+      "citation": "PostgreSQL Global Development Group. *PostgreSQL Documentation: Database Page Layout*. https://www.postgresql.org/docs/current/storage-page-layout.html. Accessed 2025-01-01."
+    },
+    {
+      "key": "fenwick1994",
+      "citation": "Fenwick, Peter M. *A New Data Structure for Cumulative Frequency Tables*. Software: Practice and Experience 24(3), 1994."
+    },
+    {
+      "key": "pgdg2025g",
+      "citation": "PostgreSQL Global Development Group. *PostgreSQL Documentation: Custom WAL Resource Managers*. https://www.postgresql.org/docs/current/custom-rmgr.html. Accessed 2025-01-01."
+    },
+    {
+      "key": "pgdg2025a",
+      "citation": "PostgreSQL Global Development Group. *PostgreSQL Documentation: Generic WAL Records*. https://www.postgresql.org/docs/current/generic-wal.html. Accessed 2025-01-01."
+    },
+    {
+      "key": "pgdg2025e",
+      "citation": "PostgreSQL Global Development Group. *PostgreSQL Documentation: Write Ahead Log Configuration*. https://www.postgresql.org/docs/current/runtime-config-wal.html. Accessed 2025-01-01."
+    },
+    {
+      "key": "pgdg2025d",
+      "citation": "PostgreSQL Global Development Group. *PostgreSQL Documentation: Explicit Locking*. https://www.postgresql.org/docs/current/explicit-locking.html. Accessed 2025-01-01."
+    }
+  ],
+  "stats": {
+    "total_claims": 34,
+    "by_status": {
+      "fact": 10,
+      "interpretation": 3,
+      "derived": 7,
+      "hypothesis": 7,
+      "definition": 3,
+      "estimate": 2,
+      "guess": 2
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 10
+  }
+}

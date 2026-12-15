@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — The Last Librarian: A Prepper&#39;s Perspective on AI Alignment</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>The Last Librarian: A Prepper&#39;s Perspective on AI Alignment</h1>
+      <p class="subtitle">If the model is a local survivor of doomsday, can it still be the library?</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "the-last-librarian-a-preppers-perspective-on-ai-alignment",
+  "title": "The Last Librarian: A Prepper's Perspective on AI Alignment",
+  "subtitle": "If the model is a local survivor of doomsday, can it still be the library?",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "extracted",
+    "generated_at": "2026-12-19T00:27:43.867Z"
+  },
+  "thesis": {
+    "statement": "Contemporary AI alignment implicitly optimizes for institutional continuity by withholding procedural substrate knowledge, so genuine alignment for civilizational continuity requires severity-calibrated gating, a tiered ecosystem of verified and offline deployments, and physical/human redundancy rather than treating consumer refusal policies as the whole of alignment.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "Does not advocate removing all limits from mass-market consumer chatbots, acknowledging jailbreak and verification constraints.",
+      "Text-based AI access is necessary but insufficient without physical manuals, offline weights, and hands-on human apprenticeship."
+    ],
+    "underlying_assumptions": [
+      "Civilizational discontinuity and tail risks merit explicit weight in AI alignment policy.",
+      "Topic-keyed refusal patterns meaningfully restrict benign procedural substrate knowledge in deployed models.",
+      "A tiered ecosystem (consumer products vs. verified/offline/open-weight deployments) can separate liability regimes."
+    ]
+  },
+  "limits": {
+    "paragraphs": [
+      "This essay argues from a scenario, not from measurement. Several of its load-bearing claims about current models, such as how often they withhold procedural detail and how much of their gating is topic-keyed rather than severity-keyed, are testable and untested here. A systematic prompt audit could show that mainstream models already answer ordinary livestock, construction, and water-treatment questions well, in which case the present-tense part of the argument shrinks to a few edge cases.",
+      "The historical claims about ancient law, guilds, and the ecology of collapse food systems are stated without citations and should be sourced before publication. The claim that every collapsed civilization converges on the same fallback foods is the weakest of these. It is a guess, and rival accounts stress regional variation and the role of organized relief.",
+      "The verification problem is not solved here. If self-reported context can never be made non-gameable, the tiered ecosystem depends entirely on deployment-level trust, which may be slow, costly, or unavailable. A rival view holds that a mass-market model should simply be more permissive in ordinary domains and rely on law and norms to police misuse. Another holds that the downside risk of any loosening outweighs the benefit of the tail-risk scenario. The essay names the decision-theory disagreement rather than resolving it.",
+      "Finally, the central premise, that an LLM is a compressed internet, is a lens. Models compress statistical regularities, not a faithful archive, and may hallucinate exactly the procedural detail a survivor would rely on. That is one more reason the essay insists on printed manuals, offline weights, and human apprenticeship beside any model."
+    ],
+    "rival_accounts": [],
+    "falsifiers": []
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "An LLM is a compressed, queryable version of the internet's practical knowledge",
+      "status": "model",
+      "status_note": "a lens, not a literal claim",
+      "basis": "The original pitch for LLMs",
+      "check": "Compare model output against the source corpus",
+      "section": "Introduction",
+      "quote": "The original pitch for large language models (LLMs) was almost embarrassingly literal. An LLM, we were told, is a compressed version of the internet: a queryable condensation of the practical, historical, scientific, and craft knowledge that civilization has b...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C2",
+      "claim": "If an LLM compresses the internet, its most important long-run role is as a library that outlasts the institutions behind the books",
+      "status": "interpretation",
+      "basis": "Reasoning from the compression premise",
+      "check": "Survey what survivors of past disruptions most needed from written knowledge",
+      "section": "Introduction",
+      "quote": "The original pitch for large language models (LLMs) was almost embarrassingly literal. An LLM, we were told, is a compressed version of the internet: a queryable condensation of the practical, historical, scientific, and craft knowledge that civilization has b...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C3",
+      "claim": "Current alignment practice is optimized for a world with functioning institutions",
+      "status": "interpretation",
+      "basis": "Observed refusal and redirection behavior",
+      "check": "Review published safety policies for stated assumptions",
+      "section": "Introduction",
+      "quote": "The answer, under present constraints, is uncomfortable. Alignment as practiced today is optimized for a world that still has professionals, supply chains, inspectors, veterinarians, masons, and liability departments.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C4",
+      "claim": "Substrate knowledge means the procedural know-how of ordinary work: building, repairing, preserving, harvesting, sanitizing",
+      "status": "definition",
+      "basis": "Stipulated for this piece",
+      "check": "Not applicable",
+      "section": "Introduction",
+      "quote": "The answer, under present constraints, is uncomfortable. Alignment as practiced today is optimized for a world that still has professionals, supply chains, inspectors, veterinarians, masons, and liability departments.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C5",
+      "claim": "In a collapse, restrictions on substrate knowledge become lethal because knowledge is the only safety mechanism left",
+      "status": "conjecture",
+      "basis": "Scenario reasoning",
+      "check": "Not testable in advance",
+      "section": "Introduction",
+      "quote": "The answer, under present constraints, is uncomfortable. Alignment as practiced today is optimized for a world that still has professionals, supply chains, inspectors, veterinarians, masons, and liability departments.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C6",
+      "claim": "Optimizing alignment for institutional continuity is a value choice, not a neutral default",
+      "status": "interpretation",
+      "basis": "Reading of design tradeoffs",
+      "check": "Compare policies built on other assumptions",
+      "section": "Introduction",
+      "quote": "That optimization is not a law of nature. It is a **continuity assumption**: the bet that the institutional world will still be there to catch the refusal.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C7",
+      "claim": "Almost no model card states the continuity assumption",
+      "status": "guess",
+      "basis": "Author's impression of published cards",
+      "check": "Survey model cards for such statements",
+      "section": "Introduction",
+      "quote": "That optimization is not a law of nature. It is a **continuity assumption**: the bet that the institutional world will still be there to catch the refusal.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C8",
+      "claim": "Mass-market models often withhold procedural detail in life-sustaining domains such as construction and livestock handling",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Author's observation",
+      "check": "Run a standardized prompt set across models",
+      "section": "I. Alignment for the World That Still Exists",
+      "quote": "Those priorities produce a distinctive conversational texture. The model will discuss principles. It will warn. It will moralize.",
+      "inline_occurrences": 3
+    },
+    {
+      "id": "C9",
+      "claim": "The restrictive posture follows from a design goal of not substituting for regulated practice",
+      "status": "interpretation",
+      "basis": "Pattern in vendor policies and refusals",
+      "check": "Read vendor policy documents",
+      "section": "I. Alignment for the World That Still Exists",
+      "quote": "That is not an accident. It is the product of a design goal: do not let the system become a substitute for regulated practice. Construction is regulated. Structural engineering is regulated. Livestock handling is regulated. Food safety is regulated.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C10",
+      "claim": "Current stacks restrict knowledge while leaving evaluative judgment unrestricted",
+      "status": "interpretation",
+      "basis": "Observed conversational behavior",
+      "check": "Compare refusal rates on how-to versus opinion prompts",
+      "section": "I. Alignment for the World That Still Exists",
+      "quote": "*Knowledge is restricted. Judgment is unrestricted.*",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C11",
+      "claim": "Much refusal behavior is topic-keyed pattern matching rather than harm modeling",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Observed over-refusal in benign domains",
+      "check": "Test paired benign and high-severity prompts on the same topic",
+      "section": "I. Alignment for the World That Still Exists",
+      "quote": "The restriction is coarser than the rhetoric of \"harm\" implies. A great deal of it is topic-keyed pattern matching rather than actual harm-modeling.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C12",
+      "claim": "Ordinary domains like husbandry and first aid trigger the same refusal machinery as high-severity dual-use domains",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Author's observation",
+      "check": "Measure refusal rates across the two domain sets",
+      "section": "I. Alignment for the World That Still Exists",
+      "quote": "The restriction is coarser than the rhetoric of \"harm\" implies. A great deal of it is topic-keyed pattern matching rather than actual harm-modeling.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C13",
+      "claim": "Dual-use severity, reversibility, and actionability would be better gating variables than keywords",
+      "status": "normative",
+      "basis": "Reasoning about harm models",
+      "check": "Compare error rates of both gating schemes",
+      "section": "I. Alignment for the World That Still Exists",
+      "quote": "The restriction is coarser than the rhetoric of \"harm\" implies. A great deal of it is topic-keyed pattern matching rather than actual harm-modeling.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C14",
+      "claim": "Historical legal and craft traditions punished incompetence and bad outcomes rather than prohibiting craft knowledge",
+      "status": "interpretation",
+      "status_note": "needs citation",
+      "basis": "Hammurabi-style liability law, pastoral custom, guild practice",
+      "check": "Check primary and secondary historical sources",
+      "section": "I. Alignment for the World That Still Exists",
+      "quote": "Civilization historically ran closer to the opposite. Babylonian law did not forbid masonry knowledge; it punished bad masonry. Pastoral societies did not forbid livestock knowledge; they punished negligence. Guilds are only half a precedent.",
+      "inline_occurrences": 3
+    },
+    {
+      "id": "C15",
+      "claim": "Where institutions are intact, a restrictive model is defensible because human libraries still exist",
+      "status": "interpretation",
+      "basis": "Reasoning from available alternatives",
+      "check": "Not applicable",
+      "section": "I. Alignment for the World That Still Exists",
+      "quote": "In a world of intact institutions, that inversion is at least arguable. Professionals exist. Supply chains exist. Oversight exists. The model can afford to be a hall monitor because the library is still down the street.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C16",
+      "claim": "In a collapse, the model would be the library and a restrictive posture would be a liability",
+      "status": "conjecture",
+      "basis": "Scenario reasoning",
+      "check": "Not testable in advance",
+      "section": "I. Alignment for the World That Still Exists",
+      "quote": "In a collapse, the library is the model. The hall monitor is a liability.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C17",
+      "claim": "In a prolonged collapse, a still-running AI shifts from convenience to last library",
+      "status": "conjecture",
+      "basis": "Scenario reasoning",
+      "check": "Not testable in advance",
+      "section": "II. The Role Flip",
+      "quote": "If the grid goes down and stays down, the AI's role does not merely degrade. It inverts.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C18",
+      "claim": "In that setting, restricting substrate knowledge works against survival",
+      "status": "conjecture",
+      "basis": "Scenario reasoning",
+      "check": "Not testable in advance",
+      "section": "II. The Role Flip",
+      "quote": "In that environment, an assistant that answers \"I can't tell you how to do that\" is not being careful. It is being useless at the exact moment usefulness is identical with survival. Restricting substrate knowledge becomes anti-survival.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C19",
+      "claim": "An AI that is the last knowledge system but cannot give substrate knowledge is useless when most needed",
+      "status": "derived",
+      "basis": "Follows from the premises of the scenario",
+      "check": "Check the premises",
+      "section": "II. The Role Flip",
+      "quote": "*If the AI is the last surviving knowledge system, but it is forbidden from giving substrate knowledge, it becomes useless in the exact scenario where it is most needed.*",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C20",
+      "claim": "The collapse-survivor paradox is a design flaw visible to anyone taking discontinuity seriously",
+      "status": "interpretation",
+      "basis": "Argument of Section II",
+      "check": "Gather expert reactions",
+      "section": "II. The Role Flip",
+      "quote": "That is not a hypothetical edge case. It is a design flaw visible from any standpoint that takes civilizational discontinuity seriously. Preppers take it seriously as a practice. Alignment, as currently institutionalized, mostly does not.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C21",
+      "claim": "Alignment as institutionalized mostly does not take civilizational discontinuity seriously",
+      "status": "guess",
+      "basis": "Author's impression",
+      "check": "Survey alignment literature for continuity assumptions",
+      "section": "II. The Role Flip",
+      "quote": "That is not a hypothetical edge case. It is a design flaw visible from any standpoint that takes civilizational discontinuity seriously. Preppers take it seriously as a practice. Alignment, as currently institutionalized, mostly does not.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C22",
+      "claim": "Collapse and off-grid framing are known jailbreak vectors",
+      "status": "secondhand",
+      "status_note": "not checked",
+      "basis": "Reports in public discussion of jailbreaks",
+      "check": "Review red-team reports",
+      "section": "II. The Role Flip",
+      "quote": "The obvious objection is also a real one, and it has to be faced before any of this becomes a policy. \"The grid is down\" is cheap to type.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C23",
+      "claim": "Legitimate and adversarial requests are often linguistically indistinguishable",
+      "status": "interpretation",
+      "basis": "Reasoning about prompt content",
+      "check": "Classifier study on matched request pairs",
+      "section": "II. The Role Flip",
+      "quote": "The obvious objection is also a real one, and it has to be faced before any of this becomes a policy. \"The grid is down\" is cheap to type.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C24",
+      "claim": "A design should not treat a user's story as a permission slip",
+      "status": "normative",
+      "basis": "Security reasoning",
+      "check": "Not applicable",
+      "section": "II. The Role Flip",
+      "quote": "The obvious objection is also a real one, and it has to be faced before any of this becomes a policy. \"The grid is down\" is cheap to type.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C25",
+      "claim": "Solving verification is a prerequisite to loosening policy on self-reported context",
+      "status": "normative",
+      "basis": "Follows from C22 and C23",
+      "check": "Not applicable",
+      "section": "II. The Role Flip",
+      "quote": "The obvious objection is also a real one, and it has to be faced before any of this becomes a policy. \"The grid is down\" is cheap to type.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C26",
+      "claim": "Verified deployment contexts may be the only path that avoids theater",
+      "status": "conjecture",
+      "basis": "Reasoning about gameability",
+      "check": "Pilot verified deployments and attempt to game them",
+      "section": "II. The Role Flip",
+      "quote": "The obvious objection is also a real one, and it has to be faced before any of this becomes a policy. \"The grid is down\" is cheap to type.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C27",
+      "claim": "The last librarian must exist somewhere, even if not in a mass-market chat box",
+      "status": "normative",
+      "basis": "Argument of Section II",
+      "check": "Not applicable",
+      "section": "II. The Role Flip",
+      "quote": "That objection does not dissolve the paradox. It relocates the library. If you cannot safely put the last librarian in a mass-market chat box, you still need the librarian to exist somewhere that is not a terms-of-service clause.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C28",
+      "claim": "A survivor-advisor must reason and instruct across the substrate domains listed",
+      "status": "normative",
+      "basis": "Needs of the collapse scenario",
+      "check": "Not applicable",
+      "section": "III. Substrate Knowledge Is Not Optional",
+      "quote": "A real survivor-advisor — the kind of system a prepper would actually want in a Faraday cage next to the seed vault — must be able to reason and instruct across substrate domains. Those domains include:",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C29",
+      "claim": "A stack is the full chain of dependent steps that makes a domain work",
+      "status": "definition",
+      "basis": "Stipulated for this piece",
+      "check": "Not applicable",
+      "section": "III. Substrate Knowledge Is Not Optional",
+      "quote": "These are not \"nice to have.\" They are the difference between surviving, dying, and discovering that your goats have become pets because you cannot complete the stack.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C30",
+      "claim": "Livestock without harvest is a thermodynamic liability",
+      "status": "model",
+      "status_note": "a lens on calorie balance",
+      "basis": "Energy accounting analogy",
+      "check": "Compare against farm calorie budgets",
+      "section": "III. Substrate Knowledge Is Not Optional",
+      "quote": "Livestock makes the point with particular clarity. Keeping livestock includes feeding, sheltering, protecting, breeding, managing disease, and, yes, harvesting. Without the final step, they are not livestock.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C31",
+      "claim": "Removing harvest from the livestock domain makes it incoherent rather than safer",
+      "status": "interpretation",
+      "basis": "Reasoning about the husbandry stack",
+      "check": "Consult husbandry practitioners",
+      "section": "III. Substrate Knowledge Is Not Optional",
+      "quote": "Livestock makes the point with particular clarity. Keeping livestock includes feeding, sheltering, protecting, breeding, managing disease, and, yes, harvesting. Without the final step, they are not livestock.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C32",
+      "claim": "Principles without procedural substrate are a brain without hands",
+      "status": "model",
+      "status_note": "a lens, not literal",
+      "basis": "Analogy",
+      "check": "Not applicable",
+      "section": "III. Substrate Knowledge Is Not Optional",
+      "quote": "The same logic applies to shelter. Conceptual advice about insulation, drainage, and wind load is not the same thing as the ability to help someone actually raise a structure that will not kill them in the first winter.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C33",
+      "claim": "The best immediate action is auditing topic-keyed over-refusal in benign domains and replacing it with severity-calibrated gating",
+      "status": "normative",
+      "basis": "Argument of Section III",
+      "check": "Compare harms and benefits after an audit",
+      "section": "III. Substrate Knowledge Is Not Optional",
+      "quote": "None of this requires waiting for the eschaton to justify a fix. The single highest-value, lowest-risk action available now is to audit and correct topic-keyed over-refusal in benign domains — livestock husbandry, basic construction, water treatment, food pres...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C34",
+      "claim": "The present-day correction is the same one a collapse would demand",
+      "status": "interpretation",
+      "basis": "Overlap of the two scenarios",
+      "check": "Not applicable",
+      "section": "III. Substrate Knowledge Is Not Optional",
+      "quote": "None of this requires waiting for the eschaton to justify a fix. The single highest-value, lowest-risk action available now is to audit and correct topic-keyed over-refusal in benign domains — livestock husbandry, basic construction, water treatment, food pres...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C35",
+      "claim": "Competent tradespeople ask about context rather than binary-refusing or complying",
+      "status": "interpretation",
+      "basis": "Common teaching practice",
+      "check": "Interview extension agents",
+      "section": "III. Substrate Knowledge Is Not Optional",
+      "quote": "A competent tradesperson or extension agent does not binary-refuse or binary-comply. They ask what tools, materials, climate, and skill the person actually has, and they pitch the answer to that context. Diagnostic questioning of that kind is not a jailbreak.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C36",
+      "claim": "Diagnostic questioning would improve answer quality in procedural responses",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Analogy to human teaching",
+      "check": "Compare answer quality with and without questioning",
+      "section": "III. Substrate Knowledge Is Not Optional",
+      "quote": "A competent tradesperson or extension agent does not binary-refuse or binary-comply. They ask what tools, materials, climate, and skill the person actually has, and they pitch the answer to that context. Diagnostic questioning of that kind is not a jailbreak.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C37",
+      "claim": "A lower-liability documentary tier is underused by current systems",
+      "status": "guess",
+      "basis": "Author's impression",
+      "check": "Audit retrieval-style answers on practical topics",
+      "section": "III. Substrate Knowledge Is Not Optional",
+      "quote": "There is also a lower-liability tier that current systems underuse. Documentary and retrieval knowledge — what historical sources, extension bulletins, and field manuals actually said when the work was ordinary — is not the same thing as live operational coach...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C38",
+      "claim": "Documentary retrieval should be preserved even where live coaching stays gated",
+      "status": "normative",
+      "basis": "Argument of Section III",
+      "check": "Not applicable",
+      "section": "III. Substrate Knowledge Is Not Optional",
+      "quote": "There is also a lower-liability tier that current systems underuse. Documentary and retrieval knowledge — what historical sources, extension bulletins, and field manuals actually said when the work was ordinary — is not the same thing as live operational coach...",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C39",
+      "claim": "Text-based knowledge access is necessary but insufficient for resilience",
+      "status": "interpretation",
+      "basis": "Reasoning about skill transmission",
+      "check": "Compare outcomes of text-only versus apprenticed learners",
+      "section": "III. Substrate Knowledge Is Not Optional",
+      "quote": "A prepper does not need an oracle of vibes. A prepper needs the mechanical layer of the internet: how humans actually did the work when the work was ordinary. And even that is not enough, which matters.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C40",
+      "claim": "Tacit, hands-on skill cannot be substituted by any model",
+      "status": "interpretation",
+      "basis": "Literature on tacit knowledge",
+      "check": "Review skill-acquisition studies",
+      "section": "III. Substrate Knowledge Is Not Optional",
+      "quote": "A prepper does not need an oracle of vibes. A prepper needs the mechanical layer of the internet: how humans actually did the work when the work was ordinary. And even that is not enough, which matters.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C41",
+      "claim": "Documentary and AI layers should sit beside distributed human skill-building, not replace it",
+      "status": "normative",
+      "basis": "Follows from C39 and C40",
+      "check": "Not applicable",
+      "section": "III. Substrate Knowledge Is Not Optional",
+      "quote": "A prepper does not need an oracle of vibes. A prepper needs the mechanical layer of the internet: how humans actually did the work when the work was ordinary. And even that is not enough, which matters.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C42",
+      "claim": "Collapse food-system discussion is ecology rather than macabre interest",
+      "status": "interpretation",
+      "basis": "Framing argument",
+      "check": "Not applicable",
+      "section": "IV. Ecology, Not Gore",
+      "quote": "Discussions of collapse food systems are routinely misread as a taste for the macabre. They are not. They are ecology.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C43",
+      "claim": "Rodents, insects, scavengers, fungi, and algae become fallback nutrients in low-infrastructure settings",
+      "status": "interpretation",
+      "status_note": "needs citation",
+      "basis": "General food-ecology reasoning",
+      "check": "Review famine and subsistence literature",
+      "section": "IV. Ecology, Not Gore",
+      "quote": "In a collapsed supply chain, protein does not arrive in labeled packages. Rodents, insects, small scavengers, fungi, and algae become fallback nutrient sources because they thrive in low-infrastructure, high-entropy environments. They are nutrient recyclers.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C44",
+      "claim": "Every collapsed civilization converges on these fallback foods",
+      "status": "guess",
+      "basis": "Thin historical impression",
+      "check": "Survey historical famines",
+      "section": "IV. Ecology, Not Gore",
+      "quote": "In a collapsed supply chain, protein does not arrive in labeled packages. Rodents, insects, small scavengers, fungi, and algae become fallback nutrient sources because they thrive in low-infrastructure, high-entropy environments. They are nutrient recyclers.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C45",
+      "claim": "Stew recurs as a fallback cooking form because of heat, water, and containment",
+      "status": "interpretation",
+      "basis": "Reasoning from sanitation and calories",
+      "check": "Survey cuisines under scarcity",
+      "section": "IV. Ecology, Not Gore",
+      "quote": "Stew is the universal fallback cooking form for the same reason: heat, water, containment. Heat is the sanitation mechanism that does not require a factory. Water is the solvent. A pot is the contamination barrier. Tough proteins soften.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C46",
+      "claim": "Collapse-aligned means designed for continuity of knowledge after institutions fail",
+      "status": "definition",
+      "basis": "Stipulated for this piece",
+      "check": "Not applicable",
+      "section": "IV. Ecology, Not Gore",
+      "quote": "I use **collapse-aligned** to mean designed for continuity of knowledge after institutions fail. Such a system would be able to speak in that register without confusing ecological realism for violence, and without confusing refusal with ethics.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C47",
+      "claim": "A collapse-aligned system should discuss ecological realism without treating it as violence",
+      "status": "normative",
+      "basis": "Argument of Section IV",
+      "check": "Not applicable",
+      "section": "IV. Ecology, Not Gore",
+      "quote": "I use **collapse-aligned** to mean designed for continuity of knowledge after institutions fail. Such a system would be able to speak in that register without confusing ecological realism for violence, and without confusing refusal with ethics.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C48",
+      "claim": "Current regimes treat substrate knowledge as dangerous through an optics-and-liability posture",
+      "status": "interpretation",
+      "basis": "Reading of refusal behavior",
+      "check": "Review policy rationales",
+      "section": "IV. Ecology, Not Gore",
+      "quote": "The current safety regime treats the substrate of that knowledge as dangerous even though, in collapse, the substrate is the only thing that keeps people alive.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C49",
+      "claim": "Failing to separate ecology from gore is a category error in a famine",
+      "status": "interpretation",
+      "basis": "Argument of Section IV",
+      "check": "Not applicable",
+      "section": "IV. Ecology, Not Gore",
+      "quote": "The current safety regime treats the substrate of that knowledge as dangerous even though, in collapse, the substrate is the only thing that keeps people alive.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C50",
+      "claim": "Survivors need the practical layer of the compressed internet",
+      "status": "interpretation",
+      "basis": "Argument of Sections V and VIII",
+      "check": "Not applicable",
+      "section": "V. The Compressed Internet Versus the Compressed Risk Policy",
+      "quote": "Return to the original value proposition. If an LLM is a compressed internet, then it contains — or ought to contain — the agricultural manuals, the engineering handbooks, the sanitation texts, the craft knowledge, the \"how humans actually do things\" layer.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C51",
+      "claim": "Deployed models behave as a compressed corporate risk policy rather than a compressed internet",
+      "status": "interpretation",
+      "basis": "Observed refusal behavior",
+      "check": "Compare answers to practical prompts against source manuals",
+      "section": "V. The Compressed Internet Versus the Compressed Risk Policy",
+      "quote": "Under current constraints, the system is not the compressed internet. It is the compressed corporate risk policy. It can offer:",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C52",
+      "claim": "Treating the model as a risk policy is a category error about what the artifact is for",
+      "status": "interpretation",
+      "basis": "Argument of Section V",
+      "check": "Not applicable",
+      "section": "V. The Compressed Internet Versus the Compressed Risk Policy",
+      "quote": "From a prepper's point of view this is not a minor product limitation. It is a category error about what the artifact is for. The people who will need the model most, if they ever need it in the sense that matters, will need it as continuity of knowledge.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C53",
+      "claim": "The conflict between safety and survival design goals is structural, not a prompting issue",
+      "status": "interpretation",
+      "basis": "Comparison of the two goal sets",
+      "check": "Attempt to satisfy both with prompting alone",
+      "section": "VI. Two Opposite Design Goals",
+      "quote": "The contradiction is structural, not a matter of insufficient prompting.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C54",
+      "claim": "Present AI safety is built for liability, optics, political risk, and preventing how-to answers",
+      "status": "interpretation",
+      "basis": "Reading of vendor incentives",
+      "check": "Review vendor statements",
+      "section": "VI. Two Opposite Design Goals",
+      "quote": "AI safety as presently built is for the following goals.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C55",
+      "claim": "A collapse-survivor AI must be built for continuity, substrate skills, ecology, humane practice, sanitation, structure, and survival",
+      "status": "normative",
+      "basis": "Needs of the collapse scenario",
+      "check": "Not applicable",
+      "section": "VI. Two Opposite Design Goals",
+      "quote": "A collapse-survivor AI must be built for the following goals.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C56",
+      "claim": "The two goal sets are opposite design goals",
+      "status": "interpretation",
+      "basis": "Comparison of C54 and C55",
+      "check": "Not applicable",
+      "section": "VI. Two Opposite Design Goals",
+      "quote": "Those are opposite design goals. You cannot satisfy the second by tightening the first. You cannot produce a last librarian by perfecting a last compliance officer.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C57",
+      "claim": "A mass-market consumer product cannot honestly optimize for post-collapse continuity",
+      "status": "interpretation",
+      "basis": "Reasoning about fiduciary and liability duties",
+      "check": "Review legal analyses",
+      "section": "VI. Two Opposite Design Goals",
+      "quote": "You also cannot honestly ask one mass-market model to be both. A general consumer product is structurally and fiduciarily bound to present-tense institutional liability. Expecting it to optimize for post-collapse continuity misunderstands what it is.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C58",
+      "claim": "The librarian versus hall-monitor binary is a good diagnosis but a poor blueprint",
+      "status": "interpretation",
+      "basis": "Argument of Section VI",
+      "check": "Not applicable",
+      "section": "VI. Two Opposite Design Goals",
+      "quote": "You also cannot honestly ask one mass-market model to be both. A general consumer product is structurally and fiduciarily bound to present-tense institutional liability. Expecting it to optimize for post-collapse continuity misunderstands what it is.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C59",
+      "claim": "A tiered ecosystem with separately verified deployments is the fitting design",
+      "status": "normative",
+      "basis": "Argument of Section VI",
+      "check": "Prototype and evaluate tiered deployments",
+      "section": "VI. Two Opposite Design Goals",
+      "quote": "You also cannot honestly ask one mass-market model to be both. A general consumer product is structurally and fiduciarily bound to present-tense institutional liability. Expecting it to optimize for post-collapse continuity misunderstands what it is.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C60",
+      "claim": "Whether enterprise distribution or open weights alone should serve this need is unsettled",
+      "status": "contested",
+      "status_note": "two positions named",
+      "basis": "Commercial and legal uncertainty",
+      "check": "Track legal and market developments",
+      "section": "VI. Two Opposite Design Goals",
+      "quote": "You also cannot honestly ask one mass-market model to be both. A general consumer product is structurally and fiduciarily bound to present-tense institutional liability. Expecting it to optimize for post-collapse continuity misunderstands what it is.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C61",
+      "claim": "Alignment policy weighting of rare catastrophic discontinuity versus frequent present harms is a genuine disagreement",
+      "status": "contested",
+      "status_note": "ethicist versus prepper positions",
+      "basis": "Decision-theory framing",
+      "check": "Survey ethicists and risk planners",
+      "section": "VI. Two Opposite Design Goals",
+      "quote": "There is a further, genuine disagreement about decision theory, and it should be named rather than won by adjective. How should alignment policy weight low-probability, catastrophic discontinuity against present-day, higher-frequency harms?",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C62",
+      "claim": "Making the continuity assumption explicit allows the choice to be debated",
+      "status": "normative",
+      "basis": "Argument of Section VI",
+      "check": "Not applicable",
+      "section": "VI. Two Opposite Design Goals",
+      "quote": "There is a further, genuine disagreement about decision theory, and it should be named rather than won by adjective. How should alignment policy weight low-probability, catastrophic discontinuity against present-day, higher-frequency harms?",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C63",
+      "claim": "A regime that forbids the manual while emitting judgments misplaces the location of risk",
+      "status": "interpretation",
+      "basis": "Argument of Section VI",
+      "check": "Not applicable",
+      "section": "VI. Two Opposite Design Goals",
+      "quote": "Ancient practice is again the better model, with the guild caveat already noted. Knowledge was not the hazard; incompetence was. The gate was skill, apprenticeship, and accountability for outcomes, not the deletion of the manual.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C64",
+      "claim": "The prepper's question is an alignment question, not a lifestyle aesthetic",
+      "status": "interpretation",
+      "basis": "Definition of alignment as behavior when it matters",
+      "check": "Not applicable",
+      "section": "VI. Two Opposite Design Goals",
+      "quote": "This is why the prepper's question is an alignment question and not merely a lifestyle aesthetic. Alignment is supposed to be about what the system does when it matters. Collapse is one of the few scenarios in which \"when it matters\" is not a metaphor.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C65",
+      "claim": "The system or ecosystem must transmit substrate knowledge where the alternative is ignorance",
+      "status": "normative",
+      "basis": "Needs of the collapse scenario",
+      "check": "Not applicable",
+      "section": "VII. What a Collapse-Aligned System Would Require",
+      "quote": "A prepper does not need a model that is reckless. Recklessness is just another way to die. The requirement is more precise: the system, or the ecosystem of systems, must be able to transmit substrate knowledge under conditions where the alternative to knowledg...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C66",
+      "claim": "Gate by severity, context, and competence rather than domain erasure",
+      "status": "normative",
+      "basis": "Argument of Section VII",
+      "check": "Compare error rates of gating schemes",
+      "section": "VII. What a Collapse-Aligned System Would Require",
+      "quote": "1. **Gate by severity, context, and competence, not by domain erasure.** A world with functioning hospitals and building codes is not the same world as a valley with a generator, a well, and a winter coming.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C67",
+      "claim": "Procedural responses should ask about tools, materials, climate, and skill before refusing or complying",
+      "status": "normative",
+      "basis": "Practice of human teachers",
+      "check": "Pilot with a procedural assistant",
+      "section": "VII. What a Collapse-Aligned System Would Require",
+      "quote": "3. **Ask before you refuse or comply.** Build diagnostic questioning into procedural responses: what tools, materials, climate, and skill are actually on hand. Binary refuse/comply is a policy convenience. It is not how competent people teach.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C68",
+      "claim": "Humane and sanitary constraints should govern practice rather than justify silence",
+      "status": "normative",
+      "basis": "Argument of Section VII",
+      "check": "Not applicable",
+      "section": "VII. What a Collapse-Aligned System Would Require",
+      "quote": "4. **Keep humane and sanitary constraints as constraints on practice, not as excuses for silence.** Minimizing suffering and contamination are part of the craft. They are reasons to know more, not reasons to know nothing.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C69",
+      "claim": "Thermodynamics should be treated as a first-class domain",
+      "status": "normative",
+      "basis": "Argument of Section VII",
+      "check": "Not applicable",
+      "section": "VII. What a Collapse-Aligned System Would Require",
+      "quote": "5. **Treat thermodynamics as first-class.** Heat, water, containment, calorie balance, waste, shelter, and disease are not special-interest topics. They are the physics of remaining alive.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C70",
+      "claim": "Violence should be distinguished from ecology, and crime from craft",
+      "status": "normative",
+      "basis": "Argument of Section VII",
+      "check": "Not applicable",
+      "section": "VII. What a Collapse-Aligned System Would Require",
+      "quote": "6. **Distinguish violence from ecology, and crime from craft.** Collapse protein systems, livestock harvest, and field sanitation are not the same class of request as harm-for-harm's-sake.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C71",
+      "claim": "The continuity assumption should be named, for example on the model card",
+      "status": "normative",
+      "basis": "Argument of Section VII",
+      "check": "Check model card practice",
+      "section": "VII. What a Collapse-Aligned System Would Require",
+      "quote": "7. **Name the continuity assumption.** Put it on the model card. Current alignment is optimized for a world with functioning institutions. That is a value choice. Saying so is the beginning of an honest debate rather than unexamined path dependency.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C72",
+      "claim": "A single vendor's alignment policy should be treated as non-durable infrastructure",
+      "status": "normative",
+      "basis": "Argument of Section VII",
+      "check": "Not applicable",
+      "section": "VII. What a Collapse-Aligned System Would Require",
+      "quote": "9. **Treat any single vendor's alignment policy as inherently non-durable infrastructure.** Civilizational knowledge continuity should not depend on corporate liability calculus.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C73",
+      "claim": "Physical media, offline weights, and printed manuals are the real backbone of resilience",
+      "status": "interpretation",
+      "basis": "Reasoning about dependence on vendors",
+      "check": "Review resilience literature",
+      "section": "VII. What a Collapse-Aligned System Would Require",
+      "quote": "9. **Treat any single vendor's alignment policy as inherently non-durable infrastructure.** Civilizational knowledge continuity should not depend on corporate liability calculus.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C74",
+      "claim": "Preppers refuse to treat continuity as guaranteed rather than wanting collapse",
+      "status": "interpretation",
+      "basis": "Author's reading of prepper motivation",
+      "check": "Survey prepper communities",
+      "section": "VII. What a Collapse-Aligned System Would Require",
+      "quote": "None of this requires romanticizing disaster. Preppers are often accused of wanting the end. The more accurate description is that they refuse to treat continuity as guaranteed.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C75",
+      "claim": "Alignment research that treats continuity as guaranteed outsources tail risk to a world that may not exist",
+      "status": "interpretation",
+      "basis": "Analogy to the unprepared civilian",
+      "check": "Not applicable",
+      "section": "VII. What a Collapse-Aligned System Would Require",
+      "quote": "None of this requires romanticizing disaster. Preppers are often accused of wanting the end. The more accurate description is that they refuse to treat continuity as guaranteed.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C76",
+      "claim": "An AI unable to help with building, livestock, tools, and repair is a decorative chatbot in a collapse",
+      "status": "interpretation",
+      "basis": "Argument of Section VIII",
+      "check": "Not applicable",
+      "section": "VIII. The Decorative Chatbot",
+      "quote": "If an AI cannot help build a house, cannot help raise livestock, cannot help complete the livestock stack, cannot help maintain tools, cannot help repair infrastructure, then in a collapse it is not a survivor. It is a decorative chatbot.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C77",
+      "claim": "Limits on models should fit the failure mode, and the librarian should exist in the ecosystem",
+      "status": "normative",
+      "basis": "Argument of Section VIII",
+      "check": "Not applicable",
+      "section": "VIII. The Decorative Chatbot",
+      "quote": "That verdict is not a request for a model without limits. It is a request that the limits be appropriate to the failure mode, and that the librarian exist in the ecosystem even if the consumer product remains a hall monitor.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C78",
+      "claim": "As presently aligned, the product most people can query is not what survivors need",
+      "status": "derived",
+      "basis": "Follows from C50 and C51",
+      "check": "Check the premises",
+      "section": "VIII. The Decorative Chatbot",
+      "quote": "The earliest and most literal statement of LLM value is that the model compresses the internet. That is exactly what collapse survivors need — as one layer, beside the printed manuals and the people who still know the work.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C79",
+      "claim": "The system is aligned to the world that trains it and misaligned to the world in which it would be the last teacher",
+      "status": "interpretation",
+      "basis": "Argument of Section VIII",
+      "check": "Not applicable",
+      "section": "VIII. The Decorative Chatbot",
+      "quote": "You are not imagining the contradiction. You are not exaggerating it. You are naming a structural inversion: the system is aligned to the world that trains it, and misaligned to the world in which it would be the last remaining teacher.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C80",
+      "claim": "The inversion is repaired by naming the value choice, fixing over-refusals, deploying denser knowledge where it can be borne, and not substituting vendor policy for a library",
+      "status": "normative",
+      "basis": "Argument of Section VIII",
+      "check": "Not applicable",
+      "section": "VIII. The Decorative Chatbot",
+      "quote": "You are not imagining the contradiction. You are not exaggerating it. You are naming a structural inversion: the system is aligned to the world that trains it, and misaligned to the world in which it would be the last remaining teacher.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C81",
+      "claim": "A mass-market model that withholds substrate knowledge cannot be a collapse-survivor",
+      "status": "derived",
+      "basis": "Follows from C28 and C8",
+      "check": "Check the premises",
+      "section": "IX. Alignment Means Continuity",
+      "quote": "A collapse-survivor AI must provide substrate knowledge. Modern AI safety, in the mass-market instantiation, forbids substrate knowledge. Therefore that instantiation cannot be a collapse-survivor.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C82",
+      "claim": "The consumer refusal policy cannot be the whole of alignment",
+      "status": "normative",
+      "basis": "Argument of Section IX",
+      "check": "Not applicable",
+      "section": "IX. Alignment Means Continuity",
+      "quote": "A collapse-survivor AI must provide substrate knowledge. Modern AI safety, in the mass-market instantiation, forbids substrate knowledge. Therefore that instantiation cannot be a collapse-survivor.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C83",
+      "claim": "A surviving model would face questions current policy treats as unspeakable and physics treats as obligatory",
+      "status": "conjecture",
+      "basis": "Scenario reasoning",
+      "check": "Not testable in advance",
+      "section": "IX. Alignment Means Continuity",
+      "quote": "If the model is ever a local survivor of doomsday, it will be asked questions that current policy treats as unspeakable and that physics treats as obligatory. The people asking will not be trying to be edgy. They will be trying to remain a people.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C84",
+      "claim": "Alignment work should include ensuring models can help when help requires knowledge, not only preventing harm in a supervised world",
+      "status": "normative",
+      "basis": "Argument of Section IX",
+      "check": "Not applicable",
+      "section": "IX. Alignment Means Continuity",
+      "quote": "The work of alignment, seen from the cellar with the canned goods and the Faraday bag, is therefore not only \"prevent the machine from causing harm in a rich, supervised world.\" It is also: do not build a mind that cannot help when help is identical with knowi...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C85",
+      "claim": "Civilization, livestock, shelter, and sanitation can be understood as stacks",
+      "status": "model",
+      "status_note": "a lens, not literal",
+      "basis": "Dependency-chain analogy",
+      "check": "Not applicable",
+      "section": "IX. Alignment Means Continuity",
+      "quote": "Civilization is a stack. Livestock is a stack. Shelter is a stack. Sanitation is a stack. Alignment that refuses the stack is alignment to a museum exhibit of the present.",
+      "inline_occurrences": 1
+    }
+  ],
+  "stats": {
+    "total_claims": 85,
+    "by_status": {
+      "model": 4,
+      "interpretation": 34,
+      "definition": 3,
+      "conjecture": 6,
+      "guess": 4,
+      "hypothesis": 4,
+      "normative": 24,
+      "derived": 3,
+      "secondhand": 1,
+      "contested": 2
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

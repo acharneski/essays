@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Page Not Found — Cognotik Essays</title>
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fraunces:wght@700&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/themes.css" />
+    <link rel="stylesheet" href="/css/essay-page.css" />
+  </head>
+  <body>
+    <main class="essay-shell" style="text-align: center; padding-top: 4rem">
+      <p class="meta-chip" style="font-size: 0.85rem; letter-spacing: 0.1em">ERROR 404</p>
+      <h1 class="essay-title">Volume Not Found on This Shelf</h1>
+      <p class="essay-subtitle" style="max-width: 52ch; margin: 0.8rem auto 2rem">
+        The essay or resource you requested does not exist at this path. Return to the 3D library or
+        browse the complete essays archive.
+      </p>
+      <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap">
+        <a class="companion-btn-primary" href="/">Open 3D Library</a>
+        <a class="companion-btn-secondary" href="/articles/">Browse All Essays</a>
+      </div>
+    </main>
+  </body>
+</html>

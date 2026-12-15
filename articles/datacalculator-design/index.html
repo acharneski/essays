@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="reactive-programming, end-user-programming, spreadsheets-and-workbooks, programming-language-design, ai-assisted-authoring, datacalculator, typed-workbooks, relational-spreadsheets, dimensional-analysis, incremental-recalculation, html-forms, markdown2, zero-trust-execution, gas-metering, early-cutoff, a1-migration, declarative-ui" />
+    <meta name="description" content="Design specification for DataCalculator, a typed, relational, reactive workbook runtime that replaces A1 spreadsheet coordinates with named schemas, pure…" />
+    <title>DataCalculator: Design — Cognotik Essays</title>
+    <link rel="canonical" href="https://essays.cognotik.com/articles/datacalculator-design/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="DataCalculator: Design — Cognotik Essays" />
+    <meta property="og:description" content="Design specification for DataCalculator, a typed, relational, reactive workbook runtime that replaces A1 spreadsheet coordinates with named schemas, pure…" />
+    <meta property="og:url" content="https://essays.cognotik.com/articles/datacalculator-design/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DataCalculator: Design — Cognotik Essays" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2026-12-19" />
+    <meta property="article:modified_time" content="2026-12-19" />
+    <meta property="article:section" content="Physics &amp; Computation" />
+    <meta property="article:tag" content="reactive-programming" />
+    <meta property="article:tag" content="end-user-programming" />
+    <meta property="article:tag" content="spreadsheets-and-workbooks" />
+    <meta property="article:tag" content="programming-language-design" />
+    <meta property="article:tag" content="ai-assisted-authoring" />
+    <meta property="article:tag" content="datacalculator" />
+    <meta property="article:tag" content="typed-workbooks" />
+    <meta property="article:tag" content="relational-spreadsheets" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DataCalculator: Design — Cognotik Essays" />
+    <meta name="twitter:description" content="Design specification for DataCalculator, a typed, relational, reactive workbook runtime that replaces A1 spreadsheet coordinates with named schemas, pure…" />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="DataCalculator: Design — Cognotik Essays" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/essay-page.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","@id":"https://essays.cognotik.com/articles/datacalculator-design/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://essays.cognotik.com/articles/datacalculator-design/"},"url":"https://essays.cognotik.com/articles/datacalculator-design/","headline":"DataCalculator: Design","alternativeHeadline":"A typed, relational, reactive workbook with forms and grids as views","description":"Design specification for DataCalculator, a typed, relational, reactive workbook runtime that replaces A1 spreadsheet coordinates with named schemas, pure…","abstract":"DataCalculator is an embeddable, typed, relational, reactive data-and-expression runtime designed to add spreadsheet-style live formulas to HTML forms, Markdown documents, and standalone workbooks without A1 coordinates or imperative JavaScript. It separates the underlying data-and-formula model from views (forms, grids, cards, charts, diagrams) using named references, exact decimal money, linear dimensional analysis, and a pure, gas-metered JavaScript-subset expression language compiled into flat instructions. By keeping formulas pure, deterministic, and non-evaled, DataCalculator enables zero-trust embedding of AI-authored micro-applications and leaves the document model ready for future relational solving.","inLanguage":"en","datePublished":"2026-12-19","dateModified":"2026-12-19","wordCount":8225,"timeRequired":"PT36M","articleSection":"Physics & Computation","keywords":"reactive-programming, end-user-programming, spreadsheets-and-workbooks, programming-language-design, ai-assisted-authoring, datacalculator, typed-workbooks, relational-spreadsheets, dimensional-analysis, incremental-recalculation, html-forms, markdown2, zero-trust-execution, gas-metering, early-cutoff, a1-migration, declarative-ui","image":["https://essays.cognotik.com/og-image.png"],"author":[{"@type":"Organization","name":"SimiaCryptus","url":"https://essays.cognotik.com/"}],"publisher":{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"}},"isPartOf":{"@id":"https://essays.cognotik.com/#website"}},{"@type":"BreadcrumbList","@id":"https://essays.cognotik.com/articles/datacalculator-design/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Essays","item":"https://essays.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Essays","item":"https://essays.cognotik.com/articles/"},{"@type":"ListItem","position":3,"name":"DataCalculator: Design","item":"https://essays.cognotik.com/articles/datacalculator-design/"}]}]}</script>
+  </head>
+  <body style="--entry-accent: #a78bfa">
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a class="reader-brand" href="../../?essay=datacalculator-design">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="../">All Essays</a>
+        <span class="reader-meta-pill">36 min read · 8,225 words</span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+      <div class="reader-bar-actions">
+        
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="typo-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="typo-popout-menu" title="Typography &amp; layout settings">Aa ▾</button>
+          <div class="reader-popout-panel" id="typo-popout-menu" role="dialog" aria-label="Typography settings" hidden>
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="theme-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-popout-menu" title="Colour theme">Theme ▾</button>
+          <div class="reader-popout-panel" id="theme-popout-menu" role="dialog" aria-label="Colour theme" hidden>
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">⇪ Share</button>
+        <a class="reader-nav-link" href="essay.md" download="datacalculator-design.md">.md ↓</a>
+        <a class="reader-nav-link" href="essay.json" target="_blank" rel="noopener">essay.json ↗</a>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Cognotik Essays</a></li>
+        <li><a href="../">Archive</a></li>
+        <li><a href="../#physics-and-cs">Physics &amp; Computation</a></li>
+        <li aria-current="page">DataCalculator: Design</li>
+      </ol>
+    </nav>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header class="essay-header">
+            <div class="essay-eyebrow">
+              <a class="domain-badge" href="../#physics-and-cs">Physics &amp; Computation</a>
+              <span class="meta-chip">36 min read</span>
+              <span class="meta-chip">8,225 words</span>
+              <span class="meta-chip">5 tracked claims</span>
+              <time class="meta-chip" datetime="2026-12-19">2026-12-19</time>
+            </div>
+            <h1 class="essay-title">DataCalculator: Design</h1>
+            <p class="essay-subtitle">A typed, relational, reactive workbook with forms and grids as views</p>
+            <div class="essay-abstract-box">
+              <span class="essay-abstract-label">Summary</span>
+              DataCalculator is an embeddable, typed, relational, reactive data-and-expression runtime designed to add spreadsheet-style live formulas to HTML forms, Markdown documents, and standalone workbooks without A1 coordinates or imperative JavaScript. It separates the underlying data-and-formula model from views (forms, grids, cards, charts, diagrams) using named references, exact decimal money, linear dimensional analysis, and a pure, gas-metered JavaScript-subset expression language compiled into flat instructions. By keeping formulas pure, deterministic, and non-evaled, DataCalculator enables zero-trust embedding of AI-authored micro-applications and leaves the document model ready for future relational solving.
+            </div>
+            <div class="essay-tags" aria-label="Topics and tags"><span class="essay-tag">reactive-programming</span><span class="essay-tag">end-user-programming</span><span class="essay-tag">spreadsheets-and-workbooks</span><span class="essay-tag">programming-language-design</span><span class="essay-tag">ai-assisted-authoring</span><span class="essay-tag">datacalculator</span><span class="essay-tag">typed-workbooks</span><span class="essay-tag">relational-spreadsheets</span><span class="essay-tag">dimensional-analysis</span><span class="essay-tag">incremental-recalculation</span></div>
+          </header>
+
+          
+          <details class="essay-toc">
+        <summary>Table of Contents (17 sections)</summary>
+        <nav aria-label="Table of contents">
+          <ol>
+            <li><a href="#a-typed-relational-reactive-workbook-with-forms-and-grids-as-views">A typed, relational, reactive workbook with forms and grids as views</a></li>
+          <li><a href="#1-what-datacalculator-is">1. What DataCalculator Is</a></li>
+          <li><a href="#2-where-it-comes-from">2. Where It Comes From</a></li>
+          <li><a href="#3-design-principles">3. Design Principles</a></li>
+          <li><a href="#4-architecture-overview">4. Architecture Overview</a></li>
+          <li><a href="#5-the-workbook-data-model">5. The Workbook Data Model</a></li>
+          <li><a href="#6-the-type-system">6. The Type System</a></li>
+          <li><a href="#7-the-expression-language">7. The Expression Language</a></li>
+          <li><a href="#8-the-evaluation-engine">8. The Evaluation Engine</a></li>
+          <li><a href="#9-views">9. Views</a></li>
+          <li><a href="#10-embedding">10. Embedding</a></li>
+          <li><a href="#11-serialization">11. Serialization</a></li>
+          <li><a href="#12-solving-out-of-scope-not-precluded">12. Solving: Out of Scope, Not Precluded</a></li>
+          <li><a href="#13-the-workbook-as-a-semantic-object">13. The Workbook as a Semantic Object</a></li>
+          <li><a href="#14-scope">14. Scope</a></li>
+          <li><a href="#15-open-questions-and-proposed-resolutions">15. Open Questions and Proposed Resolutions</a></li>
+          <li><a href="#16-summary">16. Summary</a></li>
+          </ol>
+        </nav>
+      </details>
+
+          <div id="essay-body" class="essay-body md2-surface" data-md-src="essay.md">
+            <h2 id="a-typed-relational-reactive-workbook-with-forms-and-grids-as-views">A typed, relational, reactive workbook with forms and grids as views</h2>
+<hr />
+<h2 id="1-what-datacalculator-is">1. What DataCalculator Is</h2>
+<p>DataCalculator is a small, embeddable runtime for <strong>live functional relationships</strong>.</p>
+<p>A DataCalculator document is a graph of named values. Some values are entered by people through ordinary HTML form controls. Some are rows of typed data in sheets. The rest are derived by pure expressions, written in a JavaScript-compatible syntax with deliberately limited semantics. The runtime works out the dependencies, recomputes only what changed, and pushes results back into the page.</p>
+<p>In one line:</p>
+<blockquote><p><strong>Form + Formula = declarative micro-application.</strong></p></blockquote>
+<p>Stated more fully:</p>
+<blockquote><p><strong>DataCalculator is a typed, relational, reactive data-and-expression model, with spreadsheets and forms as views of it.</strong></p></blockquote>
+<p>DataCalculator is not:</p>
+<ul>
+<li><strong>A better Excel clone.</strong> The grid is one view. It is not what the model is made of.</li>
+<li><strong>A web application framework.</strong> There is no imperative code, no event handlers, no component lifecycle.</li>
+<li><strong>A database.</strong> It borrows typed collections, keys, and references from relational design. It stays an in-document, in-memory model.</li>
+<li><strong>A solver.</strong> Not yet. Section 12 explains how the design keeps the door open.</li>
+</ul>
+<p>A mortgage calculator can be highly interactive and still be nothing more than a deterministic function, <code>y = f(x)</code>. DataCalculator exists for that class of thing: documents that <em>describe a computation</em> rather than <em>program an interaction</em>.</p>
+<hr />
+<h2 id="2-where-it-comes-from">2. Where It Comes From</h2>
+<h3 id="21-html-already-solved-forms">2.1 HTML already solved forms</h3>
+<p>Most interactive calculators on the web are built as full applications. A React app is written to multiply three numbers, which is far too much code for the job.</p>
+<p>HTML already provides the UI vocabulary for this:</p>
+<ul>
+<li>number, range, date, and text inputs</li>
+<li>radios, checkboxes, and selects</li>
+<li>fieldsets and labels</li>
+<li><code>&lt;output&gt;</code> and <code>&lt;progress&gt;</code> elements</li>
+<li>built-in validation constraints such as <code>min</code>, <code>max</code>, <code>step</code>, <code>required</code>, and <code>pattern</code></li>
+</ul>
+<p>What HTML lacks is a way to say <strong>how values derive from other values</strong>. You cannot declare that the <code>&lt;output&gt;</code> named <code>payment</code> equals a formula over the inputs named <code>principal</code>, <code>rate</code>, and <code>term</code> without writing JavaScript event handlers.</p>
+<p>DataCalculator supplies only that missing piece, the reactive glue:</p>
+<p>HTML controls ↓  values pure expressions ↓ derived values ↓ HTML outputs</p>
+<h3 id="22-spreadsheets-got-the-computation-right-and-the-addressing-wrong">2.2 Spreadsheets got the computation right and the addressing wrong</h3>
+<p>Spreadsheets are the most successful end-user programming environment ever made. Their core idea is sound: cells hold values or formulas, and the engine keeps a dependency graph and recalculates downstream cells in dependency order.</p>
+<p>But a traditional spreadsheet merges six separate concerns into one surface:</p>
+<ol>
+<li>the data model</li>
+<li>the UI layout</li>
+<li>the coordinate and addressing system</li>
+<li>the formula language</li>
+<li>the computation graph</li>
+<li>persistence</li>
+</ol>
+<p>The coordinate <code>F37</code> ends up carrying almost all the meaning. It doesn&#39;t say what the value is, what type it has, or why it sits next to <code>F36</code>. If you insert a row, meaning shifts. If you copy a formula, relative references rewrite themselves. If you want a schema, you write it in a header row and hope people respect it.</p>
+<p>DataCalculator separates these concerns. It keeps what spreadsheets do well (live formulas, aggregates, cross-references, instant recalculation) and replaces coordinates with names, types, and relations.</p>
+<blockquote><p>What if spreadsheets had been invented after HTML forms, instead of before the web?</p></blockquote>
+<hr />
+<h2 id="3-design-principles">3. Design Principles</h2>
+<ol>
+<li><strong>Describe computation, don&#39;t program interaction.</strong> Authors state relationships. The runtime owns reactivity, ordering, validation, and rendering.</li>
+<li><strong>Let HTML do what HTML is good at.</strong> DataCalculator invents no widget language. Form controls are sources, elements are sinks, and the runtime connects them. A small, fixed view vocabulary exists for hosts that cannot accept raw HTML (§9.5). It is deliberately not a layout or widget framework. Rich grids and charts are delegated to existing libraries through thin adapters (§9.6).</li>
+<li><strong>Expressions are pure.</strong> No side effects, no mutation, no I/O, no ambient globals. The same inputs always produce the same outputs.</li>
+<li><strong>Names, not coordinates.</strong> Every value is addressed semantically: <code>invoice.total</code>, <code>SUM(items.total)</code>. A1 notation belongs to an external migration tool, never to the runtime (§7.8).</li>
+<li><strong>Schema is first-class.</strong> Columns have types, constraints, and units. Validation and dimensional checking come from the type system, not from convention.</li>
+<li><strong>Embeddable first; iframe as last resort.</strong> The runtime is a library that hosts can integrate natively. Isolation in an iframe is available when a host wants it. It is not the default architecture.</li>
+<li><strong>Directional now, relational later.</strong> Version 1 evaluates formulas in one direction, from inputs to outputs. The document model stores relationships in a form a future solver can read without a format change.</li>
+<li><strong>The model is the truth; everything else is a view.</strong> Grids, forms, cards, charts, equations, and dependency diagrams are all projections of one model.</li>
+</ol>
+<hr />
+<h2 id="4-architecture-overview">4. Architecture Overview</h2>
+<p>DataCalculator is built in five layers:</p>
+<p>┌─────────────────────────────────────────────────────────┐ │  Hosts        plain HTML page · Markdown2 · standalone  │ │               document · iframe (isolation mode)        │ ├─────────────────────────────────────────────────────────┤ │  Views        HTML bindings · grid · row form · cards · │ │               charts · equations · dependency graph     │ ├─────────────────────────────────────────────────────────┤ │  Engine       dependency graph · dirty tracking ·       │ │               topological recalculation · errors        │ ├─────────────────────────────────────────────────────────┤ │  Language     parser · name resolution · type checker · │ │               pure function library                     │ ├─────────────────────────────────────────────────────────┤ │  Model        workbook · params · sheets · schemas ·    │ │               rows · formulas · constraints · views     │ └─────────────────────────────────────────────────────────┘</p>
+<p>Dependencies point downward only. The model knows nothing about the DOM. The engine knows nothing about HTML. Views depend on the engine&#39;s public API, and hosts mount views. Because of this layering, the same workbook can drive a Markdown2 block, a bare HTML page, or a headless test harness.</p>
+<hr />
+<h2 id="5-the-workbook-data-model">5. The Workbook Data Model</h2>
+<h3 id="51-top-level-structure">5.1 Top-level structure</h3>
+<p>A <strong>workbook</strong> is the unit of authoring, storage, and embedding. It contains:</p>
+<div class="table-wrap"><table><thead><tr><th>Element</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>params</strong></td><td>Named scalar values. They can be inputs (user-editable) or formulas (derived).</td></tr>
+<tr><td><strong>sheets</strong></td><td>Typed collections of rows, defined by a schema.</td></tr>
+<tr><td><strong>columns</strong></td><td>Fields in a sheet&#39;s schema. Each is either <em>stored</em> (data) or <em>computed</em> (formula).</td></tr>
+<tr><td><strong>rows</strong></td><td>Data records in a sheet. Only stored columns (and explicit overrides, §5.8) are persisted.</td></tr>
+<tr><td><strong>constraints</strong></td><td>Boolean relations that should hold. In v1 they act as validations; later they become solver input.</td></tr>
+<tr><td><strong>views</strong></td><td>Presentation metadata: which grid, form, or chart shows which parts of the model.</td></tr>
+<tr><td><strong>metadata</strong></td><td>Title, description, units registry, locale, version.</td></tr></tbody></table></div>
+<h3 id="52-params-the-scalar-level">5.2 Params: the scalar level</h3>
+<p>Params are the simplest case. They are the named values of a plain form calculator:</p>
+<p>input principal: money(USD) = 300000   { min: 0 } input annualRate: percent   = 6.5%     { min: 0, max: 30 } input years: integer        = 30       { min: 1, max: 50 }</p>
+<p>monthlyRate = annualRate / 12 n           = years <em> 12 payment     = principal </em> monthlyRate / (1 - (1 + monthlyRate) ** -n)</p>
+<p>A workbook can be made of params only. That covers the &quot;HTML form with formulas&quot; use case, with no sheets involved.</p>
+<p>Because <code>annualRate</code> is a <code>percent</code>, its value is <code>0.065</code>, and <code>annualRate / 12</code> is the monthly rate. The same formula must mean the same thing when the input comes from an HTML control. §9.2 shows how that is guaranteed.</p>
+<h3 id="53-sheets-typed-collections">5.3 Sheets: typed collections</h3>
+<p>A sheet is not a grid of cells. It is a <strong>typed collection of rows</strong> whose shape is defined by a schema:</p>
+<p>sheet Products { key id: string name: string           { required } price: money(USD)      { min: 0 } cost: money(USD)       { min: 0 }</p>
+<p>margin    = price - cost marginPct = margin / price }</p>
+<p><code>id</code>, <code>name</code>, <code>price</code>, and <code>cost</code> are <strong>stored columns</strong>. Each row carries a value for them. <code>margin</code> and <code>marginPct</code> are <strong>computed columns</strong>. They are defined once, for every row, by a row-level formula. They are never stored and never typed in by hand. They cannot drift out of sync with the formula unless an author explicitly allows a visible per-row override (§5.8).</p>
+<p>This removes the spreadsheet habit of &quot;fill the formula down column C and hope nobody overwrites C214.&quot;</p>
+<p>A computed column may optionally declare its result type, for documentation and as a check the type checker enforces:</p>
+<p>margin: money(USD) = price - cost</p>
+<p>The annotation is never required. When present, it states intent: a reader, or an agent reviewing its own output, can see what the formula is supposed to produce. The checker then confirms that it does.</p>
+<h3 id="54-references-between-sheets">5.4 References between sheets</h3>
+<p>Columns can reference rows in other sheets:</p>
+<p>sheet Customers { key id: string name: string discount: percent = 0% }</p>
+<p>sheet Orders { key id: string customer: ref Customers date: date lines = OrderLines[order == this]</p>
+<p>subtotal = SUM(lines.total) discount = subtotal <em> customer.discount tax      = (subtotal - discount) </em> taxRate total    = subtotal - discount + tax }</p>
+<p>sheet OrderLines { order: ref Orders product: ref Products quantity: integer      { min: 1 }</p>
+<p>unitPrice = product.price total     = quantity * unitPrice }</p>
+<p>taxRate = 7.5%</p>
+<p>Three relational patterns appear here, and they cover most of what spreadsheet users try to do with <code>VLOOKUP</code>, <code>SUMIF</code>, and cross-sheet references:</p>
+<ul>
+<li><strong>Forward reference (many-to-one):</strong> <code>customer: ref Customers</code> lets <code>customer.discount</code> follow the reference.</li>
+<li><strong>Reverse relation (one-to-many):</strong> <code>lines = OrderLines[order == this]</code> is a computed collection of the child rows that point back at this order.</li>
+<li><strong>Aggregate over a relation:</strong> <code>SUM(lines.total)</code> rolls child values up into the parent.</li>
+</ul>
+<p>The structure is close to a small relational database. The difference is that formulas are first-class reactive values instead of queries you run by hand.</p>
+<p>A reverse relation reads like a scan of the whole child sheet for every parent row. Evaluated naively, that would be quadratic and would blow the frame budget on sheets with thousands of rows. The engine recognizes this pattern and answers it from an index instead (§8.5).</p>
+<h3 id="55-keys-and-identity">5.5 Keys and identity</h3>
+<p>Every sheet has a row identity:</p>
+<ul>
+<li>If a column is marked <code>key</code>, its value identifies the row and is what <code>ref</code> columns store.</li>
+<li>If no key is declared, the runtime assigns stable, opaque row IDs that survive sorting, filtering, and reordering.</li>
+</ul>
+<p>References are stored by identity, never by position. Sorting a grid view never changes which product an order line points to.</p>
+<p>When a referenced row is deleted, dependents do not silently lose data. By default, every formula that followed the reference evaluates to a typed <code>NotFound</code> error value, the analogue of a spreadsheet&#39;s <code>#REF!</code>. The error shows up exactly where the broken link is, and fixing the reference clears it. Cascading deletes are never the default. In a reactive calculator, a deletion that quietly removes other rows is silent data loss.</p>
+<h3 id="56-ordered-sheets-and-adjacent-rows">5.6 Ordered sheets and adjacent rows</h3>
+<p>Some spreadsheet patterns depend on row order, such as running balances and period-over-period change. A sheet can declare an ordering, which makes <code>prev</code> and <code>next</code> available:</p>
+<p>sheet Ledger ordered by date { date: date amount: money(USD)</p>
+<p>balance = (prev?.balance ?? openingBalance) + amount }</p>
+<p>At the column level, <code>balance</code> depends on itself. At the cell level, each row&#39;s <code>balance</code> depends only on the row before it, so the graph stays acyclic (see §8.3). The order comes from the declared sort key, not from where rows happen to sit on screen.</p>
+<p>A running balance has an inherent cost. Inserting or editing a row early in the order genuinely changes every later balance, so recalculation is linear in the number of rows after the edit. The engine keeps an order index so that finding <code>prev</code> and <code>next</code> is cheap. It also uses early cutoff (§8.4) to stop propagating when a change does not reach downstream values, for example when a <code>prev</code>-based formula only looks at a date. It cannot make a running sum cheaper than the sum itself, and it does not pretend to.</p>
+<h3 id="57-stored-values-versus-computed-values">5.7 Stored values versus computed values</h3>
+<p>The persisted document contains:</p>
+<ul>
+<li>the schema, including formulas, as <strong>source text</strong></li>
+<li>stored column values for every row</li>
+<li>explicit overrides on overridable computed columns, and raw text of invalid imported values (§5.8)</li>
+<li>input param values</li>
+<li>constraints and view metadata</li>
+</ul>
+<p>It never persists computed values as truth. Computed results can be cached for fast first paint, but the formulas are authoritative. Opening a workbook always produces results consistent with its formulas.</p>
+<h3 id="58-exceptions-and-draft-data">5.8 Exceptions and draft data</h3>
+<p>Strict schemas meet messy reality in two places, and both need an honest answer rather than a workaround.</p>
+<p><strong>Single-row exceptions.</strong> Real users regularly need one row to differ from the rule: a negotiated discount on one order, or a manually agreed price on one line. Without a sanctioned mechanism, they turn the computed column into a stored column and lose the formula for every row. A computed column can therefore opt in to overrides:</p>
+<p>sheet Orders { … discount = subtotal * customer.discount   { overridable } }</p>
+<p>An overridable column stores an optional override per row and evaluates as <code>override ?? formula</code>. Every other row still follows the formula. Views mark overridden cells visibly, show the formula value alongside, and let the override be cleared. The exception is explicit, auditable, and local.</p>
+<p><strong>Draft data.</strong> Pasted or imported data often contains <code>&quot;TBD&quot;</code> or <code>&quot;n/a&quot;</code> in a numeric column. Aborting the import loses work, and dropping the value silently loses information. Instead, an invalid entry becomes a typed <code>InvalidInput(&quot;TBD&quot;)</code> error value. The original text is preserved and the cell is flagged in views. Dependents propagate the error like any other (§7.6), and correcting the cell clears it. The column stays typed, and nobody&#39;s draft is thrown away.</p>
+<hr />
+<h2 id="6-the-type-system">6. The Type System</h2>
+<h3 id="61-why-types-matter-here">6.1 Why types matter here</h3>
+<p>In a spreadsheet, a column only <em>looks like</em> numbers until somebody types &quot;N/A&quot; into row 812. In DataCalculator, a column <em>is</em> numbers, and the schema says so:</p>
+<p>price: money(USD) { min: 0, required }</p>
+<p>Types provide:</p>
+<ul>
+<li><strong>Validation at entry.</strong> Bad input is rejected or flagged at the control, not discovered three aggregates later.</li>
+<li><strong>Correct widgets.</strong> A <code>date</code> column gets a date picker, an <code>enum</code> gets a select, and a <code>boolean</code> gets a checkbox.</li>
+<li><strong>Formula checking.</strong> Adding a date to a string is a static authoring error, not a runtime surprise.</li>
+<li><strong>Better agent behavior.</strong> An agent generating or editing a workbook can see what each column means and what values are legal.</li>
+</ul>
+<p>Three design choices target the most expensive class of spreadsheet bug: the one that produces a confident, well-formatted, wrong answer.</p>
+<ul>
+<li><strong>Dimensional analysis</strong> (§6.3) catches incompatible unit math at authoring time.</li>
+<li><strong>Exact decimal money</strong> (§6.2) removes floating-point drift (<code>0.1 + 0.2</code>) from financial totals.</li>
+<li><strong>Identity-based references</strong> (§5.5) remove the classic <code>VLOOKUP</code> and sort-misalignment corruption.</li>
+</ul>
+<p>None of these failures announce themselves in a spreadsheet. In DataCalculator, each one is either impossible or visible.</p>
+<h3 id="62-core-types">6.2 Core types</h3>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>number</code></td><td>IEEE-754 double. For science and engineering.</td></tr>
+<tr><td><code>integer</code></td><td>Whole numbers. Safe integer range, with an arbitrary-precision option.</td></tr>
+<tr><td><code>decimal(p, s)</code></td><td>Exact decimal arithmetic, represented as scaled integers. The default backing for <code>money</code>.</td></tr>
+<tr><td><code>money(CUR)</code></td><td>A decimal with a currency. Mixing currencies is a type error unless converted explicitly.</td></tr>
+<tr><td><code>percent</code></td><td>A number shown as a percentage. <code>7.5%</code> is a literal equal to <code>0.075</code>.</td></tr>
+<tr><td><code>boolean</code></td><td><code>true</code> / <code>false</code>.</td></tr>
+<tr><td><code>string</code></td><td>Unicode text.</td></tr>
+<tr><td><code>enum(a, b, c)</code></td><td>A closed set of string values.</td></tr>
+<tr><td><code>date</code>, <code>time</code>, <code>datetime</code>, <code>duration</code></td><td>Calendar and clock values with explicit time-zone handling.</td></tr>
+<tr><td><code>ref Sheet</code></td><td>A reference to a row in another sheet.</td></tr>
+<tr><td><code>list&lt;T&gt;</code></td><td>An ordered collection, including filtered rows.</td></tr>
+<tr><td><code>record { … }</code></td><td>An anonymous structured value.</td></tr></tbody></table></div>
+<p>Every type can be optional (<code>T?</code>). Blank and null are explicit concepts (§7.6), not the spreadsheet mixture of empty string, zero, and nothing.</p>
+<h3 id="63-units-and-dimensional-analysis">6.3 Units and dimensional analysis</h3>
+<p>Numeric types can carry units:</p>
+<p>distance: number(km) duration: number(hour)</p>
+<p>speed = distance / duration          // inferred: km/hour</p>
+<p>The type checker tracks dimensions through arithmetic:</p>
+<ul>
+<li><code>km + km</code> gives <code>km</code>.</li>
+<li><code>km / hour</code> gives <code>km/hour</code>.</li>
+<li><code>km + hour</code> is a <strong>type error</strong>.</li>
+<li><code>convert(speed, m/s)</code> converts explicitly between compatible units.</li>
+</ul>
+<p>Without unit checking, a mistake like adding meters to feet produces confident, nicely formatted, wrong output. Units make that mistake fail visibly.</p>
+<p>Units are optional. An untyped <code>number</code> acts as dimensionless, so simple calculators stay simple.</p>
+<p>v1 restricts dimensional analysis to linear, multiplicative units. Affine and logarithmic units, such as Celsius offsets and decibels, are deferred (§15).</p>
+<hr />
+<h2 id="7-the-expression-language">7. The Expression Language</h2>
+<h3 id="71-javascript-compatible-deliberately-neutered">7.1 JavaScript-compatible, deliberately neutered</h3>
+<p>The formula language uses JavaScript syntax with heavily restricted semantics. JavaScript syntax was chosen because people and language models already know it, and syntax highlighting and editor tooling come for free. The semantics are cut down so that every expression is pure, terminating, and safe.</p>
+<p><strong>Allowed:</strong></p>
+<ul>
+<li>number, string, boolean, <code>null</code>, percent, and unit literals</li>
+<li>arithmetic: <code>+ - * / % **</code></li>
+<li>comparisons: <code>== != &lt; &lt;= &gt; &gt;=</code>, all strict, with no type coercion</li>
+<li>logic: <code>&amp;&amp; || !</code>, ternary <code>?:</code>, nullish <code>??</code>, optional chaining <code>?.</code></li>
+<li>named references to params, columns, sheets, and related rows</li>
+<li>array and object literals</li>
+<li>calls to a whitelisted library of pure functions</li>
+<li>pure single-expression lambdas for collection operations, for example <code>x =&gt; x.price &gt; 10</code></li>
+</ul>
+<p><strong>Forbidden:</strong></p>
+<ul>
+<li>assignment and mutation of any kind</li>
+<li>loops: <code>for</code>, <code>while</code>, <code>do</code></li>
+<li><code>new</code>, classes, <code>this</code> as JavaScript defines it (DataCalculator&#39;s <code>this</code> is a row reference, see §7.3)</li>
+<li>arbitrary property traversal into host objects or prototypes. <code>__proto__</code>, <code>prototype</code>, and <code>constructor</code> are rejected by the lexer and never reach the parser.</li>
+<li>globals: <code>window</code>, <code>document</code>, <code>globalThis</code>, <code>Math</code> (its functions are exposed as whitelisted equivalents, see §7.7)</li>
+<li>DOM access</li>
+<li><code>async</code>, <code>await</code>, promises, timers</li>
+<li>I/O, network, storage</li>
+<li>user-defined imperative functions</li>
+<li>bitwise operators</li>
+<li>non-deterministic functions in formulas: <code>random()</code> and <code>now()</code> are provided as explicit <em>inputs</em>, not hidden effects</li>
+</ul>
+<p><code>==</code> is defined as strict equality, so the JavaScript <code>==</code>/<code>===</code> distinction disappears. <code>=</code> is never valid inside an expression, which removes a whole class of assignment-versus-comparison bugs.</p>
+<h3 id="72-three-levels-of-formula">7.2 Three levels of formula</h3>
+<p>Every formula sits at one of three levels. Each level evaluates in a different context.</p>
+<p><strong>Scalar.</strong> Defined at workbook level. One value.</p>
+<p>taxRate = 7.5% grandTotal = SUM(Orders.total)</p>
+<p><strong>Row.</strong> Defined as a computed column. Evaluated once per row, with that row&#39;s columns in scope.</p>
+<p>OrderLines.total = quantity * unitPrice</p>
+<p><strong>Aggregate / collection.</strong> Reduces a collection to a value, or derives one collection from another.</p>
+<p>Orders.subtotal  = SUM(lines.total) activeCustomers  = COUNT(Customers[active]) topProducts      = TOP(Products, 5, by: marginPct)</p>
+<p>The level is determined by <em>where the formula is declared</em>. Authors don&#39;t label it.</p>
+<h3 id="73-name-resolution-and-scope">7.3 Name resolution and scope</h3>
+<p>Bare names are resolved in this order:</p>
+<ol>
+<li>columns of the <strong>current row</strong> (in row formulas)</li>
+<li><strong>params</strong></li>
+<li><strong>sheet names</strong>, which evaluate to the full collection</li>
+<li><strong>library functions</strong></li>
+</ol>
+<p>Two special names are available:</p>
+<ul>
+<li><code>this</code> refers to the row the enclosing formula is evaluated for.</li>
+<li><code>it</code> refers to the candidate row inside a filter predicate.</li>
+</ul>
+<p>Inside a filter <code>Sheet[predicate]</code>, bare names bind to the <strong>candidate row</strong>, while <code>this</code> keeps its lexical meaning. So in</p>
+<p>lines = OrderLines[order == this]</p>
+<p><code>order</code> is the <code>OrderLines.order</code> column of each candidate, and <code>this</code> is the <code>Orders</code> row being computed.</p>
+<p>Implicit scope shifting is convenient, and it is also one of the most likely sources of logic bugs, for people and for agents alike. The danger is a column name that exists on both sides. Suppose <code>Orders</code> and <code>OrderLines</code> both had a <code>discount</code> column. Then <code>OrderLines[discount &gt; 0]</code> could plausibly mean either one, and a guess in either direction would compute something wrong without complaint.</p>
+<p>So the rule is strict. <strong>If a bare name inside a predicate matches a column on both the candidate row and the outer row, it is a compile error, not a warning.</strong> The author must write <code>it.discount</code> or <code>this.discount</code>, and the formula then says what it means. Unambiguous bare names, like <code>order</code> above, keep working.</p>
+<h3 id="74-collections">7.4 Collections</h3>
+<p>Sheets and relations are first-class collections. The core operations are:</p>
+<div class="table-wrap"><table><thead><tr><th>Form</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Sheet</code></td><td>all rows</td></tr>
+<tr><td><code>Sheet[pred]</code></td><td>rows where <code>pred</code> holds (the <code>WHERE</code> form)</td></tr>
+<tr><td><code>coll.column</code></td><td>the list of that column&#39;s values (projection)</td></tr>
+<tr><td><code>coll.where(x =&gt; …)</code></td><td>lambda form of a filter</td></tr>
+<tr><td><code>coll.map(x =&gt; …)</code></td><td>pure projection to a new list</td></tr>
+<tr><td><code>SORT(coll, by: …)</code></td><td>ordered copy</td></tr>
+<tr><td><code>UNIQUE(list)</code></td><td>distinct values</td></tr>
+<tr><td><code>GROUP(coll, by: …)</code></td><td>list of <code>{ key, rows }</code> records</td></tr>
+<tr><td><code>FIRST(coll)</code>, <code>ONE(coll)</code></td><td>the first element; exactly one element (error if not exactly one)</td></tr>
+<tr><td><code>LOOKUP(Sheet, key)</code></td><td>a row by key (the semantic <code>VLOOKUP</code>)</td></tr></tbody></table></div>
+<p>This matches the prose forms people already use:</p>
+<p>SUM(items.total) AVG(samples.temperature) COUNT(Users[active])</p>
+<h3 id="75-function-library">7.5 Function library</h3>
+<p>The goal is functional parity with mainstream spreadsheets, with names that are familiar to spreadsheet users:</p>
+<ul>
+<li><strong>Math:</strong> <code>abs</code>, <code>round</code>, <code>floor</code>, <code>ceil</code>, <code>sqrt</code>, <code>pow</code>, <code>exp</code>, <code>ln</code>, <code>log</code>, <code>min</code>, <code>max</code>, <code>clamp</code>, trigonometry</li>
+<li><strong>Aggregate / statistical:</strong> <code>SUM</code>, <code>AVG</code>, <code>COUNT</code>, <code>MIN</code>, <code>MAX</code>, <code>MEDIAN</code>, <code>MODE</code>, <code>STDEV</code>, <code>VAR</code>, <code>PERCENTILE</code>, <code>CORREL</code></li>
+<li><strong>Logical:</strong> <code>IF</code>, <code>IFS</code>, <code>SWITCH</code>, <code>AND</code>, <code>OR</code>, <code>NOT</code>, <code>try(expr, fallback)</code></li>
+<li><strong>Text:</strong> <code>concat</code>, <code>upper</code>, <code>lower</code>, <code>trim</code>, <code>left</code>, <code>right</code>, <code>mid</code>, <code>len</code>, <code>replace</code>, <code>split</code>, <code>join</code>, <code>format</code></li>
+<li><strong>Date / time:</strong> <code>date(y, m, d)</code>, <code>year</code>, <code>month</code>, <code>day</code>, <code>weekday</code>, <code>addDays</code>, <code>addMonths</code>, <code>diff(a, b, unit)</code>, <code>eomonth</code></li>
+<li><strong>Financial:</strong> <code>PMT</code>, <code>PV</code>, <code>FV</code>, <code>NPV</code>, <code>IRR</code>, <code>RATE</code>, <code>NPER</code></li>
+<li><strong>Lookup / array:</strong> <code>LOOKUP</code>, <code>FILTER</code>, <code>SORT</code>, <code>UNIQUE</code>, <code>SEQUENCE</code>, <code>TOP</code>, <code>GROUP</code>, <code>ZIP</code></li>
+<li><strong>Units:</strong> <code>convert</code>, <code>unitOf</code>, <code>stripUnit</code></li>
+</ul>
+<p>Some functions, such as <code>IRR</code> and <code>RATE</code>, are iterative internally. That is fine because each call is self-contained and pure, and each runs under a hard iteration cap. A call that does not converge within the cap returns a typed error instead of spinning. This is a different thing from relational solving across the workbook (§12).</p>
+<h3 id="76-blanks-nulls-and-errors">7.6 Blanks, nulls, and errors</h3>
+<p>Spreadsheets handle missing values inconsistently. DataCalculator defines them precisely:</p>
+<ul>
+<li><strong>Null</strong> means &quot;no value.&quot; It propagates through arithmetic: <code>null + 1</code> is <code>null</code>.</li>
+<li><strong>Aggregates skip nulls</strong> by default: <code>SUM</code> ignores them and <code>COUNT</code> counts non-null values. <code>COUNTALL</code> counts rows.</li>
+<li><strong>Errors are typed values</strong>, for example <code>DivideByZero</code>, <code>TypeMismatch</code>, <code>NotFound</code>, <code>InvalidInput</code>, <code>ConstraintViolation</code>, and <code>CycleDetected</code>. They carry a source location and propagate to dependents.</li>
+<li><code>??</code> replaces null. <code>try(expr, fallback)</code> replaces any error.</li>
+<li>Views show errors where they occur, with a trace back to the originating node.</li>
+</ul>
+<p>An error in one row never stops the rest of the workbook from computing.</p>
+<h3 id="77-muscle-memory-accepted-aliases">7.7 Muscle memory: accepted aliases</h3>
+<p>JavaScript operators sit alongside spreadsheet-style function names. That pairing creates an uncanny valley for both of the populations most likely to write formulas:</p>
+<ul>
+<li>Spreadsheet users will type <code>^</code> and <code>&lt;&gt;</code>.</li>
+<li>JavaScript developers and language models will reach for <code>Math.round()</code>, <code>.filter()</code>, and a lowercase <code>sum()</code>.</li>
+</ul>
+<p>Rejecting all of that would make the language feel hostile for no gain. The parser therefore accepts a small, closed set of aliases:</p>
+<ul>
+<li><strong>From spreadsheets:</strong> <code>^</code> means <code>**</code>, and <code>&lt;&gt;</code> means <code>!=</code>. Because bitwise operators are not part of the language, <code>^</code> has no other meaning to collide with. <code>AND()</code> and <code>OR()</code> short-circuit exactly like <code>&amp;&amp;</code> and <code>||</code>.</li>
+<li><strong>From JavaScript:</strong> function names are case-insensitive (<code>sum</code> is <code>SUM</code>). <code>Math.round</code>, <code>Math.abs</code>, <code>Math.min</code>, <code>Math.max</code>, and <code>Math.pow</code> resolve to the corresponding built-ins. These are recognized spellings, not access to a global <code>Math</code> object. <code>.filter(...)</code> is accepted as <code>.where(...)</code>.</li>
+</ul>
+<p>The formatter rewrites every alias to one canonical spelling. Authors can type what their fingers know, while stored source stays uniform and diffs stay clean. The alias set is closed and documented. It is not a general compatibility layer.</p>
+<h3 id="78-migrating-from-a1-spreadsheets">7.8 Migrating from A1 spreadsheets</h3>
+<p>Most of the world&#39;s tabular logic lives in spreadsheets, and the schema-first model is a real learning curve. A good path from an existing workbook is therefore critical to adoption, not a nice-to-have.</p>
+<p>It is also where the engineering risk concentrates. Deterministically decompiling real-world spreadsheets is a research project in disguise. Merged cells, ragged headers, horizontal financial time series, and one-off formulas break regular patterns constantly. A runtime that kept untranslatable parts in &quot;A1 compatibility mode&quot; would end up hosting workbooks that are 60% relational and 40% coordinates. That hybrid is worse to maintain than either pure form.</p>
+<p>So A1 support lives <strong>outside the runtime</strong>. The engine has no compatibility mode and never evaluates a coordinate reference. Migration is the job of an external, LLM-assisted conversion tool and playground. The tool:</p>
+<ul>
+<li>infers schemas from header rows and column contents</li>
+<li>rewrites regular patterns into names; for example, <code>=B2*C2</code> filled down column D becomes <code>total = quantity * unitPrice</code></li>
+<li>recognizes structures such as horizontal time series and proposes a relational shape for them</li>
+<li>coerces messy cells into typed <code>InvalidInput</code> values (§5.8) rather than discarding them</li>
+<li>reports anything it cannot translate for human review <em>before</em> conversion, instead of leaving it behind as A1</li>
+</ul>
+<p>Its output is ordinary DataCalculator source that must pass the type checker like any other workbook. Editors can route formulas pasted from Excel or Google Sheets through the same translator.</p>
+<p>Native authoring always uses names. Agents in particular should generate names, never coordinates.</p>
+<hr />
+<h2 id="8-the-evaluation-engine">8. The Evaluation Engine</h2>
+<h3 id="81-pipeline">8.1 Pipeline</h3>
+<p>source text → parse            (AST per formula) → resolve          (bind names to params, columns, sheets, functions) → type-check       (types, units, nullability) → compile          (flat instruction arrays, see §8.7) → build graph      (dependency edges, relation indexes) → evaluate         (topological order, incremental) → publish          (notify views of changed nodes, batched)</p>
+<p>Parse, resolve, and type-check errors are <strong>authoring errors</strong>. They are reported with precise locations and never reach evaluation. Evaluation errors are <strong>values</strong> (§7.6).</p>
+<h3 id="82-the-dependency-graph">8.2 The dependency graph</h3>
+<p>The engine keeps the graph at two granularities:</p>
+<ul>
+<li><strong>Schema level.</strong> Nodes are params and columns. An edge <code>A → B</code> means B&#39;s formula reads A. This level is used for static analysis, cycle detection, documentation, and the Mermaid dependency diagram.</li>
+<li><strong>Instance level.</strong> Nodes are individual param values and individual row-column cells. This level is used for incremental recalculation.</li>
+</ul>
+<p>Instance-level edges come from the schema edges plus the actual relations. For example, <code>OrderLines[17].total</code> feeds <code>Orders[&quot;A-1001&quot;].subtotal</code> only because row 17 references order A-1001. When a reference changes, the instance edges change with it.</p>
+<h3 id="83-cycles">8.3 Cycles</h3>
+<p>Cycles are <strong>authoring errors</strong>, and that is one of the design&#39;s useful properties. The engine reports the full cycle path:</p>
+<p>Cycle: tax → total → discount → tax</p>
+<p>There are two carefully bounded exceptions, both self-references that are cycles at schema level but need not be cycles at instance level.</p>
+<ul>
+<li><strong><code>prev</code> in an ordered sheet.</strong> Each row depends only on the row before it in a declared order, so the instance graph is acyclic by construction. The engine checks for this case statically and accepts it.</li>
+<li><strong>A self-reference through a <code>ref</code> to the same sheet</strong>, as in hierarchies:</li>
+</ul>
+<p>sheet Employees { key id: string manager: ref Employees? depth = (manager?.depth ?? -1) + 1 }</p>
+<p>Here acyclicity depends on the data, not the schema. If the data forms a loop (A manages B, B manages A), the engine detects it at instance level, both when building the graph and whenever a reference changes. The affected cells evaluate to <code>CycleDetected</code> error values carrying the loop&#39;s path, and the rest of the workbook keeps computing.</p>
+<p>Any other self-reference is rejected at authoring time.</p>
+<h3 id="84-incremental-recalculation">8.4 Incremental recalculation</h3>
+<p>When a source changes (an input edited, a row added or removed, a stored value changed, a reference changed):</p>
+<ol>
+<li>mark the changed node dirty</li>
+<li>propagate the dirty flag to all downstream nodes</li>
+<li>evaluate dirty nodes in topological order</li>
+<li>if a node&#39;s new value equals its old value, stop propagating along that branch (early cutoff)</li>
+<li>publish the set of nodes whose values actually changed</li>
+</ol>
+<p>Changes are <strong>batched</strong>. All writes caused by one host event, such as a paste of fifty rows or a slider drag frame, are coalesced into a single recalculation, and subscribers receive one change notification listing every changed node. Batching keeps views efficient today. It also means the notification contract already behaves as if evaluation were asynchronous, so moving the engine into a Web Worker later (§8.8) does not break v1 view bindings.</p>
+<p>Aggregates are recomputed as whole nodes in v1. Later optimizations can maintain them incrementally: add or subtract deltas for <code>SUM</code> and <code>COUNT</code>, and use order-statistic structures for <code>MEDIAN</code> and <code>PERCENTILE</code>. These optimizations don&#39;t change semantics.</p>
+<h3 id="85-relation-indexes">8.5 Relation indexes</h3>
+<p>A filter like <code>OrderLines[order == this]</code>, evaluated by scanning, costs O(M) per parent row, or O(N × M) for the whole sheet. That is enough to blow the frame budget at a few thousand rows.</p>
+<p>When building the schema graph, the engine detects equality predicates on <code>ref</code> and <code>key</code> columns and maintains an incremental hash index for each one, of the form <code>Map&lt;RowId, Set&lt;RowId&gt;&gt;</code> from target row to referring rows. Reverse relations and <code>LOOKUP</code> then become constant-time lookups per row. The index is updated on row insertion, deletion, and reference change, and it is also the source of the instance-level edges in §8.2.</p>
+<p>Predicates that cannot be indexed still work by scanning. That is fine for small collections. On large sheets, the engine reports a performance diagnostic that names the formula.</p>
+<h3 id="86-determinism">8.6 Determinism</h3>
+<p>For any given workbook state, evaluation is fully deterministic:</p>
+<ul>
+<li>no hidden clocks or random sources (<code>now</code> and <code>random</code> are explicit inputs)</li>
+<li>decimal arithmetic for money, so no float drift in currency totals</li>
+<li>a defined iteration order for every collection operation</li>
+<li>resource limits measured in evaluation steps, not wall-clock time (§8.7)</li>
+<li>locale affects formatting only, never computation</li>
+</ul>
+<p>So workbooks can be tested, diffed, cached, and reproduced exactly.</p>
+<h3 id="87-execution-model">8.7 Execution model</h3>
+<p>Validated ASTs are compiled into flat instruction arrays and run by a small interpreter. This avoids walking the tree on every keystroke, and it makes resource limits precise:</p>
+<ul>
+<li><strong>Gas metering.</strong> Each instruction costs a deterministic number of steps, and each evaluation has a step budget. Because the budget is counted rather than timed, a workbook that exceeds it does so at the same point on every machine. That preserves determinism while still protecting the host.</li>
+<li><strong>Allocation-light numerics.</strong> <code>decimal(p, s)</code> and <code>money</code> are represented as scaled integers (safe integers where they fit, <code>BigInt</code> otherwise) rather than wrapper objects, which avoids garbage-collection churn during large recalculations.</li>
+<li><strong>Hard caps.</strong> Iterative functions such as <code>IRR</code> and <code>RATE</code> have iteration caps. <code>**</code> has bit-length limits on its results, and <code>SEQUENCE()</code> and other collection constructors have size limits.</li>
+</ul>
+<p>Compiled instructions are an internal cache derived from source text. They are never persisted (§11.1).</p>
+<h3 id="88-performance-targets">8.8 Performance targets</h3>
+<p>v1 targets workbooks with thousands of rows across a handful of sheets, recalculating in well under a frame for typical edits. Relation indexes (§8.5) and compiled evaluation (§8.7) are what make that target realistic. The engine runs on the main thread by default. Large workbooks can move evaluation into a Web Worker. Because formulas are pure and serializable and notifications are already batched, this needs no change to the language or the view contract.</p>
+<hr />
+<h2 id="9-views">9. Views</h2>
+<h3 id="91-the-model-is-not-the-grid">9.1 The model is not the grid</h3>
+<p>Each part of the model can be shown many ways:</p>
+<ul>
+<li><strong>parameter panel / form:</strong> HTML controls bound to params</li>
+<li><strong>grid:</strong> the familiar spreadsheet table for a sheet, with stored columns editable and computed columns read-only (unless overridable, §5.8)</li>
+<li><strong>row form:</strong> one row of a sheet as a form, for detail editing</li>
+<li><strong>cards:</strong> each row rendered through a template</li>
+<li><strong>filtered table:</strong> a grid over a collection expression instead of a whole sheet</li>
+<li><strong>chart:</strong> a series derived from collection expressions</li>
+<li><strong>dashboard:</strong> a layout combining several of the above</li>
+<li><strong>equations:</strong> formulas typeset as mathematics</li>
+<li><strong>dependency graph:</strong> the schema-level graph as a diagram</li>
+</ul>
+<p>All views read from the same model and update from the same engine notifications.</p>
+<h3 id="92-binding-to-plain-html">9.2 Binding to plain HTML</h3>
+<p>The simplest case is a plain HTML form with a formula block. Named controls are sources and <code>&lt;output&gt;</code> elements are sinks:</p>
+<p>&lt;form data-calc=&quot;mortgage&quot;&gt; &lt;label&gt;Principal &lt;input type=&quot;number&quot; name=&quot;principal&quot; value=&quot;300000&quot; min=&quot;0&quot; data-type=&quot;money(USD)&quot;&gt; &lt;/label&gt; &lt;label&gt;Annual rate (%) &lt;input type=&quot;range&quot; name=&quot;annualRate&quot; value=&quot;6.5&quot; min=&quot;0&quot; max=&quot;15&quot; step=&quot;0.125&quot; data-type=&quot;percent&quot;&gt; &lt;output name=&quot;annualRate&quot; data-format=&quot;percent&quot;&gt;&lt;/output&gt; &lt;/label&gt; &lt;label&gt;Years &lt;select name=&quot;years&quot;&gt; &lt;option&gt;15&lt;/option&gt;&lt;option selected&gt;30&lt;/option&gt; &lt;/select&gt; &lt;/label&gt;</p>
+<p>&lt;p&gt;Monthly payment: &lt;output name=&quot;payment&quot; data-format=&quot;currency&quot;&gt;&lt;/output&gt; &lt;/p&gt; &lt;/form&gt;</p>
+<p>&lt;script type=&quot;text/x-datacalc&quot; for=&quot;mortgage&quot;&gt; monthlyRate = annualRate / 12 n           = years <em> 12 payment     = principal </em> monthlyRate / (1 - (1 + monthlyRate) ** -n) &lt;/script&gt;</p>
+<p>These formulas are identical to the text-syntax version in §5.2, and that is deliberate. A slider labeled &quot;6.5&quot; naturally holds the number <code>6.5</code>. Inferred as a plain <code>number</code>, it would force HTML authors to write <code>annualRate / 100 / 12</code> while schema authors write <code>annualRate / 12</code>. Moving a workbook between the two surfaces would then silently produce answers off by a factor of 100. <code>data-type=&quot;percent&quot;</code> tells the runtime that the control&#39;s value is a percentage, so <code>&quot;6.5&quot;</code> is read as <code>0.065</code>. The formulas, and anything an agent generates for one surface, carry over to the other unchanged.</p>
+<p>Binding rules:</p>
+<ul>
+<li>Every named control inside a <code>data-calc</code> container becomes an <strong>input param</strong>. Its type is inferred from the control: <code>type=&quot;number&quot;</code> maps to <code>number</code>, <code>type=&quot;date&quot;</code> to <code>date</code>, a checkbox to <code>boolean</code>, and a select to an <code>enum</code> of its options.</li>
+<li><code>data-type</code> and <code>data-unit</code> override the inference. For example, <code>data-type=&quot;percent&quot;</code> scales the displayed value into a fraction, and <code>data-unit=&quot;km&quot;</code> attaches a unit. An explicit schema overrides both.</li>
+<li>HTML validation attributes (<code>min</code>, <code>max</code>, <code>step</code>, <code>required</code>, <code>pattern</code>) become schema constraints, interpreted in the control&#39;s display scale.</li>
+<li><code>&lt;output name=&quot;x&quot;&gt;</code> and any element with <code>data-bind=&quot;x&quot;</code> show the value of <code>x</code> as text content, formatted according to <code>data-format</code> or the type&#39;s default format.</li>
+<li>Attribute binding is limited to a strict whitelist: <code>value</code>, <code>min</code>, <code>max</code>, <code>disabled</code>, <code>readonly</code>, <code>aria-*</code>, and <code>data-*</code>. Model values are never bound to <code>href</code>, <code>src</code>, <code>style</code>, or any <code>on*</code> handler.</li>
+<li>For very small cases, <code>data-formula</code> can sit directly on an output element: <code>&lt;output data-formula=&quot;a * b&quot;&gt;</code>.</li>
+<li>The <code>text/x-datacalc</code> script block is <strong>data, not code</strong>. The browser never runs it. The runtime parses it as formulas.</li>
+</ul>
+<p>This is the whole authoring model for most calculators: HTML for the UI and formulas for the logic, with nothing else required.</p>
+<h3 id="93-binding-sheets-to-grids-and-templates">9.3 Binding sheets to grids and templates</h3>
+<p>&lt;table data-calc-sheet=&quot;OrderLines&quot; data-columns=&quot;product.name, quantity, unitPrice, total&quot; data-editable=&quot;product, quantity&quot;&gt; &lt;/table&gt;</p>
+<p>&lt;template data-calc-each=&quot;Products[marginPct &gt; 0.4]&quot;&gt; &lt;article class=&quot;card&quot;&gt; &lt;h3 data-bind=&quot;name&quot;&gt;&lt;/h3&gt; &lt;p&gt;Margin: &lt;span data-bind=&quot;marginPct&quot; data-format=&quot;percent&quot;&gt;&lt;/span&gt;&lt;/p&gt; &lt;/article&gt; &lt;/template&gt;</p>
+<p>Grid views support adding, removing, and editing rows according to the schema. They also support sorting and filtering as <strong>view state</strong>, which never changes the model. Editors for <code>ref</code> columns are pickers over the target sheet.</p>
+<h3 id="94-formatting">9.4 Formatting</h3>
+<p>Formatting belongs to views and never affects values:</p>
+<ul>
+<li>type defaults: money shows its currency, percent shows <code>%</code>, dates follow the locale</li>
+<li><code>data-format</code> patterns such as <code>currency</code>, <code>percent</code>, <code>0.00</code>, <code>#,##0</code>, <code>yyyy-MM-dd</code></li>
+<li>unit display such as <code>12.4 km/h</code>, with optional display-unit conversion</li>
+</ul>
+<h3 id="95-the-fixed-view-vocabulary">9.5 The fixed view vocabulary</h3>
+<p>Some hosts cannot or should not accept raw HTML. Examples are a Markdown2 fenced block, a chat UI rendering a workbook an AI wrote, and a CMS displaying untrusted content. For these hosts the workbook source itself can declare views:</p>
+<p>view form(principal, annualRate, years) -&gt; payment view table(OrderLines: product.name, quantity, total) view value(grandTotal)</p>
+<p>The vocabulary is small and fixed: <code>form</code>, <code>table</code>, and <code>value</code>. The host renders each from the parsed AST using its own trusted templates. There are two strong reasons for this. A view declaration is a fraction of the tokens of equivalent HTML, which matters to agents. And because no author-supplied markup ever reaches the DOM, there is no template-injection or XSS surface in untrusted documents.</p>
+<p>The vocabulary is deliberately not a layout language. Pressure to grow it into dashboards, chart grammars, and grid configuration pulls directly against Principle 2. It would trap the project into building and maintaining a widget framework that competes with mature libraries. The line is firm: declarative views cover the default presentation of fenced and untrusted content, and anything custom is HTML.</p>
+<h3 id="96-adapters-not-widgets">9.6 Adapters, not widgets</h3>
+<p>Custom layouts stay in standard HTML: <code>&lt;form&gt;</code>, <code>&lt;template&gt;</code>, ordinary elements, and the bindings above. For rich grids and charts, DataCalculator provides thin adapter hooks rather than its own implementations. An adapter subscribes to engine notifications, reads collections through the public API, and writes edits back with <code>wb.set</code>. That lets hosts use established table and chart libraries while the engine remains the single source of truth. The built-in editable grid of §9.3 covers the common case; it is not meant to replace those libraries.</p>
+<hr />
+<h2 id="10-embedding">10. Embedding</h2>
+<h3 id="101-library-first">10.1 Library first</h3>
+<p>Embeddability is the core architectural requirement. DataCalculator ships as a self-contained JavaScript library with a small surface:</p>
+<p>const wb = DataCalc.load(source)        // parse + type-check wb.diagnostics                          // authoring errors (structured) wb.get(&quot;payment&quot;)                       // read any node wb.set(&quot;principal&quot;, 250000)             // write an input wb.on(&quot;change&quot;, nodes =&gt; { … })         // subscribe (batched) wb.inspect()                            // model, graph, and values as JSON DataCalc.mount(wb, element)             // bind to DOM views</p>
+<p>The engine runs headless without a DOM, which makes it usable in tests, on servers, and for agent tooling. Diagnostics are structured JSON with locations, expected and actual types, and &quot;did you mean&quot; suggestions. They are designed to be consumed by tool-calling agents as readily as by people. A browser development overlay can show intermediate formula values on hover.</p>
+<h3 id="102-deployment-modes">10.2 Deployment modes</h3>
+<p>The same engine supports several modes:</p>
+<ol>
+<li><strong>Embedded directly in a host document.</strong> Markdown2 renders a DataCalculator block natively, the same way it handles Mermaid or X3D blocks.</li>
+<li><strong>Embedded in an ordinary HTML page.</strong> Add a script tag and <code>data-calc</code> attributes (§9.2).</li>
+<li><strong>A standalone document.</strong> A single self-contained workbook file containing schema, data, views, and runtime.</li>
+<li><strong>An iframe.</strong> Used only when a host specifically wants isolation, such as untrusted content or style containment. The iframe is the escape hatch, not the architecture.</li>
+</ol>
+<h3 id="103-markdown2-integration">10.3 Markdown2 integration</h3>
+<p>In Markdown2, a workbook is a fenced block:</p>
+<pre><code class="language-datacalc">    input principal: money(USD) = 300000
+    input annualRate: percent   = 6.5%
+    input years: integer        = 30
+
+    monthlyRate = annualRate / 12
+    payment     = PMT(monthlyRate, years * 12, -principal)
+
+    view form(principal, annualRate, years) -&gt; payment</code></pre>
+<p>Views in fenced blocks use the fixed vocabulary of §9.5. When a block declares no view, the host generates a default form from the inputs and outputs. Blocks can be named and referenced elsewhere in the document, so prose can include live values: &quot;Your payment is {{mortgage.payment}}.&quot;</p>
+<p>This places DataCalculator alongside the other declarative formats a host like Markdown2 already supports:</p>
+<ul>
+<li>MathJax describes math</li>
+<li>Mermaid describes relationships</li>
+<li>WaveDrom describes temporal state</li>
+<li>X3D describes space</li>
+<li>GeoJSON describes geography</li>
+<li><strong>DataCalculator describes live functional relationships</strong></li>
+</ul>
+<h3 id="104-security-model">10.4 Security model</h3>
+<p>Formulas cannot do anything harmful, so a workbook from an untrusted source is safe to evaluate without an iframe. That claim rests on several layers:</p>
+<ul>
+<li><strong>No route to the host.</strong> The formula language has no access to globals, the DOM, or I/O (§7.1). <code>__proto__</code>, <code>prototype</code>, and <code>constructor</code> are rejected at the lexer level.</li>
+<li><strong>No prototype surface.</strong> Internal records and rows are null-prototype objects or <code>Map</code>s, so even an engine bug cannot walk into inherited properties.</li>
+<li><strong>No dynamic code.</strong> Formulas are compiled into the engine&#39;s own instruction format and interpreted (§8.7), never run through <code>eval</code> or <code>Function</code>.</li>
+<li><strong>Bounded resources.</strong> Gas metering, maximum collection sizes, maximum lambda nesting depth, iteration caps, and bit-length limits mean a hostile workbook cannot freeze the host.</li>
+<li><strong>Safe DOM writes.</strong> Views write model values only as text content or through the attribute whitelist of §9.2, never through <code>innerHTML</code>. Views from the fixed vocabulary are rendered from the AST with host templates (§9.5).</li>
+<li><strong>Safe projections.</strong> Identifiers and strings are escaped when the model is projected into other formats, such as Mermaid diagrams, MathJax equations, or CSV exports (§13), so names cannot inject syntax into those renderers.</li>
+</ul>
+<hr />
+<h2 id="11-serialization">11. Serialization</h2>
+<h3 id="111-two-equivalent-forms">11.1 Two equivalent forms</h3>
+<ul>
+<li><strong>Text syntax</strong>, as used throughout this document. It is meant for people and agents, diffs cleanly, and fits inside Markdown.</li>
+<li><strong>Canonical JSON</strong>, a structured equivalent meant for tooling, storage, and interchange.</li>
+</ul>
+<p>The two forms round-trip losslessly. Formulas are stored as source text in both, in canonical spelling (§7.7), never as compiled instructions or evaluation order.</p>
+<h3 id="112-canonical-json-sketch">11.2 Canonical JSON sketch</h3>
+<p>{ &quot;datacalc&quot;: &quot;1.0&quot;, &quot;params&quot;: { &quot;taxRate&quot;: { &quot;formula&quot;: &quot;7.5%&quot; } }, &quot;sheets&quot;: { &quot;OrderLines&quot;: { &quot;columns&quot;: { &quot;order&quot;:     { &quot;type&quot;: &quot;ref Orders&quot; }, &quot;product&quot;:   { &quot;type&quot;: &quot;ref Products&quot; }, &quot;quantity&quot;:  { &quot;type&quot;: &quot;integer&quot;, &quot;min&quot;: 1 }, &quot;unitPrice&quot;: { &quot;formula&quot;: &quot;product.price&quot; }, &quot;total&quot;:     { &quot;formula&quot;: &quot;quantity * unitPrice&quot; } }, &quot;rows&quot;: [ { &quot;order&quot;: &quot;A-1001&quot;, &quot;product&quot;: &quot;P-7&quot;, &quot;quantity&quot;: 3 } ] } }, &quot;constraints&quot;: [], &quot;views&quot;: [] }</p>
+<h3 id="113-external-data">11.3 External data</h3>
+<p>A sheet&#39;s rows can be inline, as shown above, or bound to an external source such as a CSV file, a JSON array, or the output of the spreadsheet migration tool (§7.8). External data is loaded through the host at load time and handed to the engine as plain rows. Values that do not fit their column&#39;s type arrive as <code>InvalidInput</code> (§5.8). Formulas never fetch anything.</p>
+<hr />
+<h2 id="12-solving-out-of-scope-not-precluded">12. Solving: Out of Scope, Not Precluded</h2>
+<h3 id="121-calculation-is-directed-solving-is-relational">12.1 Calculation is directed; solving is relational</h3>
+<p>Version 1 is strictly directional:</p>
+<p>inputs → formulas → outputs</p>
+<p>This is a dependency graph, which makes incremental recalculation straightforward and cycles meaningful as errors.</p>
+<p>Many useful questions run the other way, though:</p>
+<ul>
+<li>&quot;What principal gives me a $2,000 payment?&quot;</li>
+<li>&quot;What price maximizes profit, given the demand curve?&quot;</li>
+<li>&quot;Find the staffing levels that satisfy every constraint at minimum cost.&quot;</li>
+</ul>
+<p>None of these are formulas. They are <strong>relations</strong> that a solver has to satisfy.</p>
+<h3 id="122-keeping-the-door-open">12.2 Keeping the door open</h3>
+<p>The document model therefore separates node kinds from day one, even though v1 only evaluates some of them:</p>
+<p>// formula: directed, evaluated by v1 payment = PMT(monthlyRate, n, -principal)</p>
+<p>// constraint: in v1, checked as a validation constraint revenue &gt;= 1_000_000 constraint Staff[role == &quot;nurse&quot;].count &gt;= 4</p>
+<p>// variable: in v1, treated as an ordinary input variable price in [10, 100]</p>
+<p>// goal: in v1, stored but ignored goal minimize(totalCost)</p>
+<p>In v1:</p>
+<ul>
+<li><strong>Formulas</strong> are evaluated.</li>
+<li><strong>Constraints</strong> are evaluated as boolean checks. Violations appear as diagnostics on the relevant nodes.</li>
+<li><strong>Variables</strong> behave like inputs that carry bounds.</li>
+<li><strong>Goals</strong> are parsed, type-checked, stored, and preserved, and they don&#39;t affect evaluation.</li>
+</ul>
+<p>The engine emits an explicit diagnostic for <code>variable</code> and <code>goal</code> declarations, noting that v1 does not solve them, so nobody mistakes a preserved goal for an achieved one.</p>
+<h3 id="123-what-this-makes-possible-later">12.3 What this makes possible later</h3>
+<p>Because formulas are stored as named expressions (equations) rather than as an evaluation schedule, a later solver can read parts of the workbook as:</p>
+<ul>
+<li><strong>root finding / goal seek:</strong> vary one variable until a target holds</li>
+<li><strong>bidirectional editing:</strong> edit <code>payment</code> and have <code>principal</code> update, by inverting the relation</li>
+<li><strong>simultaneous equations:</strong> sets of mutually dependent relations</li>
+<li><strong>optimization:</strong> linear, integer, or nonlinear, subject to constraints</li>
+<li><strong>constraint satisfaction:</strong> discrete assignment problems</li>
+<li><strong>symbolic manipulation:</strong> rearranging formulas algebraically</li>
+</ul>
+<p>The only rule v1 must obey is to <strong>never encode &quot;formulas are always acyclic&quot; into the storage format</strong>. Acyclicity is a property v1&#39;s evaluator requires, not a property the document must have. A future file containing a cycle of constraints is a valid document that v1 simply can&#39;t fully solve, and it should say so clearly instead of rejecting the file.</p>
+<hr />
+<h2 id="13-the-workbook-as-a-semantic-object">13. The Workbook as a Semantic Object</h2>
+<p>The model is explicit: named values, typed columns, formulas as expressions, and dependencies as a graph. So a workbook can be <strong>projected into representations</strong> that already exist elsewhere:</p>
+<p>Workbook model ├─ table views         (grid per sheet) ├─ HTML forms          (params and row editors) ├─ MathJax equations   (formulas typeset as math) ├─ charts              (Google Charts / Plotly series from collections) ├─ Mermaid diagram     (schema-level dependency graph) ├─ WaveDrom trace      (recalculation order after a change) └─ Markdown2 document  (generated documentation of the model)</p>
+<p>For example, the mortgage workbook can render its own documentation: the inputs with units and ranges, the formulas typeset as equations, a dependency diagram, and a live form. All of it comes from the same source, and none of it can go stale. Every projection escapes names and strings for its target format (§10.4).</p>
+<p>At this point the workbook stops being a &quot;spreadsheet file&quot; and becomes a <strong>computational object</strong>. A host like Markdown2 is one of several environments that can present it.</p>
+<h3 id="131-agents">13.1 Agents</h3>
+<p>AI-assisted authoring may be the format&#39;s highest-leverage use, and the design suits it for three reasons.</p>
+<ul>
+<li><strong>Semantic over spatial.</strong> Language models are poor at reasoning about 2D grid coordinates like <code>F37</code>. For a simple calculator they tend to produce a bloated, fragile React app. A named, relational, declarative model matches how they already represent the problem. A 200-line application becomes a ten-line block whose every line means something.</li>
+<li><strong>Zero-trust execution.</strong> The language is pure, terminating, and never <code>eval</code>ed (§10.4). Hosts such as chat interfaces, Markdown renderers, and content systems can therefore mount an AI-generated interactive micro-app directly in the page, without an iframe sandbox. The fixed view vocabulary (§9.5) closes the remaining markup-injection surface.</li>
+<li><strong>The compiler as a reward signal.</strong> The headless engine gives an agent near-instant static verification of types, units, scope, and cycles through structured <code>wb.diagnostics</code>, before anything is shown to a user. An agent can generate, check, and repair in a loop. Optional result-type annotations (§5.3) let it state its intent and have that intent checked.</li>
+</ul>
+<p>Requests in prose map directly onto model edits. &quot;Make the assumptions adjustable&quot; no longer means &quot;write a React app.&quot; It means &quot;turn these constants into named inputs and connect the equations.&quot;</p>
+<hr />
+<h2 id="14-scope">14. Scope</h2>
+<h3 id="141-version-1">14.1 Version 1</h3>
+<ul>
+<li>Workbook model: params, sheets, stored and computed columns, optional result-type annotations, keys, refs, reverse relations, ordered sheets with <code>prev</code>/<code>next</code>, overridable computed columns</li>
+<li>Type system: core types, nullability, money as scaled-integer decimals, percent, and linear units with dimensional checking</li>
+<li>Expression language: the JavaScript-compatible pure subset, the three formula levels, collections, the core function library, the closed alias set, mandatory disambiguation of colliding names in predicates</li>
+<li>Engine: two-level dependency graph, cycle detection with paths (static, plus instance-level detection of data loops), relation indexes, compiled evaluation with gas metering, incremental recalculation with early cutoff, batched notifications, typed error values</li>
+<li>Views: HTML form binding with <code>data-type</code>/<code>data-unit</code>, <code>&lt;output&gt;</code> and <code>data-bind</code> sinks with the attribute whitelist, the fixed <code>form</code>/<code>table</code>/<code>value</code> vocabulary, editable grids, row forms, templates, adapter hooks</li>
+<li>Constraints evaluated as validations; variables and goals parsed, preserved, and flagged as unsolved</li>
+<li>Serialization: text syntax and canonical JSON, round-tripping</li>
+<li>Hosts: plain HTML, Markdown2 fenced blocks, standalone document, optional iframe</li>
+<li>Import: CSV, with invalid values preserved as <code>InvalidInput</code></li>
+<li>Companion tooling, outside the runtime: the LLM-assisted spreadsheet migration tool (§7.8)</li>
+</ul>
+<h3 id="142-later">14.2 Later</h3>
+<ul>
+<li>Solving: goal seek, bidirectional editing, optimization, constraint satisfaction</li>
+<li>Incremental aggregate maintenance and worker-based evaluation for large workbooks</li>
+<li>Charts and dashboard views, through adapters rather than built-in widgets</li>
+<li>Matrix and pivot views, essential for horizontal financial time-series models</li>
+<li>Affine and logarithmic units (temperature offsets, decibels)</li>
+<li>Generated documentation and diagram projections (§13)</li>
+<li>Collaborative editing: the model&#39;s stored values are a natural fit for CRDTs</li>
+<li>Versioned schema migration for long-lived workbooks</li>
+</ul>
+<h3 id="143-never">14.3 Never</h3>
+<ul>
+<li>Arbitrary JavaScript in formulas</li>
+<li>Side effects, I/O, or network access from the formula language</li>
+<li>Coordinates as the native addressing model, or A1 references inside the runtime</li>
+<li>A general-purpose layout or widget language</li>
+</ul>
+<hr />
+<h2 id="15-open-questions-and-proposed-resolutions">15. Open Questions and Proposed Resolutions</h2>
+<p>An independent review of this design from six perspectives (technical architecture, UX and authoring, spreadsheet migration, security, business adoption, and AI authoring) found the reactive relational model sound. Agreement was high, about 0.91 on a 0–1 scale against a 0.70 threshold. The tensions it surfaced were almost entirely about v1 scope and boundary ergonomics, not about fundamentals. Several of the questions below now have proposed answers as a result.</p>
+<ol>
+<li><strong>Formula syntax for definitions.</strong> <em>Resolved.</em> Definitions keep the statement form, <code>total = quantity * unitPrice</code>. <code>=</code> already never appears inside expressions (§7.1), so a separate <code>:=</code> adds ceremony without removing a real ambiguity. Optional result-type annotations (<code>margin: money(USD) = price - cost</code>, §5.3) give documentation and verification value without making the syntax heavier.</li>
+<li><strong>Lambda reach and named helpers.</strong> Single-expression lambdas are pure and terminating over finite collections. Named helpers would stop people copying a complex formula across sheets, for example <code>fn bmi(w, h) = w / h ** 2</code>. The cost is type-checker complexity: inferring polymorphic types over dimensional units and row records is a substantial piece of compiler work. That argues for deferring helpers to v2. <em>Proposed resolution:</em> allow non-recursive scalar helpers in v1 only if their parameter and return types are explicitly annotated, which avoids type inference over units entirely. The fallback is to treat them as hygienically expanded macros over the AST. Recursion stays forbidden either way.</li>
+<li><strong>Reference integrity.</strong> <em>Resolved default.</em> Deleting a referenced row makes dependents evaluate to a typed <code>NotFound</code> error (§5.5). Deletes never cascade silently. Whether individual <code>ref</code> columns may opt in to <code>restrict</code> (block the deletion) or <code>nullify</code> remains open. Cascade is excluded.</li>
+<li><strong>Currency conversion.</strong> <em>Resolved.</em> Exchange rates are external, time-varying data and stay out of the core language. They are modeled as an ordinary sheet supplied by the host and used through standard relational lookups, so conversion is just another formula over a <code>Rates</code> sheet.</li>
+<li><strong>Units registry.</strong> Should there be a fixed built-in set plus user-defined units? v1 restricts itself to linear multiplicative units. How to handle affine and logarithmic units, such as temperature offsets and decibels, is still open.</li>
+<li><strong>View language.</strong> <em>Direction set.</em> A minimal, fixed declarative vocabulary (<code>form</code>, <code>table</code>, <code>value</code>) for fenced blocks and untrusted or AI-generated content (§9.5). Custom layouts stay in standard HTML, and adapter hooks connect third-party grids and charts (§9.6). The vocabulary should resist growing into a widget framework.</li>
+<li><strong>Naming.</strong> <em>Direction agreed; name open.</em> &quot;DataCalculator&quot; describes the purpose but sounds like a legacy enterprise utility, and it suggests a spreadsheet clone rather than a model with views. The review agreed on a web-native name that fits the Markdown and web ecosystem. Candidates include <em>Sheetless</em>, <em>CalcML</em>, <em>Formulas</em>, and <em>LiveModel</em>. This document keeps the working name until the choice is made.</li>
+</ol>
+<hr />
+<h2 id="16-summary">16. Summary</h2>
+<p>DataCalculator starts from a modest observation: HTML forms already provide the UI, and what&#39;s missing is a pure, safe way to say how values relate. Following that idea through leads to a different kind of tool:</p>
+<ul>
+<li><strong>Values have names, not coordinates.</strong></li>
+<li><strong>Sheets are typed collections, not grids.</strong></li>
+<li><strong>Formulas are pure expressions at three levels: scalar, row, and aggregate.</strong></li>
+<li><strong>Relations between sheets replace lookup hacks, and indexes keep them fast.</strong></li>
+<li><strong>Types, units, and exact money catch mistakes before they produce convincing wrong answers.</strong></li>
+<li><strong>Exceptions and messy data are explicit, typed, and visible, not silent.</strong></li>
+<li><strong>A dependency graph gives instant, incremental, deterministic recalculation.</strong></li>
+<li><strong>Forms, grids, cards, charts, equations, and diagrams are all views of one model.</strong></li>
+<li><strong>It is a library that hosts embed natively, with the iframe as a fallback.</strong></li>
+<li><strong>Calculation runs in one direction today, and the model is ready for relational solving later.</strong></li>
+</ul>
+<p>The result has spreadsheet ergonomics without the spreadsheet&#39;s flaws: a typed, relational, reactive workbook that can be embedded anywhere a document can go, and that people and agents alike can write safely.</p>
+          </div>
+
+          <section class="essay-dossier-section" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Structured Essay Dossier</h2>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+          <h3>Central Question</h3>
+          <p>How can we bridge HTML forms and spreadsheet computation into a safe, embeddable, typed, relational workbook model suitable for both human authors and AI agents?</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Thesis <span class="meta-chip">[normative]</span></h3>
+          <p>Separating spreadsheet computation from 2D grid coordinates into a typed, relational, pure-expression workbook model—with HTML forms, grids, and a minimal fixed view vocabulary as projections—yields an embeddable, zero-trust runtime that prevents silent spreadsheet bugs and serves as a high-leverage target for AI-assisted authoring.</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Key Arguments (6)</h3>
+          <ul>
+            <li>HTML already provides rich form controls and validation constraints, lacking only declarative reactive formulas, while traditional spreadsheets conflate data model, layout, coordinates, formulas, computation graph, and persistence.</li>
+            <li>DataCalculator models workbooks as named scalar params and typed, relational sheets (stored columns, computed columns, key/ref links, ordered prev/next, overridable cells, and InvalidInput preservation) evaluated in a strict five-layer downward-dependency architecture.</li>
+            <li>Exact scaled-integer decimal money, linear dimensional analysis, identity-based row references, and mandatory disambiguation of colliding predicate names prevent silent spreadsheet errors before runtime.</li>
+            <li>Compiling pure JavaScript-syntax expressions to flat instruction arrays with gas metering, two-level dependency graphs, relation hash indexes, and early-cutoff incremental recalculation achieves deterministic, sub-frame, zero-trust execution.</li>
+            <li>Keeping A1 migration in an external LLM-assisted converter rather than a runtime compatibility mode prevents hybrid 60%-relational/40%-coordinate workbooks.</li>
+            <li>Because workbooks are semantic, pure, and statically checked via structured diagnostics, AI agents can author and verify interactive micro-apps in ten-line blocks without needing an iframe sandbox.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>Counterpoints &amp; Limits (4)</h3>
+          <ul>
+            <li>Strict schemas clash with messy real-world inputs (single-row exceptions and &#39;TBD&#39;/&#39;n/a&#39; draft values), tempting users to abandon computed columns.</li>
+            <li>Deterministically decompiling real-world spreadsheets with merged cells, ragged headers, and horizontal time series is a research project in disguise.</li>
+            <li>Directed calculation (inputs -&gt; formulas -&gt; outputs) cannot answer inverse questions like goal seek, optimization, or bidirectional editing.</li>
+            <li>Named helper functions (`fn bmi(w, h)`) risk heavy compiler complexity for polymorphic unit/record type inference, and &#39;DataCalculator&#39; sounds like a legacy utility.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>What Would Falsify This (3)</h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+        </article>
+
+        
+        <nav class="reading-pager" aria-label="Reading order navigation">
+        <a class="pager-link" href="../credibility-follows-evidence/">
+          <span class="pager-dir">← Previous Essay</span>
+          <span class="pager-title">Credibility Follows Evidence</span>
+        </a>
+        <a class="pager-link pager-link-next" href="../designing-a-puppy-app-for-humans-who-forget/">
+          <span class="pager-dir">Next Essay →</span>
+          <span class="pager-title">Designing a Puppy App for Humans Who Forget</span>
+        </a>
+      </nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+          <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Previous: Cognotik Tools">← Tools</a>
+          <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+          <span class="cognotik-ring-footer-nodes">
+            <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+            <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+            <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+            <a class="cognotik-ring-footer-link is-current" href="https://essays.cognotik.com/" aria-current="page"><span aria-hidden="true">§</span> Essays</a>
+          </span>
+          <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Next: Cognotik Games">Games →</a>
+        </nav>
+        <div>
+          <strong>Cognotik Essays</strong> · Systems, Incentives, and the Things We Build
+        </div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="../../">3D Library</a>
+          <a href="../../articles/">All Essays</a>
+          <a href="../../feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/themes.js"></script>
+    <script type="module">
+      import { enhanceStaticEssayPage } from '../../js/md2-reader.js';
+      enhanceStaticEssayPage();
+    </script>
+  </body>
+</html>

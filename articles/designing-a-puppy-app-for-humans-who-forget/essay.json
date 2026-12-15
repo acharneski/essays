@@ -1,0 +1,467 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "designing-a-puppy-app-for-humans-who-forget",
+  "title": "Designing a Puppy App for Humans Who Forget",
+  "subtitle": "Minimum viable cognition for a household with a new dog",
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2026-12-19",
+  "date_updated": "2026-12-19",
+  "classification": {
+    "type": "essay",
+    "secondary_types": ["guide"],
+    "mode": "argumentative",
+    "voice": "author",
+    "persona": null,
+    "audience": "Product designers, software engineers, and ADHD or multi-person households",
+    "numbering": "decimal",
+    "ledger": "required",
+    "math": false,
+    "code_languages": [],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "Designing a puppy-care app as an observability dashboard fails because humans learn routines within a week while data-entry friction causes immediate abandonment. This essay reframes the product as shared prospective memory: external executive function answering what to do now, whether someone else already did it, and what is being forgotten. It specifies a zero-entry one-tap interface, anchor-driven adaptive routine chains, non-guilting reminders, and a local-first PWA architecture whose success metric is decreasing user interaction over time.",
+  "one_line_summary": "A design specification for a zero-entry, non-guilting puppy-care PWA built around shared prospective memory rather than pet observability.",
+  "central_question": "How should a household puppy-care app be designed so distractible humans reliably care for a new dog without becoming its database administrators?",
+  "topics": [
+    "product-design",
+    "cognitive-offloading",
+    "adhd-ux",
+    "local-first-software",
+    "household-coordination"
+  ],
+  "tags": [
+    "prospective-memory",
+    "zero-entry-ui",
+    "adaptive-chains",
+    "non-guilting-reminders",
+    "pwa",
+    "indexeddb",
+    "event-sourcing",
+    "puppy-care",
+    "scope-discipline",
+    "minimum-viable-cognition"
+  ],
+  "thesis": {
+    "statement": "A household puppy-care app succeeds by acting as shared prospective memory—using one-tap zero-entry logging, anchor-triggered adaptive routine chains, and non-guilting state-recomputed reminders—so that humans coordinate care reliably with decreasing app interaction over time.",
+    "epistemic_status": "normative",
+    "qualifiers": [
+      "Scoped to multi-person households, especially those with distractible or ADHD members, caring for a new puppy.",
+      "Assumes household members carry a phone or share a kitchen device and will perform a single-tap confirmation."
+    ],
+    "underlying_assumptions": [
+      "Data-entry friction causes pet-tracking apps to be abandoned faster than households internalize routines.",
+      "Guilt-inducing overdue counts, streaks, and nagging alarms degrade compliance and cause notification opt-out.",
+      "Current care status and routine cursor position can be derived deterministically from an immutable append-only event log plus current time."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "statement": "A household puppy app is fundamentally shared prospective memory—answering what to do now, whether someone else did it, and what is being forgotten—rather than a pet observability platform.",
+      "role": "sub_thesis",
+      "epistemic_status": "interpretation",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E1", "C1", "C2"],
+      "section_ref": "1. What the app is actually for",
+      "source_quote": "So this is not really a pet tracker. It is shared prospective memory, with a puppy as the subject."
+    },
+    {
+      "id": "P2",
+      "statement": "Logging must take less effort than yelling a question across the house, which requires one-tap zero-entry defaults with optional post-hoc detail chips and instant undo.",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C3", "C4", "C5"],
+      "section_ref": "2. The zero-entry home screen",
+      "source_quote": "Logging must take less effort than wondering. If tapping 'Fed' is harder than yelling up the stairs, people will yell up the stairs."
+    },
+    {
+      "id": "P3",
+      "statement": "Recomputing current status fresh from recent events rather than accumulating overdue task backlogs prevents guilt-driven abandonment after hours away from the app.",
+      "role": "mechanism",
+      "epistemic_status": "hypothesis",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E2", "C6"],
+      "section_ref": "2. The zero-entry home screen",
+      "source_quote": "Status is always computed fresh from the last known events plus the current time. Nothing goes stale into an accusation."
+    },
+    {
+      "id": "P4",
+      "statement": "Strictly separating Events (what happened), Plans (what is intended), and Expectations (what the app predicts) prevents pet care apps from turning into nagging task managers.",
+      "role": "definition",
+      "epistemic_status": "model",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C7"],
+      "section_ref": "3. Under the hood: just enough data",
+      "source_quote": "Mixing these up is how pet apps become nagging task managers. 'Walk at 3:00' is a plan. 'Probably needs to pee soon' is an expectation."
+    },
+    {
+      "id": "P5",
+      "statement": "Modeling routines as ordered chains triggered by anchor events rather than fixed clock schedules matches real household life and supports silent skipping, out-of-order completion, and graduation.",
+      "role": "sub_thesis",
+      "epistemic_status": "model",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E3", "C9", "C10"],
+      "section_ref": "4. Routines as adaptive chains",
+      "source_quote": "A chain starts when its anchor happens, not at a fixed hour."
+    },
+    {
+      "id": "P6",
+      "statement": "Three-tier notifications (FYI, Nudge, Hey) with cross-device dismissal, claiming, and calm housemate phrasing avoid alarm fatigue while protecting time-critical care like medication.",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C11", "C12"],
+      "section_ref": "5. Gentle, non-guilting reminders",
+      "source_quote": "Reminder copy is written as a calm housemate talking, not a compliance system."
+    },
+    {
+      "id": "P7",
+      "statement": "A local-first PWA using IndexedDB and an append-only UUID event log with tombstone undo eliminates network latency and merge conflicts except for duplicate-meal race conditions.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E4", "C13", "C14", "C15"],
+      "section_ref": "8. Implementation notes for the PWA",
+      "source_quote": "Routine cursors and status are derived from the merged log on each device, never synced as mutable state, so there's no shared state to conflict over."
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Strict zero-entry friction conflicts with preventing the expensive coordination failure of two household members feeding the puppy twice.",
+      "kind": "concession",
+      "targets": ["P2"],
+      "author_response": "The app intentionally introduces a single confirmation prompt when someone taps Fed shortly after another member already logged a meal.",
+      "resolution": "scoped",
+      "section_ref": "2. The zero-entry home screen"
+    },
+    {
+      "id": "K2",
+      "statement": "If a household never taps optional detail chips (such as pee vs. poop or accident), adaptive timing heuristics lose precision.",
+      "kind": "limit",
+      "targets": ["P2", "P5"],
+      "author_response": "The app gracefully falls back to age-based default intervals and simple median gaps without requiring detail entry.",
+      "resolution": "conceded",
+      "section_ref": "3. Under the hood: just enough data"
+    },
+    {
+      "id": "K3",
+      "statement": "Fixed calendar commitments (such as vet appointments or recurring Tuesday classes) do not fit anchor-triggered routine chains.",
+      "kind": "limit",
+      "targets": ["P5"],
+      "author_response": "Clock-bound or complex recurrence rules belong in a real calendar, and the app should link out rather than implement cron syntax.",
+      "resolution": "scoped",
+      "section_ref": "4. Routines as adaptive chains"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "The shouted feeding protocol",
+      "kind": "personal",
+      "summary": "Household members shouting up the stairs to ask whether the other already fed the puppy illustrates diffused prospective memory.",
+      "illustrates": ["P1"],
+      "limitations": "Single anecdotal household scenario.",
+      "section_ref": "Minimum viable cognition for a household with a new dog"
+    },
+    {
+      "id": "E2",
+      "title": "Returning after six hours away",
+      "kind": "thought_experiment",
+      "summary": "Contrasts an accusatory '7 OVERDUE TASKS' screen against a calm 'Welcome back. Probably time for potty. Dinner is next.' reset.",
+      "illustrates": ["P3"],
+      "limitations": "Design mockup; user retention impact is hypothesized rather than empirically measured.",
+      "section_ref": "2. The zero-entry home screen"
+    },
+    {
+      "id": "E3",
+      "title": "Morning routine chain with anchor and cursor",
+      "kind": "case_study",
+      "summary": "First Potty tap anchors the Morning chain (Outside -> Breakfast -> Outside -> Medicine -> Short training), advancing the cursor regardless of clock shift.",
+      "illustrates": ["P5"],
+      "limitations": "Assumes the first potty tap reliably signals wake-up.",
+      "section_ref": "4. Routines as adaptive chains"
+    },
+    {
+      "id": "E4",
+      "title": "Two-breakfasts replica lag race condition",
+      "kind": "case_study",
+      "summary": "Sarah feeds Mochi and Andrew taps Fed three minutes later; the app surfaces 'Sarah fed Mochi 3 minutes ago' with an easy cancel option.",
+      "illustrates": ["P7", "K1"],
+      "limitations": "Requires recent sync between devices; offline replica lag can still allow duplicate meals before sync completes.",
+      "section_ref": "2. The zero-entry home screen"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "In user trials with ADHD or multi-person puppy households, a zero-entry, non-guilting app shows equal or higher 30-day abandonment or missed-care rates than a conventional scheduled checklist app.",
+      "targets": ["THESIS", "P2", "P3"],
+      "outcome_status": "untested",
+      "section_ref": "9. What we're deliberately not building"
+    },
+    {
+      "criterion": "Households frequently double-feed or miss medications because silent defaults, lack of overdue counts, or anchor-shifted chains obscure critical obligations.",
+      "targets": ["P3", "P5", "P6"],
+      "outcome_status": "untested",
+      "section_ref": "5. Gentle, non-guilting reminders"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Prospective memory",
+      "definition": "Remembering to perform an intended action in the future, which ADHD impairs and multi-person households diffuse.",
+      "section_ref": "1. What the app is actually for"
+    },
+    {
+      "term": "Event",
+      "definition": "An immutable record of something that actually happened (e.g., fed at 7:42).",
+      "section_ref": "3. Under the hood: just enough data"
+    },
+    {
+      "term": "Plan",
+      "definition": "An intended household sequence or pairing (e.g., breakfast after wake-up, meds with dinner).",
+      "section_ref": "3. Under the hood: just enough data"
+    },
+    {
+      "term": "Expectation",
+      "definition": "A soft prediction computed by the app about what will become relevant soon (e.g., probably needs out around 4:30).",
+      "section_ref": "3. Under the hood: just enough data"
+    },
+    {
+      "term": "Anchor",
+      "definition": "An observed event (such as the first Potty tap of the day) that initiates a routine chain instead of a fixed clock time.",
+      "section_ref": "4. Routines as adaptive chains"
+    },
+    {
+      "term": "Chain graduation",
+      "definition": "Retiring reminders for a routine chain that the household has completed reliably for weeks while keeping it in history.",
+      "section_ref": "4. Routines as adaptive chains"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Humans in a new-puppy household learn daily routines within roughly a week, while data-entry friction causes tracking apps to be abandoned.",
+      "status": "guess",
+      "evidence_kind": "illustrative",
+      "basis": "Author's product-design judgment and personal household observation.",
+      "check": "Survey or longitudinal retention study of new-puppy owners using pet-care apps.",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C2",
+      "claim": "Prospective memory—remembering to perform future intentions—is impaired by ADHD and further diffused across multi-person households.",
+      "status": "needs-source",
+      "evidence_kind": "illustrative",
+      "basis": "Stated as psychological background without an inline citation.",
+      "check": "Verify against peer-reviewed literature on prospective memory in ADHD and collaborative memory diffusion.",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C3",
+      "claim": "If logging a care event takes more effort than shouting a question across the house, household members will default to shouting.",
+      "status": "hypothesis",
+      "evidence_kind": "illustrative",
+      "basis": "Behavioral friction principle comparing tap latency to vocal inquiry.",
+      "check": "A/B test one-tap logging vs. multi-field form logging in multi-person households.",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C4",
+      "claim": "Offering a low-cost Undo button prevents hesitation that would otherwise cause users to stop tapping.",
+      "status": "hypothesis",
+      "evidence_kind": "illustrative",
+      "basis": "UX error-tolerance principle.",
+      "check": "Measure tap-through rate and error-recovery usage with and without immediate Undo chips.",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C5",
+      "claim": "Feeding the puppy twice because two people act without syncing is the most expensive routine coordination failure in a puppy household.",
+      "status": "interpretation",
+      "evidence_kind": "illustrative",
+      "basis": "Comparison of duplicate meals against missed or duplicated walks/training.",
+      "check": "Compare clinical/behavioral consequences of overfeeding vs. other routine duplications.",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C6",
+      "claim": "Recomputing status fresh from recent events without accumulating overdue task counts prevents guilt-driven app abandonment.",
+      "status": "hypothesis",
+      "evidence_kind": "illustrative",
+      "basis": "Design hypothesis contrasting stateless-feeling status computation against backlog counters.",
+      "check": "Run retention and re-engagement experiments comparing overdue-count UIs to fresh-state UIs.",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C7",
+      "claim": "Conflating Events, Plans, and Expectations in the data model turns pet-care apps into nagging task managers.",
+      "status": "model",
+      "evidence_kind": "illustrative",
+      "basis": "Conceptual separation of past facts, user intentions, and predicted needs.",
+      "check": "Audit existing pet-care apps for whether overdue nagging stems from treating predictions as fixed tasks.",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C8",
+      "claim": "A commonly cited rule of thumb for puppy bladder holding capacity is roughly one hour per month of age plus one, capped at a daytime maximum.",
+      "status": "secondhand",
+      "evidence_kind": "cited",
+      "basis": "Commonly cited veterinary/training rule of thumb mentioned without a specific citation.",
+      "check": "Cross-check veterinary housetraining guidelines (e.g., AVSAB or AKC recommendations).",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C9",
+      "claim": "Households organize daily puppy care around event-anchored sequences rather than fixed clock schedules.",
+      "status": "interpretation",
+      "evidence_kind": "illustrative",
+      "basis": "Observation of wake-up, meal, and nap-driven puppy routines.",
+      "check": "Log timestamps of puppy care events across households to test correlation with wake/meal anchors vs. wall-clock hours.",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C10",
+      "claim": "Graduating reliable routine chains by silencing their reminders is a valid measure of product success.",
+      "status": "normative",
+      "evidence_kind": "illustrative",
+      "basis": "Explicit value commitment to minimum viable cognition over engagement metrics.",
+      "check": "Evaluate whether user-reported stress and dog care outcomes remain high after chain graduation.",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C11",
+      "claim": "Excessive notifications cause users to disable all alerts, leading them to miss genuinely critical reminders.",
+      "status": "needs-source",
+      "evidence_kind": "illustrative",
+      "basis": "Well-known alarm-fatigue phenomenon stated without citation.",
+      "check": "Cite empirical HCI/clinical studies on alert fatigue and notification opt-out.",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C12",
+      "claim": "Notification copy should read like a calm housemate speaking aloud in the kitchen rather than a compliance system.",
+      "status": "normative",
+      "evidence_kind": "illustrative",
+      "basis": "Editorial and UX tone standard for non-guilting reminders.",
+      "check": "Usability test user emotional response to calm housemate copy vs. standard task-manager copy.",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C13",
+      "claim": "Writing taps immediately to local IndexedDB ensures logging works in backyards with poor reception by keeping the network off the critical path.",
+      "status": "derived",
+      "evidence_kind": "derived",
+      "basis": "Follows from local-first browser storage architecture.",
+      "check": "Test PWA offline tap latency and sync recovery in airplane mode.",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C14",
+      "claim": "Representing events as immutable UUID-keyed records with tombstone undo and deriving routine cursors locally eliminates mutable-state sync conflicts.",
+      "status": "derived",
+      "evidence_kind": "derived",
+      "basis": "Set-union CRDT property of immutable append-only logs plus pure local state derivation.",
+      "check": "Verify deterministic cursor equivalence across concurrent offline edits after log union.",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C15",
+      "claim": "On iOS 16.4 and later, Web Push notifications work only for progressive web apps that have been added to the home screen.",
+      "status": "fact",
+      "evidence_kind": "cited",
+      "basis": "Apple WebKit / iOS 16.4 Web Push platform specification.",
+      "check": "Verify against Apple Developer / WebKit release notes for iOS 16.4 Web Push.",
+      "referenced_inline": false,
+      "ledgered": true
+    },
+    {
+      "id": "C16",
+      "claim": "Gamification features such as streaks, points, and badges turn missed days into perceived losses that trigger guilt loops.",
+      "status": "interpretation",
+      "evidence_kind": "illustrative",
+      "basis": "Behavioral design critique of streak mechanics in care apps.",
+      "check": "Review behavioral psychology studies on streak-loss aversion in habit-tracking apps.",
+      "referenced_inline": false,
+      "ledgered": true
+    }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "P5", "to": "THESIS", "relation": "supports" },
+    { "from": "P6", "to": "THESIS", "relation": "supports" },
+    { "from": "P7", "to": "THESIS", "relation": "supports" },
+    { "from": "K1", "to": "P2", "relation": "qualifies" },
+    { "from": "K2", "to": "P5", "relation": "qualifies" },
+    { "from": "K3", "to": "P5", "relation": "qualifies" },
+    { "from": "E1", "to": "P1", "relation": "illustrates" },
+    { "from": "E2", "to": "P3", "relation": "illustrates" },
+    { "from": "E3", "to": "P5", "relation": "illustrates" },
+    { "from": "E4", "to": "P7", "relation": "illustrates" }
+  ],
+  "sections": [
+    { "index": 1, "heading": "Minimum viable cognition for a household with a new dog", "level": 2, "summary": "Introduces the household coordination problem and rejects 'Puppy Datadog' in favor of minimal cognitive offloading.", "point_ids": ["E1", "C1"] },
+    { "index": 2, "heading": "1. What the app is actually for", "level": 2, "summary": "Reframes the product as shared prospective memory and states five governing design principles.", "point_ids": ["P1", "C2", "C3"] },
+    { "index": 3, "heading": "2. The zero-entry home screen", "level": 2, "summary": "Specifies the glanceable home screen, one-tap logging, optional detail chips, duplicate-meal guard, and fresh-state recovery.", "point_ids": ["P2", "P3", "E2", "E4", "K1", "C4", "C5", "C6"] },
+    { "index": 4, "heading": "3. Under the hood: just enough data", "level": 2, "summary": "Defines the minimal Event schema, separates Events/Plans/Expectations, and outlines non-ML status derivation.", "point_ids": ["P4", "K2", "C7", "C8"] },
+    { "index": 5, "heading": "4. Routines as adaptive chains", "level": 2, "summary": "Models routines as anchor-triggered cursor chains that tolerate deviation, adapt timing, and eventually graduate.", "point_ids": ["P5", "E3", "K3", "C9", "C10"] },
+    { "index": 6, "heading": "5. Gentle, non-guilting reminders", "level": 2, "summary": "Defines FYI/Nudge/Hey tiers, cross-device dismissal, claiming, and calm housemate language.", "point_ids": ["P6", "C11", "C12"] },
+    { "index": 7, "heading": "6. Training, kept light", "level": 2, "summary": "Keeps training optional and blue-tier with one-tap logging and skill chips." },
+    { "index": 8, "heading": "7. History, tucked away", "level": 2, "summary": "Places horizontal timelines and day-per-row rhythms one tap deeper for vet visits or curiosity." },
+    { "index": 9, "heading": "8. Implementation notes for the PWA", "level": 2, "summary": "Details local-first IndexedDB storage, immutable UUID log sync, iOS Web Push constraints, and dark-mode ergonomics.", "point_ids": ["P7", "C13", "C14", "C15"] },
+    { "index": 10, "heading": "9. What we're deliberately not building", "level": 2, "summary": "Excludes streaks, dashboards, mandatory fields, AI insights, social feeds, and task backlogs.", "point_ids": ["C16"] },
+    { "index": 11, "heading": "10. Build order", "level": 2, "summary": "Sequences delivery from V0 household fix through V3 quiet adaptation." },
+    { "index": 12, "heading": "Closing", "level": 2, "summary": "Reiterates that graduating routines and quiet screens—not daily engagement—define success.", "point_ids": ["THESIS"] }
+  ],
+  "artifacts": [
+    { "kind": "diagram", "title": "Zero-entry home screen wireframe", "summary": "ASCII wireframe showing headline, 4 color-coded status rows, and 5 one-tap action buttons.", "section_ref": "2. The zero-entry home screen" },
+    { "kind": "code", "title": "Event record schema", "summary": "Minimal 6-field event structure (id, at, kind, detail?, by, routineStep?).", "section_ref": "3. Under the hood: just enough data" },
+    { "kind": "diagram", "title": "Morning routine chain cursor", "summary": "Ordered list showing active cursor position in the Morning chain.", "section_ref": "4. Routines as adaptive chains" }
+  ],
+  "tables": [
+    { "title": "Status row color semantics", "columns": ["Color", "Meaning", "Example phrasing"], "summary": "Maps Green, Yellow, Red, and Blue status colors to user action urgency.", "row_count": 4, "section_ref": "2. The zero-entry home screen" },
+    { "title": "Notification tier specification", "columns": ["Level", "When", "Delivery", "Example"], "summary": "Defines FYI, Nudge, and Hey Andrew delivery and sound rules.", "row_count": 3, "section_ref": "5. Gentle, non-guilting reminders" },
+    { "title": "Reminder copy guidelines", "columns": ["Don't", "Do"], "summary": "Contrasts accusatory task-manager copy against calm housemate phrasing.", "row_count": 4, "section_ref": "5. Gentle, non-guilting reminders" }
+  ],
+  "citations": [],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [],
+    "mentions_missing_works": []
+  },
+  "source": {
+    "original_path": "input/puppy_helper.md",
+    "format": "markdown",
+    "sha256": "f3565e5552988ae82b4fa26b49e2cb7828cfa6122321c0fecb611ab9526ee6b1",
+    "ingested_at": "2026-12-19T00:27:42.532Z",
+    "word_count": 3416,
+    "auto_name_source": "detected-title",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "clean",
+    "notes": "Schema v1.1.0 captured this product-design essay/specification cleanly using thesis, points, counterpoints, artifacts, and tables.",
+    "deficiencies": [],
+    "unmapped_elements": []
+  }
+}

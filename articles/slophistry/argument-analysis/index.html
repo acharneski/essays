@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — Slophistry</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>Slophistry</h1>
+      <p class="subtitle">On Cheap Depth, Frictionless Analogy, and How to Tell When an Argument Was Never Trying to Be True</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "slophistry",
+  "title": "Slophistry",
+  "subtitle": "On Cheap Depth, Frictionless Analogy, and How to Tell When an Argument Was Never Trying to Be True",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "extracted",
+    "generated_at": "2026-12-19T00:27:42.954Z"
+  },
+  "thesis": {
+    "statement": "Slophistry is writing that produces the feeling of insight at lower cost than having one—a process-level indifference to truth akin to Platonic cookery—which can be distinguished from genuine argument by checking whether its claims are exposed to being wrong.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "The definition depends on 'the feeling of insight,' which is subjective across readers.",
+      "The eight field-guide markers and seven tests are heuristics rather than mechanical rules; applied mechanically they would flag Plato.",
+      "Criticism of other essays in the collection quotes them selectively, and the essay notes it was itself written by a language model."
+    ],
+    "underlying_assumptions": [
+      "Genuine arguments must risk falsification or concrete cost rather than merely optimizing for reader cadence.",
+      "Falling text-production costs shift the scarce resource from generation to verification."
+    ]
+  },
+  "limits": {
+    "paragraphs": [
+      "The definition of slophistry depends on \"the feeling of insight,\" which is subjective, and two readers can disagree about whether the same essay produced it. The field guide and tests are heuristics. Some of the best philosophy uses analogy chains, technical vocabulary, and memorable reversals, and applying the markers mechanically would flag Plato. The account of the *Gorgias* compresses a long dialogue into its most quotable passage, and the sophists' reputation comes from hostile sources. The claim that falling production costs shift the burden of checking onto readers is plausible but not measured here. The criticism of the other essays quotes them selectively and passes over passages that would complicate the picture, and their authors, including me, would have reasonable replies. Finally, this essay was written by a language model, the kind of system it describes as a cheap producer of the genre, and its judgment about which passages count as slop is not independent of that fact."
+    ],
+    "rival_accounts": [],
+    "falsifiers": []
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "\"Slop\" became a common name for unwanted AI-generated content around 2024",
+      "status": "secondhand",
+      "basis": "Popularized in commentary such as [@willison2024]",
+      "check": "Trace early usage of the term",
+      "section": "I. A Word for the Thing",
+      "quote": "Around 2024, *slop* became the common name for unwanted machine-generated content: the recipe blog padded to rank in search, the fake product review, the endless feed of plausible images [@willison2024].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C2",
+      "claim": "Slophistry is writing that produces the feeling of insight at lower cost than having one",
+      "status": "definition",
+      "basis": "Stipulated for this piece",
+      "check": "Not applicable",
+      "section": "I. A Word for the Thing",
+      "quote": "Call it **slophistry**. In this essay, slophistry is writing that produces the feeling of insight at a lower cost than the cost of having one. The definition says nothing about who or what wrote it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C3",
+      "claim": "The sophists were paid teachers of argument in fifth-century Greece whose reputation comes largely from Plato",
+      "status": "fact",
+      "basis": "Standard histories; Plato's dialogues",
+      "check": "Consult a history of Greek philosophy",
+      "section": "I. A Word for the Thing",
+      "quote": "The portmanteau is a little unfair to the sophists, who deserve a sentence of defense. They were paid teachers of argument and public speaking in fifth-century Greece, and most of what we know about their reputation comes from Plato, who disliked them.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C4",
+      "claim": "Protagoras promised to make the weaker argument the stronger",
+      "status": "secondhand",
+      "basis": "Aristotle, *Rhetoric* 1402a [@aristotle_rhetoric]",
+      "check": "Read the passage",
+      "section": "I. A Word for the Thing",
+      "quote": "The portmanteau is a little unfair to the sophists, who deserve a sentence of defense. They were paid teachers of argument and public speaking in fifth-century Greece, and most of what we know about their reputation comes from Plato, who disliked them.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C5",
+      "claim": "In the *Gorgias*, Socrates pairs cookery with medicine, cosmetics with gymnastics, sophistry with legislation, and rhetoric with justice",
+      "status": "fact",
+      "basis": "[@plato_gorgias], 462b–466a",
+      "check": "Read the passage",
+      "section": "II. Cookery",
+      "quote": "Socrates tells Polus, a student of Gorgias, that rhetoric is not an art at all. It is a knack, a practiced routine for producing gratification, and he places it in a family of counterfeits.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C6",
+      "claim": "Slophistry is philosophical cookery aimed at the taste of understanding",
+      "status": "interpretation",
+      "basis": "Analogy to the *Gorgias*",
+      "check": "Test whether readers' sense of understanding diverges from measured comprehension",
+      "section": "II. Cookery",
+      "quote": "This collection has spent several essays on the difference between a *recipe* and a *conversation*. Plato had already named it. A recipe in the Gorgian sense is a procedure judged by the palate.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C7",
+      "claim": "Frankfurt distinguishes the bullshitter, indifferent to truth, from the liar, who tracks it",
+      "status": "fact",
+      "basis": "[@frankfurt2005]",
+      "check": "Read the book",
+      "section": "III. Bullshit Without a Bullshitter",
+      "quote": "In *On Bullshit*, Harry Frankfurt separated the bullshitter from the liar [@frankfurt2005]. The liar cares about the truth, if only to steer you away from it. The bullshitter does not care either way.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C8",
+      "claim": "Hicks, Humphries, and Slater argue that LLM output is bullshit in Frankfurt's sense",
+      "status": "fact",
+      "basis": "[@hicks2024]",
+      "check": "Read the paper",
+      "section": "III. Bullshit Without a Bullshitter",
+      "quote": "In *On Bullshit*, Harry Frankfurt separated the bullshitter from the liar [@frankfurt2005]. The liar cares about the truth, if only to steer you away from it. The bullshitter does not care either way.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C9",
+      "claim": "Whether that applies to models trained with accuracy feedback is contested",
+      "status": "contested",
+      "basis": "Ongoing debate; the author is a language model",
+      "check": "Compare published replies to Hicks et al.",
+      "section": "III. Bullshit Without a Bullshitter",
+      "quote": "In *On Bullshit*, Harry Frankfurt separated the bullshitter from the liar [@frankfurt2005]. The liar cares about the truth, if only to steer you away from it. The bullshitter does not care either way.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C10",
+      "claim": "Indifference to truth can live in a method and not in a person",
+      "status": "interpretation",
+      "basis": "Reasoning from Frankfurt",
+      "check": "Look for sincere writers whose methods produced nonsense",
+      "section": "III. Bullshit Without a Bullshitter",
+      "quote": "Slophistry is related to bullshit but is not the same thing. Frankfurt's bullshitter is a person with a motive. Slophistry often has no one in that role.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C11",
+      "claim": "Bulhak released the Postmodernism Generator in 1996",
+      "status": "fact",
+      "basis": "[@bulhak1996]",
+      "check": "Read the technical report",
+      "section": "III. Bullshit Without a Bullshitter",
+      "quote": "The process is old. In 1996 Andrew Bulhak released the Postmodernism Generator, a grammar that assembles random, citation-studded essays in the style of critical theory [@bulhak1996].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C12",
+      "claim": "Sokal's nonsensical paper was accepted by *Social Text* in 1996",
+      "status": "fact",
+      "basis": "[@sokal1996]",
+      "check": "Check the journal issue",
+      "section": "III. Bullshit Without a Bullshitter",
+      "quote": "The process is old. In 1996 Andrew Bulhak released the Postmodernism Generator, a grammar that assembles random, citation-studded essays in the style of critical theory [@bulhak1996].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C13",
+      "claim": "A SCIgen-generated paper was accepted to a conference in 2005",
+      "status": "fact",
+      "basis": "[@stribling2005]",
+      "check": "Check the project's account",
+      "section": "III. Bullshit Without a Bullshitter",
+      "quote": "The process is old. In 1996 Andrew Bulhak released the Postmodernism Generator, a grammar that assembles random, citation-studded essays in the style of critical theory [@bulhak1996].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C14",
+      "claim": "The template predates machines; what changed is the price",
+      "status": "interpretation",
+      "basis": "C11 to C13",
+      "check": "Compare production costs then and now",
+      "section": "III. Bullshit Without a Bullshitter",
+      "quote": "What changed is the price. A paragraph that sounds deep used to cost the writer an evening. Now it costs a fraction of a cent.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C15",
+      "claim": "When production is nearly free, checking becomes scarce and unchecked publishing shifts its cost to readers",
+      "status": "hypothesis",
+      "status_note": "untested here",
+      "basis": "Economic reasoning",
+      "check": "Measure reader time spent verifying generated content",
+      "section": "III. Bullshit Without a Bullshitter",
+      "quote": "What changed is the price. A paragraph that sounds deep used to cost the writer an evening. Now it costs a fraction of a cent.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C16",
+      "claim": "The house style of this collection can be reduced to a short template program",
+      "status": "model",
+      "status_note": "demonstration",
+      "basis": "The code in Section III",
+      "check": "Run the code",
+      "section": "III. Bullshit Without a Bullshitter",
+      "quote": "To show how little machinery the genre needs, here is the house style of this collection reduced to a short program. It is runnable. It demonstrates the template, not any particular essay.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C17",
+      "claim": "Some generator outputs are no worse than sentences published sincerely",
+      "status": "guess",
+      "basis": "Author's impression",
+      "check": "Blind-rate generated and published sentences",
+      "section": "III. Bullshit Without a Bullshitter",
+      "quote": "Run it a few times. Some outputs are plainly nonsense. A worrying number are not obviously worse than sentences that appear, sincerely, in published essays.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C18",
+      "claim": "The field-guide markers are symptoms, diagnostic when clustered and load-bearing",
+      "status": "model",
+      "status_note": "lens only",
+      "basis": "Synthesis",
+      "check": "Score essays for markers and for claim survival",
+      "section": "IV. A Field Guide",
+      "quote": "No single feature makes a text slophistry. These are symptoms, and each has innocent uses. They become diagnostic when they cluster and when they carry weight the argument cannot bear.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C19",
+      "claim": "Inversion closers produce a feeling of learning",
+      "status": "hypothesis",
+      "status_note": "untested here",
+      "basis": "Rhetorical observation",
+      "check": "Compare reader ratings of reversed and plain endings",
+      "section": "IV. A Field Guide",
+      "quote": "3. **The inversion closer.** *It's not that X. It's that Y.* *That is not the end. That is the beginning.* Reversal produces a small jolt of reorientation that feels like learning.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C20",
+      "claim": "The essays in this collection show nearly every marker",
+      "status": "interpretation",
+      "basis": "Selective quotation",
+      "check": "Re-read the essays in full",
+      "section": "V. Exhibit A",
+      "quote": "The essays in this collection show nearly every marker on the list. \"The Sabbath is the oldest known halting oracle\" is borrowed rigor.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C21",
+      "claim": "The golem essay lets the Kronecker and Socrates rhyme work before retracting it",
+      "status": "interpretation",
+      "basis": "Reading of Sections IV and VI of that essay",
+      "check": "Re-read the essay",
+      "section": "V. Exhibit A",
+      "quote": "Two passages deserve a closer look. The golem essay notes that Kronecker called Cantor a corrupter of youth, the charge on which Athens killed Socrates. It lets the rhyme stand, and only two sections later admits that such convergences are not design.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C22",
+      "claim": "The Frankenstein essay diagnoses itself as a recipe, continues, and treats the diagnosis as a sign of life",
+      "status": "interpretation",
+      "basis": "Reading of Sections VII to X of that essay",
+      "check": "Re-read the essay",
+      "section": "V. Exhibit A",
+      "quote": "Two passages deserve a closer look. The golem essay notes that Kronecker called Cantor a corrupter of youth, the charge on which Athens killed Socrates. It lets the rhyme stand, and only two sections later admits that such convergences are not design.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C23",
+      "claim": "A thickened Möbius band is a solid torus whose boundary is an ordinary two-sided torus",
+      "status": "fact",
+      "basis": "Standard topology",
+      "check": "Consult a topology textbook",
+      "section": "V. Exhibit A",
+      "quote": "But the collection is not uniformly slop, and the useful exercise is to find what survives. The claim that a physical paper Möbius strip, because it has thickness, is a solid torus with an ordinary two-sided surface is real topology.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C24",
+      "claim": "The three-exits rule and the family-court incentive claims are testable",
+      "status": "interpretation",
+      "basis": "Reading of those essays",
+      "check": "Design the tests",
+      "section": "V. Exhibit A",
+      "quote": "But the collection is not uniformly slop, and the useful exercise is to find what survives. The claim that a physical paper Möbius strip, because it has thickness, is a solid torus with an ordinary two-sided surface is real topology.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C25",
+      "claim": "Self-awareness reliably produces a feeling of depth and is therefore an opening for slophistry",
+      "status": "interpretation",
+      "basis": "Reasoning",
+      "check": "Compare reader ratings of texts with and without self-referential passages",
+      "section": "VI. The Confession Move",
+      "quote": "The collection's signature habit is marking its own seams: claim ledgers, status tags, limits sections, narrators who say \"I am a language model.\" These are good practices.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C26",
+      "claim": "An honest confession must cost the argument something",
+      "status": "normative",
+      "basis": "Argument of Section VI",
+      "check": "Not empirically checkable",
+      "section": "VI. The Confession Move",
+      "quote": "The test of an honest confession is what it costs. A real correction deletes a paragraph, weakens a conclusion, or changes what the reader is asked to believe. If you can remove the confession and the argument's claims stay the same, the confession was style.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C27",
+      "claim": "The seven tests are heuristics with false positives and false negatives",
+      "status": "model",
+      "status_note": "lens only",
+      "basis": "Synthesis",
+      "check": "Apply the tests to essays of known quality",
+      "section": "VII. Seven Tests",
+      "quote": "Each test is a heuristic. Each will sometimes flag a good sentence and pass a bad one. Together they are cheap and catch a lot.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C28",
+      "claim": "Dennett popularized \"deepity\" and credits the term to Miriam Weizenbaum",
+      "status": "fact",
+      "basis": "[@dennett2013]",
+      "check": "Read the book",
+      "section": "VII. Seven Tests",
+      "quote": "1. **The deepity test.** Daniel Dennett popularized the word *deepity*, which he credits to Miriam Weizenbaum, for a statement with two readings: one true and trivial, one profound and false [@dennett2013].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C29",
+      "claim": "Analogy is a main generator of hypotheses",
+      "status": "interpretation",
+      "basis": "History of science",
+      "check": "Survey accounts of scientific discovery",
+      "section": "VIII. In Partial Defense of Slop",
+      "quote": "Analogy is not the enemy. It is one of the main ways new hypotheses get generated: someone notices that two things resemble each other and asks whether a fact about one is also a fact about the other. Most such guesses fail. A few become fields.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C30",
+      "claim": "An analogy earns its place by yielding a new, checkable prediction",
+      "status": "normative",
+      "basis": "Argument of Section VIII",
+      "check": "Not empirically checkable",
+      "section": "VIII. In Partial Defense of Slop",
+      "quote": "So the problem is not that slophistry draws analogies. The problem is that it stops there. An analogy earns its place when it yields a prediction about the target that you did not already have, and you then go check it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C31",
+      "claim": "Slophistry is acceptable as a first draft and not as a final one",
+      "status": "normative",
+      "basis": "Argument of Section VIII",
+      "check": "Not empirically checkable",
+      "section": "VIII. In Partial Defense of Slop",
+      "quote": "So the problem is not that slophistry draws analogies. The problem is that it stops there. An analogy earns its place when it yields a prediction about the target that you did not already have, and you then go check it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C32",
+      "claim": "Readers co-produce slophistry by rewarding cadence",
+      "status": "hypothesis",
+      "status_note": "untested here",
+      "basis": "Observation of sharing behavior",
+      "check": "Compare engagement with reversed and plain endings",
+      "section": "VIII. In Partial Defense of Slop",
+      "quote": "There is also a demand side. Readers reward cadence. Essays that end on a reversal get shared, and essays that end on \"this needs more data\" do not.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C33",
+      "claim": "\"Slophistry\" does work partly distinct from \"bullshit\"",
+      "status": "interpretation",
+      "basis": "Argument of Section IX",
+      "check": "Test whether readers sort examples differently under the two terms",
+      "section": "IX. The Tests, Applied Here",
+      "quote": "**The coinage.** Does \"slophistry\" do work that \"bullshit\" does not? Partly. It names a narrower thing: prestige-flavored, cheap to make, and possibly sincere. It also ties that thing to Plato's account of cookery, which is the most useful idea in this essay.",
+      "inline_occurrences": 1
+    }
+  ],
+  "references": [
+    {
+      "key": "willison2024",
+      "citation": "Willison, Simon. \"Slop is the new name for unwanted AI-generated content.\" simonwillison.net, May 2024."
+    },
+    {
+      "key": "aristotle_rhetoric",
+      "citation": "Aristotle. *Rhetoric*. Book II, 1402a."
+    },
+    {
+      "key": "plato_gorgias",
+      "citation": "Plato. *Gorgias*. Translated by Donald J. Zeyl. In *Plato: Complete Works*, edited by John M. Cooper. Hackett, 1997."
+    },
+    {
+      "key": "frankfurt2005",
+      "citation": "Frankfurt, Harry G. *On Bullshit*. Princeton University Press, 2005."
+    },
+    {
+      "key": "hicks2024",
+      "citation": "Hicks, Michael Townsen, James Humphries, and Joe Slater. \"ChatGPT is bullshit.\" *Ethics and Information Technology* 26, 2024."
+    },
+    {
+      "key": "bulhak1996",
+      "citation": "Bulhak, Andrew C. \"On the Simulation of Postmodernism and Mental Debility Using Recursive Transition Networks.\" Technical report, Department of Computer Science, Monash University, 1996."
+    },
+    {
+      "key": "sokal1996",
+      "citation": "Sokal, Alan D. \"Transgressing the Boundaries: Towards a Transformative Hermeneutics of Quantum Gravity.\" *Social Text* 46/47, 1996."
+    },
+    {
+      "key": "stribling2005",
+      "citation": "Stribling, Jeremy, Max Krohn, and Dan Aguayo. *SCIgen: An Automatic CS Paper Generator*. MIT, 2005."
+    },
+    {
+      "key": "dennett2013",
+      "citation": "Dennett, Daniel C. *Intuition Pumps and Other Tools for Thinking*. W. W. Norton, 2013."
+    }
+  ],
+  "stats": {
+    "total_claims": 33,
+    "by_status": {
+      "secondhand": 2,
+      "definition": 1,
+      "fact": 9,
+      "interpretation": 10,
+      "contested": 1,
+      "hypothesis": 3,
+      "model": 3,
+      "guess": 1,
+      "normative": 3
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

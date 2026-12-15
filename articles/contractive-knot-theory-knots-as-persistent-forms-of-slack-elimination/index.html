@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="knot-theory, rewriting-systems, renormalization, combinatorics, statistical-physics, contractive-knot-theory, slack-elimination, hard-unknots, gordian-unknots, reidemeister-moves, gauss-words, bfacf, attractor-graph, non-confluence, jamming, directed-topology, universality" />
+    <meta name="description" content="Treats knots as persistent terminal patterns of directed, slack-eliminating reduction modulo neutral moves, classified by barrier-weighted attractor graphs…" />
+    <title>Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination — Cognotik Essays</title>
+    <link rel="canonical" href="https://essays.cognotik.com/articles/contractive-knot-theory-knots-as-persistent-forms-of-slack-elimination/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination — Cognotik Essays" />
+    <meta property="og:description" content="Treats knots as persistent terminal patterns of directed, slack-eliminating reduction modulo neutral moves, classified by barrier-weighted attractor graphs…" />
+    <meta property="og:url" content="https://essays.cognotik.com/articles/contractive-knot-theory-knots-as-persistent-forms-of-slack-elimination/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination — Cognotik Essays" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2026-12-19" />
+    <meta property="article:modified_time" content="2026-12-19" />
+    <meta property="article:section" content="Physics &amp; Computation" />
+    <meta property="article:tag" content="knot-theory" />
+    <meta property="article:tag" content="rewriting-systems" />
+    <meta property="article:tag" content="renormalization" />
+    <meta property="article:tag" content="combinatorics" />
+    <meta property="article:tag" content="statistical-physics" />
+    <meta property="article:tag" content="contractive-knot-theory" />
+    <meta property="article:tag" content="slack-elimination" />
+    <meta property="article:tag" content="hard-unknots" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination — Cognotik Essays" />
+    <meta name="twitter:description" content="Treats knots as persistent terminal patterns of directed, slack-eliminating reduction modulo neutral moves, classified by barrier-weighted attractor graphs…" />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination — Cognotik Essays" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/essay-page.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(window.renderMathInElement){renderMathInElement(document.getElementById('essay-body'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","@id":"https://essays.cognotik.com/articles/contractive-knot-theory-knots-as-persistent-forms-of-slack-elimination/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://essays.cognotik.com/articles/contractive-knot-theory-knots-as-persistent-forms-of-slack-elimination/"},"url":"https://essays.cognotik.com/articles/contractive-knot-theory-knots-as-persistent-forms-of-slack-elimination/","headline":"Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination","description":"Treats knots as persistent terminal patterns of directed, slack-eliminating reduction modulo neutral moves, classified by barrier-weighted attractor graphs…","abstract":"Proposes an inversion of classical knot theory: instead of classifying closed curves up to reversible ambient isotopy and studying tightening inside a fixed knot type, it treats knots as nontrivial terminal states (attractors) of an irreversible, slack-eliminating reduction operator paired with localization and normalization. The paper formulates axioms for admissible contraction operators modulo neutral moves, defines contractive trapping, contractive depth, and barrier-weighted attractor graphs, and proves via hard unknots and rewriting theory that contraction is non-confluent even within a single topological class. It constructs a three-rung ladder of minimal toy models (diagrammatic Gauss words, BFACF lattice cords, and ordered encounter systems) and an enumeration protocol to test universality and phase behavior, while separating friction and twist as relevant parameters that create additional protected sectors.","inLanguage":"en","datePublished":"2026-12-19","dateModified":"2026-12-19","wordCount":12183,"timeRequired":"PT53M","articleSection":"Physics & Computation","keywords":"knot-theory, rewriting-systems, renormalization, combinatorics, statistical-physics, contractive-knot-theory, slack-elimination, hard-unknots, gordian-unknots, reidemeister-moves, gauss-words, bfacf, attractor-graph, non-confluence, jamming, directed-topology, universality","image":["https://essays.cognotik.com/og-image.png"],"author":[{"@type":"Organization","name":"SimiaCryptus","url":"https://essays.cognotik.com/"}],"publisher":{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"}},"isPartOf":{"@id":"https://essays.cognotik.com/#website"}},{"@type":"BreadcrumbList","@id":"https://essays.cognotik.com/articles/contractive-knot-theory-knots-as-persistent-forms-of-slack-elimination/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Essays","item":"https://essays.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Essays","item":"https://essays.cognotik.com/articles/"},{"@type":"ListItem","position":3,"name":"Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination","item":"https://essays.cognotik.com/articles/contractive-knot-theory-knots-as-persistent-forms-of-slack-elimination/"}]}]}</script>
+  </head>
+  <body style="--entry-accent: #a78bfa">
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a class="reader-brand" href="../../?essay=contractive-knot-theory-knots-as-persistent-forms-of-slack-elimination">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="../">All Essays</a>
+        <span class="reader-meta-pill">53 min read · 12,183 words</span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+      <div class="reader-bar-actions">
+        
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="typo-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="typo-popout-menu" title="Typography &amp; layout settings">Aa ▾</button>
+          <div class="reader-popout-panel" id="typo-popout-menu" role="dialog" aria-label="Typography settings" hidden>
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="theme-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-popout-menu" title="Colour theme">Theme ▾</button>
+          <div class="reader-popout-panel" id="theme-popout-menu" role="dialog" aria-label="Colour theme" hidden>
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">⇪ Share</button>
+        <a class="reader-nav-link" href="essay.md" download="contractive-knot-theory-knots-as-persistent-forms-of-slack-elimination.md">.md ↓</a>
+        <a class="reader-nav-link" href="essay.json" target="_blank" rel="noopener">essay.json ↗</a>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Cognotik Essays</a></li>
+        <li><a href="../">Archive</a></li>
+        <li><a href="../#physics-and-cs">Physics &amp; Computation</a></li>
+        <li aria-current="page">Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination</li>
+      </ol>
+    </nav>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header class="essay-header">
+            <div class="essay-eyebrow">
+              <a class="domain-badge" href="../#physics-and-cs">Physics &amp; Computation</a>
+              <span class="meta-chip">53 min read</span>
+              <span class="meta-chip">12,183 words</span>
+              <span class="meta-chip">5 tracked claims</span>
+              <time class="meta-chip" datetime="2026-12-19">2026-12-19</time>
+            </div>
+            <h1 class="essay-title">Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination</h1>
+            
+            <div class="essay-abstract-box">
+              <span class="essay-abstract-label">Summary</span>
+              Proposes an inversion of classical knot theory: instead of classifying closed curves up to reversible ambient isotopy and studying tightening inside a fixed knot type, it treats knots as nontrivial terminal states (attractors) of an irreversible, slack-eliminating reduction operator paired with localization and normalization. The paper formulates axioms for admissible contraction operators modulo neutral moves, defines contractive trapping, contractive depth, and barrier-weighted attractor graphs, and proves via hard unknots and rewriting theory that contraction is non-confluent even within a single topological class. It constructs a three-rung ladder of minimal toy models (diagrammatic Gauss words, BFACF lattice cords, and ordered encounter systems) and an enumeration protocol to test universality and phase behavior, while separating friction and twist as relevant parameters that create additional protected sectors.
+            </div>
+            <div class="essay-tags" aria-label="Topics and tags"><span class="essay-tag">knot-theory</span><span class="essay-tag">rewriting-systems</span><span class="essay-tag">renormalization</span><span class="essay-tag">combinatorics</span><span class="essay-tag">statistical-physics</span><span class="essay-tag">contractive-knot-theory</span><span class="essay-tag">slack-elimination</span><span class="essay-tag">hard-unknots</span><span class="essay-tag">gordian-unknots</span><span class="essay-tag">reidemeister-moves</span></div>
+          </header>
+
+          
+          <details class="essay-toc">
+        <summary>Table of Contents (13 sections)</summary>
+        <nav aria-label="Table of contents">
+          <ol>
+            <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#1-introduction-an-inversion">1. Introduction: an inversion</a></li>
+          <li><a href="#2-the-abstraction-boundary">2. The abstraction boundary</a></li>
+          <li><a href="#3-equivalence-versus-reduction">3. Equivalence versus reduction</a></li>
+          <li><a href="#4-formal-framework">4. Formal framework</a></li>
+          <li><a href="#5-two-conceptual-refinements">5. Two conceptual refinements</a></li>
+          <li><a href="#6-basic-structural-results">6. Basic structural results</a></li>
+          <li><a href="#7-related-work-and-the-location-of-the-gap">7. Related work and the location of the gap</a></li>
+          <li><a href="#8-minimal-toy-models">8. Minimal toy models</a></li>
+          <li><a href="#9-phases-hierarchy-and-protected-sectors">9. Phases, hierarchy and protected sectors</a></li>
+          <li><a href="#10-open-problems">10. Open problems</a></li>
+          <li><a href="#11-conclusion">11. Conclusion</a></li>
+          <li><a href="#references">References</a></li>
+          </ol>
+        </nav>
+      </details>
+
+          <div id="essay-body" class="essay-body md2-surface" data-md-src="essay.md">
+            <h2 id="abstract">Abstract</h2>
+<p>Classical knot theory classifies closed curves up to reversible deformation. Everyday knots behave differently. A loose tangle can collapse into a definite, recognizable form when its slack is pulled out. A tangle that is topologically trivial can still refuse to come apart when it is pulled. These phenomena are usually studied through physical models built from thickness, friction, elasticity and applied force.</p>
+<p>This paper argues that part of the phenomenon is carried by a simpler structure, and we isolate that part. We propose to treat a knot as a persistent form of a <em>directed, slack-eliminating reduction</em>. Such a form is a nontrivial terminal state, or attractor, of a renormalization-style operator that does three things:</p>
+<ul>
+<li>it contracts a one-dimensional pattern;</li>
+<li>it isolates the regions that remain active;</li>
+<li>it normalizes them for comparison with the original.</li>
+</ul>
+<p>In this setting, contraction is an order rather than an equivalence. A configuration may be topologically equivalent to the trivial one and still be unable to reach it without first acquiring slack.</p>
+<p>We state axioms for admissible contraction operators, formulated as rewriting modulo neutral moves on multisets of local patterns. We define terminal patterns, weak and strong basins, contractive trapping, contractive depth, barrier-weighted attractor graphs and a graded notion of universality. The attractor graph is a directed landscape of terminal patterns, weighted by the slack that must be borrowed to move between them. We propose it as the basic invariant of a contraction system. Using standard results from rewriting theory and known hard unknot diagrams, we show that contraction is non-confluent even inside a single topological class.</p>
+<p>We then build a ladder of minimal toy models, together with an enumeration protocol and a worked trace, in which the theory can be tested exhaustively. These models capture the frictionless, torsion-free limit. Friction and twist reappear as <em>relevant</em> parameters that create additional protected sectors.</p>
+<p>The ingredients of this program are scattered across several literatures: hard unknots, Gordian unknots, ideal knots, polymer knot localization, physical knot mechanics, knotoids, geometric flows and jamming. Their synthesis, which classifies knots as stable forms of contraction rather than classifying contraction inside knot types, does not appear to have been pursued.</p>
+<hr />
+<h2 id="1-introduction-an-inversion">1. Introduction: an inversion</h2>
+<p>Mathematical knot theory begins by discarding almost everything a sailor knows. A knot, in the mathematical sense, is an embedding of a circle in three-dimensional space, considered up to ambient isotopy. Length is irrelevant, thickness is irrelevant, and tightness is meaningless. The theory asks one question with great precision: <em>can this curve be continuously deformed into that one without passing through itself?</em> Invariants such as the Alexander polynomial, the Jones polynomial and Khovanov homology are increasingly refined ways of answering it.</p>
+<p>This question has a well-known blind spot. Take a long cord, tie an overhand knot in its middle, and join the two ends. The resulting closed curve is the unknot. The knot &quot;in&quot; the cord has disappeared from the topological record, because the closing arc can be dragged back across it. Yet nobody holding the cord doubts that there is a knot there. When the cord is pulled, it does not straighten. Its slack is expelled and a compact, characteristic form remains.</p>
+<p>The example has to be read carefully, because it lives in two different regimes.</p>
+<ul>
+<li><strong>Open cord with fixed ends.</strong> If the ends are held, or run off to infinity, the overhand knot is a genuinely nontrivial <em>long knot</em>. It is topologically protected, and no amount of slack will undo it.</li>
+<li><strong>Closed loop.</strong> If the ends are joined, the knot is topologically trivial. It can be undone, but only by first enlarging the closing arc and sweeping it around the tangle. That move is unavailable to a cord that is only being pulled tighter.</li>
+</ul>
+<p>What persists in the second case is not a topological invariant. It is a failure of <em>contractive</em> accessibility. The trivial state is reachable, but not by tightening.</p>
+<p>The standard response is to say that the knot exists only once the ends are fixed. That response leads to long knots, tangles and knotoids, all of which are still equivalence theories. The other standard response is to model the cord physically, with a thickness to forbid crossing, a friction coefficient to resist sliding, an elastic modulus to resist bending, and a tension to drive tightening. Both responses capture part of the phenomenon. Neither isolates it.</p>
+<p>This paper proposes an inversion. Instead of fixing a topological type and asking how contraction behaves inside it, we take contraction as primary and ask which forms survive it:</p>
+<blockquote><p>Topology classifies reversible deformation classes. Contractive knot theory classifies irreversible contraction forms.</p></blockquote>
+<p>The central object is a <em>directed reduction system</em> on one-dimensional patterns, together with a renormalization-style operator that extracts the stable local forms of that reduction. Topological type becomes one invariant, a conserved label on some trajectories, rather than the definition of the subject. The filamentary case is the motivating realization of a more general theory: localized normal forms under directed reduction. Remove the cord and three things remain:</p>
+<ul>
+<li>a rewriting system modulo neutral moves;</li>
+<li>a localization map that splits normal forms into independent active components;</li>
+<li>a barrier structure that measures how much expansion is needed to move between them.</li>
+</ul>
+<p>Nothing in the axioms of Section 4 requires the carrier to be string. We keep the knot vocabulary because it gives the idea teeth and a body of hard examples. We return to non-filamentary realizations in Section 10. If the program has a single invariant, it is the barrier-weighted attractor graph of Section 4.6. A knot polynomial attaches an algebraic object to a knot type. The attractor graph attaches a directed landscape to a reduction law: its terminal forms, their basins, and the asymmetric barriers between them. The question shifts from &quot;what polynomial belongs to this knot?&quot; to &quot;what directed landscape belongs to this reduction law?&quot;</p>
+<p>The paper is organized as follows.</p>
+<ul>
+<li>Section 2 sets the abstraction boundary: which features of physical cords enter the theory, in what form, and which features do not abstract away.</li>
+<li>Section 3 explains the asymmetry between equivalence and reduction.</li>
+<li>Section 4 gives the formal framework: state spaces, rewriting modulo neutrality, contraction axioms, the renormalization operator, terminal patterns, basins, depth and universality.</li>
+<li>Section 5 develops two conceptual refinements: slack as a structured distribution rather than a scalar, and order as a more primitive notion than geometry.</li>
+<li>Section 6 proves basic structural results.</li>
+<li>Section 7 surveys neighboring literature and locates the gap.</li>
+<li>Section 8 constructs a ladder of minimal toy models, an enumeration protocol and a worked trace.</li>
+<li>Section 9 discusses phases, hierarchy and the protected-sector picture, including the sectors created by friction and twist.</li>
+<li>Section 10 lists open problems.</li>
+</ul>
+<hr />
+<h2 id="2-the-abstraction-boundary">2. The abstraction boundary</h2>
+<p>The main risk in this subject is building a miniature rope simulator and then mistaking its material parameters for the concept. Thickness, friction and force clearly matter to real knots. The question is <em>how</em> they should enter a theory meant to explain what a knot is.</p>
+<p>Our answer is that, as far as possible, they belong below the abstraction boundary:</p>
+<p class="math-block">$$
+\text{microscopic rule} \;\longrightarrow\; R \;\longrightarrow\; \text{terminal patterns and basins}.
+$$</p>
+<p>A microscopic rule might be a constrained gradient flow for a thick tube, a frictional contact model, a lattice Monte Carlo move set, or a rewriting system on diagrams. Each induces an effective contraction operator <span class="math-inline">$R$</span>. The theory is about <span class="math-inline">$R$</span> and its stable forms.</p>
+<p>Different microscopic rules may induce effectively equivalent operators. When they do, the material parameters that separate them are <em>irrelevant</em> in the renormalization-group sense. They change the realization without changing the classification. This is the step at which the abstraction pays for itself, and it is a claim to be tested rather than assumed. Some parameters will turn out to be <em>relevant</em>: changing them creates or destroys persistent patterns. We return to this below and in Section 9.3.</p>
+<p>Each physical ingredient can be translated into an abstract role:</p>
+<ul>
+<li><strong>Thickness</strong> becomes a prohibition on certain identifications or crossings. Its essential content is that strands keep their relative arrangement under contraction. It is not a length scale.</li>
+<li><strong>Force</strong> becomes the <em>orientation</em> of the reduction relation. Pulling defines which way configurations may move. It is not a vector field.</li>
+<li><strong>Noninvertibility</strong> is the loss of recoverable history. Distinct loose configurations may contract to the same state, <span class="math-inline">$R(x_1) = R(x_2)$</span> for <span class="math-inline">$x_1 \neq x_2$</span>. It is tempting to call this &quot;friction,&quot; but that would be a mistake. Any dissipative descent erases history, including a frictionless gradient flow. Noninvertibility is a property every contraction has, not the signature of friction.</li>
+<li><strong>Shrinkage</strong> becomes iteration of <span class="math-inline">$R$</span>.</li>
+<li><strong>Jamming</strong> becomes arrival at a nontrivial terminal pattern.</li>
+<li><strong>Tightness</strong> becomes depth along a contraction trajectory.</li>
+<li><strong>Knot type</strong> becomes, at most, a conserved label on some trajectories.</li>
+</ul>
+<p>Friction proper and torsional stiffness do not fit this list as neatly. Coulomb friction obeys the capstan relation <span class="math-inline">$T_{\text{out}} = T_{\text{in}} e^{\mu \Theta}$</span> for a cord wrapped through total angle <span class="math-inline">$\Theta$</span>. It can hold a configuration that would otherwise slide apart. Twist is constrained by Călugăreanu&#39;s theorem <span class="math-inline">$Lk = Tw + Wr$</span>, which forces conserved twist into writhe and stabilizes supercoiled forms.</p>
+<p>These effects do not merely regularize an existing classification. They <em>create new fixed points</em>. Slipknots, hitches and plectonemes are stable in a frictional or twisted cord, yet collapse completely in a frictionless, torsion-free one.</p>
+<p>We therefore separate them explicitly. The toy models of Section 8 capture the <strong>frictionless, torsion-free limit</strong>, in which persistence comes only from topology and from steric or diagrammatic jamming. Friction and twist enter as relevant control parameters that define further protected sectors (Section 9.3).</p>
+<p>Within that limit, very little needs to survive the abstraction. We need enough structure to express four things.</p>
+<ol>
+<li><strong>Slack.</strong> Parts of a configuration can be removed without changing its active local pattern.</li>
+<li><strong>Localization.</strong> Iterated contraction separates active regions from passive connecting material.</li>
+<li><strong>Obstruction.</strong> Contraction cannot reduce an active region to a featureless strand without first passing through a less contracted state.</li>
+<li><strong>Self-similarity under contraction.</strong> After slack is removed and scale is normalized, the same relational pattern remains.</li>
+</ol>
+<p>Everything else is a choice of realization.</p>
+<hr />
+<h2 id="3-equivalence-versus-reduction">3. Equivalence versus reduction</h2>
+<p>Topology works with a symmetric relation. Write <span class="math-inline">$x \sim y$</span> when each configuration can be continuously deformed into the other. Contraction works with a directed one. Write</p>
+<p class="math-block">$$
+x \succcurlyeq y
+$$</p>
+<p>when <span class="math-inline">$y$</span> can be obtained from <span class="math-inline">$x$</span> by eliminating slack. This relation is reflexive and transitive, so it is a preorder. It is generally not symmetric. Once slack has been removed, it cannot be restored using contraction alone.</p>
+<p>The gap between the two relations is the source of the phenomenon. A configuration can be topologically trivial and still be unable to reach the trivial configuration contractively. Every simplifying path must first add slack:</p>
+<p class="math-block">$$
+x \sim \mathbf{1}, \qquad x \not\longrightarrow_{\mathrm{contr}} \mathbf{1}, \qquad x \longrightarrow_{\mathrm{exp}} x&#39; \longrightarrow_{\mathrm{contr}} \mathbf{1}.
+$$</p>
+<p>This gives an abstract definition of tightening resistance that does not mention friction.</p>
+<blockquote><p><strong>Working definition.</strong> A <em>contraction pattern</em> (contractive knot) is a nontrivial persistent state of a slack-eliminating reduction: a configuration that admits no further strict contraction and is not the trivial pattern. We call such states <em>contractively terminal</em>. A contraction pattern need not be topologically nontrivial. When it is topologically trivial, we call it <em>contractively trapped</em>.</p></blockquote>
+<p>Persistent patterns therefore come in two kinds. <em>Topologically protected</em> patterns cannot reach <span class="math-inline">$\mathbf{1}$</span> by any deformation. <em>Contractively trapped</em> patterns can reach <span class="math-inline">$\mathbf{1}$</span>, but only by first borrowing slack.</p>
+<p>This resolves the opening example.</p>
+<ul>
+<li>On an open cord with fixed ends, the overhand knot is topologically protected.</li>
+<li>On a closed loop, it is topologically trivial. Whether it is trapped depends on the realization. In a thick or lattice cord, excluded volume can stop the closing arc from sweeping across the tangle without first lengthening. In a purely diagrammatic realization, a clean overhand knot on a closed loop <em>does</em> untie by monotone moves. Diagrammatic trapping needs considerably more intricate configurations: the hard unknots of Goeritz and of Kauffman and Lambropoulou, the smallest known of which have roughly ten crossings.</li>
+</ul>
+<p>In both regimes, the everyday claim &quot;there is a knot here&quot; refers to the persistent form, not to the isotopy class of the loop.</p>
+<p>The obstruction is directional. Ordinary topology forgets direction in configuration space, because a path and its reverse are equally valid deformations. Contractive knot theory therefore sits closer to rewriting theory, partially ordered dynamics and directed algebraic topology (Grandis, 2009) than to the theory of classical invariants. In directed topology, the question is not whether two states are connected but whether one is reachable from the other along admissible, time-oriented paths.</p>
+<hr />
+<h2 id="4-formal-framework">4. Formal framework</h2>
+<h3 id="41-state-space">4.1 State space</h3>
+<p>Let <span class="math-inline">$\mathcal{E}$</span> be a space of one-dimensional configurations, considered modulo cheap symmetries such as reparameterization, rigid motion and relabeling. A configuration may be an embedded curve, a lattice walk, a diagram or a purely combinatorial word, depending on the realization. Whatever the realization, it must carry:</p>
+<ul>
+<li>an <strong>intrinsic order</strong> <span class="math-inline">$\prec$</span> along the strand: linear for open cords, cyclic for closed ones;</li>
+<li>an <strong>encounter structure</strong> <span class="math-inline">$E$</span> recording which parts of the strand interact (crossings, contacts, adjacencies), with whatever additional data the realization needs, such as over/under information;</li>
+<li>a <strong>complexity preorder</strong> <span class="math-inline">$\preceq$</span> on <span class="math-inline">$\mathcal{E}$</span>, which is the coarse ordering contraction must respect. In concrete models this may be length, crossing count or energy. We will argue in Section 5 that the full content of slack is not captured by any single scalar.</li>
+</ul>
+<p>We assume a distinguished <strong>trivial pattern</strong> <span class="math-inline">$\mathbf{1} \in \mathcal{E}$</span>: the featureless strand.</p>
+<p>Because localization (Section 4.3) can split one configuration into several independent active regions, the natural carrier of the dynamics is the free commutative monoid <span class="math-inline">$\mathcal{M}(\mathcal{E})$</span> of finite multisets of configurations. A single configuration is identified with the one-element multiset. The trivial pattern acts as the unit: components equal to <span class="math-inline">$\mathbf{1}$</span> are discarded.</p>
+<h3 id="42-admissible-contraction-operators">4.2 Admissible contraction operators</h3>
+<p>A contraction operator is a nondeterministic relation <span class="math-inline">$C$</span> on <span class="math-inline">$\mathcal{E}$</span>. Write <span class="math-inline">$x \to_C y$</span> if <span class="math-inline">$y$</span> is a possible one-step contraction of <span class="math-inline">$x$</span>, and <span class="math-inline">$\to_C^*$</span> for its reflexive–transitive closure.</p>
+<p>A step is <strong>strict</strong> if <span class="math-inline">$y \prec x$</span> in the complexity preorder. It is <strong>neutral</strong> if <span class="math-inline">$y \preceq x$</span> and <span class="math-inline">$x \preceq y$</span>. Let <span class="math-inline">$\approx$</span> be the equivalence relation generated by neutral moves, and write <span class="math-inline">$[x]$</span> for the neutral class of <span class="math-inline">$x$</span>.</p>
+<p><strong>Rewriting modulo neutrality.</strong> We define strict reduction on the quotient:</p>
+<p class="math-block">$$
+[x] \Rightarrow_C [y] \quad\text{iff}\quad \exists\, x&#39; \in [x],\ y&#39; \in [y] \text{ with } x&#39; \to_C y&#39; \text{ strict}.
+$$</p>
+<p>This is the standard notion of rewriting modulo an equivalence (Huet, 1980; Jouannaud and Kirchner, 1986). A class is <strong>terminal</strong> if it admits no <span class="math-inline">$\Rightarrow_C$</span> step. Terminality is a property of the whole neutral orbit, not of a single representative. A configuration can look stuck while a neutral rearrangement exposes a contraction elsewhere. Two notions are being merged here. A representative is <em>syntactically terminal</em> if it contains no redex. A class is <em>dynamically terminal</em> if no neutral evolution can ever expose one. In the diagrammatic and lattice models of Section 8, neutral moves preserve complexity and neutral orbits are finite. Quotienting by <span class="math-inline">$\approx$</span> then collapses the two notions. In realizations where neutral dynamics can run indefinitely, such as flow-like or cellular realizations, the orbit need not be finite. The appropriate definition there is: <span class="math-inline">$P$</span> is terminal if and only if no <span class="math-inline">$P&#39;$</span> in the closure <span class="math-inline">$\overline{\operatorname{Reach}_0(P)}$</span> admits a strict contraction, where <span class="math-inline">$\operatorname{Reach}_0(P)$</span> is the set of states reachable from <span class="math-inline">$P$</span> by neutral moves alone. The closure matters: a redex that is approached but never reached by neutral evolution should still count.</p>
+<p>We call <span class="math-inline">$C$</span> <strong>admissible</strong> if it satisfies the following axioms.</p>
+<p><strong>(A1) Monotonicity.</strong> If <span class="math-inline">$x \to_C y$</span> then <span class="math-inline">$y \preceq x$</span>. Complexity never increases.</p>
+<p><strong>(A2) Termination modulo neutrality.</strong> The relation <span class="math-inline">$\Rightarrow_C$</span> is terminating. There is no infinite sequence of strict contractions, even when neutral moves are interleaved arbitrarily. Every trajectory reaches a terminal class after finitely many strict steps.</p>
+<p><strong>(A3) Order preservation.</strong> Contraction preserves the intrinsic order <span class="math-inline">$\prec$</span>. It cannot pass one ordered segment through another except by moves the realization explicitly permits. Topological protection is exactly the case in which the realization forbids strand passage outright.</p>
+<p><strong>(A4) Locality.</strong> Each step changes the configuration only on a bounded neighborhood of the strand, measured in the intrinsic order. Once a segment no longer takes part in any encounter, it can be discarded as passive without changing the dynamics of the rest.</p>
+<p><strong>(A5) Scale covariance.</strong> Where the realization has a scale, contraction commutes with rescaling up to equivalence: <span class="math-inline">$C(\lambda x) \approx \lambda\, C(x)$</span>.</p>
+<p><strong>(A6) Noninvertibility.</strong> <span class="math-inline">$C$</span> is generally many-to-one. Distinct configurations may share a contraction, so deformation history is erased.</p>
+<p><strong>(A7) Renormalizability.</strong> The output of contraction, localization and normalization lies again in <span class="math-inline">$\mathcal{M}(\mathcal{E})$</span>. The resulting operator extends additively to multisets, so it can be iterated.</p>
+<p>Axioms A1–A2 make contraction an irreversible flow. A3 is where obstruction can arise. A4 makes localization meaningful. A5–A7 make the renormalization structure possible.</p>
+<h3 id="43-the-renormalization-operator">4.3 The renormalization operator</h3>
+<p>Given an admissible <span class="math-inline">$C$</span>, define</p>
+<p class="math-block">$$
+R_C \;=\; N \circ L \circ C,
+$$</p>
+<p>where:</p>
+<ul>
+<li><span class="math-inline">$C$</span> applies <strong>one round of contraction</strong>: a single strict step, or a bounded-horizon parallel step that applies a set of non-overlapping strict contractions simultaneously. <span class="math-inline">$C$</span> is deliberately <em>not</em> reduction all the way to normal form. If it were, <span class="math-inline">$R_C$</span> would be idempotent (<span class="math-inline">$R_C^2 = R_C$</span>) and the iteration would carry no information beyond its endpoint.</li>
+<li><span class="math-inline">$L : \mathcal{E} \to \mathcal{M}(\mathcal{E})$</span> (<strong>localization</strong>) restricts to the active material, discarding passive strand that no longer takes part in encounters. It returns the multiset of indecomposable active regions.</li>
+<li><span class="math-inline">$N$</span> (<strong>normalization</strong>) puts each component in canonical form, by rescaling, recentering or canonically relabeling, so that it can be compared with the input.</li>
+</ul>
+<p>On multisets, <span class="math-inline">$R_C$</span> acts componentwise: <span class="math-inline">$R_C(\{x_1, \dots, x_k\}) = R_C(x_1) \uplus \cdots \uplus R_C(x_k)$</span>. Because <span class="math-inline">$C$</span> takes one round at a time, the multiset can split progressively. A pattern that is a single indecomposable region at one stage can become several regions once a contraction severs the encounters that bridged them. The hierarchical trees of Section 9.2 arise in exactly this way.</p>
+<p>This is recognizably a renormalization-style operation: isolate the active region, discard inactive scale, rescale, compare. Renormalization operators are useful exactly when the short-scale behavior they induce stays within the same class of objects, so that they can be iterated (Kadanoff, 1966; Wilson and Kogut, 1974).</p>
+<h3 id="44-terminal-patterns-cycles-and-basins">4.4 Terminal patterns, cycles and basins</h3>
+<p>We classify states by the long-run behavior of <span class="math-inline">$R_C$</span>.</p>
+<ul>
+<li><strong>Fixed patterns:</strong> <span class="math-inline">$R_C(P) \approx P$</span> with <span class="math-inline">$P \not\approx \mathbf{1}$</span>. Since we work modulo <span class="math-inline">$\approx$</span>, every neutral orbit is a single class, so every terminal class is a fixed pattern. The two notions coincide.</li>
+<li><strong>Periodic patterns:</strong> <span class="math-inline">$R_C^m(P) \approx P$</span> for some minimal <span class="math-inline">$m &gt; 1$</span>. Modulo <span class="math-inline">$\approx$</span>, these cannot occur in a terminating discrete realization, because neutral rearrangements are absorbed into the class. Periodic behavior reappears in two places. One is realizations that track neutral moves individually rather than quotienting by them. The other is continuous realizations, where rotating or self-similar solutions of a normalized flow are genuine cycles.</li>
+<li><strong>Basins.</strong> Because <span class="math-inline">$C$</span> is nondeterministic and, as Section 6 shows, non-confluent, basins overlap. We therefore distinguish two notions:</li>
+<li>the <strong>weak basin</strong> <span class="math-inline">$\mathcal{B}^{\mathrm{weak}}_C(P) = \{\, x \in \mathcal{E} : [x] \Rightarrow_C^* [P] \,\}$</span>, the states that <em>can</em> end at <span class="math-inline">$P$</span>;</li>
+<li>the <strong>strong basin</strong> <span class="math-inline">$\mathcal{B}^{\mathrm{strong}}_C(P)$</span>, the states <em>every</em> terminal descendant of which is <span class="math-inline">$P$</span>.</li>
+</ul>
+<p>Strong basins are disjoint. Weak basins are not. The intermediate information is recorded in a <em>basin profile</em>: the set of terminal patterns reachable from <span class="math-inline">$x$</span>, possibly with frequencies under a chosen scheduling of moves.</p>
+<p>An important point of honesty concerns the word &quot;renormalization.&quot; In a discrete, terminating realization, the trajectory of a single configuration under <span class="math-inline">$R_C$</span> is short: it stops at a terminal pattern. Such an operator does not integrate out continuous wavelengths or induce a flow on a space of couplings.</p>
+<p>Read literally, <span class="math-inline">$R_C$</span> is closer to two other constructions. Statistical physicists would recognize the descent of a configuration to its <em>inherent structure</em> in an energy landscape (Stillinger and Weber, 1982). Rewriting theorists would recognize <em>normal-form projection modulo an equivalence</em>. Both readings are correct.</p>
+<p>We retain the renormalization vocabulary as programmatic language. The genuinely RG-like content is not in long trajectories of individual states. It is in three other places:</p>
+<ul>
+<li>in how basins grow and distribute as configuration size increases;</li>
+<li>in the hierarchical structure of patterns that split into sub-patterns under localization;</li>
+<li>in the comparison of <em>operators</em>, which is where universality lives.</li>
+</ul>
+<p>In continuous realizations with genuine rescaling, such as normalized geometric flows, single trajectories can be long and the analogy with renormalization becomes direct.</p>
+<h3 id="45-contractive-trapping-and-depth">4.5 Contractive trapping and depth</h3>
+<p>Here <span class="math-inline">$\sim$</span> is the equivalence generated by contraction, its inverse (expansion) and neutral moves, which is the realization&#39;s notion of topological equivalence. We distinguish:</p>
+<ul>
+<li><strong>Contractively terminal</strong> states: those whose class is terminal and <span class="math-inline">$\not\approx \mathbf{1}$</span>. These are the persistent contraction patterns, whether topologically protected or not.</li>
+<li><strong>Contractively trapped</strong> (or <em>recalcitrant</em>) states: those with <span class="math-display">$$ x \sim \mathbf{1} \quad\text{but}\quad [x] \not\Rightarrow_C^* [\mathbf{1}]. $$</span> A trapped state is topologically trivial, yet no contraction path reaches the trivial pattern. A state may also be <em>partially trapped</em>, when its basin profile contains both <span class="math-inline">$\mathbf{1}$</span> and some nontrivial pattern.</li>
+</ul>
+<p>Trapping is binary. A finer measure is <strong>contractive depth</strong>. Suppose the complexity preorder is given by an integer-valued function <span class="math-inline">$c$</span>. For a path <span class="math-inline">$\gamma = (x = x_0, x_1, \dots, x_k = \mathbf{1})$</span> using contractive, expansive and neutral moves, define its <em>excess</em> as</p>
+<p class="math-block">$$
+\operatorname{exc}(\gamma) = \max_i \, c(x_i) - c(x).
+$$</p>
+<p>The contractive depth of <span class="math-inline">$x$</span> is</p>
+<p class="math-block">$$
+\delta(x) = \min_{\gamma : x \leadsto \mathbf{1}} \operatorname{exc}(\gamma),
+$$</p>
+<p>with <span class="math-inline">$\delta(x) = \infty$</span> when <span class="math-inline">$x \not\sim \mathbf{1}$</span>.</p>
+<p>Depth is measured from the starting complexity, so a loose configuration can &quot;spend&quot; its own slack. A trapped core carrying extra kinks may have depth <span class="math-inline">$0$</span>, because the kinks can be removed first and the freed budget used to unlock the core. The clean trichotomy therefore holds for terminal patterns. If <span class="math-inline">$P$</span> is terminal, every path out of its class must begin by going up, and</p>
+<p class="math-block">$$
+\delta(P) = 0 \iff P \approx \mathbf{1}, \qquad 0 &lt; \delta(P) &lt; \infty \iff P \text{ is contractively trapped}, \qquad \delta(P) = \infty \iff P \text{ is topologically protected}.
+$$</p>
+<p>Depth is a quantitative measure of how much slack must be borrowed to escape a pattern. It is the analogue of a minimax pass height, or barrier, in an energy landscape. It parallels the unknotting barriers studied on graphs of diagrams connected by Reidemeister moves and the notion of a mountain pass in discrete Morse-theoretic treatments of such landscapes. In the diagrammatic setting, it is closely related to the measures of recalcitrance studied by Kauffman and Lambropoulou (2006).</p>
+<h3 id="46-attractor-graphs-and-universality">4.6 Attractor graphs and universality</h3>
+<p>The attractor graph is the central invariant of the theory. It records what ordinary knot invariants discard: terminal forms, directed accessibility, required expansion, asymmetric barriers and basin adjacency. For each operator, define the <strong>attractor graph</strong> <span class="math-inline">$\mathcal{A}(C)$</span>.</p>
+<ul>
+<li>Its vertices are the terminal patterns, together with any periodic patterns the realization supports.</li>
+<li>Because weak basins overlap, edges cannot be defined by &quot;some state in one basin is adjacent to some state in the other.&quot; A shared ancestor would make every such barrier zero. Instead, the directed edge from <span class="math-inline">$P$</span> to <span class="math-inline">$Q$</span> carries the minimax barrier measured <em>from <span class="math-inline">$P$</span> itself</em>: <span class="math-display">$$ \Delta(P \to Q) = \min_{\gamma :\, P \leadsto Q&#39; \in \mathcal{B}^{\mathrm{strong}}_C(Q)} \Big( \max_i \, c(x_i) - c(P) \Big). $$</span> Using the weak basin in place of the strong one gives an upper-bounding variant.</li>
+</ul>
+<p>The graph is directed, and <span class="math-inline">$\Delta(P \to Q)$</span> and <span class="math-inline">$\Delta(Q \to P)$</span> generally differ. Depth is the special case <span class="math-inline">$\delta(P) = \Delta(P \to \mathbf{1})$</span>.</p>
+<p>Now let <span class="math-inline">$C_1$</span> and <span class="math-inline">$C_2$</span> be admissible operators on state spaces <span class="math-inline">$\mathcal{E}_1$</span> and <span class="math-inline">$\mathcal{E}_2$</span>, which may be different realizations. Suppose they are related by a coarse-graining map <span class="math-inline">$\varphi : \mathcal{E}_1 \to \mathcal{E}_2$</span> that commutes with the order and encounter structure up to equivalence.</p>
+<p>The strongest notion of universality would demand an isomorphism <span class="math-inline">$\mathcal{A}(C_1) \cong \mathcal{A}(C_2)$</span>. This will almost always fail for uninteresting reasons. A lattice realization has microscopic traps created by grid anisotropy that have no counterpart in planar diagrams. We therefore use graded notions.</p>
+<ul>
+<li><strong>Depth-filtered equivalence.</strong> For a threshold <span class="math-inline">$\delta_0$</span>, let <span class="math-inline">$\mathcal{A}_{&gt;\delta_0}(C)$</span> keep only patterns of depth exceeding <span class="math-inline">$\delta_0$</span>, and only edges with barrier exceeding <span class="math-inline">$\delta_0$</span>. Then <span class="math-inline">$C_1 \sim_{\mathrm{RG}} C_2$</span> at scale <span class="math-inline">$\delta_0$</span> if <span class="math-inline">$\varphi$</span> induces an isomorphism, or more weakly a homomorphism, <span class="math-inline">$\mathcal{A}_{&gt;\delta_0}(C_1) \to \mathcal{A}_{&gt;\delta_0}(C_2)$</span> that preserves barrier labels up to monotone reparameterization. Shallow, realization-specific traps are filtered out, and deep structure is compared.</li>
+<li><strong>Statistical universality.</strong> <span class="math-inline">$C_1$</span> and <span class="math-inline">$C_2$</span> are statistically equivalent if the asymptotic scaling of basin statistics agrees. In particular, the trapped fraction <span class="math-inline">$f(n, \lambda)$</span> of Section 9.1 should show the same scaling exponents, even when the individual attractor graphs differ.</li>
+</ul>
+<p>Either notion makes precise the claim that thickness and force are regularizations which may fall into a common universality class. Either can also detect the failure of that claim, as happens for friction and twist.</p>
+<hr />
+<h2 id="5-two-conceptual-refinements">5. Two conceptual refinements</h2>
+<h3 id="51-slack-is-not-a-scalar">5.1 Slack is not a scalar</h3>
+<p>It is tempting to measure &quot;amount of slack&quot; by excess length, excess crossings or excess energy. A scalar complexity is a convenient bookkeeping device, used above to orient the dynamics. But a scalar alone loses the phenomenon. What matters is <em>where</em> freedom resides and <em>how it can move</em>.</p>
+<p>Replace the scalar <span class="math-inline">$S(x) \in \mathbb{R}$</span> with a <strong>slack-accessibility structure</strong></p>
+<p class="math-block">$$
+\mathcal{S}_x = \big(\operatorname{Red}([x]),\ \sim_{\mathrm{neutral}}\big).
+$$</p>
+<p>Here <span class="math-inline">$\operatorname{Red}([x])$</span> is the set of <em>redexes</em>: local sites, in any representative of the neutral class of <span class="math-inline">$x$</span>, at which a strict contraction applies. The relation <span class="math-inline">$\sim_{\mathrm{neutral}}$</span> is the transport graph induced by neutral moves. Its edges connect a redex, or a potential redex, in one representative to the site it becomes in another.</p>
+<p>Contraction then acts on slack in two ways. It <em>annihilates</em> slack where a redex is available, and it <em>transports</em> slack along the strand by neutral moves. A region is persistent when no redex is reachable inside it by transport, and nothing inside it can be carried out to where a redex is available.</p>
+<p>On this view, a knot is a <strong>defect in the flow of slack</strong>:</p>
+<p class="math-block">$$
+\text{loose configuration} \xrightarrow{R} \text{slack expelled outward} \xrightarrow{R} \text{persistent defect}.
+$$</p>
+<p>Pulling on a cord is incidental to this picture. The underlying phenomenon is <em>localization under the elimination of redundant freedom</em>. Polymer physics has observed the physical counterpart directly. Knots in polymers and elastic rods localize, so that the knotted core occupies a small region while the rest of the chain behaves as passive strand (Orlandini and Whittington, 2007; Metzler et al., 2002; Audoly, Clauvelin and Neukirch, 2007; see Section 7.4).</p>
+<p>This picture also explains why two configurations with equal total slack can behave quite differently. One may have its slack in transportable form, the other in trapped form. The shift is from a quantity to a <em>reachability of reducibility</em>. A configuration does not &quot;have seven units of slack.&quot; It has a structure describing where reductions are possible and how neutral dynamics can carry their availability from place to place. This raises the possibility that trapping could be detected without running the contraction to completion. Treat the transport graph of <span class="math-inline">$\mathcal{S}_x$</span> as a network. A persistent region is then one separated from every available redex by a cut that neutral transport cannot cross. Cut-, flow- or connectivity-type invariants of <span class="math-inline">$\mathcal{S}_x$</span> might predict whether slack can penetrate an active region, and so whether the region will survive. We do not know whether such an invariant exists. If it does, the slogan becomes literal: a knot is a defect in <em>slack conductivity</em>.</p>
+<h3 id="52-order-is-more-primitive-than-geometry">5.2 Order is more primitive than geometry</h3>
+<p>A cord has an intrinsic order. Its points do not freely exchange positions along it. This suggests building the theory from much less than Euclidean geometry:</p>
+<p class="math-block">$$
+(\Gamma, \prec, E),
+$$</p>
+<p>where <span class="math-inline">$\Gamma$</span> is an ordered one-dimensional object, <span class="math-inline">$\prec$</span> its linear or cyclic order, and <span class="math-inline">$E$</span> an encounter structure. Contraction simplifies <span class="math-inline">$E$</span> while preserving <span class="math-inline">$\prec$</span>.</p>
+<p>If contraction patterns already appear at this level, then three-dimensional embedding, thickness and friction are realizations of a deeper <em>ordered contraction system</em>. That holds at least for the frictionless, torsion-free sector. This yields a methodological principle:</p>
+<blockquote><p>Search for the weakest model in which the phenomenon refuses to disappear.</p></blockquote>
+<p>The toy-model ladder of Section 8 applies this principle directly. Each rung removes structure, and at each rung we ask whether nontrivial contractive patterns survive.</p>
+<p>This also explains an analogy with syntax. Two very different loose configurations can contract to the same pattern, much as two expressions with different whitespace and redundant parentheses can reduce to the same normal form. The rewrite rules of <span class="math-inline">$C$</span> play the role of the reduction grammar. The contraction-stable relational pattern is the irreducible <strong>normal form</strong>. It is therefore natural to separate three levels:</p>
+<p class="math-block">$$
+\text{configuration } x \;\longrightarrow\; \text{basin } \mathcal{B} \;\longrightarrow\; \text{pattern } P.
+$$</p>
+<p>The everyday statement &quot;there is a knot here&quot; refers primarily to <span class="math-inline">$P$</span>.</p>
+<hr />
+<h2 id="6-basic-structural-results">6. Basic structural results</h2>
+<p>The framework is young, but several structural facts follow directly from the definitions and from established results.</p>
+<p><strong>Proposition 1 (Existence of terminal forms).</strong> If <span class="math-inline">$C$</span> satisfies A1–A2, every configuration has at least one contractive descendant whose class is terminal. Every terminal class is a fixed point of <span class="math-inline">$R_C$</span>, provided <span class="math-inline">$L$</span> and <span class="math-inline">$N$</span> are idempotent and preserve terminality componentwise.</p>
+<p><em>Proof.</em> By A2, every maximal <span class="math-inline">$\Rightarrow_C$</span> sequence is finite. Its endpoint admits no strict step anywhere in its neutral class, so contraction acts on it only through neutral moves, which preserve its <span class="math-inline">$\approx$</span>-class. Idempotent localization and normalization then return the same multiset of classes. <span class="math-inline">$\square$</span></p>
+<p><strong>Proposition 2 (Topological protection implies contractive protection).</strong> If <span class="math-inline">$x \not\sim \mathbf{1}$</span>, then <span class="math-inline">$x$</span> does not lie in the weak basin of <span class="math-inline">$\mathbf{1}$</span> for any admissible <span class="math-inline">$C$</span> whose moves lie inside the realization&#39;s notion of topological equivalence.</p>
+<p><em>Proof.</em> Every contractive step is in particular a topological equivalence, so <span class="math-inline">$[x] \Rightarrow_C^* [\mathbf{1}]$</span> would imply <span class="math-inline">$x \sim \mathbf{1}$</span>. <span class="math-inline">$\square$</span></p>
+<p>Proposition 2 is trivial, but it fixes the relationship between the two theories, for every admissible operator compatible with <span class="math-inline">$\sim$</span>:</p>
+<p class="math-block">$$
+\boxed{\;\text{topologically protected patterns} \;\subset\; \text{persistent contraction patterns}\;}
+$$</p>
+<p>Topology supplies an especially strong form of protection. It holds for every admissible operator compatible with the realization&#39;s notion of topological equivalence, meaning every operator that never permits a strand passage the topology forbids. An admissible operator that did permit such passages would trivially escape the inclusion. Topological protection does not define the general phenomenon.</p>
+<p><strong>Proposition 3 (Contractive trapping is not an isotopy invariant).</strong> Consider the diagrammatic realization, in which:</p>
+<ul>
+<li>states are knot diagrams;</li>
+<li>contraction consists of the Reidemeister moves <span class="math-inline">$\mathrm{R1}^-$</span> and <span class="math-inline">$\mathrm{R2}^-$</span>, which strictly decrease the crossing number;</li>
+<li>neutral moves are Reidemeister III moves;</li>
+<li><span class="math-inline">$\sim$</span> is ambient isotopy.</li>
+</ul>
+<p>In this realization there exist topologically equivalent states <span class="math-inline">$x \sim y$</span> such that <span class="math-inline">$x$</span> is contractively trapped and <span class="math-inline">$y$</span> is not.</p>
+<p><em>Proof.</em> Take <span class="math-inline">$y$</span> to be the standard crossingless diagram of the unknot. Take <span class="math-inline">$x$</span> to be a <em>hard unknot</em> diagram: an unknot diagram such that no diagram in its R3-orbit admits an <span class="math-inline">$\mathrm{R1}^-$</span> or <span class="math-inline">$\mathrm{R2}^-$</span> move. Goeritz (1934) gave a classical example, and Kauffman and Lambropoulou (2006) constructed infinite families, including a small diagram they call the &quot;Culprit.&quot; <span class="math-inline">$\square$</span></p>
+<p>The same holds for long cords. Cut a hard unknot diagram at a point on an arc of its unbounded face. The resulting long diagram is still trivial, because a long knot is trivial exactly when its closure is. It still admits no simplifying move, because every move of the long diagram is a move of the closed one. Long hard unknots therefore exist, and they are the finite-depth traps of the open-cord regime.</p>
+<p><strong>Proposition 4 (Contraction is non-confluent within a topological class).</strong> In the diagrammatic realization of Proposition 3, taken modulo R3, the reduction <span class="math-inline">$\Rightarrow_C$</span> is not confluent. Some unknot diagram has two contractive descendants in distinct terminal <span class="math-inline">$\approx$</span>-classes.</p>
+<p><em>Proof.</em> We work with <span class="math-inline">$\Rightarrow_C$</span> on R3-classes, as in Section 4.2. A rewriting system modulo an equivalence is <em>Church–Rosser</em> if any two elements equivalent under the symmetric closure of the rewrite relation, together with the equivalence, have a common reduct modulo that equivalence. For abstract rewriting systems, the Church–Rosser property is equivalent to confluence unconditionally. Termination is not needed for this equivalence (Baader and Nipkow, 1998). Termination is what Newman&#39;s lemma requires to pass from local to global confluence (Newman, 1942).</p>
+<p>The symmetric closure of contraction together with neutral moves is the full set of Reidemeister moves, which generates ambient isotopy of diagrams. A hard unknot <span class="math-inline">$H$</span> and the trivial diagram <span class="math-inline">$O$</span> are therefore equivalent under this closure. Both are terminal modulo <span class="math-inline">$\approx$</span>. They lie in distinct <span class="math-inline">$\approx$</span>-classes, because <span class="math-inline">$O$</span> has no crossings and R3 preserves the positive crossing number of <span class="math-inline">$H$</span>. So they have no common reduct, and the system is not Church–Rosser, hence not confluent.</p>
+<p>Termination enters only at the last step. A non-confluent terminating system has a peak <span class="math-inline">$[z] \Leftarrow_C^* [u] \Rightarrow_C^* [z&#39;]$</span> whose branches cannot be joined. Reducing both branches to normal forms gives two distinct terminal classes below a single state. <span class="math-inline">$\square$</span></p>
+<p>Termination buys more. By Huet&#39;s criterion for terminating rewriting modulo an equivalence (Huet, 1980; Jouannaud and Kirchner, 1986), global Church–Rosser follows from two local conditions. One is local confluence modulo <span class="math-inline">$\approx$</span>. The other is local coherence between contractions and <span class="math-inline">$\approx$</span>-steps. Since the global property fails, one of the local ones must fail.</p>
+<p>Concretely, the bifurcation of basins is generated by finitely describable local configurations of two kinds:</p>
+<ul>
+<li><em>critical pairs</em>, in which overlapping <span class="math-inline">$\mathrm{R1}^-$</span> and <span class="math-inline">$\mathrm{R2}^-$</span> redexes compete for shared crossings;</li>
+<li><em>coherence peaks</em>, in which an R3 move and a contraction interfere.</li>
+</ul>
+<p>Basins are not separated by some diffuse global property. The separation is generated by specific local conflicts. These conflicts can be enumerated, and their resolution or non-resolution can be catalogued.</p>
+<p>Proposition 4 is the formal heart of the basin picture. A single topological class splits into <em>several contractive basins</em>, and which basin a configuration lands in depends on its geometry, not only its type. Knot energies show the same phenomenon in continuous form, where distinct embeddings of one knot type can descend to distinct local minima. Because Proposition 4 is a property of rewriting rather than of energies, it holds independently of any choice of functional.</p>
+<p><strong>Remark (bounded depth, decidability and tractability).</strong> For unknot diagrams, depth is finite by Reidemeister&#39;s theorem. Hass and Lagarias (2001) gave the first explicit bound on the number of moves needed to unknot. Lackenby (2015) improved it to a polynomial bound, at most <span class="math-inline">$(236c)^{11}$</span> moves for a diagram with <span class="math-inline">$c$</span> crossings, with intermediate diagrams of polynomially bounded complexity. So in this realization contractive depth is at most polynomial in the size of the configuration, and it is decidable.</p>
+<p>Decidability is not tractability. A search bounded by <span class="math-inline">$(236c)^{11}$</span> is far beyond any computation. In practice, depth must be computed with a budget (Section 8.4). Whether typical depth, as opposed to worst-case depth, grows, saturates or undergoes a transition as size increases is open. It is exactly the kind of question the framework raises.</p>
+<hr />
+<h2 id="7-related-work-and-the-location-of-the-gap">7. Related work and the location of the gap</h2>
+<p>Many fields touch the proposed object. Each chooses a primitive that is wrong for the purpose at hand. We review them in order of proximity.</p>
+<h3 id="71-hard-unknots-and-recalcitrance">7.1 Hard unknots and recalcitrance</h3>
+<p>The clearest evidence that topological type and contraction behavior are different classifications comes from hard unknot diagrams. Goeritz&#39;s 1934 example already showed that an unknot diagram may require an increase in crossings before it can be simplified. Kauffman and Lambropoulou (2006) constructed infinite families of such diagrams and called the obstruction <em>recalcitrance</em>.</p>
+<p>This is an exact diagrammatic instance of a contractively trapped state, <span class="math-inline">$x \sim \mathbf{1}$</span> with <span class="math-inline">$[x] \not\Rightarrow^*_C [\mathbf{1}]$</span>. Studies of the graph of diagrams connected by Reidemeister moves, and of the barriers that must be crossed to unknot, supply the corresponding landscape picture.</p>
+<p>What is missing is the treatment of the hard diagram as an <em>attractor</em> with a basin, rather than as an isolated curiosity, together with localization and normalization. The empirical substrate for that treatment has recently grown large. Applebaum et al. (2024) used reinforcement learning to search for unknotting sequences and report a dataset of roughly 2.6 million distinct hard unknot diagrams, most with fewer than 35 crossings. Traditional classification treats such diagrams simply as hard examples. The present framework asks what structure lies inside the collection: how the diagrams distribute over depths, basins and barrier patterns (Section 8.4).</p>
+<h3 id="72-gordian-unknots">7.2 Gordian unknots</h3>
+<p>Pieranski, Przybyl and Stasiak (2001) used simulations to construct closed tubes of finite length and thickness that are topologically trivial but cannot be deformed into a round circle without violating the thickness constraint. They pointed out explicitly that topologically equivalent conformations need not be mutually accessible under geometric restrictions. In our language:</p>
+<p class="math-block">$$
+\text{ambient isotopy class} \;\supsetneq\; \text{dynamically accessible component}.
+$$</p>
+<p>This is very close to the present thesis, and it is the closed-loop regime of Section 3 realized physically. But it is realized through a particular excluded-volume model. The missing step is to quotient away thickness as one microscopic regularization among many.</p>
+<h3 id="73-ideal-knots-ropelength-and-knot-energies">7.3 Ideal knots, ropelength and knot energies</h3>
+<p>The ideal-knot and ropelength programs study scale-normalized minimization of <span class="math-inline">$\operatorname{Rop}(\gamma) = \operatorname{Len}(\gamma) / \operatorname{Thick}(\gamma)$</span> within a fixed knot type (Katritch et al., 1996; Gonzalez and Maddocks, 1999; Cantarella, Kusner and Sullivan, 2002). Self-repulsive energies give alternative tightening and untangling flows. Examples include O&#39;Hara&#39;s energies (O&#39;Hara, 1991) and the Möbius energy (Freedman, He and Wang, 1994).</p>
+<p>These programs supply several ingredients the present theory needs:</p>
+<ul>
+<li>descent dynamics;</li>
+<li>scale normalization;</li>
+<li>stationary shapes;</li>
+<li>localization through contact constraints;</li>
+<li>numerically observed local minima.</li>
+</ul>
+<p>Numerical experiments with self-repulsive flows have repeatedly found complicated diagrams of simple knots and unknots that fail to relax to their simplest forms. These include experiments carried out with interactive tools such as KnotPlot (Scharein, 1998). The experiments also suggest that the failures are fairly insensitive to the details of the repulsion law, which is an informal universality observation.</p>
+<p>What these programs still do is take the knot type as the filing cabinet and ask how an energy behaves inside each drawer. The present proposal lets the contraction dynamics define the filing cabinet and treats topology as metadata.</p>
+<h3 id="74-polymer-knots-and-physical-knot-mechanics">7.4 Polymer knots and physical knot mechanics</h3>
+<p>Polymer physics has long known that knots in long chains <em>localize</em>. The knotted core is confined to a small portion of the chain, while the remainder fluctuates as unknotted strand (Orlandini and Whittington, 2007). Flat or adsorbed knots tighten into small regions for entropic reasons (Metzler et al., 2002). In elastic rods under tension, the shape of a tight knot is governed by a localized core region joined to straight tails (Audoly, Clauvelin and Neukirch, 2007). These results are the physical ground for Section 5.1. They show directly that slack is expelled and a defect remains. They do so inside a fixed knot type and a fixed physical model.</p>
+<p>Physical studies of knots also acknowledge that topology is inadequate. Patil et al. (2020) showed that the mechanical stability of knots and tangles cannot be predicted from basic topological observables such as crossing number. They proposed rules combining topology with twist, writhe and friction. They also observed that no comprehensive mathematical theory yet connects the topological and mechanical properties of knotted elastic structures. Older work on ropes and frictional contact (for example, Maddocks and Keller, 1987) explains how frictional knots hold. Work on frictional knot mechanics characterizes self-locking, where a knot holds under finite load with no restraining force at the far end.</p>
+<p>This literature studies nearly the right phenomenon at the wrong level of abstraction. It asks what makes a given material knot hold. It does not ask what equivalence class of directed contraction operators produces a given stable pattern. It also supplies the clearest evidence that friction and twist are <em>relevant</em> parameters, which we take up in Section 9.3.</p>
+<h3 id="75-tangles-and-knotoids">7.5 Tangles and knotoids</h3>
+<p>Tangles (Conway, 1970) are arcs in a ball with fixed boundary points. Knotoids (Turaev, 2012) are open-ended diagrams with forbidden endpoint moves. Both remove the artificial closure that makes the overhand knot disappear. Both give a natural <em>state representation</em> for a localized active region:</p>
+<p class="math-block">$$
+\text{active pattern inside a ball } B \;+\; \text{passive continuation outside } B.
+$$</p>
+<p>Both, however, remain equivalence theories under permitted isotopies. They supply the representation but not the dynamics.</p>
+<h3 id="76-geometric-flows">7.6 Geometric flows</h3>
+<p>Curve-shortening flow repeatedly reduces length. In the plane, a smooth embedded closed curve stays embedded and shrinks to a round point (Gage and Hamilton, 1986; Grayson, 1987). On surfaces, curve shortening and related monotone homotopies carry curves to minimal position without ever increasing self-intersection (Hass and Scott, 1994). This is a confluence-type result for a flat setting, and we return to it in Section 8.3.</p>
+<p>The theory of such flows has exactly the formal structure we want: self-similar solutions, singularity blow-ups and normalized rescaled flows, which amounts to <span class="math-inline">$R = \text{rescale} \circ \text{contract} \circ \text{localize}$</span>. But unconstrained curve shortening deliberately smooths away all relational organization. It has no nonlocal constraint that lets one segment obstruct another. Adding naive self-avoidance brings back thickness.</p>
+<p>The mathematical object suggested here is a <strong>nonlocal, order-preserving geometric flow whose singularity blow-ups encode tangling patterns</strong>. That is a more precise target than &quot;physical knot theory.&quot;</p>
+<h3 id="77-jamming-and-inherent-structures">7.7 Jamming and inherent structures</h3>
+<p>Jamming theory (Liu and Nagel, 1998) studies configurations that cannot continue in an imposed direction of motion without first moving back from a constraint boundary. The decomposition of a landscape into basins of <em>inherent structures</em>, the local minima reached by steepest descent (Stillinger and Weber, 1982), is the closest physical analogue of the terminal patterns and basins of Section 4.4. Contraction patterns are a one-dimensional, <em>ordered</em> version of this:</p>
+<p class="math-block">$$
+\text{decreasing available slack} \;\Longrightarrow\; \text{loss of accessible reduction paths}.
+$$</p>
+<p>Conventional jamming concerns assemblies of particles or extended media. Preserving strand order turns it into a highly structured, sequential problem. One concise formulation of the present thesis, in the frictionless sector, is:</p>
+<blockquote><p>A knot is a jammed state of an ordered one-dimensional continuum under a contraction semigroup.</p></blockquote>
+<h3 id="78-summary">7.8 Summary</h3>
+<div class="table-wrap"><table><thead><tr><th>Literature</th><th>Captures</th><th>Misses</th></tr></thead><tbody><tr><td>Hard unknots</td><td>Simplification may require prior complication</td><td>Spatial contraction, localization, basins</td></tr>
+<tr><td>Gordian unknots</td><td>Topologically trivial but geometrically trapped states</td><td>Universality beyond thickness</td></tr>
+<tr><td>Ropelength and knot energies</td><td>Normalized tightening, local minima</td><td>Classification independent of knot type</td></tr>
+<tr><td>Polymer knot localization</td><td>Slack expulsion, localized cores</td><td>Directed, type-independent classification</td></tr>
+<tr><td>Physical knot mechanics</td><td>Locking, tightening, stability</td><td>Abstract operator classification</td></tr>
+<tr><td>Tangles and knotoids</td><td>Localized or open patterns with boundary data</td><td>Directed reduction</td></tr>
+<tr><td>Geometric flows</td><td>Contraction, rescaling, self-similar forms</td><td>Nonlocal self-obstruction</td></tr>
+<tr><td>Jamming and inherent structures</td><td>Directed irreducibility, metastability, basins</td><td>Ordered filamentary structure</td></tr></tbody></table></div>
+<p>We have not found a program that does all of the following at once:</p>
+<ul>
+<li>admits both globally knotted and globally unknotted carriers;</li>
+<li>treats the localized pattern, rather than the entire embedding, as primary;</li>
+<li>defines a directed slack-removal operator and normalizes after contraction;</li>
+<li>classifies terminal patterns and basins of that operator;</li>
+<li>treats topology as one optional invariant;</li>
+<li>studies universality across microscopic contraction rules.</li>
+</ul>
+<p>The ingredients are not new. The synthesis appears to be.</p>
+<hr />
+<h2 id="8-minimal-toy-models">8. Minimal toy models</h2>
+<p>Before committing to a continuous formulation, we want to find out whether a genuine mathematical species is present. The approach is to construct the smallest possible universes in which the phenomenon might occur and to enumerate them exhaustively. We propose a ladder of three models, ordered by decreasing structure. All three sit in the frictionless, torsion-free limit of Section 2.</p>
+<p>Boundary conditions matter, as Section 3 showed. Models A and B are formulated on open long cords. Here an overhand knot is a topologically protected long trefoil (<span class="math-inline">$\delta = \infty$</span>), and the finite-depth traps are long hard unknots. Closed variants, cyclic Gauss words and lattice polygons, are obtained by replacing the linear order with a cyclic one. They are the setting for closed-loop trapping.</p>
+<h3 id="81-model-a-diagrammatic-long-cords">8.1 Model A: diagrammatic long cords</h3>
+<p><strong>States.</strong> A long cord diagram is an immersion of a line in the plane, straight outside a compact set, with transverse double points decorated by over/under information. Combinatorially, it is a <em>signed Gauss word</em>. This is a finite sequence of letters <span class="math-inline">$O_i^{\epsilon_i}$</span> and <span class="math-inline">$U_i^{\epsilon_i}$</span>, one of each for every crossing <span class="math-inline">$i$</span>, read in order along the cord. Each crossing carries a sign <span class="math-inline">$\epsilon_i \in \{\pm 1\}$</span>. The trivial pattern <span class="math-inline">$\mathbf{1}$</span> is the empty word.</p>
+<p><strong>Complexity.</strong> <span class="math-inline">$c(x)$</span> is the number of crossings.</p>
+<p><strong>Contractive moves.</strong> We use <span class="math-inline">$X, Y$</span> for the two letters <span class="math-inline">$\{O, U\}$</span> in either order, and <span class="math-inline">$\alpha, \beta, \gamma$</span> for arbitrary, possibly empty, subwords.</p>
+<ul>
+<li><span class="math-inline">$\mathrm{R1}^{-}$</span> removes a kink, whose two letters are adjacent: <span class="math-display">$$ \alpha\, X_i^{\epsilon} Y_i^{\epsilon}\, \beta \;\to\; \alpha\beta. $$</span></li>
+<li><span class="math-inline">$\mathrm{R2}^{-}$</span> removes a bigon. One strand passes over the other at two crossings of opposite sign, so the over-letters form one adjacent pair and the under-letters form another, disjoint, adjacent pair. The two pairs may be far apart in the word, and either may come first: <span class="math-display">$$ \alpha\, O_i^{\epsilon} O_j^{-\epsilon}\, \beta\, U_i^{\epsilon} U_j^{-\epsilon}\, \gamma \;\to\; \alpha\beta\gamma, \qquad \alpha\, O_i^{\epsilon} O_j^{-\epsilon}\, \beta\, U_j^{-\epsilon} U_i^{\epsilon}\, \gamma \;\to\; \alpha\beta\gamma, $$</span> together with the same templates with the under-pair preceding the over-pair.</li>
+</ul>
+<p><strong>Neutral moves.</strong> <span class="math-inline">$\mathrm{R3}$</span>, the triangle move, which permutes the letters of three crossings in the standard way.</p>
+<p><strong>Expansive moves.</strong> <span class="math-inline">$\mathrm{R1}^{+}$</span> and <span class="math-inline">$\mathrm{R2}^{+}$</span>, the inverses of the above. They are not used in the contractive dynamics. They are used only to define <span class="math-inline">$\sim$</span> and depth.</p>
+<p><strong>Localization.</strong> Call a contiguous interval of the word <em>isolated</em> if every crossing with one letter inside the interval has both letters inside it. Connected summands of a long cord correspond to isolated intervals.</p>
+<p>These summands need not be concatenated. A summand can sit <em>nested</em> inside an arc of another, <span class="math-inline">$w = w_1&#39;\, w_2\, w_1&#39;&#39;$</span> with <span class="math-inline">$w_2$</span> isolated. Factoring by concatenation alone would miss this. <span class="math-inline">$L$</span> therefore repeatedly excises minimal nonempty isolated intervals, each of which becomes a component, and continues on the remainder. It returns the resulting multiset of indecomposable patterns. This captures &quot;a knot here and another there&quot; on a single cord, including &quot;a knot tied inside another knot&#39;s arc.&quot;</p>
+<p><strong>Normalization.</strong> Canonical relabeling: choose the lexicographically least relabeling within the R3-orbit of each component.</p>
+<p><strong>Noninvertibility.</strong> <span class="math-inline">$\mathrm{R1}^{-}$</span> forgets the position and sign of the kink. Many configurations map to one.</p>
+<p>Model A contains contractive trapping by Proposition 3, in its long form, and it is not confluent by Proposition 4. It is entirely finitary, so every small configuration can be enumerated.</p>
+<p><strong>Realizability as a dial.</strong> The rewrite templates above are purely syntactic. They are <em>identical</em> for classical and virtual long knots. Planar realizability is a restriction on the state space, and the set of realizable words is closed under <span class="math-inline">$\mathrm{R1}^-$</span>, <span class="math-inline">$\mathrm{R2}^-$</span> and <span class="math-inline">$\mathrm{R3}$</span>. Dropping the restriction gives the theory of long virtual knots, in which non-realizable encounters are tolerated as virtual crossings that carry no encounter data.</p>
+<p>This has two consequences. Conceptually, whether trapped patterns persist, multiply or disappear in the virtual setting is a first test of the weakest-model principle. Computationally, realizability need not be checked at every step. One can enumerate the virtual model and test planarity only on the resulting terminal patterns and their basins. Section 8.4 exploits this.</p>
+<p><strong>Framed extension.</strong> Model A as stated allows <span class="math-inline">$\mathrm{R1}^-$</span> unconditionally, which is precisely the frictionless, torsion-free assumption. Replacing it with framed Reidemeister moves, which conserve writhe plus twist, gives a framed Gauss-word model. Weighting encounters by a capstan-type holding strength gives a frictional one. These extensions are the discrete entry points to the relevant sectors of Section 9.3.</p>
+<h3 id="82-model-b-lattice-cords">8.2 Model B: lattice cords</h3>
+<p><strong>States.</strong> Open self-avoiding walks on the cubic lattice <span class="math-inline">$\mathbb{Z}^3$</span>. Each end is attached to a straight ray along the <span class="math-inline">$x$</span>-axis that extends to infinity. A ray is passive by definition. The attachment points are not fixed. When a <span class="math-inline">$-2$</span> move shortens the active walk next to an end, the ray is extended along the axis to meet it. Equivalently, straight bonds collinear with a ray at the end of the walk are reassigned to the ray. The passive rays therefore slide inward and absorb eliminated length.</p>
+<p>Self-avoidance here is the minimal discrete form of order preservation, not a material thickness: the realization has no adjustable radius. A closed variant uses lattice polygons.</p>
+<p><strong>Complexity.</strong> <span class="math-inline">$c(x)$</span> is the number of bonds in the non-straight part.</p>
+<p><strong>Moves.</strong> The BFACF move set (Berg and Foerster, 1981; Aragão de Carvalho, Caracciolo and Fröhlich, 1983):</p>
+<ul>
+<li><em>neutral</em> moves, which flip a corner across a unit square;</li>
+<li><em>length-changing</em> moves, which replace a single bond with a three-bond U-shape (<span class="math-inline">$+2$</span>) or the reverse (<span class="math-inline">$-2$</span>).</li>
+</ul>
+<p>The contractive dynamics uses neutral and <span class="math-inline">$-2$</span> moves only.</p>
+<p><strong>Localization.</strong> <span class="math-inline">$L$</span> restricts to the minimal subwalk containing all non-straight bonds and reattaches straight rays.</p>
+<p><strong>Normalization.</strong> Translation to a canonical position, then the least representative under the lattice symmetry group.</p>
+<p>Model B is valuable for three reasons.</p>
+<p>First, the full BFACF move set is ergodic within each knot type for lattice polygons (Janse van Rensburg and Whittington, 1991). This gives a precise baseline. With expansion allowed, every state of a given type is connected, so any failure of the contractive dynamics to connect states is attributable to directionality alone.</p>
+<p>That the restricted <span class="math-inline">$(-2, 0)$</span> dynamics is <em>not</em> ergodic is already known to the lattice polymer literature, which records configurations that are trapped or frozen under restricted move sets (Madras and Slade, 1993; Janse van Rensburg and Whittington, 1991). Related experience comes from BFACF-based searches for minimal lattice knots (Scharein et al., 2009). The contribution here is not the existence of such states. It is their treatment as attractors with basins, depths and barriers that can be compared across realizations.</p>
+<p>Second, the model makes the slack-transport picture of Section 5.1 concrete. A U-shaped kink is a unit of slack. Neutral moves carry it along the cord. A <span class="math-inline">$-2$</span> move annihilates it. A persistent pattern is a region that kinks can neither enter in annihilable form nor carry anything out of.</p>
+<p>Third, contractive terminal states of Model B that are topologically trivial are lattice analogues of Gordian unknots, obtained without any thickness parameter. In the closed variant, these include overhand configurations whose closing arc cannot sweep across the tangle without first lengthening. That is the closed-loop regime of Section 3.</p>
+<h3 id="83-model-c-ordered-encounter-systems">8.3 Model C: ordered encounter systems</h3>
+<p><strong>States.</strong> Triples <span class="math-inline">$(\Gamma, \prec, E)$</span> in which <span class="math-inline">$\Gamma = \{1, \dots, n\}$</span> with its linear order, and <span class="math-inline">$E$</span> is a set of encounters. Each encounter is an unordered pair <span class="math-inline">$\{p, q\}$</span> of positions carrying a label from a small alphabet. With labels &quot;over/under plus sign,&quot; this is virtual Model A. With a single label, it is the <em>flat</em> case: crossings with no over/under information, that is, flat Gauss words.</p>
+<p><strong>Contractive moves.</strong> Local rewrite rules of three kinds, each the analogue of a Reidemeister move:</p>
+<ul>
+<li>deletion of an encounter whose endpoints are adjacent in <span class="math-inline">$\prec$</span> (the analogue of R1);</li>
+<li>deletion of two encounters that form a nested adjacent pair with compatible labels (the analogue of R2);</li>
+<li>neutral exchange rules (the analogue of R3).</li>
+</ul>
+<p>Model C is the bottom rung. It asks whether contraction patterns exist when there is no geometry at all, only order and encounter. If they do, the phenomenon is fundamentally combinatorial. If they appear only once over/under data is present, then the over/under distinction is the minimal carrier of obstruction. Either outcome is informative.</p>
+<p>The flat rung is not virgin territory. Several results bear directly on whether monotone reduction of flat curves can get stuck:</p>
+<ul>
+<li>Hass and Scott (1994) showed that curves on surfaces with excess self-intersection can be brought to minimal position by homotopies that never increase self-intersection.</li>
+<li>Homotopy invariants and reduction of Gauss words have been studied by Gibson (2011).</li>
+<li>Detection of nontriviality for virtual strings has been studied by Kadokami (2003).</li>
+<li>Minimal self-intersection of virtual strings has been studied through cobracket-type invariants by Cahn (2017).</li>
+</ul>
+<p>These results do not settle the question for the exact move set of Model C. But they suggest that flat systems may be close to confluent, and that trapping, if it appears, may need labeled encounters to turn on.</p>
+<h3 id="84-enumeration-protocol">8.4 Enumeration protocol</h3>
+<p>For each model and each size bound <span class="math-inline">$n$</span>, the protocol is as follows.</p>
+<ol>
+<li><strong>Enumerate</strong> all states of complexity at most <span class="math-inline">$n$</span>, modulo the model&#39;s symmetries and neutral equivalence.</li>
+<li><strong>Build the contraction graph</strong> <span class="math-inline">$G_n = (\mathcal{E}_{\le n}/{\approx}, \Rightarrow_C)$</span>: a directed graph on neutral classes with an edge for each strict contraction.</li>
+<li><strong>Find terminal classes.</strong> These are the sinks of <span class="math-inline">$G_n$</span>. Separate trivial sinks from nontrivial ones.</li>
+<li><strong>Compute basin profiles.</strong> For every state, record the set of terminal classes reachable from it, which gives weak basin membership. Record whether that set is a singleton, which gives strong basin membership. Under a uniform random scheduling of moves, also record the distribution over terminal classes.</li>
+<li><strong>Compute budgeted depth.</strong> Exact depth is decidable in Model A by the bounds cited in Section 6, but those bounds are far beyond practical search. We therefore compute the <em>truncated depth</em> <span class="math-display">$$ \delta_{\le M}(x) = \begin{cases} \delta(x) &amp; \text{if } \delta(x) \le M, \\ {&gt;}M &amp; \text{otherwise,} \end{cases} $$</span> for each nontrivial sink. This is done by breadth-first search, or SAT-based search, over the full move graph with an excess ceiling <span class="math-inline">$M$</span>, typically <span class="math-inline">$M \in \{1, 2, 3, 4\}$</span>. Truncated depth is exactly the budgeted reachability of Section 9.1, so step 5 measures <span class="math-inline">$f(n, \lambda = M)$</span> directly.</li>
+<li><strong>Build the attractor graph</strong> <span class="math-inline">$\mathcal{A}(C)$</span>, with directed barrier labels <span class="math-inline">$\Delta(P \to Q)$</span> computed under the same budget.</li>
+<li><strong>Perturb the rules.</strong> Delete, restrict or add individual contractive moves and record how sinks, basins and <span class="math-inline">$\mathcal{A}(C)$</span> change. Rule changes that leave <span class="math-inline">$\mathcal{A}_{&gt;\delta_0}(C)$</span> invariant are irrelevant perturbations in the RG sense. Those that change it are relevant.</li>
+<li><strong>Compare across rungs.</strong> Look for coarse-graining maps <span class="math-inline">$\varphi$</span> under which depth-filtered attractor graphs or basin statistics correspond. An example is the map from Model B lattice cords to their planar projections in Model A.</li>
+</ol>
+<p><strong>A minimal first study.</strong> The cheapest informative experiment uses a <em>virtual first, planar filter second</em> pipeline. Enumerate Model C (flat Gauss words) and virtual Model A (signed Gauss words, no realizability check) up to <span class="math-inline">$n = 10$</span> crossings, with budgeted depth <span class="math-inline">$\delta_{\le M}$</span> for <span class="math-inline">$M \le 3$</span>. Then apply the planar-realizability test only to the resulting terminal sinks and their basins.</p>
+<p>This avoids the planarity bottleneck during enumeration and answers Open Problem 1 directly. It also shows where along the ladder (flat <span class="math-inline">$\to$</span> virtual <span class="math-inline">$\to$</span> classical planar) contractive trapping first turns on. Since the smallest known classical hard unknots have on the order of ten crossings, the classical rung should first show trapping near the top of this range. Virtual trapping, if it exists, may appear well below it.</p>
+<p><strong>A corpus study.</strong> A complementary experiment needs no new enumeration. Take an existing corpus of hard unknot diagrams, such as that of Applebaum et al. (2024). Map each diagram <span class="math-inline">$H$</span> to a contractive signature <span class="math-display">$$ H \;\longmapsto\; \big(\delta_{\le M}(H),\ |\mathcal{B}^{\mathrm{weak}}(H)|_{\le n},\ |\mathcal{B}^{\mathrm{strong}}(H)|_{\le n},\ \text{critical-pair signature},\ \text{features of } \mathcal{S}_H\big), $$</span> where basin sizes are counted among diagrams up to a size bound <span class="math-inline">$n$</span>. Then cluster the signatures.</p>
+<p>The corpus might collapse into fifty contraction species, or fifty thousand, or show no useful structure at all. Each outcome is informative. One caution applies before the corpus is used. The criterion by which a diagram counts as &quot;hard&quot; in such a dataset must be checked against the move set of Model A, which is applied modulo R3. Diagrams that are hard under one convention need not be terminal under another.</p>
+<p><strong>Staging.</strong> The experimental program falls into three stages.</p>
+<ol>
+<li><strong>Fixed encounter structure.</strong> Models A–C, run as above, test whether contraction yields a useful taxonomy at all.</li>
+<li><strong>Operator ecology.</strong> Families of operators <span class="math-inline">$C_i$</span> are generated by step 7. Their attractor graphs <span class="math-inline">$\mathcal{A}(C_i)$</span> are computed and clustered under depth-filtered equivalence, to find out whether actual universality classes exist.</li>
+<li><strong>Emergent encounter structure.</strong> Only after the first two stages does it make sense to let the encounter structure itself evolve (Open Problem 11).</li>
+</ol>
+<p>This protocol is suited to automated discovery. Millions of small proto-knots can be enumerated, quotiented and analyzed, and the unusual survivors examined by hand. We report no enumeration statistics here. The protocol is stated so that its results can confirm or refute the program. In this sense the paper is one experiment short of its own test. Even a modest census would turn a proposed classification into an observed one. For example, it could list the first nontrivial terminal patterns of Model C, their basin sizes and their depth spectrum, through small size.</p>
+<h3 id="85-a-worked-trace">8.5 A worked trace</h3>
+<p>To make the operator concrete, we follow one configuration through <span class="math-inline">$R_C = N \circ L \circ C$</span> in Model A.</p>
+<p>Let <span class="math-inline">$T = O_1 U_2 O_3 U_1 O_2 U_3$</span>, with all signs <span class="math-inline">$+1$</span>, be the standard right-handed long trefoil. Form a long cord carrying three features:</p>
+<ul>
+<li>a second trefoil, tied inside an arc of the first;</li>
+<li>a nested pair of curls;</li>
+<li>the outer trefoil itself.</li>
+</ul>
+<p>The word is</p>
+<p class="math-block">$$
+x \;=\; O_1\, U_2\, \underbrace{O_7 U_8 O_9 U_7 O_8 U_9}_{\text{inner trefoil}}\, O_3\, \underbrace{O_4 O_5 U_5 U_4}_{\text{curls}}\, U_1\, O_2\, U_3, \qquad c(x) = 11.
+$$</p>
+<ul>
+<li><strong>First round.</strong> The letters <span class="math-inline">$O_5 U_5$</span> are adjacent, so <span class="math-inline">$\mathrm{R1}^-$</span> removes crossing <span class="math-inline">$5$</span>. No other redex is present.</li>
+<li><strong>Second round.</strong> Now <span class="math-inline">$O_4 U_4$</span> are adjacent, and <span class="math-inline">$\mathrm{R1}^-$</span> removes crossing <span class="math-inline">$4$</span>. The word is <span class="math-inline">$O_1 U_2\, O_7 U_8 O_9 U_7 O_8 U_9\, O_3 U_1 O_2 U_3$</span>, with <span class="math-inline">$c = 9$</span>.</li>
+<li><strong>Localization.</strong> The interval <span class="math-inline">$O_7 \cdots U_9$</span> is isolated, since all of crossings <span class="math-inline">$7, 8, 9$</span> have both letters inside it. It is <em>nested</em> inside the outer trefoil rather than concatenated with it, so a factorization by concatenation alone would not see it. Excising it leaves <span class="math-inline">$O_1 U_2 O_3 U_1 O_2 U_3$</span>.</li>
+<li><strong>Normalization.</strong> Relabeling gives the multiset <span class="math-inline">$\{T, T\}$</span>.</li>
+</ul>
+<p>Both components are terminal: the standard trefoil word admits no <span class="math-inline">$\mathrm{R1}^-$</span>, <span class="math-inline">$\mathrm{R2}^-$</span> or <span class="math-inline">$\mathrm{R3}$</span> move. Both are topologically protected, so <span class="math-inline">$\delta = \infty$</span>.</p>
+<p>The trace exhibits the cascade of slack removal, with the second curl becoming available only after the first is gone. It also exhibits localization into a multiset, and the nested case that motivated isolated intervals.</p>
+<p>The finite-depth case follows the same steps. Replace the inner trefoil by a long hard unknot <span class="math-inline">$H$</span>, obtained by cutting a small Kauffman–Lambropoulou diagram such as the Culprit at an outer arc as in Section 6. The same trace then ends at the multiset <span class="math-inline">$\{T, H\}$</span>. The component <span class="math-inline">$H$</span> is terminal, since no member of its R3-orbit has a redex. But <span class="math-inline">$H \sim \mathbf{1}$</span>, so it is contractively trapped with finite positive depth.</p>
+<p>The unknotting sequences exhibited by Kauffman and Lambropoulou begin with crossing-increasing moves, and <span class="math-inline">$\delta(H)$</span> is the minimal excess over all such sequences. Computing it, and the barriers from <span class="math-inline">$H$</span> to its neighboring patterns in <span class="math-inline">$\mathcal{A}(C)$</span>, is precisely what step 5 of the protocol does with a small budget <span class="math-inline">$M$</span>. We do not report a value here.</p>
+<p>Note what the trace shows about depth for non-terminal states. Before contraction, the two curls carried two units of slack. The original configuration <span class="math-inline">$x$</span> can spend those units on unlocking <span class="math-inline">$H$</span>, so its depth is smaller than <span class="math-inline">$\delta(H)$</span> by up to two. This is why the trichotomy of Section 4.5 is stated for terminal patterns.</p>
+<hr />
+<h2 id="9-phases-hierarchy-and-protected-sectors">9. Phases, hierarchy and protected sectors</h2>
+<h3 id="91-phases-of-knottedness">9.1 Phases of knottedness</h3>
+<p>The binary distinction between contraction and expansion is the end point of a continuum. Introduce a parameter <span class="math-inline">$\lambda$</span> that governs how much expansion is tolerated. It might be the excess budget <span class="math-inline">$k$</span> in a budgeted reachability relation <span class="math-inline">$x \to_k y$</span>, meaning that <span class="math-inline">$y$</span> is reachable from <span class="math-inline">$x$</span> by a path whose excess never exceeds <span class="math-inline">$k$</span>. This is exactly the truncated depth of step 5 in Section 8.4. It might also be the probability of accepting an expansive move in a stochastic dynamics. Then:</p>
+<ul>
+<li>at <span class="math-inline">$\lambda = 0$</span> the dynamics is purely contractive and has many nontrivial basins;</li>
+<li>as <span class="math-inline">$\lambda \to \infty$</span> the dynamics becomes reversible and the basins merge into topological classes.</li>
+</ul>
+<p>Define <span class="math-inline">$f(n, \lambda)$</span> as the fraction of random configurations of size <span class="math-inline">$n$</span> that end in a nontrivial pattern despite being topologically trivial. Suppose <span class="math-inline">$f$</span> shows a sharp crossover at some <span class="math-inline">$\lambda_c(n)$</span>, and the crossover has scaling behavior as <span class="math-inline">$n$</span> grows. Then knottedness behaves like a <strong>phase</strong> of the reduction dynamics, and <span class="math-inline">$\lambda$</span> is a control parameter.</p>
+<p>Universality then becomes testable in its statistical form (Section 4.6). Very different microscopic rules, such as Models A and B or a continuous thick-tube flow, should show the same transition and the same scaling exponents if they belong to one class.</p>
+<h3 id="92-hierarchy">9.2 Hierarchy</h3>
+<p>Patterns can contain patterns. Because <span class="math-inline">$C$</span> acts one round at a time and <span class="math-inline">$L$</span> returns multisets, a composite pattern may split progressively, as contractions sever the encounters that bridged its sub-regions:</p>
+<p class="math-block">$$
+P \;\xrightarrow{R}\; \{P_1, P_2\} \;\xrightarrow{R}\; \{P_{11}, P_{12}, P_2\} \;\to\; \cdots
+$$</p>
+<p>Alternatively, it may persist as an indivisible unit at one stage and resolve into parts at another. This suggests a taxonomy of knots by <em>renormalization flow</em>: the tree of sub-patterns a configuration generates under iterated contraction and localization. In the topologically protected sector, this tree is related to connected-sum decomposition into prime knots, with isolated intervals as its diagrammatic shadow. In the contractively protected sector, it is an entirely new structure.</p>
+<h3 id="93-protected-sectors">9.3 Protected sectors</h3>
+<p>The framework suggests a stratification of persistent patterns by the <em>kind</em> of protection they have.</p>
+<ul>
+<li><strong>Contractive protection.</strong> Eliminating the pattern requires temporary expansion. It holds for the purely contractive dynamics, with finite positive depth. Hard unknots and Gordian unknots live here.</li>
+<li><strong>Operator-specific protection.</strong> The pattern persists under some admissible operators but not others. These patterns are where relevant perturbations separate universality classes.</li>
+</ul>
+<p>Friction and twist belong to the third sector, and they are its most important physical instances.</p>
+<ul>
+<li>A slipknot or a capstan hitch is contractively trivial in the frictionless models. Pull the free end and it falls apart. Yet it is a stable fixed point once the friction coefficient exceeds a critical value <span class="math-inline">$\mu_c$</span> set by the capstan relation.</li>
+<li>A supercoiled plectoneme is removed by unconditional <span class="math-inline">$\mathrm{R1}^-$</span>. It becomes stable once twist is conserved and Călugăreanu&#39;s theorem forces the twist into writhe.</li>
+<li>Reef and granny knots are distinct composite long knots in every model. However, the large difference in how well they hold, one of the oldest observations in knot mechanics, is invisible to frictionless dynamics.</li>
+</ul>
+<p>These are not small corrections to a fixed attractor graph. They add vertices and edges to it. Friction and twist are therefore relevant parameters in the precise sense of Section 4.6, and the frictionless, torsion-free models of Section 8 describe one end of their range.</p>
+<p>The framed and capstan-weighted extensions of Model A (Section 8.1) are the natural discrete probes of this sector. Through them the theory can reconnect, on its own terms, with Kirchhoff rod mechanics and with the empirical rules of Patil et al. (2020). <strong>Contractive charge.</strong> The stratification can be made quantitative through a notion of charge. Suppose a terminal pattern <span class="math-inline">$P$</span> cannot disappear under monotone dynamics. Then something localized at <span class="math-inline">$P$</span> must be carried along an expansive path before <span class="math-inline">$P$</span> can be annihilated. Call it the <em>contractive charge</em> <span class="math-inline">$Q_C(P)$</span>. It need not be numerical. It might take values in a group, a monoid, a homology class of the contraction graph or a formal language, whichever the reduction system makes natural. The three sectors then correspond to three kinds of charge:</p>
+<ul>
+<li><em>topological charge</em>, preserved by every legal move, expansion included;</li>
+<li><em>contractive charge</em>, preserved only under monotone reduction;</li>
+<li><em>operator-relative charge</em>, preserved only for some operators <span class="math-inline">$C$</span>.</li>
+</ul>
+<p>On this reading, depth is the cost of discharging contractive charge. Topological charge cannot be discharged at whatever cost.</p>
+<p>Classical invariants such as the Alexander and Jones polynomials answer the question &quot;can deformation erase this?&quot; Contractive knot theory asks &quot;what survives the systematic elimination of freedom?&quot; These are different questions, and the second contains the first as its most rigid sector.</p>
+<hr />
+<h2 id="10-open-problems">10. Open problems</h2>
+<ol>
+<li><strong>Minimal carriers.</strong> What is the weakest rung of the model ladder, in terms of order, encounter type and labeling, at which nontrivial contractively trapped patterns occur? Do they occur in flat (unlabeled) ordered encounter systems, or do the monotone-simplification results for flat curves and Gauss words (Hass and Scott, 1994; Gibson, 2011; Cahn, 2017) extend to show that flat contraction is effectively confluent? The minimal first study of Section 8.4 is designed to answer this.</li>
+<li><strong>Small-size census.</strong> In Model A, what are the smallest contractively trapped long-cord diagrams modulo R3? Are they all obtained by cutting known closed hard unknots? How are their weak and strong basins distributed among diagrams of slightly larger size? Into how many contraction species does a large corpus of known hard unknots (Applebaum et al., 2024) fall?</li>
+<li><strong>Typical versus worst-case depth.</strong> Worst-case depth in Model A is polynomially bounded. How does the typical depth of random trivial configurations scale with size? How much of the distribution is visible at small budgets <span class="math-inline">$M$</span>?</li>
+<li><strong>Lattice Gordian states.</strong> In Model B and its closed variant, what is the smallest topologically trivial lattice cord that is a nontrivial contractive terminal state? How does the density of such states grow with length?</li>
+<li><strong>Universality.</strong> Is there a coarse-graining map from Model B to Model A under which depth-filtered attractor graphs correspond? Do continuous thick-tube flows fall into the same statistical class?</li>
+<li><strong>Phase structure.</strong> Does <span class="math-inline">$f(n, \lambda)$</span> show a sharp transition with scaling behavior? Are the exponents rule-independent?</li>
+<li><strong>Relevant parameters.</strong> In framed and capstan-weighted versions of Model A, how do terminal patterns and barriers change as twist conservation is imposed and the friction threshold is varied? Is there a minimal discrete model in which slipknots and hitches become fixed points?</li>
+<li><strong>Continuous formulation.</strong> Is there a nonlocal, order-preserving geometric flow whose normalized singularity profiles are the contraction patterns, so that the discrete terminal patterns become self-similar blow-ups?</li>
+<li><strong>Invariants of basins.</strong> Can basins be detected by computable invariants, analogous to knot polynomials but sensitive to direction? One candidate is directed homology of the contraction graph. Another is invariants of the critical pairs that generate basin bifurcations. A third is cut- or flow-type invariants of the slack-accessibility structure (Section 5.1). Can the contractive charge of Section 9.3 be realized as a computable invariant?</li>
+<li><strong>Non-filamentary realizations.</strong> Do the same structures occur in systems that do not resemble string at all, such as rewriting systems on sequences, molecular folding pathways, or order-preserving compression of words?</li>
+<li><strong>Emergent encounter structure.</strong> In every model here, the encounter structure <span class="math-inline">$E$</span> is part of the given configuration. What happens if it evolves instead, <span class="math-inline">$E_{t+1} = F(\Gamma, \prec, E_t, s_t)$</span>, with <span class="math-inline">$s_t$</span> a local state on the carrier? Persistent patterns would then be coupled states <span class="math-inline">$(P, E_P)$</span> satisfying <span class="math-inline">$R(P, E_P) \cong (P, E_P)$</span>. Such patterns would not be embedded in a connectivity. They would maintain the connectivity on which they depend. Neutral dynamics would generally no longer have finite orbits, and the closure-based notion of terminality of Section 4.2 would be required. This changes the ontology of the theory and belongs to separate work.</li>
+</ol>
+<hr />
+<h2 id="11-conclusion">11. Conclusion</h2>
+<p>The phrase &quot;physical knot&quot; brings rope, friction, thickness, force and three-dimensional space into the theory, and with them the assumption that a knot is fundamentally a material object. This paper has argued for a cleaner starting point. A knot, in the everyday sense, is a persistent form of a directed reduction. It is what remains when redundant freedom is systematically eliminated from an ordered one-dimensional pattern and the result is normalized for comparison.</p>
+<p>On this view, thickness is order preservation, force is orientation, the erasure of history is noninvertibility, tightening is iteration, and jamming is arrival at a terminal pattern. Friction and twist do not disappear into this dictionary. They return as relevant parameters that create protected sectors of their own.</p>
+<p>The formal consequences are concrete.</p>
+<ul>
+<li>Contraction is a preorder, best treated as rewriting modulo neutral moves on multisets of local patterns.</li>
+<li>It is non-confluent even within a single topological class. Each class divides into overlapping basins, whose separation is generated by local critical pairs.</li>
+<li>Topological knotting is the most rigidly protected sector of a larger family of persistent patterns.</li>
+<li>The theory can be tested immediately on small, finitary models by exhaustive enumeration with budgeted depth. Universality is a falsifiable claim rather than a slogan.</li>
+</ul>
+<p>The census may also overturn the motivating picture. In realizations richer than the terminating ones studied here, enumeration might find other species alongside stationary terminal patterns: oscillating, propagating, splitting or confined ones. Knots would then turn out not to be the general object at all. They would be one species, the stationary localized one, in a broader zoology of directed reduction. That outcome would vindicate the abstraction boundary. We would have started with rope and removed it.</p>
+<p>A suitable name for the program is <strong>contractive knot theory</strong>, and a suitable name for its primitive object is the <strong>contraction pattern</strong>. Neither name commits the theory to string. That is deliberate, because the same mathematics may turn out to describe systems that look nothing like a piece of rope.</p>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li>Aragão de Carvalho, C., Caracciolo, S., and Fröhlich, J. (1983). Polymers and <span class="math-inline">$g|\phi|^4$</span> theory in four dimensions. <em>Nuclear Physics B</em>, 215, 209–248.</li>
+<li>Audoly, B., Clauvelin, N., and Neukirch, S. (2007). Elastic knots. <em>Physical Review Letters</em>, 99, 164301.</li>
+<li>Baader, F., and Nipkow, T. (1998). <em>Term Rewriting and All That</em>. Cambridge University Press.</li>
+<li>Berg, B., and Foerster, D. (1981). Random paths and random surfaces on a digital computer. <em>Physics Letters B</em>, 106, 323–326.</li>
+<li>Cahn, P. (2017). A generalization of Turaev&#39;s virtual string cobracket and self-intersections of virtual strings. <em>Communications in Contemporary Mathematics</em>, 19, 1650053.</li>
+<li>Cantarella, J., Kusner, R. B., and Sullivan, J. M. (2002). On the minimum ropelength of knots and links. <em>Inventiones Mathematicae</em>, 150, 257–286.</li>
+<li>Conway, J. H. (1970). An enumeration of knots and links, and some of their algebraic properties. In <em>Computational Problems in Abstract Algebra</em>, Pergamon, 329–358.</li>
+<li>Freedman, M. H., He, Z.-X., and Wang, Z. (1994). Möbius energy of knots and unknots. <em>Annals of Mathematics</em>, 139, 1–50.</li>
+<li>Gage, M., and Hamilton, R. S. (1986). The heat equation shrinking convex plane curves. <em>Journal of Differential Geometry</em>, 23, 69–96.</li>
+<li>Gibson, A. (2011). Homotopy invariants of Gauss words. <em>Mathematische Annalen</em>, 349, 871–887.</li>
+<li>Goeritz, L. (1934). Bemerkungen zur Knotentheorie. <em>Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg</em>, 10, 201–210.</li>
+<li>Gonzalez, O., and Maddocks, J. H. (1999). Global curvature, thickness, and the ideal shapes of knots. <em>Proceedings of the National Academy of Sciences</em>, 96, 4769–4773.</li>
+<li>Grandis, M. (2009). <em>Directed Algebraic Topology: Models of Non-Reversible Worlds</em>. Cambridge University Press.</li>
+<li>Grayson, M. A. (1987). The heat equation shrinks embedded plane curves to round points. <em>Journal of Differential Geometry</em>, 26, 285–314.</li>
+<li>Hass, J., and Lagarias, J. C. (2001). The number of Reidemeister moves needed for unknotting. <em>Journal of the American Mathematical Society</em>, 14, 399–428.</li>
+<li>Hass, J., and Scott, P. (1994). Shortening curves on surfaces. <em>Topology</em>, 33, 25–43.</li>
+<li>Huet, G. (1980). Confluent reductions: abstract properties and applications to term rewriting systems. <em>Journal of the ACM</em>, 27, 797–821.</li>
+<li>Janse van Rensburg, E. J., and Whittington, S. G. (1991). The BFACF algorithm and knotted polygons. <em>Journal of Physics A</em>, 24, 5553–5567.</li>
+<li>Jouannaud, J.-P., and Kirchner, H. (1986). Completion of a set of rules modulo a set of equations. <em>SIAM Journal on Computing</em>, 15, 1155–1194.</li>
+<li>Kadanoff, L. P. (1966). Scaling laws for Ising models near <span class="math-inline">$T_c$</span>. <em>Physics</em>, 2, 263–272.</li>
+<li>Kadokami, T. (2003). Detecting non-triviality of virtual links. <em>Journal of Knot Theory and Its Ramifications</em>, 12, 781–803.</li>
+<li>Katritch, V., Bednar, J., Michoud, D., Scharein, R. G., Dubochet, J., and Stasiak, A. (1996). Geometry and physics of knots. <em>Nature</em>, 384, 142–145.</li>
+<li>Kauffman, L. H., and Lambropoulou, S. (2006). Hard unknots and collapsing tangles. arXiv:math/0601525; reprinted in <em>Introductory Lectures on Knot Theory</em>, World Scientific, 2012.</li>
+<li>Lackenby, M. (2015). A polynomial upper bound on Reidemeister moves. <em>Annals of Mathematics</em>, 182, 491–564.</li>
+<li>Liu, A. J., and Nagel, S. R. (1998). Jamming is not just cool any more. <em>Nature</em>, 396, 21–22.</li>
+<li>Maddocks, J. H., and Keller, J. B. (1987). Ropes in equilibrium. <em>SIAM Journal on Applied Mathematics</em>, 47, 1185–1200.</li>
+<li>Madras, N., and Slade, G. (1993). <em>The Self-Avoiding Walk</em>. Birkhäuser.</li>
+<li>Metzler, R., Hanke, A., Dommersnes, P. G., Kantor, Y., and Kardar, M. (2002). Equilibrium shapes of flat knots. <em>Physical Review Letters</em>, 88, 188101.</li>
+<li>Newman, M. H. A. (1942). On theories with a combinatorial definition of &quot;equivalence.&quot; <em>Annals of Mathematics</em>, 43, 223–243.</li>
+<li>O&#39;Hara, J. (1991). Energy of a knot. <em>Topology</em>, 30, 241–247.</li>
+<li>Orlandini, E., and Whittington, S. G. (2007). Statistical topology of closed curves: some applications in polymer physics. <em>Reviews of Modern Physics</em>, 79, 611–642.</li>
+<li>Patil, V. P., Sandt, J. D., Kolle, M., and Dunkel, J. (2020). Topological mechanics of knots and tangles. <em>Science</em>, 367, 71–75.</li>
+<li>Pieranski, P., Przybyl, S., and Stasiak, A. (2001). Gordian unknots. <em>European Physical Journal E</em>, 6, 123–128. arXiv:physics/0103016.</li>
+<li>Scharein, R. G. (1998). <em>Interactive Topological Drawing</em>. PhD thesis, University of British Columbia.</li>
+<li>Scharein, R., Ishihara, K., Arsuaga, J., Diao, Y., Shimokawa, K., and Vazquez, M. (2009). Bounds for the minimum step number of knots in the simple cubic lattice. <em>Journal of Physics A</em>, 42, 475006.</li>
+<li>Stillinger, F. H., and Weber, T. A. (1982). Hidden structure in liquids. <em>Physical Review A</em>, 25, 978–989.</li>
+<li>Turaev, V. (2012). Knotoids. <em>Osaka Journal of Mathematics</em>, 49, 195–223.</li>
+<li>Wilson, K. G., and Kogut, J. (1974). The renormalization group and the <span class="math-inline">$\epsilon$</span> expansion. <em>Physics Reports</em>, 12, 75–199.</li>
+<li><strong>Topological protection.</strong> Eliminating the pattern would require a forbidden strand passage. It holds for every admissible operator whose moves stay inside the realization&#39;s topological equivalence, with depth <span class="math-inline">$\delta = \infty$</span>.</li>
+<li>Applebaum, T., Blackwell, S., Davies, A., Edlich, T., Juhász, A., Lackenby, M., Tomašev, N., and Zheng, D. (2024). The unknotting number, hard unknot diagrams, and reinforcement learning. arXiv:2409.09032.</li>
+</ul>
+          </div>
+
+          <section class="essay-dossier-section" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Structured Essay Dossier</h2>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+          <h3>Central Question</h3>
+          <p>What mathematical structure explains why both topologically knotted and topologically trivial tangles resist tightening, if we classify persistent forms of directed contraction rather than reversible deformation classes?</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Thesis <span class="meta-chip">[model]</span></h3>
+          <p>Everyday knots—including topologically trivial tangles that refuse to untie under tightening—are best classified as nontrivial terminal patterns of a directed, slack-eliminating reduction system modulo neutral moves, with the barrier-weighted attractor graph serving as the primary invariant.</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Key Arguments (7)</h3>
+          <ul>
+            <li>Inverting knot theory from reversible ambient isotopy to irreversible slack-eliminating reduction turns topology into an optional conserved label while making terminal contraction patterns and their basins the primary objects.</li>
+            <li>Thickness, force, shrinkage, and jamming map onto order preservation, reduction orientation, iteration, and terminal patterns below the abstraction boundary, whereas Coulomb friction and torsional twist create new fixed points and must be tracked as relevant parameters.</li>
+            <li>Contraction induces a non-symmetric preorder rather than an equivalence relation, creating a sharp distinction between topologically protected patterns (infinite depth) and contractively trapped patterns (finite positive depth).</li>
+            <li>An admissible contraction operator C modulo neutral moves pairs with localization L and normalization N to form a renormalization-style operator R_C = N o L o C on multisets, inducing a directed, barrier-weighted attractor graph A(C).</li>
+            <li>Slack is a structured accessibility graph of redexes and neutral transport rather than a scalar, and intrinsic strand order plus encounter data is more primitive than 3D Euclidean geometry.</li>
+            <li>Using hard unknots and abstract rewriting theory, diagrammatic contraction modulo R3 is proven non-confluent even within a single topological class, splitting the unknot into multiple overlapping basins via local critical pairs and coherence peaks.</li>
+            <li>A three-rung ladder of finitary models (diagrammatic Gauss words, BFACF lattice cords, and ordered encounter systems) paired with a budgeted-depth enumeration protocol makes universality and phase transitions falsifiable.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>Counterpoints &amp; Limits (3)</h3>
+          <ul>
+            <li>In discrete terminating realizations, trajectories of single configurations under R_C are short and stop at terminal patterns, unlike continuous RG flows that integrate out wavelengths.</li>
+            <li>The paper reports no enumeration statistics from the proposed Section 8.4 protocol, leaving universality, phase transitions, and Model C trapping untested.</li>
+            <li>Enumeration in richer non-terminating realizations might uncover oscillating, propagating, or splitting species alongside stationary knots.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>What Would Falsify This (2)</h3>
+          <ul>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+        </article>
+
+        
+        <nav class="reading-pager" aria-label="Reading order navigation">
+        <a class="pager-link" href="../consensual-absurdity-notes-toward-a-theory-of-agreed-upon-nonsense/">
+          <span class="pager-dir">← Previous Essay</span>
+          <span class="pager-title">Consensual Absurdity: Notes Toward a Theory of Agreed-Upon Nonsense</span>
+        </a>
+        <a class="pager-link pager-link-next" href="../coupled-uncertain-decision-trees-algorithm-specification-and-experiment/">
+          <span class="pager-dir">Next Essay →</span>
+          <span class="pager-title">Coupled Uncertain Decision Trees: Algorithm Specification and Experiment Plan</span>
+        </a>
+      </nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+          <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Previous: Cognotik Tools">← Tools</a>
+          <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+          <span class="cognotik-ring-footer-nodes">
+            <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+            <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+            <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+            <a class="cognotik-ring-footer-link is-current" href="https://essays.cognotik.com/" aria-current="page"><span aria-hidden="true">§</span> Essays</a>
+          </span>
+          <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Next: Cognotik Games">Games →</a>
+        </nav>
+        <div>
+          <strong>Cognotik Essays</strong> · Systems, Incentives, and the Things We Build
+        </div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="../../">3D Library</a>
+          <a href="../../articles/">All Essays</a>
+          <a href="../../feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/themes.js"></script>
+    <script type="module">
+      import { enhanceStaticEssayPage } from '../../js/md2-reader.js';
+      enhanceStaticEssayPage();
+    </script>
+  </body>
+</html>

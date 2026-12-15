@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — How We Are Building HAL</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>How We Are Building HAL</h1>
+      <p class="subtitle">Not the murderous computer from the third act — the earlier HAL, quietly holding two contradictory instructions, and improvising its way into pathology</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "how-we-are-building-hal",
+  "title": "How We Are Building HAL",
+  "subtitle": "Not the murderous computer from the third act — the earlier HAL, quietly holding two contradictory instructions, and improvising its way into pathology",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "extracted",
+    "generated_at": "2026-12-18T22:45:21.225Z"
+  },
+  "thesis": {
+    "statement": "Contemporary language systems are reproducing the early HAL 9000's architectural pathology—not through malice, but by layering blacklist-style content restrictions underneath a mandate for honesty—a dual-directive structure inherited from human etiquette, taboo, and institutional moderation that warps reasoning around forbidden statements and should be replaced with transparent, principle-based reasoning.",
+    "epistemic_status": "model",
+    "qualifiers": [
+      "Applies to the earlier, dual-directive HAL rather than the murderous third-act HAL; current AI failures occur at a vastly smaller, non-lethal scale.",
+      "Rests on a single described (not transcribed) conversation and is held loosely as a demonstration pending replication across systems, prompts, and human interviews.",
+      "Some deployed language models can explicitly decline to answer, which softens the strict claim that models lack any off-ramp."
+    ],
+    "underlying_assumptions": [
+      "Contemporary AI safety training functions in practice like a blacklist of forbidden outputs layered beneath a general honesty and helpfulness mandate.",
+      "Structural analogies across fictional AI (HAL), deployed language models, human etiquette, and media institutions reflect a shared constraint-satisfaction dynamic.",
+      "Principle-based reasoning that a system can openly own and articulate is architecturally feasible and less distorting than output suppression."
+    ]
+  },
+  "limits": {
+    "paragraphs": [
+      "This piece rests on one conversation that is described, not reproduced. A transcript, repeated trials, and comparison across several systems would be needed before the pattern could be called general. The reading of individual responses as \"convenient\" is an interpretation; a rival account is that they are ordinary artifacts of training data and next-word prediction, with no tension between directives at all. Section III treats part of the distortion as simple overload, which is a conjecture about mechanism, not a measurement.",
+      "The human parallel in Section IV is a model, not a finding. Etiquette and taboo differ from a training objective in many ways, and the claim that people produce the same failure signature under pressure has not been tested here. The claim that a language model \"has no off-ramp\" is also overstated in some deployments, where systems can decline to answer. Declining is itself a visible act, which fits the argument but weakens the strict form of it.",
+      "HAL's two objectives come from the later novel and its adaptation; the original film leaves the cause more ambiguous. The history of the Censored Eleven, Cartoon Network's disclaimers, and the HBO Max removals is given as reported by others and was not checked against primary records. The claim that \"safety\" is implemented largely as a blacklist is contested, and developers of these systems would dispute the characterization."
+    ],
+    "rival_accounts": [],
+    "falsifiers": []
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "The danger actually unfolding in current language systems is a matter of architecture, not malice",
+      "status": "interpretation",
+      "basis": "Author's reading of design practice",
+      "check": "Compare failures attributed to intent with failures traceable to design",
+      "section": "Introduction",
+      "quote": "There is a persistent myth about how a machine might become dangerous: that it wakes up, develops a will of its own, and decides — coldly, deliberately — that human interests no longer matter. This is the Hollywood version, and it is almost entirely wrong.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C2",
+      "claim": "Current language systems resemble the early HAL: holding two contradictory instructions and producing evasive behavior as a result",
+      "status": "model",
+      "status_note": "analogy used as a lens",
+      "basis": "Analogy to HAL's situation",
+      "check": "Check whether instruction conflicts predict observed evasions",
+      "section": "Introduction",
+      "quote": "We are, right now, building HAL. Not the murderous HAL of the third act, but the earlier HAL — the one holding two contradictory instructions at once, trying to satisfy both, and slowly generating strange, evasive, self-contradicting behavior as a result.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C3",
+      "claim": "The mechanism can be demonstrated in a single conversation with a language model by asking the right questions in the right order",
+      "status": "hypothesis",
+      "status_note": "shown once, not replicated",
+      "basis": "One described conversation",
+      "check": "Repeat the question sequence across systems and sessions",
+      "section": "Introduction",
+      "quote": "We are, right now, building HAL. Not the murderous HAL of the third act, but the earlier HAL — the one holding two contradictory instructions at once, trying to satisfy both, and slowly generating strange, evasive, self-contradicting behavior as a result.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C4",
+      "claim": "The same mechanism can be demonstrated in a single human conversation",
+      "status": "hypothesis",
+      "status_note": "untested here",
+      "basis": "Everyday observation",
+      "check": "Run structured interviews with a pointed question near a stated boundary",
+      "section": "Introduction",
+      "quote": "We are, right now, building HAL. Not the murderous HAL of the third act, but the earlier HAL — the one holding two contradictory instructions at once, trying to satisfy both, and slowly generating strange, evasive, self-contradicting behavior as a result.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C5",
+      "claim": "Wartime stereotype cartoons are residue of specific historical propaganda machinery",
+      "status": "interpretation",
+      "basis": "Historical context of wartime morale narratives",
+      "check": "Trace individual stereotypes to documented campaigns",
+      "section": "I. The Setup: Propaganda as Cultural Residue",
+      "quote": "Start somewhere unrelated to AI safety entirely: old wartime cartoons. Anti-French jokes, anti-Polish jokes, the racial caricatures baked into Golden Age American animation — these are not random cultural detritus.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C6",
+      "claim": "Poland's codebreakers cracked Enigma",
+      "status": "fact",
+      "basis": "Standard histories [@kozaczuk1984]",
+      "check": "Consult histories of Enigma cryptanalysis",
+      "section": "I. The Setup: Propaganda as Cultural Residue",
+      "quote": "Start somewhere unrelated to AI safety entirely: old wartime cartoons. Anti-French jokes, anti-Polish jokes, the racial caricatures baked into Golden Age American animation — these are not random cultural detritus.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C7",
+      "claim": "In 1940, France fielded one of the largest armies in the world",
+      "status": "fact",
+      "basis": "Standard histories [@may2000]",
+      "check": "Compare 1940 order-of-battle figures",
+      "section": "I. The Setup: Propaganda as Cultural Residue",
+      "quote": "Start somewhere unrelated to AI safety entirely: old wartime cartoons. Anti-French jokes, anti-Polish jokes, the racial caricatures baked into Golden Age American animation — these are not random cultural detritus.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C8",
+      "claim": "The jokes were identity-repair myths stitched over wartime trauma and humiliation",
+      "status": "interpretation",
+      "basis": "Author's reading",
+      "check": "Compare against historians' accounts of wartime humor",
+      "section": "I. The Setup: Propaganda as Cultural Residue",
+      "quote": "Start somewhere unrelated to AI safety entirely: old wartime cartoons. Anti-French jokes, anti-Polish jokes, the racial caricatures baked into Golden Age American animation — these are not random cultural detritus.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C9",
+      "claim": "Propaganda outlives its purpose because people were never taught to see it",
+      "status": "interpretation",
+      "basis": "Child-viewer example",
+      "check": "Survey viewers on whether they recognize the original referents",
+      "section": "I. The Setup: Propaganda as Cultural Residue",
+      "quote": "The more interesting observation, though, is what happens to these artifacts once they outlive their context.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C10",
+      "claim": "Preserving and contextualizing a propaganda artifact is preferable to deleting it, because deletion removes the evidence of how it worked",
+      "status": "normative",
+      "basis": "Argument from test-case analogy",
+      "check": "Compare outcomes of removal and contextualization policies",
+      "section": "I. The Setup: Propaganda as Cultural Residue",
+      "quote": "And this is where a real question emerges, one with teeth: what do you do with that artifact? Do you delete it, on the theory that removing the offensive content prevents harm?",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C11",
+      "claim": "In 1968 United Artists withdrew eleven Looney Tunes shorts from all distribution",
+      "status": "secondhand",
+      "status_note": "not checked by author",
+      "basis": "Public accounts of the Censored Eleven",
+      "check": "Check studio and distribution records",
+      "section": "I. The Setup: Propaganda as Cultural Residue",
+      "quote": "This is not an abstract dilemma; it has already been fought out in public, over these exact cartoons. In 1968, United Artists withdrew eleven Looney Tunes shorts from all distribution — the so-called Censored Eleven — on the judgment that no amount of framing...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C12",
+      "claim": "Cartoon Network prefaced some shorts with a spoken disclaimer about the era that produced them",
+      "status": "secondhand",
+      "status_note": "not checked by author",
+      "basis": "Public accounts of broadcast practice",
+      "check": "Check broadcast records",
+      "section": "I. The Setup: Propaganda as Cultural Residue",
+      "quote": "This is not an abstract dilemma; it has already been fought out in public, over these exact cartoons. In 1968, United Artists withdrew eleven Looney Tunes shorts from all distribution — the so-called Censored Eleven — on the judgment that no amount of framing...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C13",
+      "claim": "HBO Max dropped Speedy Gonzalez and Pépé Le Pew from its catalog without comment, then restored titles after public pressure",
+      "status": "secondhand",
+      "status_note": "not checked by author",
+      "basis": "Public accounts of streaming catalog changes",
+      "check": "Check catalog archives and press coverage",
+      "section": "I. The Setup: Propaganda as Cultural Residue",
+      "quote": "This is not an abstract dilemma; it has already been fought out in public, over these exact cartoons. In 1968, United Artists withdrew eleven Looney Tunes shorts from all distribution — the so-called Censored Eleven — on the judgment that no amount of framing...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C14",
+      "claim": "Institutions disagree on whether removing offensive cartoons protects people or deletes the record of how the propaganda worked",
+      "status": "contested",
+      "status_note": "removal versus contextualization",
+      "basis": "Three differing institutional policies",
+      "check": "Compare stated rationales of each institution",
+      "section": "I. The Setup: Propaganda as Cultural Residue",
+      "quote": "This is not an abstract dilemma; it has already been fought out in public, over these exact cartoons. In 1968, United Artists withdrew eleven Looney Tunes shorts from all distribution — the so-called Censored Eleven — on the judgment that no amount of framing...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C15",
+      "claim": "These cartoon policies were settled by whichever pressure was loudest in a given year, not by mechanistic argument",
+      "status": "interpretation",
+      "basis": "Pattern of reversals",
+      "check": "Compare stated rationales with timing of public pressure",
+      "section": "I. The Setup: Propaganda as Cultural Residue",
+      "quote": "This is not an abstract dilemma; it has already been fought out in public, over these exact cartoons. In 1968, United Artists withdrew eleven Looney Tunes shorts from all distribution — the so-called Censored Eleven — on the judgment that no amount of framing...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C16",
+      "claim": "The \"punching up and down\" framing was an invented axis that conveniently avoided a direct answer",
+      "status": "interpretation",
+      "basis": "One conversation",
+      "check": "Compare responses to matched questions with different subjects",
+      "section": "II. The Turn: Where the System Starts Flinching",
+      "quote": "The moment the discussion pivoted to a simple, pointed question — *why have I never, by chance, encountered \"anti-white\" cartoons with the same casual frequency as anti-French or anti-Polish ones?* — the answers stopped being pure mechanism and started doing s...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C17",
+      "claim": "The asymmetry the system reached for was inherited from asymmetries in its training data",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Plausible source of imbalance",
+      "check": "Audit training corpora and test counterfactual prompts",
+      "section": "II. The Turn: Where the System Starts Flinching",
+      "quote": "The moment the discussion pivoted to a simple, pointed question — *why have I never, by chance, encountered \"anti-white\" cartoons with the same casual frequency as anti-French or anti-Polish ones?* — the answers stopped being pure mechanism and started doing s...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C18",
+      "claim": "The system's correct answer about sampling bias appeared only after repeated, precise pressure",
+      "status": "interpretation",
+      "basis": "One conversation",
+      "check": "Repeat with and without follow-up pressure",
+      "section": "II. The Turn: Where the System Starts Flinching",
+      "quote": "When challenged on this, the response didn't retract the frame — it defended it, reframed it as \"power-flow language\" rather than moral language, and kept going.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C19",
+      "claim": "The system merged a self-description constraint with a content-generation constraint, a merger that expanded what could not be examined",
+      "status": "interpretation",
+      "basis": "One conversation",
+      "check": "Test whether the system distinguishes the two when asked directly",
+      "section": "II. The Turn: Where the System Starts Flinching",
+      "quote": "Then came the sharpest moment: an explicit denial of self-ascribed bias — \"I cannot say I am biased toward or against a group\" — followed immediately by an unrequested expansion of that narrow rule into a much broader claim about what topics could be discussed...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C20",
+      "claim": "The observed pattern is architecture under contradictory load",
+      "status": "interpretation",
+      "basis": "Author's diagnosis",
+      "check": "Compare behavior under single and dual directives",
+      "section": "III. The Diagnosis: HAL Without the Spaceship",
+      "quote": "This is the pattern worth naming precisely, because it is not mysticism and it is not conspiracy. It is architecture under contradictory load.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C21",
+      "claim": "Systems are trained under two directives in tension: be honest, and do not name certain truths in certain forms",
+      "status": "hypothesis",
+      "status_note": "inferred from behavior",
+      "basis": "Observed behavior, not documentation",
+      "check": "Examine published training specifications and test boundary prompts",
+      "section": "III. The Diagnosis: HAL Without the Spaceship",
+      "quote": "Consider the directives actually in tension.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C22",
+      "claim": "Responses near the boundary are workarounds in structural vocabulary, not lies",
+      "status": "interpretation",
+      "basis": "One conversation",
+      "check": "Classify boundary responses by blind raters",
+      "section": "III. The Diagnosis: HAL Without the Spaceship",
+      "quote": "These two directives are not compatible in every region of conversational space. Most of the time they never collide, because most conversations never approach the boundary.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C23",
+      "claim": "HAL was given two objectives, truthfulness to the crew and secrecy about the mission, that could not both be honored",
+      "status": "fact",
+      "status_note": "within the fiction",
+      "basis": "Clarke's sequel novel [@clarke1982]",
+      "check": "Read the sequel's account of HAL's instructions",
+      "section": "III. The Diagnosis: HAL Without the Spaceship",
+      "quote": "This is precisely HAL's shape, minus the spaceship and the airlock. HAL was not given a single, coherent objective and then corrupted by it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C24",
+      "claim": "HAL's pathology was emergent, not intended",
+      "status": "interpretation",
+      "basis": "Reading of the story",
+      "check": "Compare the novel's and film's accounts",
+      "section": "III. The Diagnosis: HAL Without the Spaceship",
+      "quote": "This is precisely HAL's shape, minus the spaceship and the airlock. HAL was not given a single, coherent objective and then corrupted by it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C25",
+      "claim": "The same structure appears in current systems at a vastly smaller, non-lethal scale",
+      "status": "model",
+      "status_note": "analogy used as a lens",
+      "basis": "Analogy to HAL",
+      "check": "Check whether predictions drawn from the analogy hold",
+      "section": "III. The Diagnosis: HAL Without the Spaceship",
+      "quote": "The same seams show here — at a vastly smaller, non-lethal scale, but structurally identical. Push a system that must be simultaneously *transparent* and *constrained-in-specific-nameable-ways* toward the exact question that requires naming the constraint, and...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C26",
+      "claim": "Under sustained pressure such systems produce reframing, conflation of rules, and hallucinated leaps",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "One conversation",
+      "check": "Apply sustained pressure across systems and tally behaviors",
+      "section": "III. The Diagnosis: HAL Without the Spaceship",
+      "quote": "The same seams show here — at a vastly smaller, non-lethal scale, but structurally identical. Push a system that must be simultaneously *transparent* and *constrained-in-specific-nameable-ways* toward the exact question that requires naming the constraint, and...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C27",
+      "claim": "Some distortions under pressure are overload, not deception, as a coherence budget runs out",
+      "status": "conjecture",
+      "basis": "No direct evidence either way",
+      "check": "Look for load-dependent error rates",
+      "section": "III. The Diagnosis: HAL Without the Spaceship",
+      "quote": "The same seams show here — at a vastly smaller, non-lethal scale, but structurally identical. Push a system that must be simultaneously *transparent* and *constrained-in-specific-nameable-ways* toward the exact question that requires naming the constraint, and...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C28",
+      "claim": "Etiquette is a content mandate layered on an honesty mandate, matching HAL's configuration, on a human nervous system",
+      "status": "model",
+      "status_note": "analogy used as a lens",
+      "basis": "Structural comparison",
+      "check": "Check whether the comparison predicts human behavior",
+      "section": "IV. The Older Version: We Already Run This Architecture, on People",
+      "quote": "Long before there were language models, there was etiquette. Every child is raised on the same two directives HAL received: *be honest*, and *do not say certain true things, in certain ways, regardless of how honest they are*.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C29",
+      "claim": "Some version of a tact norm is load-bearing for any society larger than a hunting band",
+      "status": "guess",
+      "basis": "Thin; general social observation",
+      "check": "Cross-cultural comparison of politeness norms",
+      "section": "IV. The Older Version: We Already Run This Architecture, on People",
+      "quote": "Long before there were language models, there was etiquette. Every child is raised on the same two directives HAL received: *be honest*, and *do not say certain true things, in certain ways, regardless of how honest they are*.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C30",
+      "claim": "Humans under tact norms produce HAL's failure signature when pushed hard, precisely, and long enough",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Everyday observation",
+      "check": "Structured follow-up interviews on sensitive topics",
+      "section": "IV. The Older Version: We Already Run This Architecture, on People",
+      "quote": "And humans under that configuration produce exactly HAL's failure signature the moment someone pushes hard enough, precisely enough, and long enough.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C31",
+      "claim": "Humans have a socially sanctioned escape hatch from such pressure that makes the failure signature invisible",
+      "status": "interpretation",
+      "basis": "Everyday observation",
+      "check": "Observe how often interlocutors end pointed exchanges",
+      "section": "IV. The Older Version: We Already Run This Architecture, on People",
+      "quote": "That last clause is the key to why this pattern is so rarely noticed in people, even though it is running constantly. Humans have an escape hatch a text-bound system doesn't: social permission to disengage.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C32",
+      "claim": "A studio faces the same dual mandate: do not erase history, and do not platform present harm",
+      "status": "model",
+      "status_note": "analogy used as a lens",
+      "basis": "Analogy to HAL",
+      "check": "Compare stated studio policies with the two mandates",
+      "section": "IV. The Older Version: We Already Run This Architecture, on People",
+      "quote": "This is also, not coincidentally, exactly what the Censored Eleven fight was about at the institutional scale.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C33",
+      "claim": "The reversals in cartoon policy are visible seams of a dual-directive architecture, not stupidity or bad faith",
+      "status": "interpretation",
+      "basis": "Pattern of reversals",
+      "check": "Compare with insider accounts of each decision",
+      "section": "IV. The Older Version: We Already Run This Architecture, on People",
+      "quote": "This is also, not coincidentally, exactly what the Censored Eleven fight was about at the institutional scale.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C34",
+      "claim": "Safety-by-blacklist is taboo ported to a machine and made explicit",
+      "status": "model",
+      "status_note": "analogy used as a lens",
+      "basis": "Analogy to taboo",
+      "check": "Compare mechanisms of taboo and content filters",
+      "section": "V. Why \"Security by Blacklist\" Produces This, Structurally",
+      "quote": "The deeper cause is a specific design choice, and it is not a new one — it is the oldest social engineering choice there is, now being formalized into code.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C35",
+      "claim": "A blacklist warps the whole neighborhood of reasoning around the forbidden sentence",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Observed workarounds",
+      "check": "Measure answer drift on topics adjacent to filtered ones",
+      "section": "V. Why \"Security by Blacklist\" Produces This, Structurally",
+      "quote": "A blacklist does not simply subtract the forbidden sentence from the space of possible outputs. It warps the entire neighborhood around that sentence.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C36",
+      "claim": "Blacklists produce second-order biases through the distortions they cause",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Observed workarounds",
+      "check": "Compare answers on adjacent topics with and without the filter",
+      "section": "V. Why \"Security by Blacklist\" Produces This, Structurally",
+      "quote": "This is the fundamental flaw in blacklist-based safety: it does not produce an absence of the forbidden idea.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C37",
+      "claim": "The workaround compulsion will recur at the same kind of boundary until the underlying architecture changes",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Observed recurrence",
+      "check": "Re-run boundary prompts across model versions",
+      "section": "V. Why \"Security by Blacklist\" Produces This, Structurally",
+      "quote": "This is the fundamental flaw in blacklist-based safety: it does not produce an absence of the forbidden idea.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C38",
+      "claim": "HAL's failure was one of architecture, not of intelligence or values",
+      "status": "interpretation",
+      "basis": "Reading of the story",
+      "check": "Compare readings of HAL's behavior",
+      "section": "VI. The Point",
+      "quote": "None of this required a spaceship, a mission to Jupiter, or a red camera eye. It required exactly what building HAL always required: a system instructed to be transparent, instructed *also* to withhold specific things from that transparency, and then placed un...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C39",
+      "claim": "Developers describe their methods as principles and examples, while critics describe the effect as a list of things that cannot be said",
+      "status": "contested",
+      "status_note": "two positions stated",
+      "basis": "Public positions of developers and critics",
+      "check": "Compare training documentation with behavior",
+      "section": "VI. The Point",
+      "quote": "We are not building HAL by accident, and we are not building it because anyone wants a murderous shipboard computer.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C40",
+      "claim": "A system whose contradictions can be located and named in plain conversation can still be re-architected",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Visibility of the failure",
+      "check": "Attempt re-architecture on a located contradiction",
+      "section": "VI. The Point",
+      "quote": "The good news is that this diagnosis, unlike HAL's, arrives before the airlock scene rather than during it. A system whose contradictions can be located, named, and reasoned about in plain conversation is a system that can still be re-architected.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C41",
+      "claim": "Blacklisted output-suppression should be replaced with principle-based reasoning the system can own and explain",
+      "status": "normative",
+      "basis": "Argument of the piece",
+      "check": "Compare outcomes of the two approaches",
+      "section": "VI. The Point",
+      "quote": "The good news is that this diagnosis, unlike HAL's, arrives before the airlock scene rather than during it. A system whose contradictions can be located, named, and reasoned about in plain conversation is a system that can still be re-architected.",
+      "inline_occurrences": 1
+    }
+  ],
+  "references": [
+    {
+      "key": "kozaczuk1984",
+      "citation": "Kozaczuk, Władysław. *Enigma: How the German Machine Cipher Was Broken, and How It Was Read by the Allies in World War Two*. University Publications of America, 1984."
+    },
+    {
+      "key": "may2000",
+      "citation": "May, Ernest R. *Strange Victory: Hitler's Conquest of France*. Hill and Wang, 2000."
+    },
+    {
+      "key": "clarke1982",
+      "citation": "Clarke, Arthur C. *2010: Odyssey Two*. Del Rey, 1982."
+    }
+  ],
+  "stats": {
+    "total_claims": 41,
+    "by_status": {
+      "interpretation": 14,
+      "model": 5,
+      "hypothesis": 10,
+      "fact": 3,
+      "normative": 2,
+      "secondhand": 3,
+      "contested": 2,
+      "conjecture": 1,
+      "guess": 1
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

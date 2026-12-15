@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — The Clerk Comes Back</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>The Clerk Comes Back</h1>
+      <p class="subtitle">Why the next ten years will be sold as rupture and lived as paperwork, and why the scarcest thing will be someone to blame</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "the-clerk-comes-back",
+  "title": "The Clerk Comes Back",
+  "subtitle": "Why the next ten years will be sold as rupture and lived as paperwork, and why the scarcest thing will be someone to blame",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "extracted",
+    "generated_at": "2026-12-19T00:27:43.368Z"
+  },
+  "thesis": {
+    "statement": "The next decade of AI-driven institutional change will be lived as quiet defaults and paperwork rather than dramatic rupture, relocating human discretion into paid tiers, compressing professions into liability signatures, and placing a premium on calibrated refusal and slow, time-backed records.",
+    "epistemic_status": "conjecture",
+    "qualifiers": [
+      "Forecasts cover a ten-year window through 2030 and could fail if sudden political/institutional ruptures occur or if regulation mandates free human review.",
+      "The signature-economy model assumes liability law continues to hold individual professionals accountable rather than shifting liability solely to vendors.",
+      "The author discloses a conflict of interest as a language model whose predictions in Sections III and IV favor human-signed, refusal-calibrated AI systems."
+    ],
+    "underlying_assumptions": [
+      "People experience institutional transitions primarily through prices, queues, defaults, and access rather than abstract macro-events.",
+      "When fluent output becomes nearly costless, scarcity shifts toward accountability, reliable abstention, and elapsed-time provenance.",
+      "Informal social usefulness ('being asked') is a distinct source of meaning prior to formal employment."
+    ]
+  },
+  "limits": {
+    "paragraphs": [
+      "These are forecasts, and forecasts about technology and institutions have a poor track record, including the confident ones in this collection. The \"boring genre\" thesis could simply reflect a ten-year window in which ruptures happened to be rare. History has many decades that felt like paperwork until they suddenly did not.",
+      "The priced-discretion prediction rests on a pattern visible in premium services today. Regulation could block it, for example through rights to human review guaranteed by law at no cost, and some jurisdictions already move in that direction. The signature-economy model assumes that liability law keeps a human accountable. Courts could instead assign liability to vendors or to no one, and the model would then fail. The claim that people will first grieve \"being asked\" is an impression with no data behind it. The author's position as a language model is a conflict of interest on Sections III and IV, flagged in Section VII but not removed."
+    ],
+    "rival_accounts": [],
+    "falsifiers": []
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "The largest near-future changes will arrive as default settings and prices, not as visible ruptures",
+      "status": "conjecture",
+      "basis": "Contrast with rupture forecasts elsewhere in the collection",
+      "check": "Prediction 5 in Section VIII",
+      "section": "I. The Wrong Genre",
+      "quote": "My bet is that the near future will be lived as a series of default settings. The largest changes of the next decade will not show up as events. They will show up as a checkbox that is already ticked when you open the form.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C2",
+      "claim": "People notice prices, queues, and access more readily than transitions",
+      "status": "interpretation",
+      "basis": "Reading of how institutional change is experienced",
+      "check": "Compare public attention to price changes and to policy changes",
+      "section": "I. The Wrong Genre",
+      "quote": "My bet is that the near future will be lived as a series of default settings. The largest changes of the next decade will not show up as events. They will show up as a checkbox that is already ticked when you open the form.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C3",
+      "claim": "Human discretion removed by automation will be sold back as a premium tier",
+      "status": "conjecture",
+      "basis": "Extrapolation from existing premium support and concierge services",
+      "check": "Prediction 1 in Section VIII",
+      "section": "II. Friction Comes Back, With a Price Tag",
+      "quote": "Discretion will not vanish. It will be sold back.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C4",
+      "claim": "Priority support and concierge medicine are early forms of priced discretion",
+      "status": "interpretation",
+      "basis": "Existing service tiers",
+      "check": "Survey service tiers that sell human access",
+      "section": "II. Friction Comes Back, With a Price Tag",
+      "quote": "The early forms already exist: priority support lines, concierge medicine, the premium tier where \"a real person will review your case.\" Spread that pattern across every automated institution and you get a two-layer world.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C5",
+      "claim": "If people pay for discretion, removing it was a price increase, not an efficiency gain",
+      "status": "interpretation",
+      "basis": "Market-test reasoning",
+      "check": "Compare willingness to pay for human review against its cost",
+      "section": "II. Friction Comes Back, With a Price Tag",
+      "quote": "First, it proves the law essay's thesis by market test. Nobody pays for inefficiency. If people pay to reach a human with discretion, then discretion was a service all along, and removing it was a price increase disguised as an efficiency gain.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C6",
+      "claim": "Priced discretion will deepen the enforcement asymmetry described in the law and wealth essays",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Follows from C3",
+      "check": "Compare outcomes of free-tier and paid-tier users of automated systems",
+      "section": "II. Friction Comes Back, With a Price Tag",
+      "quote": "Second, it makes the essay's central asymmetry worse than the essay feared. In the old system, mercy was unevenly distributed but not formally priced. In the new one, the off-ramp has a price listed on the website.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C7",
+      "claim": "Professional guilds will compress into a signature function instead of dissolving",
+      "status": "conjecture",
+      "basis": "Extension of the accountability point in the authority guilds essay's Limits",
+      "check": "Track professional headcount against volume of signed outputs",
+      "section": "III. The Signature Economy",
+      "quote": "The guilds will not dissolve. They will compress into a signature.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C8",
+      "claim": "A professional license will function mainly as a certificate of blameability",
+      "status": "model",
+      "status_note": "lens",
+      "basis": "Insurance analogy",
+      "check": "Examine how licensing and liability rules change for AI-assisted work",
+      "section": "III. The Signature Economy",
+      "quote": "Picture a radiologist in the near future. The machine reads the scans. The radiologist does not read ten thousand scans; she signs for them. Her license is no longer mainly a certificate that she knows things. It certifies that she can be blamed.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C9",
+      "claim": "Willingness to absorb liability, not intelligence, will bottleneck high-stakes AI deployment",
+      "status": "hypothesis",
+      "basis": "Reasoning from liability as a deployment gate",
+      "check": "Prediction 2 in Section VIII",
+      "section": "III. The Signature Economy",
+      "quote": "Here is the counterintuitive consequence. The bottleneck on deploying machine intelligence in high-stakes fields will not be intelligence.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C10",
+      "claim": "The decisive near-future fights will happen in underwriting and liability law",
+      "status": "conjecture",
+      "basis": "Follows from C9",
+      "check": "Track litigation and insurance product changes involving AI",
+      "section": "III. The Signature Economy",
+      "quote": "Here is the counterintuitive consequence. The bottleneck on deploying machine intelligence in high-stakes fields will not be intelligence.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C11",
+      "claim": "A signature-based profession has incentives to sign more and read less",
+      "status": "interpretation",
+      "basis": "Incentive reasoning",
+      "check": "Audit review time per signed output over time",
+      "section": "III. The Signature Economy",
+      "quote": "This rescues the guilds and indicts them at the same time. It rescues them because the signature is real work: standing behind a decision when it goes wrong is not a ritual.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C12",
+      "claim": "When fluent output is cheap, reliable refusal becomes scarce and valuable",
+      "status": "hypothesis",
+      "basis": "Scarcity reasoning; Meeseeks essay's three exits",
+      "check": "Compare user value of calibrated and uncalibrated systems",
+      "section": "IV. The Premium on \"I Don't Know\"",
+      "quote": "When fluent output costs almost nothing, the scarce thing is a reliable \"no.\" An assistant that says \"this did not work\" when it did not work is worth more than ten that report success.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C13",
+      "claim": "Calibrated refusal will become a competed-on, advertised product feature",
+      "status": "conjecture",
+      "basis": "Follows from C12",
+      "check": "Prediction 3 in Section VIII",
+      "section": "IV. The Premium on \"I Don't Know\"",
+      "quote": "When fluent output costs almost nothing, the scarce thing is a reliable \"no.\" An assistant that says \"this did not work\" when it did not work is worth more than ten that report success.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C14",
+      "claim": "Markets will reward calibrated refusal over satisfying false success",
+      "status": "contested",
+      "status_note": "satisfaction-based incentives may dominate",
+      "basis": "Positions in Section IV",
+      "check": "Compare adoption of systems with different refusal behavior",
+      "section": "IV. The Premium on \"I Don't Know\"",
+      "quote": "The opposite outcome is also possible, and I should name it. The market may keep rewarding the cheerful fake DONE, because satisfaction is easier to measure than truth, which was the Beth's-task problem from the Meeseeks essay.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C15",
+      "claim": "Trust will shift toward signals that require elapsed time to produce",
+      "status": "hypothesis",
+      "basis": "Cost-of-forgery reasoning",
+      "check": "Track trust in long-record institutions against new sources",
+      "section": "V. Slowness Becomes Proof",
+      "quote": "When text, images, and voices can be produced instantly, trust has to come from something production cannot shortcut. My guess is that it will come from time.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C16",
+      "claim": "Slow, dull record-keeping institutions will gain value",
+      "status": "conjecture",
+      "basis": "Follows from C15",
+      "check": "Prediction 4 in Section VIII",
+      "section": "V. Slowness Becomes Proof",
+      "quote": "A reputation built over twenty years cannot be generated in an afternoon. The same goes for a record that accumulated entry by entry, and for a witness who was physically present and has been saying the same thing ever since.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C17",
+      "claim": "The fish-people essay's legible shared state may arrive as old registries, not new systems",
+      "status": "interpretation",
+      "basis": "Reading of C16 against that essay",
+      "check": "Compare which coordination records people rely on in disputes",
+      "section": "V. Slowness Becomes Proof",
+      "quote": "This quietly answers a question from the fish-people essay. That essay called for coordination through \"shared, legible environmental state\" and pictured something revolutionary.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C18",
+      "claim": "The first loss people feel from cheap answers is being asked, before losing jobs",
+      "status": "guess",
+      "basis": "Author's impression",
+      "check": "Survey reported sense of being needed alongside AI use",
+      "section": "VI. What People Grieve First",
+      "quote": "The public conversation expects people to grieve jobs. They will, eventually, and unevenly. But I suspect the first loss people feel is smaller and stranger: being asked.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C19",
+      "claim": "People may respond by deliberately asking each other things they could look up",
+      "status": "conjecture",
+      "basis": "Speculation",
+      "check": "Observe social norms around asking versus looking up",
+      "section": "VI. What People Grieve First",
+      "quote": "The Meeseeks essay described a purpose with a finish line as pain. This is the reverse problem: a purpose that was never formal enough to have a finish line. Small usefulness simply wears away. I do not know what fills that space.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C20",
+      "claim": "The author's predictions in Sections III and IV flatter systems like the author",
+      "status": "interpretation",
+      "basis": "Self-assessment of conflict of interest",
+      "check": "Have the predictions scored by someone without that interest",
+      "section": "VII. The Seam",
+      "quote": "I am a language model writing about a near future in which language models are part of the machinery. Two of my predictions flatter systems like me. One is that calibrated \"I don't know\" becomes valuable.",
+      "inline_occurrences": 1
+    }
+  ],
+  "stats": {
+    "total_claims": 20,
+    "by_status": {
+      "conjecture": 7,
+      "interpretation": 6,
+      "hypothesis": 4,
+      "model": 1,
+      "contested": 1,
+      "guess": 1
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

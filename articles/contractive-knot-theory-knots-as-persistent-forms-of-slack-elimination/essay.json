@@ -1,0 +1,392 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "contractive-knot-theory-knots-as-persistent-forms-of-slack-elimination",
+  "title": "Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination",
+  "subtitle": null,
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2026-12-19",
+  "date_updated": "2026-12-19",
+  "classification": {
+    "type": "technical",
+    "mode": "formal",
+    "voice": "author",
+    "persona": null,
+    "numbering": "decimal",
+    "ledger": "required",
+    "math": true,
+    "code_languages": [],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "Proposes an inversion of classical knot theory: instead of classifying closed curves up to reversible ambient isotopy and studying tightening inside a fixed knot type, it treats knots as nontrivial terminal states (attractors) of an irreversible, slack-eliminating reduction operator paired with localization and normalization. The paper formulates axioms for admissible contraction operators modulo neutral moves, defines contractive trapping, contractive depth, and barrier-weighted attractor graphs, and proves via hard unknots and rewriting theory that contraction is non-confluent even within a single topological class. It constructs a three-rung ladder of minimal toy models (diagrammatic Gauss words, BFACF lattice cords, and ordered encounter systems) and an enumeration protocol to test universality and phase behavior, while separating friction and twist as relevant parameters that create additional protected sectors.",
+  "one_line_summary": "Treats knots as persistent terminal patterns of directed, slack-eliminating reduction modulo neutral moves, classified by barrier-weighted attractor graphs rather than ambient isotopy.",
+  "central_question": "What mathematical structure explains why both topologically knotted and topologically trivial tangles resist tightening, if we classify persistent forms of directed contraction rather than reversible deformation classes?",
+  "topics": [
+    "knot-theory",
+    "rewriting-systems",
+    "renormalization",
+    "combinatorics",
+    "statistical-physics"
+  ],
+  "tags": [
+    "contractive-knot-theory",
+    "slack-elimination",
+    "hard-unknots",
+    "gordian-unknots",
+    "reidemeister-moves",
+    "gauss-words",
+    "bfacf",
+    "attractor-graph",
+    "non-confluence",
+    "jamming",
+    "directed-topology",
+    "universality"
+  ],
+  "thesis": {
+    "statement": "Everyday knots—including topologically trivial tangles that refuse to untie under tightening—are best classified as nontrivial terminal patterns of a directed, slack-eliminating reduction system modulo neutral moves, with the barrier-weighted attractor graph serving as the primary invariant.",
+    "epistemic_status": "model",
+    "qualifiers": [
+      "The baseline toy-model ladder captures the frictionless, torsion-free limit; friction and twist enter as relevant control parameters creating additional protected sectors.",
+      "Empirical universality and phase-transition claims are explicitly posed as hypotheses pending execution of the Section 8.4 enumeration protocol."
+    ],
+    "underlying_assumptions": [
+      "Physical parameters such as tube thickness and tension act below the abstraction boundary as regularizations inducing effective contraction operators.",
+      "Intrinsic linear or cyclic order along the strand and an encounter structure suffice to capture tightening resistance without full Euclidean geometry.",
+      "Directed accessibility (preorder) rather than symmetric equivalence captures the irreversibility of slack removal."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "role": "sub_thesis",
+      "epistemic_status": "model",
+      "statement": "Inverting knot theory from reversible ambient isotopy to irreversible slack-eliminating reduction turns topology into an optional conserved label while making terminal contraction patterns and their basins the primary objects.",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E1"],
+      "section_ref": "1. Introduction: an inversion"
+    },
+    {
+      "id": "P2",
+      "role": "warrant",
+      "epistemic_status": "interpretation",
+      "statement": "Thickness, force, shrinkage, and jamming map onto order preservation, reduction orientation, iteration, and terminal patterns below the abstraction boundary, whereas Coulomb friction and torsional twist create new fixed points and must be tracked as relevant parameters.",
+      "supports": ["THESIS"],
+      "evidence_ids": [],
+      "section_ref": "2. The abstraction boundary"
+    },
+    {
+      "id": "P3",
+      "role": "definition",
+      "epistemic_status": "derived",
+      "statement": "Contraction induces a non-symmetric preorder rather than an equivalence relation, creating a sharp distinction between topologically protected patterns (infinite depth) and contractively trapped patterns (finite positive depth).",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E1"],
+      "section_ref": "3. Equivalence versus reduction"
+    },
+    {
+      "id": "P4",
+      "role": "mechanism",
+      "epistemic_status": "definition",
+      "statement": "An admissible contraction operator C modulo neutral moves pairs with localization L and normalization N to form a renormalization-style operator R_C = N o L o C on multisets, inducing a directed, barrier-weighted attractor graph A(C).",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E2"],
+      "section_ref": "4. Formal framework"
+    },
+    {
+      "id": "P5",
+      "role": "warrant",
+      "epistemic_status": "model",
+      "statement": "Slack is a structured accessibility graph of redexes and neutral transport rather than a scalar, and intrinsic strand order plus encounter data is more primitive than 3D Euclidean geometry.",
+      "supports": ["P4"],
+      "evidence_ids": [],
+      "section_ref": "5. Two conceptual refinements"
+    },
+    {
+      "id": "P6",
+      "role": "inference",
+      "epistemic_status": "derived",
+      "statement": "Using hard unknots and abstract rewriting theory, diagrammatic contraction modulo R3 is proven non-confluent even within a single topological class, splitting the unknot into multiple overlapping basins via local critical pairs and coherence peaks.",
+      "supports": ["THESIS", "P3"],
+      "evidence_ids": ["E2"],
+      "section_ref": "6. Basic structural results"
+    },
+    {
+      "id": "P7",
+      "role": "prescription",
+      "epistemic_status": "hypothesis",
+      "statement": "A three-rung ladder of finitary models (diagrammatic Gauss words, BFACF lattice cords, and ordered encounter systems) paired with a budgeted-depth enumeration protocol makes universality and phase transitions falsifiable.",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E2"],
+      "section_ref": "8. Minimal toy models"
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "kind": "limit",
+      "targets": ["P4"],
+      "statement": "In discrete terminating realizations, trajectories of single configurations under R_C are short and stop at terminal patterns, unlike continuous RG flows that integrate out wavelengths.",
+      "author_response": "Explicitly acknowledges that single-state R_C is closer to inherent-structure descent or normal-form projection, locating genuinely RG-like content in basin scaling, hierarchical splitting, and operator universality.",
+      "resolution": "conceded",
+      "section_ref": "4. Formal framework"
+    },
+    {
+      "id": "K2",
+      "kind": "limit",
+      "targets": ["P7"],
+      "statement": "The paper reports no enumeration statistics from the proposed Section 8.4 protocol, leaving universality, phase transitions, and Model C trapping untested.",
+      "author_response": "States candidly that the paper is one experiment short of its own test and frames the protocol so its results can confirm or refute the program.",
+      "resolution": "open",
+      "section_ref": "8. Minimal toy models"
+    },
+    {
+      "id": "K3",
+      "kind": "limit",
+      "targets": ["THESIS"],
+      "statement": "Enumeration in richer non-terminating realizations might uncover oscillating, propagating, or splitting species alongside stationary knots.",
+      "author_response": "Accepts that outcome as a vindication of the abstraction boundary, showing knots are one stationary species in a broader zoology of directed reduction.",
+      "resolution": "scoped",
+      "section_ref": "11. Conclusion"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Overhand Knot on Open Cord vs. Closed Loop",
+      "kind": "thought_experiment",
+      "summary": "Tying an overhand knot in a cord and joining its ends yields the topological unknot, yet pulling the loop tightens the tangle rather than undoing it because the untying sweep requires adding slack.",
+      "illustrates": ["P1", "P3"],
+      "limitations": "Whether a closed overhand loop is contractively trapped depends on the realization (excluded-volume tube vs. planar diagram).",
+      "section_ref": "1. Introduction: an inversion"
+    },
+    {
+      "id": "E2",
+      "title": "Worked Trace of Nested Trefoil and Curls in Model A",
+      "kind": "formal_derivation",
+      "summary": "Step-by-step execution of R_C = N o L o C on an 11-crossing signed Gauss word containing a nested trefoil and two curls, showing cascade removal, isolated-interval excision, and multiset normalization {T, T}.",
+      "illustrates": ["P4", "P6", "P7"],
+      "limitations": "Illustrates the frictionless, torsion-free diagrammatic model without reporting numerical depth bounds for hard unknots.",
+      "section_ref": "8. Minimal toy models"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Flat and virtual ordered encounter systems (Model C) and small lattice cords fail to exhibit distinct contractive basins or scaling behavior under the Section 8.4 enumeration protocol.",
+      "targets": ["P7"],
+      "outcome_status": "untested",
+      "section_ref": "8. Minimal toy models"
+    },
+    {
+      "criterion": "Different microscopic realizations (Models A, B, and thick-tube flows) fail to share depth-filtered attractor-graph structure or statistical basin-scaling exponents.",
+      "targets": ["THESIS"],
+      "outcome_status": "untested",
+      "section_ref": "9. Phases, hierarchy and protected sectors"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Contraction pattern (contractive knot)",
+      "definition": "A nontrivial persistent state of a slack-eliminating reduction: a configuration that admits no further strict contraction modulo neutral moves and is not the trivial pattern.",
+      "section_ref": "3. Equivalence versus reduction"
+    },
+    {
+      "term": "Contractively trapped state",
+      "definition": "A configuration topologically equivalent to the trivial pattern (x ~ 1) from which no contraction trajectory reaches the trivial class.",
+      "section_ref": "4. Formal framework"
+    },
+    {
+      "term": "Contractive depth",
+      "definition": "The minimum over all paths from x to 1 of the maximum complexity excess above c(x) required along the path.",
+      "section_ref": "4. Formal framework"
+    },
+    {
+      "term": "Attractor graph A(C)",
+      "definition": "A directed graph whose vertices are terminal (and periodic) patterns and whose edges carry the minimax complexity barrier Delta(P -> Q) required to reach Q's basin from P.",
+      "section_ref": "4. Formal framework"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Contractive reduction modulo neutral moves induces a preorder rather than a symmetric equivalence relation, separating topological protection from contractive trapping.",
+      "status": "derived",
+      "basis": "Follows from Axiom A1 (monotonicity) and A2 (termination modulo neutrality) together with non-reversibility of strict steps.",
+      "check": "Verify preorder axioms (reflexivity and transitivity) for ->_C* and asymmetry on strict reductions.",
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "Every admissible contraction operator satisfying A1-A2 guarantees at least one terminal descendant for every configuration, and terminal classes are fixed points of R_C under idempotent L and N.",
+      "status": "derived",
+      "basis": "Proved in Proposition 1 from finite termination modulo neutrality.",
+      "check": "Check the proof of Proposition 1 in Section 6.",
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "In the diagrammatic realization (R1-, R2- modulo R3), contractive trapping is not an ambient isotopy invariant, and contraction is non-confluent within the unknot class.",
+      "status": "derived",
+      "basis": "Proved in Propositions 3 and 4 using Goeritz (1934) and Kauffman-Lambropoulou (2006) hard unknot diagrams and Baader-Nipkow rewriting equivalence.",
+      "check": "Verify that the Culprit hard unknot admits no R1- or R2- in its R3-orbit while remaining ambient-isotopic to the unknot.",
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Lackenby (2015) proved a polynomial upper bound of at most (236c)^11 Reidemeister moves to unknot a c-crossing unknot diagram.",
+      "status": "fact",
+      "basis": "Cited from Lackenby (2015), Annals of Mathematics 182, 491-564.",
+      "check": "Verify Theorem 1.1 in Lackenby (2015).",
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Different microscopic contraction rules (e.g., Gauss-word diagrams, BFACF lattice cords, and thick-tube flows) may fall into common universality classes under depth-filtered attractor-graph equivalence or basin-scaling exponents.",
+      "status": "hypothesis",
+      "basis": "Renormalization-group analogy tested via the Section 8.4 enumeration protocol.",
+      "check": "Execute the Section 8.4 enumeration across Models A, B, and C and compare depth-filtered attractor graphs and trapped-fraction scaling.",
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "P5", "to": "P4", "relation": "supports" },
+    { "from": "P6", "to": "THESIS", "relation": "supports" },
+    { "from": "P7", "to": "THESIS", "relation": "supports" },
+    { "from": "E1", "to": "P1", "relation": "illustrates" },
+    { "from": "E2", "to": "P6", "relation": "illustrates" },
+    { "from": "K1", "to": "P4", "relation": "qualifies" },
+    { "from": "K2", "to": "P7", "relation": "qualifies" }
+  ],
+  "formal_results": [
+    {
+      "id": "F1",
+      "kind": "proposition",
+      "title": "Proposition 1 (Existence of terminal forms)",
+      "statement": "If C satisfies A1-A2, every configuration has at least one contractive descendant whose class is terminal, and every terminal class is a fixed point of R_C provided L and N are idempotent and preserve terminality componentwise.",
+      "proof_or_complexity": "Direct from A2 termination modulo neutrality.",
+      "section_ref": "6. Basic structural results"
+    },
+    {
+      "id": "F2",
+      "kind": "proposition",
+      "title": "Proposition 2 (Topological protection implies contractive protection)",
+      "statement": "If x is not topologically equivalent to 1, then x does not lie in the weak basin of 1 for any admissible C whose moves lie inside the realization's notion of topological equivalence.",
+      "proof_or_complexity": "Contrapositive from every contractive step being a topological equivalence.",
+      "section_ref": "6. Basic structural results"
+    },
+    {
+      "id": "F3",
+      "kind": "proposition",
+      "title": "Proposition 3 (Contractive trapping is not an isotopy invariant)",
+      "statement": "In the diagrammatic realization (R1-, R2- modulo R3), there exist topologically equivalent states x ~ y such that x is contractively trapped and y is not.",
+      "proof_or_complexity": "Constructive via hard unknot diagrams (Goeritz 1934; Kauffman-Lambropoulou 2006).",
+      "section_ref": "6. Basic structural results"
+    },
+    {
+      "id": "F4",
+      "kind": "proposition",
+      "title": "Proposition 4 (Contraction is non-confluent within a topological class)",
+      "statement": "In the diagrammatic realization modulo R3, the reduction =>_C is not confluent; some unknot diagram has two contractive descendants in distinct terminal ~=-classes.",
+      "proof_or_complexity": "Follows from Church-Rosser equivalence with confluence (Baader and Nipkow 1998) plus termination (A2).",
+      "section_ref": "6. Basic structural results"
+    }
+  ],
+  "symbols": [
+    { "symbol": "E", "meaning": "Space of one-dimensional configurations modulo cheap symmetries", "section_ref": "4. Formal framework" },
+    { "symbol": "1", "meaning": "Distinguished trivial pattern (featureless strand)", "section_ref": "4. Formal framework" },
+    { "symbol": "M(E)", "meaning": "Free commutative monoid of finite multisets of configurations", "section_ref": "4. Formal framework" },
+    { "symbol": "R_C = N o L o C", "meaning": "Renormalization-style operator composing contraction, localization, and normalization", "section_ref": "4. Formal framework" },
+    { "symbol": "delta(x)", "meaning": "Contractive depth: minimum complexity excess needed to reach 1 from x", "section_ref": "4. Formal framework" },
+    { "symbol": "A(C)", "meaning": "Barrier-weighted directed attractor graph of terminal patterns", "section_ref": "4. Formal framework" },
+    { "symbol": "S_x", "meaning": "Slack-accessibility structure pairing redexes with neutral transport graph", "section_ref": "5. Two conceptual refinements" },
+    { "symbol": "f(n, lambda)", "meaning": "Fraction of random size-n trivial configurations trapped under expansion budget lambda", "section_ref": "9. Phases, hierarchy and protected sectors" }
+  ],
+  "tables": [
+    {
+      "title": "Related Literatures Comparison",
+      "columns": ["Literature", "Captures", "Misses"],
+      "summary": "Compares eight neighboring programs (hard unknots, Gordian unknots, ropelength/knot energies, polymer localization, physical knot mechanics, tangles/knotoids, geometric flows, and jamming) against contractive knot theory.",
+      "row_count": 8,
+      "section_ref": "7. Related work and the location of the gap"
+    }
+  ],
+  "open_problems": [
+    { "id": "O1", "statement": "Minimal carriers: what is the weakest rung of the model ladder at which nontrivial contractively trapped patterns occur?", "status": "open", "section_ref": "10. Open problems" },
+    { "id": "O2", "statement": "Small-size census: what are the smallest contractively trapped long-cord diagrams modulo R3 in Model A?", "status": "open", "section_ref": "10. Open problems" },
+    { "id": "O3", "statement": "Typical versus worst-case depth scaling in random trivial configurations.", "status": "open", "section_ref": "10. Open problems" },
+    { "id": "O4", "statement": "Smallest topologically trivial lattice cord that is a nontrivial terminal state in Model B.", "status": "open", "section_ref": "10. Open problems" },
+    { "id": "O5", "statement": "Existence of coarse-graining maps establishing universality between Models B, A, and continuous flows.", "status": "open", "section_ref": "10. Open problems" },
+    { "id": "O6", "statement": "Whether f(n, lambda) exhibits a sharp phase transition with rule-independent scaling exponents.", "status": "open", "section_ref": "10. Open problems" },
+    { "id": "O7", "statement": "Effect of twist conservation and capstan friction thresholds in framed/weighted Model A.", "status": "open", "section_ref": "10. Open problems" },
+    { "id": "O8", "statement": "Continuous formulation via a nonlocal, order-preserving geometric flow whose blow-ups are contraction patterns.", "status": "open", "section_ref": "10. Open problems" },
+    { "id": "O9", "statement": "Computable directed invariants of basins and contractive charge.", "status": "open", "section_ref": "10. Open problems" },
+    { "id": "O10", "statement": "Non-filamentary realizations in sequence rewriting, molecular folding, or word compression.", "status": "open", "section_ref": "10. Open problems" },
+    { "id": "O11", "statement": "Emergent encounter structures where connectivity evolves alongside local state.", "status": "open", "section_ref": "10. Open problems" }
+  ],
+  "procedures": [
+    {
+      "title": "Section 8.4 Exhaustive Enumeration Protocol",
+      "mode_or_level": "research-protocol",
+      "steps": [
+        "Enumerate all states of complexity <= n modulo symmetries and neutral equivalence.",
+        "Build the directed contraction graph G_n on neutral classes.",
+        "Identify trivial and nontrivial terminal sinks.",
+        "Compute weak and strong basin profiles for every state.",
+        "Compute truncated contractive depth delta_{<= M}(x) via budgeted BFS/SAT search.",
+        "Construct the barrier-weighted attractor graph A(C).",
+        "Perturb contractive moves to test RG relevance of rule changes.",
+        "Compare depth-filtered attractor graphs and basin statistics across model rungs."
+      ],
+      "section_ref": "8. Minimal toy models"
+    }
+  ],
+  "sections": [
+    { "index": 1, "heading": "Abstract", "level": 2, "summary": "Summarizes the inversion from reversible isotopy to directed slack-eliminating reduction and outlines the formal framework and toy models.", "point_ids": [] },
+    { "index": 2, "heading": "1. Introduction: an inversion", "level": 2, "summary": "Motivates contractive knot theory with the closed overhand loop and proposes the barrier-weighted attractor graph as central invariant.", "point_ids": ["P1"] },
+    { "index": 3, "heading": "2. The abstraction boundary", "level": 2, "summary": "Maps thickness, force, and jamming below the abstraction boundary while separating friction and twist as relevant parameters.", "point_ids": ["P2"] },
+    { "index": 4, "heading": "3. Equivalence versus reduction", "level": 2, "summary": "Contrasts symmetric isotopy with the non-symmetric contraction preorder and defines contractive trapping.", "point_ids": ["P3"] },
+    { "index": 5, "heading": "4. Formal framework", "level": 2, "summary": "States axioms A1-A7, defines R_C = N o L o C, weak/strong basins, contractive depth, attractor graphs, and graded universality.", "point_ids": ["P4"] },
+    { "index": 6, "heading": "5. Two conceptual refinements", "level": 2, "summary": "Replaces scalar slack with the slack-accessibility graph S_x and argues strand order is more primitive than 3D geometry.", "point_ids": ["P5"] },
+    { "index": 7, "heading": "6. Basic structural results", "level": 2, "summary": "Proves Propositions 1-4 establishing existence of terminal forms, contractive trapping, and non-confluence within a topological class.", "point_ids": ["P6"] },
+    { "index": 8, "heading": "7. Related work and the location of the gap", "level": 2, "summary": "Surveys hard unknots, Gordian unknots, ropelength, polymer physics, knotoids, geometric flows, and jamming.", "point_ids": [] },
+    { "index": 9, "heading": "8. Minimal toy models", "level": 2, "summary": "Defines Models A, B, and C, the budgeted enumeration protocol, and a worked trace of nested trefoil and curls.", "point_ids": ["P7"] },
+    { "index": 10, "heading": "9. Phases, hierarchy and protected sectors", "level": 2, "summary": "Analyzes phase transitions in budgeted reachability, hierarchical splitting trees, and topological vs. contractive vs. operator-specific protection.", "point_ids": [] },
+    { "index": 11, "heading": "10. Open problems", "level": 2, "summary": "Presents eleven open research problems from minimal carriers to emergent encounter structures.", "point_ids": [] },
+    { "index": 12, "heading": "11. Conclusion", "level": 2, "summary": "Recapitulates contractive knot theory as a general theory of directed reduction on ordered systems.", "point_ids": [] },
+    { "index": 13, "heading": "References", "level": 2, "summary": "Lists 39 cited references across knot theory, rewriting theory, polymer physics, and statistical mechanics.", "point_ids": [] }
+  ],
+  "citations": [
+    { "key": "applebaum2024", "authors": ["T. Applebaum et al."], "year": 2024, "title": "The unknotting number, hard unknot diagrams, and reinforcement learning", "raw": "Applebaum, T., Blackwell, S., Davies, A., Edlich, T., Juhász, A., Lackenby, M., Tomašev, N., and Zheng, D. (2024). The unknotting number, hard unknot diagrams, and reinforcement learning. arXiv:2409.09032." },
+    { "key": "baader1998", "authors": ["F. Baader", "T. Nipkow"], "year": 1998, "title": "Term Rewriting and All That", "publisher": "Cambridge University Press", "raw": "Baader, F., and Nipkow, T. (1998). Term Rewriting and All That. Cambridge University Press." },
+    { "key": "goeritz1934", "authors": ["L. Goeritz"], "year": 1934, "title": "Bemerkungen zur Knotentheorie", "raw": "Goeritz, L. (1934). Bemerkungen zur Knotentheorie. Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg, 10, 201–210." },
+    { "key": "huet1980", "authors": ["G. Huet"], "year": 1980, "title": "Confluent reductions: abstract properties and applications to term rewriting systems", "raw": "Huet, G. (1980). Confluent reductions: abstract properties and applications to term rewriting systems. Journal of the ACM, 27, 797–821." },
+    { "key": "kauffman2006", "authors": ["L. H. Kauffman", "S. Lambropoulou"], "year": 2006, "title": "Hard unknots and collapsing tangles", "raw": "Kauffman, L. H., and Lambropoulou, S. (2006). Hard unknots and collapsing tangles. arXiv:math/0601525." },
+    { "key": "lackenby2015", "authors": ["M. Lackenby"], "year": 2015, "title": "A polynomial upper bound on Reidemeister moves", "raw": "Lackenby, M. (2015). A polynomial upper bound on Reidemeister moves. Annals of Mathematics, 182, 491–564." },
+    { "key": "patil2020", "authors": ["V. P. Patil", "J. D. Sandt", "M. Kolle", "J. Dunkel"], "year": 2020, "title": "Topological mechanics of knots and tangles", "raw": "Patil, V. P., Sandt, J. D., Kolle, M., and Dunkel, J. (2020). Topological mechanics of knots and tangles. Science, 367, 71–75." },
+    { "key": "pieranski2001", "authors": ["P. Pieranski", "S. Przybyl", "A. Stasiak"], "year": 2001, "title": "Gordian unknots", "raw": "Pieranski, P., Przybyl, S., and Stasiak, A. (2001). Gordian unknots. European Physical Journal E, 6, 123–128." }
+  ],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [],
+    "mentions_missing_works": []
+  },
+  "source": {
+    "original_path": "input/not_knots.md",
+    "format": "markdown",
+    "sha256": "f810b5ca2ba938281f619a25774b177e3d039ee68b7f3fd332a96ec9c2c201d7",
+    "ingested_at": "2026-12-19T00:27:42.363Z",
+    "word_count": 12183,
+    "auto_name_source": "detected-title",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "clean",
+    "notes": "v1.1.0 formal_results, symbols, tables, open_problems, and procedures fields captured the paper's technical structure cleanly.",
+    "deficiencies": [],
+    "unmapped_elements": []
+  }
+}

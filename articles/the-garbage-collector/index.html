@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="forgetting, memory, garbage-collection, archives, distributed-systems, reconciliation, reachability, root-set, reference-counting, tombstones, streisand-effect, damnatio-memoriae, truth-and-reconciliation, weak-references, leases, memory-leak, thrashing" />
+    <meta name="description" content="Using garbage-collection theory as a structural lens on social forgetting, this essay argues that memory&#39;s politics lives in who chooses the root set and…" />
+    <title>The Garbage Collector — Cognotik Essays</title>
+    <link rel="canonical" href="https://essays.cognotik.com/articles/the-garbage-collector/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="The Garbage Collector — Cognotik Essays" />
+    <meta property="og:description" content="Using garbage-collection theory as a structural lens on social forgetting, this essay argues that memory&#39;s politics lives in who chooses the root set and…" />
+    <meta property="og:url" content="https://essays.cognotik.com/articles/the-garbage-collector/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Garbage Collector — Cognotik Essays" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2026-10-02" />
+    <meta property="article:modified_time" content="2026-10-02" />
+    <meta property="article:section" content="Physics &amp; Computation" />
+    <meta property="article:tag" content="forgetting" />
+    <meta property="article:tag" content="memory" />
+    <meta property="article:tag" content="garbage-collection" />
+    <meta property="article:tag" content="archives" />
+    <meta property="article:tag" content="distributed-systems" />
+    <meta property="article:tag" content="reconciliation" />
+    <meta property="article:tag" content="reachability" />
+    <meta property="article:tag" content="root-set" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Garbage Collector — Cognotik Essays" />
+    <meta name="twitter:description" content="Using garbage-collection theory as a structural lens on social forgetting, this essay argues that memory&#39;s politics lives in who chooses the root set and…" />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="The Garbage Collector — Cognotik Essays" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/essay-page.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(window.renderMathInElement){renderMathInElement(document.getElementById('essay-body'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://essays.cognotik.com/articles/the-garbage-collector/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://essays.cognotik.com/articles/the-garbage-collector/"},"url":"https://essays.cognotik.com/articles/the-garbage-collector/","headline":"The Garbage Collector","alternativeHeadline":"Forgetting, reachability, and who decides what is unreachable","description":"Using garbage-collection theory as a structural lens on social forgetting, this essay argues that memory's politics lives in who chooses the root set and…","abstract":"Garbage collection in computer science is not merely engineering hygiene; it is humanity's most rigorous theory of forgetting. This essay maps tracing, reference counting, generational collection, tombstones, write barriers, use-after-free bugs, finalizers, and memory leaks onto social memory—showing why feuds persist like reference cycles, why erasure like damnatio memoriae leaves dangling pointers, and why networked archives without forgetting cause social thrashing. Because a collector is mechanical once roots are fixed, the core ethical and political question of memory is who chooses the roots, motivating proposals for weak references and expiring leases on institutional records.","inLanguage":"en","datePublished":"2026-10-02","dateModified":"2026-10-02","wordCount":5162,"timeRequired":"PT22M","articleSection":"Physics & Computation","keywords":"forgetting, memory, garbage-collection, archives, distributed-systems, reconciliation, reachability, root-set, reference-counting, tombstones, streisand-effect, damnatio-memoriae, truth-and-reconciliation, weak-references, leases, memory-leak, thrashing","image":["https://essays.cognotik.com/og-image.png"],"author":[{"@type":"Organization","name":"SimiaCryptus","url":"https://essays.cognotik.com/"}],"publisher":{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"}},"isPartOf":{"@id":"https://essays.cognotik.com/#website"}},{"@type":"BreadcrumbList","@id":"https://essays.cognotik.com/articles/the-garbage-collector/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Essays","item":"https://essays.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Essays","item":"https://essays.cognotik.com/articles/"},{"@type":"ListItem","position":3,"name":"The Garbage Collector","item":"https://essays.cognotik.com/articles/the-garbage-collector/"}]}]}</script>
+  </head>
+  <body style="--entry-accent: #a78bfa">
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a class="reader-brand" href="../../?essay=the-garbage-collector">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="../">All Essays</a>
+        <span class="reader-meta-pill">22 min read · 5,162 words</span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+      <div class="reader-bar-actions">
+        
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="typo-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="typo-popout-menu" title="Typography &amp; layout settings">Aa ▾</button>
+          <div class="reader-popout-panel" id="typo-popout-menu" role="dialog" aria-label="Typography settings" hidden>
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="theme-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-popout-menu" title="Colour theme">Theme ▾</button>
+          <div class="reader-popout-panel" id="theme-popout-menu" role="dialog" aria-label="Colour theme" hidden>
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">⇪ Share</button>
+        <a class="reader-nav-link" href="essay.md" download="the-garbage-collector.md">.md ↓</a>
+        <a class="reader-nav-link" href="essay.json" target="_blank" rel="noopener">essay.json ↗</a>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Cognotik Essays</a></li>
+        <li><a href="../">Archive</a></li>
+        <li><a href="../#physics-and-cs">Physics &amp; Computation</a></li>
+        <li aria-current="page">The Garbage Collector</li>
+      </ol>
+    </nav>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header class="essay-header">
+            <div class="essay-eyebrow">
+              <a class="domain-badge" href="../#physics-and-cs">Physics &amp; Computation</a>
+              <span class="meta-chip">22 min read</span>
+              <span class="meta-chip">5,162 words</span>
+              <span class="meta-chip">11 tracked claims</span>
+              <time class="meta-chip" datetime="2026-10-02">2026-10-02</time>
+            </div>
+            <h1 class="essay-title">The Garbage Collector</h1>
+            <p class="essay-subtitle">Forgetting, reachability, and who decides what is unreachable</p>
+            <div class="essay-abstract-box">
+              <span class="essay-abstract-label">Summary</span>
+              Garbage collection in computer science is not merely engineering hygiene; it is humanity&#39;s most rigorous theory of forgetting. This essay maps tracing, reference counting, generational collection, tombstones, write barriers, use-after-free bugs, finalizers, and memory leaks onto social memory—showing why feuds persist like reference cycles, why erasure like damnatio memoriae leaves dangling pointers, and why networked archives without forgetting cause social thrashing. Because a collector is mechanical once roots are fixed, the core ethical and political question of memory is who chooses the roots, motivating proposals for weak references and expiring leases on institutional records.
+            </div>
+            <div class="essay-tags" aria-label="Topics and tags"><span class="essay-tag">forgetting</span><span class="essay-tag">memory</span><span class="essay-tag">garbage-collection</span><span class="essay-tag">archives</span><span class="essay-tag">distributed-systems</span><span class="essay-tag">reconciliation</span><span class="essay-tag">reachability</span><span class="essay-tag">root-set</span><span class="essay-tag">reference-counting</span><span class="essay-tag">tombstones</span></div>
+          </header>
+
+          
+          <details class="essay-toc">
+        <summary>Table of Contents (14 sections)</summary>
+        <nav aria-label="Table of contents">
+          <ol>
+            <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#i-memory-has-a-heap">I. Memory Has a Heap</a></li>
+          <li><a href="#ii-reachability-not-age">II. Reachability, Not Age</a></li>
+          <li><a href="#iii-the-cycle-problem">III. The Cycle Problem</a></li>
+          <li><a href="#iv-most-things-die-young">IV. Most Things Die Young</a></li>
+          <li><a href="#v-tombstones">V. Tombstones</a></li>
+          <li><a href="#vi-stop-the-world">VI. Stop the World</a></li>
+          <li><a href="#vii-dangling-pointers">VII. Dangling Pointers</a></li>
+          <li><a href="#viii-finalizers">VIII. Finalizers</a></li>
+          <li><a href="#ix-the-leak">IX. The Leak</a></li>
+          <li><a href="#x-who-chooses-the-roots">X. Who Chooses the Roots</a></li>
+          <li><a href="#xi-a-model-you-could-run">XI. A Model You Could Run</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#references">References</a></li>
+          </ol>
+        </nav>
+      </details>
+
+          <div id="essay-body" class="essay-body md2-surface" data-md-src="essay.md">
+            <p><em>Forgetting, reachability, and who decides what is unreachable</em></p>
+<h2 id="introduction">Introduction</h2>
+<p>In 1960 John McCarthy, describing the programming language that became Lisp, included a modest procedure for a practical problem. A program builds structures in memory, uses them, and abandons them. Unless something reclaims the abandoned storage, the machine fills up. McCarthy&#39;s answer was to trace every structure the running program could still reach and to return everything else to the free list. The procedure came to be called garbage collection. It is usually filed under engineering hygiene, next to log rotation and disk cleanup.</p>
+<p>This essay argues that it deserves a more dignified place. Garbage collection is the most carefully studied theory of forgetting that humans have built. It has worked out, under pressure of correctness, problems that cultures face without vocabulary: why feuds outlive everyone who remembers their cause, why deletion in a crowd always leaves a mark, why erasing a name tends to make it louder, and why a civilization that stores everything does not remember better but leaks.</p>
+<p>The central claim is simple. Forgetting is not the failure of memory. It is memory&#39;s governance, and every forgetting policy is, underneath, a choice of <strong>roots</strong>: the things from which reachability is traced. So the ethical question about memory is rarely &quot;should we remember?&quot; It is &quot;from where are we tracing, and who chose those starting points?&quot;</p>
+<hr />
+<h2 id="i-memory-has-a-heap">I. Memory Has a Heap</h2>
+<p>In 1942 Jorge Luis Borges published &quot;Funes the Memorious,&quot; the story of a young man who, after a fall from a horse, forgets nothing. Funes remembers every leaf of every tree on every occasion he has seen it, and as a result he cannot think. To think, the narrator says, is to forget differences, to generalize, to abstract. Funes is a heap that never frees.</p>
+<p>Nietzsche had made the philosophical version of the point in 1874, in the second of his <em>Untimely Meditations</em>: a creature that could not forget would be unable to act, because every action requires a horizon, a boundary beyond which the past stops pressing. In the <em>Genealogy</em> he would later describe forgetting not as inertia but as an active faculty, a kind of doorkeeper. The companion essay on promising begins from the other side of the same door: the creature that promises must be bred to remember. Here we look at the door from inside.</p>
+<p>Biological memory forgets by default. Ebbinghaus measured the decay in 1885, memorizing nonsense syllables and charting how quickly they faded. Human societies forgot by default too, because remembering was expensive: parchment, scribes, archives, oral specialists. Viktor Mayer-Schönberger has argued that digital technology inverted that default, so that remembering became the cheap path and forgetting the one that takes effort.</p>
+<p>A program in that situation is familiar to every engineer. It allocates freely, never frees, and runs well for a while. Then it slows, then it thrashes, then it dies. The name for this is not &quot;perfect memory.&quot; It is a leak.</p>
+<hr />
+<h2 id="ii-reachability-not-age">II. Reachability, Not Age</h2>
+<p>The core idea of a tracing collector fits in one line. Let <span class="math-inline">$H$</span> be the heap, the set of everything allocated. Let <span class="math-inline">$R \subseteq H$</span> be the root set: the things the running program is actively holding, such as variables on the stack and global names. Write <span class="math-inline">$x \to y$</span> when <span class="math-inline">$x$</span> holds a reference to <span class="math-inline">$y$</span>, and <span class="math-inline">$\to^{*}$</span> for the reflexive, transitive closure. Then the live set is</p>
+<p class="math-block">$$
+L \;=\; \{\, x \in H \;:\; \exists\, r \in R,\ r \to^{*} x \,\},
+$$</p>
+<p>and everything in <span class="math-inline">$H \setminus L$</span> is garbage.</p>
+<p>Notice what the definition does not mention. It does not ask how old an object is, how large, how expensive to build, or how important. The collector never asks whether an object is <em>good</em>. An object that encodes the cure for a disease is garbage the moment nothing reachable points to it. An object that encodes a typo is live for as long as a root holds it. Liveness is a property of position in a graph, not of content.</p>
+<p>Social memory has the same shape. A battle, a recipe, a grievance or a name stays remembered while some path leads to it from something the community is actively holding: a law in force, a scripture read aloud, a school curriculum, a family story, a monument on a route people walk, a search index. Cut every path and the thing is gone, however much it once mattered. Keep one path and it survives, however trivial.</p>
+<p>The interesting part is the root set. In a program, roots are fixed by the language: whatever the code currently holds. In a society, roots are not discovered. They are declared, maintained and fought over. A canon is a root declaration. So is a national holiday, a required reading list, a museum&#39;s acquisition policy, and the ranking function of a search engine. Most debates about &quot;remembering the past&quot; are really debates about the root set dressed up as debates about the past.</p>
+<hr />
+<h2 id="iii-the-cycle-problem">III. The Cycle Problem</h2>
+<p>The simplest automatic memory manager does not trace at all. It keeps a <strong>reference count</strong> on each object and frees the object when the count reaches zero. This is cheap and local: each object only needs to know how many things point at it. It has one famous defect. If <span class="math-inline">$a$</span> refers to <span class="math-inline">$b$</span> and <span class="math-inline">$b$</span> refers to <span class="math-inline">$a$</span>, both counts stay at one forever, even after nothing else in the program can reach either. Reference counting cannot reclaim cycles.</p>
+<p>A blood feud is a cycle. Each family keeps the grievance alive by pointing at the other family&#39;s last offense. Each act of revenge is a fresh reference to the act it answers. The original cause may be unreachable from anything anyone else cares about, unknown even to the young men now carrying it, and the counts still never fall to zero. Local reasoning, which is all a reference count has, will keep the feud live indefinitely, because from inside the cycle every grievance really is still referenced.</p>
+<p>Collecting a cycle requires a different kind of knowledge: a trace from outside roots, which can see that the whole loop hangs from nothing. In social terms, that means a third party with a wider view. Feuds seem rarely to end from inside. They end through mediators, courts, intermarriage, or outsiders who can say, with authority, that this loop no longer connects to anything the wider community holds. Many cultures with endemic feuding developed formal mediating roles for exactly this purpose.</p>
+<p>The lesson is not that the feuding parties are irrational. Within their information, they are correct: every reference is real. The lesson is that some garbage is invisible to local accounting and can only be identified globally.</p>
+<hr />
+<h2 id="iv-most-things-die-young">IV. Most Things Die Young</h2>
+<p>In the early 1980s, researchers building collectors for Smalltalk and Lisp noticed a regularity. Most objects die very young; the few that survive their first collections tend to survive a long time. This is the <strong>generational hypothesis</strong>, and generational collectors exploit it by sweeping a small young generation often and a large old generation rarely, promoting survivors from one to the other.</p>
+<p>Culture runs a generational collector. News, gossip, jokes and outrage are allocated in vast quantities and almost all of it is gone within days. A small fraction is promoted: into history books, case law, proverbs, canon. Once promoted, it is examined rarely, because full collections of the old generation are expensive and disruptive.</p>
+<p>Two consequences follow. First, the promotion threshold is where much of the politics of memory happens, since what crosses it acquires a protection that what does not cross it never gets. Second, the old generation accumulates its own garbage between major collections. Laws stay on the books long after anything reachable depends on them. Honors stay attached to names whose reasons nobody now endorses. Some legislatures periodically pass bills whose whole purpose is to repeal statutes found to be obsolete, a full old-generation sweep performed by committee.</p>
+<hr />
+<h2 id="v-tombstones">V. Tombstones</h2>
+<p>Deleting from a single machine is easy. Deleting from many machines that copy each other is not. Suppose replica <span class="math-inline">$A$</span> deletes an item and replica <span class="math-inline">$B$</span>, which has not yet heard, still holds it. When they next merge, <span class="math-inline">$B$</span>&#39;s copy looks like a new item that <span class="math-inline">$A$</span> is missing, and the deletion is undone. Replicated systems therefore do not simply remove deleted items. They record the deletion as a <strong>tombstone</strong>, a marker that says &quot;this existed and was removed,&quot; so that the removal can win the merge.</p>
+<p>This gives a strange and exact result. In a distributed system, to forget something you must remember that you forgot it.</p>
+<p>Human institutions discovered tombstones without the name. An expunged criminal record is often sealed, not destroyed, and the sealing is itself recorded. The European &quot;right to be forgotten,&quot; as established by the Court of Justice in the <em>Google Spain</em> case in 2014, requires search engines in certain cases to remove links from results for a person&#39;s name; the underlying source is not deleted. That is precisely tombstone-shaped. The object remains. An edge from a powerful root, the search index, is removed, and a record of the removal is kept so that a later crawl does not quietly restore it.</p>
+<p>Tombstones have a failure mode. The marker is itself an object, and it can become a reference. An attempt to suppress a story often draws attention to the story: the much-discussed Streisand effect is a tombstone that turned into a root.</p>
+<p>The companion essay on promising treated forgiveness as a compensating entry: the record of the debt stays, a new line cancels it. A tombstone is the forgetting analog. Forgiveness keeps the content and cancels its force. A tombstone keeps a marker and hides the content. Both reject the fantasy that the past can be unwritten.</p>
+<p>And tombstones cannot be kept forever, or they become their own leak. Removing a tombstone is safe only when every replica has seen the deletion; otherwise a lagging replica resurrects the item. Real systems approximate this with grace periods and accept occasional resurrections. So, given the model, permanent social forgetting, not just suppression, needs something like a shared now: an agreement that everyone relevant has heard. That is the same requirement the promising essay found for collective debt reset, arrived at from the opposite direction.</p>
+<hr />
+<h2 id="vi-stop-the-world">VI. Stop the World</h2>
+<p>Early tracing collectors paused the program entirely while they worked. Nothing could change the heap during the trace, so the trace was simple and correct, and every user of the program waited. In 1978 Dijkstra, Lamport and colleagues described an &quot;on-the-fly&quot; collector that could run alongside the program, provided the program cooperated: whenever it changed a reference during collection, it had to inform the collector, so that nothing live was mistakenly freed. Engineers now call that obligation a <strong>barrier</strong>.</p>
+<p>Societies have both kinds. Jubilees, general amnesties and coronation pardons are stop-the-world collections: everything pauses, a single sweep runs, and life resumes with a cleaner heap. Ongoing restorative practices, by contrast, are concurrent collectors. They try to reclaim old grievances while ordinary life continues to create new ones. They can only work if there is a barrier: every new reference to the old material made during the process must be surfaced to the process, or the collector will declare something dead that someone is still holding.</p>
+<p>South Africa&#39;s Truth and Reconciliation Commission, established under a 1995 act, offered amnesty for politically motivated crimes on the condition of full disclosure. Whatever one thinks of its outcomes, the design is recognizable. The disclosure condition is a barrier: you may have your act collected only if you report every reference to it, so that nothing still held by a victim is silently freed. It was also explicitly not deletion. The acts were recorded in exhaustive detail. What was released was the legal reference from the state&#39;s punitive roots.</p>
+<hr />
+<h2 id="vii-dangling-pointers">VII. Dangling Pointers</h2>
+<p>Languages without automatic collection let programmers free memory by hand. If they free an object that something still refers to, the reference does not vanish. It dangles. It now points to reclaimed storage, which may later be reused for an entirely different object, so that old references silently resolve to something new. This &quot;use-after-free&quot; is among the most dangerous classes of bug in systems software.</p>
+<p>After the emperor Caracalla had his brother Geta killed in 211, Geta&#39;s name was chiseled from inscriptions and his face removed from images across the empire. The removals did not make Geta unreachable. Every gouged face and scraped line was a reference to an absence, and in a famous painted family portrait the blank where his face had been is now the most discussed part of the picture.</p>
+<p><em>Damnatio memoriae</em> is manual freeing of a live object. The references remain, now pointing at a gap, and the gap gets reused. Into the slot where a figure stood, a regime writes a new occupant, and every old reference now resolves to the new story. Propaganda, on this reading, is use-after-free performed on purpose.</p>
+<p>The contrast with automatic collection carries a moral rule. A tracing collector is safe precisely because it takes no orders about what to free. It frees only what nothing live can reach. The social version: a forgetting is legitimate only if nothing living still reaches the thing forgotten, or if those who still reach it release it themselves. A victim is a root. A crime cannot be cleanly collected while a survivor still holds it, and one reading of why many legal systems impose no limitation period on murder is that the dead cannot release what they hold.</p>
+<hr />
+<h2 id="viii-finalizers">VIII. Finalizers</h2>
+<p>Some runtimes let an object register code to run when it is collected. These <strong>finalizers</strong> proved troublesome. They run at unpredictable times, in no guaranteed order, and a finalizer can resurrect its own object by storing a reference to it somewhere reachable. Java deprecated its finalization method in version 9 for reasons of this kind.</p>
+<p>A funeral is a finalizer. So is an obituary, a eulogy, a memorial lecture. It runs at the moment of collection, and it can resurrect: a eulogy that ties the dead to a cause, a scripture, a nation, re-roots them, sometimes more strongly than they were rooted while alive. Hagiography is resurrection by finalizer. So, more darkly, is the martyr manufactured for a movement. And finalizers run in unspecified order, which is a fair description of the week after a contested death, when every party races to attach its own reference first.</p>
+<hr />
+<h2 id="ix-the-leak">IX. The Leak</h2>
+<p>The networked world approaches a limiting case. Allocation is nearly free. Roots are everywhere: search indexes, archives, screenshots, data brokers, other people&#39;s backups. The reference graph is dense enough that almost everything is reachable from some root, which means almost nothing is garbage. The generational hypothesis breaks: things that should have died young, a teenager&#39;s post, an offhand remark, a bad photograph, are pinned by roots their author never chose.</p>
+<p>A leaking program does not fail all at once. Before it crashes, the collector runs more and more often and reclaims less and less, and the program spends a growing share of its time tracing instead of working. Engineers call this thrashing. The hypothesis is that a society with no effective collection shows the social form of the same symptom: a rising share of collective attention spent re-traversing the old graph, relitigating, re-auditing, re-discovering, at the expense of new work.</p>
+<p>The promising essay described a frozen phase in which people become backbone variables, pinned by so many redundant constraints that no admissible path leads elsewhere. Permanent, root-reachable records are one such constraint. A society that cannot collect may freeze not through debt but through memory: each person fixed in place by the reachable record of who they once were.</p>
+<hr />
+<h2 id="x-who-chooses-the-roots">X. Who Chooses the Roots</h2>
+<p>Every section above has the same structure. The collector itself is innocent. Given a root set and a reference graph, what is live and what is garbage follows mechanically. The politics lives almost entirely in the choice of roots and in who holds the power to add edges.</p>
+<p>Historically, roots have been chosen by those able to maintain them. States kept archives; peasants kept memories that died with them. Churches maintained calendars of saints; the uncanonized dissolved. What survives as &quot;the past&quot; is disproportionately what was reachable from institutions with the budget to stay reachable themselves. The ethics-of-wealth essay asked who captures the levers of enforcement. Its quiet sibling question is who captures the root set of memory.</p>
+<p>Garbage collection offers two design ideas that a humane memory culture could borrow.</p>
+<p>The first is the <strong>weak reference</strong>: a reference that lets you see an object without keeping it alive. If every other reference disappears, the object is collected and the weak reference quietly returns nothing. Much of what a person knows about their neighbors ought to be weak: I can know about your past without being the reason it survives.</p>
+<p>The second is the <strong>lease</strong>. In distributed collectors, a remote holder does not keep an object alive forever. It holds a lease that expires unless renewed, so that a holder which crashes or loses interest stops pinning the object automatically. The proposal is that strong institutional references to a person&#39;s past, such as records in databases, background checks and index entries, should be leases: they lapse unless someone with a legitimate, stated need renews them. A lease does not decide what is true. It decides who has to keep paying, in attention and justification, for something to stay live.</p>
+<hr />
+<h2 id="xi-a-model-you-could-run">XI. A Model You Could Run</h2>
+<p>The analogy earns its keep only if it predicts something. Here is a minimal simulation. The pseudocode below is a sketch and is not runnable.</p>
+<pre><code class="language-text">initialize agents A, each with a record set; root institutions I
+repeat:
+    a := sample(A)
+    allocate new record r for a (most records low-salience)
+    with prob p_ref:   some agent or institution adds a reference to r
+    with prob p_index: an index root adds a strong reference to r
+    if leases enabled: expire strong references not renewed within L steps
+    every G steps: trace from roots I and living agents; collect the rest
+    measure: live-set size, traversal cost per step,
+             mobility (agents able to change role without a reachable
+             disqualifying record), feud persistence (unreachable cycles)</code></pre>
+<p>The hypotheses:</p>
+<ul>
+<li>As index-root density <span class="math-inline">$p_{\text{index}}$</span> rises with no leases, traversal cost per step grows faster than the live set, a thrashing signature.</li>
+<li>Mobility falls sharply, not gradually, once the fraction of agents with at least one reachable disqualifying record crosses a threshold.</li>
+<li>With reference counting alone, mutual-grievance cycles persist indefinitely; adding even an occasional global trace from neutral roots collapses their lifetime.</li>
+</ul>
+<p>If none of these hold, the essay&#39;s machinery is decoration, and it should be read as metaphor and nothing more.</p>
+<hr />
+<h2 id="conclusion">Conclusion</h2>
+<p>We usually picture forgetting as loss and remembering as virtue. The engineers who first had to build memory from scratch found a different picture. Memory that cannot forget does not become wise; it becomes slow, then unusable. Deletion among many parties cannot be clean; it leaves tombstones. Erasure by command does not erase; it dangles. And everything that survives, survives because something was holding it.</p>
+<p>A civilization&#39;s character may be better read from what it allows to become unreachable, and from whom it lets decide, than from what it manages to store. The archive tells you what was kept. The root set tells you who was keeping it.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>[@borges1942] Borges, Jorge Luis. &quot;Funes el memorioso.&quot; 1942. Collected in <em>Ficciones</em>, 1944.</li>
+<li>[@dijkstra1978] Dijkstra, Edsger W., Leslie Lamport, A. J. Martin, C. S. Scholten, and E. F. M. Steffens. &quot;On-the-Fly Garbage Collection: An Exercise in Cooperation.&quot; <em>Communications of the ACM</em> 21(11), 1978.</li>
+<li>[@ebbinghaus1885] Ebbinghaus, Hermann. <em>Über das Gedächtnis</em>. Duncker &amp; Humblot, 1885.</li>
+<li>[@googlespain2014] Court of Justice of the European Union. <em>Google Spain SL and Google Inc. v Agencia Española de Protección de Datos and Mario Costeja González</em>, Case C-131/12, 2014.</li>
+<li>[@mayerschonberger2009] Mayer-Schönberger, Viktor. <em>Delete: The Virtue of Forgetting in the Digital Age</em>. Princeton University Press, 2009.</li>
+<li>[@mccarthy1960] McCarthy, John. &quot;Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I.&quot; <em>Communications of the ACM</em> 3(4), 1960.</li>
+<li>[@nietzsche1874] Nietzsche, Friedrich. &quot;On the Uses and Disadvantages of History for Life.&quot; <em>Untimely Meditations</em>, 1874.</li>
+<li>[@shapiro2011] Shapiro, Marc, Nuno Preguiça, Carlos Baquero, and Marek Zawirski. &quot;Conflict-Free Replicated Data Types.&quot; <em>Stabilization, Safety, and Security of Distributed Systems (SSS)</em>, 2011.</li>
+<li>[@ungar1984] Ungar, David. &quot;Generation Scavenging: A Non-disruptive High Performance Storage Reclamation Algorithm.&quot; <em>ACM SIGSOFT/SIGPLAN Software Engineering Symposium on Practical Software Development Environments</em>, 1984.</li>
+<li>[@varner2004] Varner, Eric R. <em>Mutilation and Transformation: Damnatio Memoriae and Roman Imperial Portraiture</em>. Brill, 2004.</li>
+</ul>
+          </div>
+
+          <section class="essay-dossier-section" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Structured Essay Dossier</h2>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+          <h3>Central Question</h3>
+          <p>What does garbage-collection theory reveal about how societies forget, why erasure and total retention both fail, and who holds the power to choose the roots of collective memory?</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Thesis <span class="meta-chip">[model]</span></h3>
+          <p>Forgetting is the governance of memory rather than its failure, and because what survives depends mechanically on reachability from a root set, the central ethical and political question about memory is who chooses the roots and whether institutional references should expire via leases.</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Key Arguments (6)</h3>
+          <ul>
+            <li>Just as a program that allocates without freeing leaks and thrashes, biological and social systems require active forgetting to think, act, and avoid being paralyzed by total retention.</li>
+            <li>Liveness in tracing garbage collection is a property of graph reachability from a root set rather than age or intrinsic value, and in society those roots are declared, maintained, and fought over.</li>
+            <li>Local accounting cannot collect reference cycles—just as blood feuds persist indefinitely until traced from outside mediating roots—and cultural promotion across generations leaves obsolete garbage in the old generation.</li>
+            <li>Distributed forgetting requires tombstones (which can backfire like the Streisand effect) and a shared synchronization point, while ongoing reconciliation acts like concurrent collection requiring a full-disclosure write barrier.</li>
+            <li>Manual erasure of still-referenced figures (like Roman damnatio memoriae) creates use-after-free dangling pointers that propaganda reuses, whereas eulogies act like unpredictable finalizers that can re-root the dead.</li>
+            <li>Dense digital indexing turns almost every past action into a root-reachable record, threatening social thrashing and frozen mobility, which motivates borrowing weak references for interpersonal knowledge and expiring leases for institutional records.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>Counterpoints &amp; Limits (3)</h3>
+          <ul>
+            <li>Real human and social memory is reconstructive, partial, and emotional rather than a discrete pointer graph, and historical cases like Geta&#39;s erasure and South Africa&#39;s TRC have political explanations independent of collector design.</li>
+            <li>Expiring record leases can shield powerful wrongdoers as easily as the vulnerable, and the administrative burden of renewing legitimate records may fall on those with the least time and money.</li>
+            <li>Durable public records are themselves a vital accountability tool, so the right response to information overload may be better norms of interpretation rather than engineered forgetting.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>What Would Falsify This (2)</h3>
+          <ul>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+        </article>
+
+        
+        <nav class="reading-pager" aria-label="Reading order navigation">
+        <a class="pager-link" href="../the-function-not-the-failure/">
+          <span class="pager-dir">← Previous Essay</span>
+          <span class="pager-title">The Function, Not the Failure</span>
+        </a>
+        <a class="pager-link pager-link-next" href="../the-hypocrisy-of-always-believe-women/">
+          <span class="pager-dir">Next Essay →</span>
+          <span class="pager-title">The Hypocrisy of &quot;Always Believe Women&quot;: How a Corrective Slogan Became a Corrosive Doctrine</span>
+        </a>
+      </nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+          <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Previous: Cognotik Tools">← Tools</a>
+          <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+          <span class="cognotik-ring-footer-nodes">
+            <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+            <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+            <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+            <a class="cognotik-ring-footer-link is-current" href="https://essays.cognotik.com/" aria-current="page"><span aria-hidden="true">§</span> Essays</a>
+          </span>
+          <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Next: Cognotik Games">Games →</a>
+        </nav>
+        <div>
+          <strong>Cognotik Essays</strong> · Systems, Incentives, and the Things We Build
+        </div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="../../">3D Library</a>
+          <a href="../../articles/">All Essays</a>
+          <a href="../../feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/themes.js"></script>
+    <script type="module">
+      import { enhanceStaticEssayPage } from '../../js/md2-reader.js';
+      enhanceStaticEssayPage();
+    </script>
+  </body>
+</html>

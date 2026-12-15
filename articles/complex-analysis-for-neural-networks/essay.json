@@ -1,0 +1,884 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "complex-analysis-for-neural-networks",
+  "title": "Complex Analysis for Neural Networks",
+  "subtitle": "A Closure-Based Derivation of the Generating Algebra of Neural Signal Transformations",
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2026-12-19",
+  "date_updated": "2026-12-19",
+  "classification": {
+    "type": "technical",
+    "mode": "argumentative",
+    "voice": "author",
+    "persona": null,
+    "audience": "machine learning theorists, applied mathematicians, and computational neuroscientists",
+    "numbering": "decimal",
+    "ledger": "optional",
+    "math": true,
+    "code_languages": [
+      "python"
+    ],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "This research proposal argues that neural networks should move beyond hand-picked scalar or finite hypercomplex number systems to derive the minimal generating algebra of neural signal transformations directly from operational closure. It pairs recursively function-valued coefficients drawn from a graded projective limit of reproducing-kernel Hilbert spaces with operator generators forming an Ore-type skew extension, reduced by order-invariant noncommutative Gröbner-basis completion inside a degree-truncated filtration. The programme tests whether closure demands an undiscovered neural primitive (analogous to Chua's memristor template, though judged strictly by algebraic necessity) and treats spiking as a stateful projection–lift adjunction expected to derive surrogate gradients formally.",
+  "one_line_summary": "A pre-registered research proposal to derive the minimal generating algebra of neural signal transformations via Ore extensions, graded Hilbert-space coefficients, and order-invariant Gröbner-basis closure.",
+  "central_question": "What is the minimal generating algebra of neural signal transformations over recursively function-valued coefficients, and what calculus and missing primitives does its closure induce?",
+  "topics": [
+    "neural-networks",
+    "abstract-algebra",
+    "functional-analysis",
+    "spiking-neural-networks",
+    "machine-learning-theory"
+  ],
+  "tags": [
+    "ore-extension",
+    "rkhs",
+    "grobner-basis",
+    "hypercomplex-networks",
+    "neural-operators",
+    "memristor-analogy",
+    "adjunction",
+    "surrogate-gradients",
+    "carleman-linearisation",
+    "fueter-obstruction",
+    "clifford-analysis",
+    "rough-paths",
+    "state-space-models"
+  ],
+  "thesis": {
+    "statement": "Deriving the minimal generating algebra of neural signal transformations from operational closure over a recursively function-valued Hilbert continuum—using Ore extensions, degree-truncated noncommutative completion, and an event projection–lift adjunction—will unify analog, spiking, operator, and hypercomplex networks and test whether algebraic closure requires an undiscovered computational primitive.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "The proposal is a 24-month research programme whose central hypotheses (H1–H3) remain untested.",
+      "The memristor table is used strictly as a methodological template; a blank cell counts as a prediction only if graded algebraic closure requires a generator.",
+      "To avoid universal-approximation collapse and free-algebra explosion, closure is computed algebraically inside a fixed degree-k filtration rather than topologically."
+    ],
+    "underlying_assumptions": [
+      "A graded projective limit of vector-valued RKHSs or Sobolev spaces with decaying weights is isometrically isomorphic to H(X; C) and supports Fréchet differentiation.",
+      "Nonlinear neural primitives can be projected onto a graded associative quotient via Carleman, jet, or Volterra truncation within pre-registered spectral-norm error bounds.",
+      "Order-invariant noncommutative Gröbner-basis completion under 100+ randomized monomial orderings eliminates researcher confirmation bias in identifying primitive generators."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Changing a network's number system changes its calculus, admissible nonlinearities, and component coupling, as shown by Wirtinger calculus and Liouville's theorem in complex networks.",
+      "role": "premise",
+      "epistemic_status": "fact",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "2.1 Complex-valued neural networks",
+      "source_quote": "changing the number system carried by a network changes more than its parameter count. It changes the calculus, the admissible activation functions, and the coupling structure between components."
+    },
+    {
+      "id": "P2",
+      "statement": "Existing hypercomplex/finite-algebra networks and neural operators form two disconnected chains that can be unified by combining recursively function-valued coefficients with closure-derived operational generators.",
+      "role": "sub_thesis",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "2.7 The gap",
+      "source_quote": "The existing landscape can be summarised as two chains that do not meet"
+    },
+    {
+      "id": "P3",
+      "statement": "An analytic projective limit of graded Hilbert spaces C = lim C_d avoids the non-differentiability of Scott domains while supporting Fréchet derivatives and low-rank graceful truncation.",
+      "role": "mechanism",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "4.1 The recursive continuum",
+      "source_quote": "We therefore adopt the analytic route from the outset. We keep domain theory only as background semantics for what the recursion means."
+    },
+    {
+      "id": "P4",
+      "statement": "Because neural generators are operators that act on coefficient functions (e.g., differentiation via Leibniz rule, delay via shift), the signal space is an Ore-type skew extension rather than a commutative-coefficient algebra.",
+      "role": "warrant",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "4.2 The signal type: signals versus operators",
+      "source_quote": "The right linear framework is a skew polynomial ring, or Ore extension"
+    },
+    {
+      "id": "P5",
+      "statement": "Nonlinear primitives form a composition near-ring or coloured operad exactly, and must be projected to a graded associative quotient via Carleman/Volterra truncation with pre-registered spectral-norm error bounds for GPU tractability.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS",
+        "P4"
+      ],
+      "section_ref": "4.2 The signal type: signals versus operators",
+      "source_quote": "By Gate 2 (Month 9), the exact structure is linearised into a graded associative quotient algebra, using Carleman, jet, or Volterra expansion or a skew-linear approximation."
+    },
+    {
+      "id": "P6",
+      "statement": "Spiking is an adjoint pair (or Galois connection) between a stateful event-reset projection (Pi, R) and a continuous lift Lambda, yielding the closure Lambda o Pi and subthreshold residual id - Lambda o Pi.",
+      "role": "sub_thesis",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "4.3 The event projection, reset, and lift",
+      "source_quote": "Spiking is not a separate computational paradigm. It is the image of a stateful projection from continuous structure to events"
+    },
+    {
+      "id": "P7",
+      "statement": "Surrogate gradients and eligibility traces for spiking networks arise formally as the smoothed adjoint of the temperature-relaxed projection-lift system (Pi_tau, Lambda).",
+      "role": "inference",
+      "epistemic_status": "conjecture",
+      "supports": [
+        "P6",
+        "THESIS"
+      ],
+      "section_ref": "4.3 The event projection, reset, and lift",
+      "source_quote": "On this view, the surrogate gradient is the smoothed adjoint lift of the non-differentiable projection."
+    },
+    {
+      "id": "P8",
+      "statement": "Separating algebraic closure inside a degree-k filtration from topological closure avoids both universal-approximation collapse and free-algebra explosion.",
+      "role": "warrant",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "4.4 What \"orthogonal\" means here, and which closure counts",
+      "source_quote": "We avoid both by separating algebraic closure from topological closure"
+    },
+    {
+      "id": "P9",
+      "statement": "Pre-registered automated noncommutative Gröbner-basis completion across 100+ randomized monomial orderings eliminates confirmation bias by defining the minimal generating core as the order-invariant intersection.",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "5. Methodology",
+      "source_quote": "The minimal generating set is defined strictly as an intersection: the generators that are irreducible under every ordering."
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "The memristor analogy is structurally disanalogous: circuit variables are bound by conservation laws and dimensional analysis, whereas neural variables (amplitude, event, phase, state, transport) are not.",
+      "kind": "undercutter",
+      "targets": [
+        "THESIS"
+      ],
+      "author_response": "Explicitly conceded: the variable table is treated solely as a heuristic guide, and a blank cell counts as a prediction only if graded algebraic closure strictly requires a new generator.",
+      "resolution": "scoped",
+      "section_ref": "1.2 The closure-finding method and the memristor precedent"
+    },
+    {
+      "id": "K2",
+      "statement": "Scott domains solve recursive domain equations C ~ F(X, C) naturally, whereas set-theoretic function spaces fail by Cantor's theorem.",
+      "kind": "rival_account",
+      "targets": [
+        "P3"
+      ],
+      "author_response": "Scott domains carry T_0 topologies without subtraction or Fréchet derivatives, blocking gradient-based training; domain theory is retained only as background semantics while adopting a graded RKHS projective limit.",
+      "resolution": "rebutted",
+      "section_ref": "4.1 The recursive continuum"
+    },
+    {
+      "id": "K3",
+      "statement": "Sharp spiking thresholds cause Gibbs-like oscillations under truncated polynomial/Carleman expansions rather than converging.",
+      "kind": "limit",
+      "targets": [
+        "P5"
+      ],
+      "author_response": "Eventization enters polynomial reduction only through a temperature-controlled relaxation Pi_tau, while exact (Pi, R) is handled via the adjoint pair.",
+      "resolution": "scoped",
+      "section_ref": "4.2 The signal type: signals versus operators"
+    },
+    {
+      "id": "K4",
+      "statement": "Universal approximation collapses any topologically closed catalogue to {+, scaling, sigma}, while exact algebraic composition explodes into an infinite free monoid.",
+      "kind": "undercutter",
+      "targets": [
+        "THESIS"
+      ],
+      "author_response": "Both extremes are avoided by computing algebraic closure inside a degree-k graded filtration and taking limits only within fixed degree.",
+      "resolution": "rebutted",
+      "section_ref": "4.4 What \"orthogonal\" means here, and which closure counts"
+    },
+    {
+      "id": "K5",
+      "statement": "Noncommutative Gröbner-basis completion can fail to terminate or grow doubly exponentially, and any single monomial ordering introduces path-dependent bias.",
+      "kind": "limit",
+      "targets": [
+        "P9"
+      ],
+      "author_response": "Degree-k truncation guarantees finite-dimensional termination; 100+ randomized orderings isolate the order-invariant core, and per-ordering compute budgets prevent cherry-picking.",
+      "resolution": "scoped",
+      "section_ref": "5. Methodology"
+    },
+    {
+      "id": "K6",
+      "statement": "Over noncommutative algebras like quaternions, Fueter's obstruction forces naively holomorphic functions to be affine, potentially ruling out useful nonlinearities.",
+      "kind": "limit",
+      "targets": [
+        "THESIS"
+      ],
+      "author_response": "Admissibility in Phase 1 is operational rather than analytic; Phase 5 uses Dirac/monogenic regularity and Wirtinger-style split gradients while quantifying any regularity obstructions.",
+      "resolution": "scoped",
+      "section_ref": "5. Methodology"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Chua's 1971 prediction of the memristor",
+      "kind": "historical",
+      "summary": "Tabulating the six pairwise relations among four passive circuit variables (v, i, q, phi) exposed an empty phi-q cell, predicting the memristor decades before physical realization.",
+      "illustrates": [
+        "THESIS"
+      ],
+      "limitations": "Neural variables lack conservation laws and dimensional analysis, so the table serves only as a heuristic template, not evidence.",
+      "section_ref": "1.2 The closure-finding method and the memristor precedent"
+    },
+    {
+      "id": "E2",
+      "title": "Time-encoding machines and RKHS spike embeddings",
+      "kind": "formal_derivation",
+      "summary": "Lazar's time-encoding machines recover bandlimited signals from dense spike times (Lambda o Pi = id on a subspace), while Paiva et al. embed spike trains into RKHSs.",
+      "illustrates": [
+        "P6"
+      ],
+      "limitations": "Prior work does not embed the projection-lift pair inside a generating algebra or analyze the commutator residual.",
+      "section_ref": "2.4 Spiking neural networks and the event–continuum interface"
+    },
+    {
+      "id": "E3",
+      "title": "Differentiation and delay as Ore-extension operators",
+      "kind": "formal_derivation",
+      "summary": "Differentiation obeys d f = f' + f d (alpha = id, delta = d/dt) and delay obeys tau_s f = f(. - s) tau_s (alpha = tau_s, delta = 0), demonstrating noncommutation with coefficients.",
+      "illustrates": [
+        "P4"
+      ],
+      "limitations": "Covers linear operators; nonlinear primitives require Carleman truncation or operadic treatment.",
+      "section_ref": "4.2 The signal type: signals versus operators"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Phase 2 reduction collapses the overcomplete neural catalogue to generators of an existing finite-dimensional algebra with scalar coefficients.",
+      "targets": [
+        "THESIS"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "6.3 Falsifiability"
+    },
+    {
+      "criterion": "No graded associative quotient approximates the exact nonlinear/history-dependent composition structure within the pre-registered Gate 2 tolerance.",
+      "targets": [
+        "P5",
+        "THESIS"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "6.3 Falsifiability"
+    },
+    {
+      "criterion": "Spiking networks, including leaky integrate-and-fire with reset, cannot be recovered as a projection (Pi, R) of the derived structure (falsifying H1).",
+      "targets": [
+        "P6"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "6.3 Falsifiability"
+    },
+    {
+      "criterion": "The memory-event commutator [Pi, M] vanishes, lies in the span of generators unrelated to refractoriness/adaptation, or yields a timing kernel without STDP-like asymmetry (falsifying H2).",
+      "targets": [
+        "THESIS"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "6.3 Falsifiability"
+    },
+    {
+      "criterion": "Closure within the graded filtration introduces no new generator outside the initial catalogue (falsifying H3), or a predicted primitive fails to outperform a blinded sham replacement at matched compute.",
+      "targets": [
+        "THESIS"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "6.3 Falsifiability"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Recursive continuum (C)",
+      "definition": "The projective limit of a graded family of vector-valued RKHS or Sobolev spaces C_d with decaying weights, supporting Fréchet differentiation and finite-rank truncation.",
+      "section_ref": "4.1 The recursive continuum"
+    },
+    {
+      "term": "Ore extension",
+      "definition": "A skew polynomial ring C[e_1, ..., e_G; alpha, delta] where generators act on coefficients via e_i f = alpha_i(f) e_i + delta_i(f).",
+      "section_ref": "4.2 The signal type: signals versus operators"
+    },
+    {
+      "term": "Orthogonal (generator)",
+      "definition": "Algebraically independent of other generators under the pre-registered degree-k graded closure operations, rather than statistically decorrelated.",
+      "section_ref": "4.4 What \"orthogonal\" means here, and which closure counts"
+    },
+    {
+      "term": "Commutator deficit",
+      "definition": "A non-zero normal-form residual of [Pi, M] that fails to reduce into the span of existing generators under every completion ordering.",
+      "section_ref": "5. Methodology"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Most useful loss functions for complex-valued neural networks are real-valued and therefore non-holomorphic, requiring Wirtinger (CR) calculus for backpropagation.",
+      "status": "fact",
+      "basis": "Standard result in complex-valued neural network literature (Kreutz-Delgado 2009; Trabelsi et al. 2018).",
+      "check": "Verify Cauchy-Riemann equations for real-valued scalar loss functions of complex variables.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "By Liouville's theorem, no activation function can be both bounded and everywhere holomorphic over the complex numbers.",
+      "status": "fact",
+      "basis": "Classical theorem of complex analysis.",
+      "check": "Check standard complex analysis textbooks for Liouville's theorem.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "Chua predicted the memristor in 1971 from the missing phi-q constitutive relation among the four passive circuit variables before physical realization in 2008.",
+      "status": "fact",
+      "basis": "Cited to Chua (1971) and Strukov et al. (2008).",
+      "check": "Verify Chua (1971) IEEE Trans. Circuit Theory and Strukov et al. (2008) Nature.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "No existing work simultaneously uses recursively function-valued coefficients, interprets basis elements as operational neural generators, and derives the multiplication table from closure.",
+      "status": "interpretation",
+      "basis": "Literature survey across hypercomplex NNs, neural operators, rough-path/SSMs, SNNs, and VSAs in Section 2.",
+      "check": "Search recent ML theory literature for intersections of Ore extensions, RKHS neural operators, and Gröbner-basis closure.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Naive set-theoretic solutions to C ~ F(X, C) fail by Cantor's theorem whenever |X| >= 2, and Scott domains lack subtraction and Fréchet derivatives.",
+      "status": "derived",
+      "basis": "Cantor's cardinality theorem and standard properties of T_0 Scott topologies.",
+      "check": "Verify Cantor's theorem and the absence of linear/Fréchet structure on general Scott domains.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C6",
+      "claim": "A graded projective limit of vector-valued RKHSs C = lim C_d with decaying weights satisfies C ~ H(X; C) isometrically and supports Fréchet differentiation.",
+      "status": "hypothesis",
+      "basis": "Proposed as the first theorem to be proved in Phase 0 for a stated kernel family.",
+      "check": "Inspect the Phase 0 proof of projective-limit existence and isometric isomorphism.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C7",
+      "claim": "Because neural generators like differentiation and delay do not commute with coefficient functions, the signal space requires an Ore-type skew extension rather than a bilinear scalar algebra.",
+      "status": "derived",
+      "basis": "Follows from Leibniz rule and time-shift action on function-valued coefficients.",
+      "check": "Verify Ore extension axioms (alpha_i endomorphism, delta_i alpha_i-derivation) for differentiation and delay.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C8",
+      "claim": "Spiking is the image of a stateful projection-reset operator (Pi, R) paired with a continuous lift Lambda forming an adjunction or Galois connection.",
+      "status": "hypothesis",
+      "basis": "Working hypothesis H1 generalizing time-encoding machines and RKHS spike embeddings.",
+      "check": "Test whether LIF and graded-spike models are recovered as projections of the derived structure in Phase 6.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C9",
+      "claim": "The memory-event commutator [Pi, M] is nonzero and reproduces refractory, adaptation, and STDP-like asymmetric plasticity dynamics.",
+      "status": "hypothesis",
+      "basis": "Working hypothesis H2 with pre-registered algebraic and symmetry failure criteria.",
+      "check": "Compute [Pi, M] normal form in Phase 4 and check timing-kernel symmetry.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C10",
+      "claim": "Closure of the neural transformation catalogue inside the degree-k graded filtration requires at least one new generator with no current named architectural counterpart.",
+      "status": "hypothesis",
+      "basis": "Working hypothesis H3—the primary falsifiable prediction of the proposal.",
+      "check": "Run Phase 4 automated Gröbner-basis completion across 100+ orderings and check whether any commutator/product leaves the span.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C11",
+      "claim": "Surrogate gradients and eligibility traces for spiking networks arise as the formal adjoint of the temperature-smoothed system (Pi_tau, Lambda).",
+      "status": "conjecture",
+      "basis": "Centrepiece conjecture of Phase 5, not yet derived.",
+      "check": "Derive the adjoint of (Pi_tau, Lambda) and compare against standard surrogate gradient forms (Neftci et al. 2019).",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C12",
+      "claim": "Over noncommutative algebras such as quaternions, the naive difference-quotient definition of holomorphy forces functions to be affine (Fueter's obstruction).",
+      "status": "fact",
+      "basis": "Classical result in quaternionic/Clifford analysis (Fueter 1934; Brackx et al. 1982).",
+      "check": "Verify Fueter (1934) and Brackx, Delanghe & Sommen (1982).",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P2",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P3",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P4",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P5",
+      "to": "P4",
+      "relation": "qualifies"
+    },
+    {
+      "from": "P6",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P7",
+      "to": "P6",
+      "relation": "supports"
+    },
+    {
+      "from": "P8",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P9",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "K1",
+      "to": "THESIS",
+      "relation": "undercuts"
+    },
+    {
+      "from": "K2",
+      "to": "P3",
+      "relation": "attacks"
+    },
+    {
+      "from": "K3",
+      "to": "P5",
+      "relation": "qualifies"
+    },
+    {
+      "from": "K4",
+      "to": "THESIS",
+      "relation": "undercuts"
+    },
+    {
+      "from": "K5",
+      "to": "P9",
+      "relation": "qualifies"
+    },
+    {
+      "from": "E1",
+      "to": "THESIS",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E2",
+      "to": "P6",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E3",
+      "to": "P4",
+      "relation": "illustrates"
+    }
+  ],
+  "symbols": [
+    {
+      "symbol": "C",
+      "meaning": "Recursively function-valued continuum (projective limit of graded Hilbert spaces C_d)",
+      "section_ref": "4.1 The recursive continuum"
+    },
+    {
+      "symbol": "S",
+      "meaning": "Signal/operator Ore extension C[e_1, ..., e_G; alpha, delta]",
+      "section_ref": "4.2 The signal type: signals versus operators"
+    },
+    {
+      "symbol": "e_i",
+      "meaning": "Primitive neural operational generator",
+      "section_ref": "1.1 The complex-analysis analogy"
+    },
+    {
+      "symbol": "alpha_i, delta_i",
+      "meaning": "Endomorphism and alpha_i-derivation defining how generator e_i commutes with coefficients",
+      "section_ref": "4.2 The signal type: signals versus operators"
+    },
+    {
+      "symbol": "K_{ij}^k",
+      "meaning": "Operator-valued structure constants C -> C for generator products",
+      "section_ref": "4.2 The signal type: signals versus operators"
+    },
+    {
+      "symbol": "(Pi, R)",
+      "meaning": "Stateful eventization projection with reset C -> E x C",
+      "section_ref": "4.3 The event projection, reset, and lift"
+    },
+    {
+      "symbol": "Lambda",
+      "meaning": "Continuous lift from event structures E to continuum C",
+      "section_ref": "4.3 The event projection, reset, and lift"
+    },
+    {
+      "symbol": "Pi_tau",
+      "meaning": "Temperature-controlled differentiable relaxation of event projection Pi",
+      "section_ref": "4.3 The event projection, reset, and lift"
+    }
+  ],
+  "tables": [
+    {
+      "title": "Overcomplete enumeration of neural primitives",
+      "columns": [
+        "Family",
+        "Candidate primitives"
+      ],
+      "summary": "Ten families of artificial and biological neural transformations (Linear, Pointwise, Structural, Analytic, Temporal, Event, State, Multiplicative, Normalising, Representational) compiled for Phase 2 reduction.",
+      "row_count": 10,
+      "section_ref": "5. Methodology"
+    },
+    {
+      "title": "Residual risks and mitigations",
+      "columns": [
+        "Risk",
+        "Mitigation"
+      ],
+      "summary": "Fifteen mathematical, methodological, and engineering risks paired with pre-registered mitigations.",
+      "row_count": 15,
+      "section_ref": "7. Risks and Mitigations"
+    },
+    {
+      "title": "24-month work plan and freeze gates",
+      "columns": [
+        "Period",
+        "Track",
+        "Phase",
+        "Milestones"
+      ],
+      "summary": "Parallel theory and systems tracks separated by three hard freeze gates at Months 3, 9, and 14.",
+      "row_count": 8,
+      "section_ref": "9. Work Plan"
+    }
+  ],
+  "open_problems": [
+    {
+      "id": "O1",
+      "statement": "RQ1 — Well-definedness: Prove existence and isometric fixed-point property C ~ H(X; C) for a differentiable, low-rank truncatable recursive continuum.",
+      "status": "open",
+      "section_ref": "3. Research Questions and Hypotheses"
+    },
+    {
+      "id": "O2",
+      "statement": "RQ2 — Generators: Determine the order-invariant minimal generating set from an overcomplete neural primitive catalogue via randomized Gröbner completion.",
+      "status": "open",
+      "section_ref": "3. Research Questions and Hypotheses"
+    },
+    {
+      "id": "O3",
+      "statement": "RQ3 — Structure: Determine commutation rules (alpha_i, delta_i), associativity/projection error, and isomorphism to known algebra classes.",
+      "status": "open",
+      "section_ref": "3. Research Questions and Hypotheses"
+    },
+    {
+      "id": "O4",
+      "statement": "RQ4 — Closure: Test whether degree-k graded closure demands a new primitive outside the initial catalogue (H3).",
+      "status": "open",
+      "section_ref": "3. Research Questions and Hypotheses"
+    },
+    {
+      "id": "O5",
+      "statement": "RQ5 — Calculus: Formulate Dirac/monogenic S-differentiability, Fueter/Liouville obstructions, and derive spiking surrogate gradients from (Pi_tau, Lambda).",
+      "status": "open",
+      "section_ref": "3. Research Questions and Hypotheses"
+    },
+    {
+      "id": "O6",
+      "statement": "RQ6 — Utility: Benchmark S-valued networks on iso-FLOP/iso-latency Pareto frontiers against strong baselines with four-way structural ablations.",
+      "status": "open",
+      "section_ref": "3. Research Questions and Hypotheses"
+    }
+  ],
+  "procedures": [
+    {
+      "title": "Closure-finding research pipeline (Phases 0–6)",
+      "mode_or_level": "24-month pre-registered programme",
+      "steps": [
+        "Phase 0: Construct graded RKHS projective limit C and define degree-k closure rules (Gate 1 freeze at Month 3).",
+        "Phase 1: Compile overcomplete catalogue of neural primitives with operational definitions.",
+        "Phase 2: Run automated noncommutative Gröbner-basis completion across 100+ randomized monomial orderings to extract the invariant core.",
+        "Phase 3: Construct Ore-extension commutation rules, multiplication table, and graded associative quotient (Gate 2 freeze at Month 9).",
+        "Phase 4: Compute closure and [Pi, M] commutators to test H2 and H3.",
+        "Phase 5: Develop monogenic S-calculus, gradient rules, and surrogate-gradient derivation (Gate 3 freeze at Month 14).",
+        "Phase 6: Build JAX/PyTorch library, run recovery tests, and evaluate two benchmark domains with four-way ablations."
+      ],
+      "section_ref": "5. Methodology"
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "Abstract",
+      "level": 2,
+      "voice": "author",
+      "summary": "Summarizes the proposal to derive a generating algebra of neural signal transformations over recursively function-valued Hilbert coefficients using Ore extensions and automated closure.",
+      "point_ids": []
+    },
+    {
+      "index": 2,
+      "heading": "1. Motivation",
+      "level": 2,
+      "voice": "author",
+      "summary": "Motivates the programme via complex analysis, Chua's memristor closure template (with explicit disanalogy limits), and the convergence of three ML research lines.",
+      "point_ids": [
+        "P1"
+      ]
+    },
+    {
+      "index": 3,
+      "heading": "2. Background and Related Work",
+      "level": 2,
+      "voice": "author",
+      "summary": "Surveys complex/hypercomplex NNs, neural operators, spiking networks, rough-path/SSMs, and VSAs, locating the proposal at their intersection.",
+      "point_ids": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "index": 4,
+      "heading": "3. Research Questions and Hypotheses",
+      "level": 2,
+      "voice": "author",
+      "summary": "Defines RQ1–RQ6 and three working hypotheses (H1 spiking adjunction, H2 memory-event commutator, H3 closure-required new generator).",
+      "point_ids": [
+        "P6"
+      ]
+    },
+    {
+      "index": 5,
+      "heading": "4. Formal Framework",
+      "level": 2,
+      "voice": "author",
+      "summary": "Specifies the graded RKHS projective limit C, Ore-extension signal type S, Carleman projection, (Pi, R) -| Lambda adjunction, and degree-k algebraic closure.",
+      "point_ids": [
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ]
+    },
+    {
+      "index": 6,
+      "heading": "5. Methodology",
+      "level": 2,
+      "voice": "author",
+      "summary": "Details Phases 0–6, pre-registered Gate 1–3 freezes, 100+ randomized Gröbner completion runs, commutator deficit tests, and Dirac/monogenic calculus.",
+      "point_ids": [
+        "P9"
+      ]
+    },
+    {
+      "index": 7,
+      "heading": "6. Evaluation",
+      "level": 2,
+      "voice": "author",
+      "summary": "Establishes theoretical success criteria, two empirical benchmark domains, iso-FLOP/latency metrics, four-way structural ablations, and explicit falsifiers.",
+      "point_ids": []
+    },
+    {
+      "index": 8,
+      "heading": "7. Risks and Mitigations",
+      "level": 2,
+      "voice": "author",
+      "summary": "Catalogs 15 mathematical, methodological, and engineering risks alongside pre-registered mitigations.",
+      "point_ids": []
+    },
+    {
+      "index": 9,
+      "heading": "8. Expected Contributions",
+      "level": 2,
+      "voice": "author",
+      "summary": "Lists eight deliverables from the foundational continuum construction to an open-source JAX/PyTorch library and proof notebooks.",
+      "point_ids": []
+    },
+    {
+      "index": 10,
+      "heading": "9. Work Plan",
+      "level": 2,
+      "voice": "author",
+      "summary": "Maps the 24-month schedule across parallel theory and systems tracks separated by three freeze gates.",
+      "point_ids": []
+    },
+    {
+      "index": 11,
+      "heading": "10. Conclusion",
+      "level": 2,
+      "voice": "author",
+      "summary": "Concludes that pre-registered closure analysis can settle whether spiking is primitive, how commutators encode neural dynamics, and whether any neural operation is missing.",
+      "point_ids": []
+    },
+    {
+      "index": 12,
+      "heading": "References",
+      "level": 2,
+      "voice": "author",
+      "summary": "Lists 34 academic references spanning circuit theory, complex/Clifford analysis, neural operators, SNNs, rough paths, SSMs, and VSAs.",
+      "point_ids": []
+    }
+  ],
+  "citations": [
+    {
+      "key": "chua1971",
+      "title": "Memristor — The missing circuit element",
+      "authors": [
+        "L. O. Chua"
+      ],
+      "year": 1971,
+      "publisher": "IEEE Transactions on Circuit Theory",
+      "raw": "Chua, L. O. (1971). Memristor — The missing circuit element. IEEE Transactions on Circuit Theory, 18(5), 507–519."
+    },
+    {
+      "key": "ore1933",
+      "title": "Theory of non-commutative polynomials",
+      "authors": [
+        "O. Ore"
+      ],
+      "year": 1933,
+      "publisher": "Annals of Mathematics",
+      "raw": "Ore, O. (1933). Theory of non-commutative polynomials. Annals of Mathematics, 34(3), 480–508."
+    },
+    {
+      "key": "fueter1934",
+      "title": "Die Funktionentheorie der Differentialgleichungen Δu = 0 und ΔΔu = 0 mit vier reellen Variablen",
+      "authors": [
+        "R. Fueter"
+      ],
+      "year": 1934,
+      "publisher": "Commentarii Mathematici Helvetici",
+      "raw": "Fueter, R. (1934). Die Funktionentheorie der Differentialgleichungen Δu = 0 und ΔΔu = 0 mit vier reellen Variablen. Commentarii Mathematici Helvetici, 7, 307–330."
+    },
+    {
+      "key": "neftci2019",
+      "title": "Surrogate gradient learning in spiking neural networks",
+      "authors": [
+        "E. O. Neftci",
+        "H. Mostafa",
+        "F. Zenke"
+      ],
+      "year": 2019,
+      "publisher": "IEEE Signal Processing Magazine",
+      "raw": "Neftci, E. O., Mostafa, H., & Zenke, F. (2019). Surrogate gradient learning in spiking neural networks. IEEE Signal Processing Magazine, 36(6), 51–63."
+    },
+    {
+      "key": "lazar2004",
+      "title": "Perfect recovery and sensitivity analysis of time encoded bandlimited signals",
+      "authors": [
+        "A. A. Lazar",
+        "L. T. Tóth"
+      ],
+      "year": 2004,
+      "publisher": "IEEE Transactions on Circuits and Systems I",
+      "raw": "Lazar, A. A., & Tóth, L. T. (2004). Perfect recovery and sensitivity analysis of time encoded bandlimited signals. IEEE Transactions on Circuits and Systems I, 51(10), 2060–2073."
+    },
+    {
+      "key": "paiva2009",
+      "title": "A reproducing kernel Hilbert space framework for spike train signal processing",
+      "authors": [
+        "A. R. C. Paiva",
+        "I. Park",
+        "J. C. Príncipe"
+      ],
+      "year": 2009,
+      "publisher": "Neural Computation",
+      "raw": "Paiva, A. R. C., Park, I., & Príncipe, J. C. (2009). A reproducing kernel Hilbert space framework for spike train signal processing. Neural Computation, 21(2), 424–449."
+    },
+    {
+      "key": "kreutzdelgado2009",
+      "title": "The complex gradient operator and the CR-calculus",
+      "authors": [
+        "K. Kreutz-Delgado"
+      ],
+      "year": 2009,
+      "publisher": "arXiv:0906.4835",
+      "raw": "Kreutz-Delgado, K. (2009). The complex gradient operator and the CR-calculus. arXiv:0906.4835."
+    },
+    {
+      "key": "trabelsi2018",
+      "title": "Deep complex networks",
+      "authors": [
+        "C. Trabelsi",
+        "et al."
+      ],
+      "year": 2018,
+      "publisher": "ICLR",
+      "raw": "Trabelsi, C., et al. (2018). Deep complex networks. ICLR."
+    }
+  ],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [],
+    "mentions_missing_works": []
+  },
+  "source": {
+    "original_path": "input/function_networks.md",
+    "format": "markdown",
+    "sha256": "b7db29907f527c0b008984876bd44b9809cffd9b7ec20208376d9b86188090a3",
+    "ingested_at": "2026-12-19T00:27:41.651Z",
+    "word_count": 9851,
+    "auto_name_source": "detected-title",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "clean",
+    "notes": "The v1.1.0 schema's symbols, tables, open_problems, and procedures blocks accommodated this technical research proposal cleanly. Note that essay.md contains two stray bullet lines at the very end after References (lines 744-745).",
+    "deficiencies": [],
+    "unmapped_elements": []
+  }
+}

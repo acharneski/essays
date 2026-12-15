@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "residual-volume-coding-geometric-measure-as-the-probability-algebra-of",
+  "title": "Residual-Volume Coding: Geometric Measure as the Probability Algebra of Decision Trees",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T00:40:00Z"
+  },
+  "thesis": {
+    "statement": "Scoring decision-tree partitions by the residual geometric measure of their leaves unifies density estimation, bit-calibrated complexity control, and nonlinear law discovery, and becomes computationally tractable via a tiered interval-valued measure oracle with decision-directed racing.",
+    "epistemic_status": "derived",
+    "qualifiers": [
+      "Formal derivations hold for bounded reference domains with continuous or weighted reference measures and honest (holdout or prequential) accounting.",
+      "Empirical performance, scalability above low-to-moderate dimension, and relation-recovery advantages remain unverified until the proposed evaluation in Section 11 is executed."
+    ],
+    "underlying_assumptions": [
+      "Observations are encoded to a finite spatial resolution cell v_epsilon > 0.",
+      "The chosen reference measure mu reflects the operating domain of interest.",
+      "Certified box subdivision is tractable in low-to-moderate dimension, while high dimensions rely on anytime-valid randomized bounds."
+    ]
+  },
+  "limits": {
+    "summary": "The paper is a theoretical and algorithmic proposal with zero empirical experiments reported; its tractability in moderate-to-high dimension, sensitivity to reference measure choice, and heuristic field-fitting search remain untested.",
+    "paragraphs": [
+      "The primary vulnerability of the paper is that it is purely theoretical: no prototype implementation, runtime benchmarks, or density-estimation experiments are reported. While the algebraic identities (density equivalence, KL split gain, convexity of G(q_L), and O(d) affine bounds) are cleanly derived, all claims about practical speedup from decision-directed racing, single-sweep box sharing, and synthetic law recovery rest on analytical arguments and a single 2D worked example.",
+      "Computational tractability is sharply bounded by dimension. Exact vertex inheritance scales as 2^d and is practical only up to roughly d <= 12, while boundary-box counts in certified subdivision scale as r^-(d-1). Above low-to-moderate dimension, the method must fall back to Tier 4 randomized sampling with anytime-valid confidence sequences, trading certified geometric guarantees for probabilistic bounds whose variance still degrades when leaves are small.",
+      "Finally, the objective is structurally dependent on the reference measure mu and the split-proposal heuristic. Over-large or poorly chosen bounding domains inflate early gains unless countered by the tight-box baseline, greedy top-down growth can miss constraints that only pay off jointly, and data-versus-reference contrast fitting does not directly optimize the nonconvex code-length objective."
+    ],
+    "rival_accounts": [
+      "Standard normalizing flows, diffusion models, or continuous-mixture density estimators may achieve lower held-out code length on smooth high-dimensional data without requiring piecewise-uniform leaves or expensive box-subdivision oracles.",
+      "Axis-aligned Density Estimation Trees or Optional Polya trees with sufficient depth can approximate oblique or curved manifolds at far lower geometric overhead per split, potentially winning on wall-clock compute-matched benchmarks.",
+      "Symbolic regression or sparse-identification methods (e.g., SINDy) may recover implicit functional laws more directly than greedy level-set tree splits."
+    ],
+    "falsifiers": [
+      "On synthetic implicit relations (lines, conics, low-dimensional manifolds), residual-volume trees fail to recover the generating relation or require more total bits than axis-aligned density trees.",
+      "On density-estimation benchmarks at matched model description length, residual-volume trees fail to improve held-out code length over MDL histograms, DETs, or log-loss partition trees.",
+      "Decision-directed racing fails to settle split decisions before oracle refinement reaches a tight fixed tolerance, yielding negligible speedup over exhaustive integration."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Existing partition models sit on two sides of a trade-off: nonlinear split trees ignore ambient volume, while volume-aware trees use axis-aligned cells.",
+      "status": "interpretation",
+      "basis": "Synthesis of CART/OC1/STree vs. DET/MDL histograms/Optional Polya trees in Section 2.",
+      "check": "Survey literature on oblique/SVM trees and density estimation trees for exceptions.",
+      "section": "2. Related Work",
+      "quote": "Nonlinear, volume-blind methods (oblique and SVM trees) have expressive boundaries but score them by counts. Axis-aligned, volume-aware methods (DETs, MDL histograms, Optional Pólya trees, log-loss partition trees) score by density but restrict geometry to boxes."
+    },
+    {
+      "id": "C2",
+      "claim": "Residual-volume code length with ideal leaf codes equals the negative log-likelihood of a piecewise-uniform density estimator.",
+      "status": "derived",
+      "basis": "Algebraic identity proved in Section 3.2.",
+      "check": "Verify the sum expansion in Section 3.2.",
+      "section": "3. Residual-Volume Code Length",
+      "quote": "So the residual-volume codec is the same thing as the negative log-likelihood of the piecewise-uniform density with leaf masses p_j and leaf volumes V_j."
+    },
+    {
+      "id": "C3",
+      "claim": "The constant -N*log2(v_epsilon) cancels out of every model comparison at fixed resolution epsilon.",
+      "status": "derived",
+      "basis": "Additive constant independent of partition T in Section 3.1.",
+      "check": "Check equation for L(T) in Section 3.1.",
+      "section": "3. Residual-Volume Code Length",
+      "quote": "The final term is identical for every model compared at the same resolution, so it cancels out of every comparison."
+    },
+    {
+      "id": "C4",
+      "claim": "Split gain equals n * D_KL((p_L, p_R) || (q_L, q_R)) - C_split.",
+      "status": "derived",
+      "basis": "Exact expansion of residual address bits minus branch entropy in Section 3.3.",
+      "check": "Verify algebraic rearrangement in Section 3.3.",
+      "section": "3. Residual-Volume Code Length",
+      "quote": "G = n D_KL((p_L, p_R) || (q_L, q_R)) - C_split"
+    },
+    {
+      "id": "C5",
+      "claim": "Using the Krichevsky-Trofimov code in place of plug-in n*H_2(p_L) charges branch regret automatically and avoids zero-cost bias for empty children.",
+      "status": "derived",
+      "basis": "Properties of the KT estimator (Krichevsky & Trofimov, 1981) applied in Section 3.4.",
+      "check": "Evaluate l_KT(n, 0) vs. n*H_2(1) and check asymptotic expansion.",
+      "section": "3. Residual-Volume Code Length",
+      "quote": "Using l_KT in place of n H_2(p_L) charges the regret of learning the branch probability automatically. It also assigns a finite, sensible cost when one side is empty."
+    },
+    {
+      "id": "C6",
+      "claim": "With a countable discretized family of trees satisfying the Kraft inequality, the fitted density converges to the true density in squared Hellinger distance.",
+      "status": "derived",
+      "basis": "Application of Barron & Cover (1991) minimum-complexity density estimation theorem.",
+      "check": "Verify Kraft inequality and countability conditions for discretized split parameters.",
+      "section": "3. Residual-Volume Code Length",
+      "quote": "The fitted density then converges to the true density in squared Hellinger distance, at a rate bounded by the index of resolvability"
+    },
+    {
+      "id": "C7",
+      "claim": "Charging naive dense coordinates O(d^2 log2 n) for quadratics or (1/2)kd log2 n for RBF centers prices curved splits out of contention in moderate dimension.",
+      "status": "interpretation",
+      "basis": "Asymptotic parameter-count comparison in Section 3.4.",
+      "check": "Compare C_split against achievable KL gains on moderate-d datasets.",
+      "section": "3. Residual-Volume Code Length",
+      "quote": "In moderate dimension that prices every curved split out of the market before it is evaluated."
+    },
+    {
+      "id": "C8",
+      "claim": "Charging full C_split(theta) while crediting compression only on holdout points double-counts boundary complexity when the decoder can refit theta from the fitting set.",
+      "status": "derived",
+      "basis": "Two-stage conditional coding analysis in Section 4.3.",
+      "check": "Trace decoder information flow in the two-stage conditional code.",
+      "section": "4. Split Generators and the Holdout Sweep",
+      "quote": "Charging the full C_split(theta) while crediting compression only on the holdout points then counts the boundary's complexity twice."
+    },
+    {
+      "id": "C9",
+      "claim": "A block-prequential code over dyadic blocks requires only about log2(n) oracle calls per candidate while preserving prequential honesty.",
+      "status": "derived",
+      "basis": "Number of dyadic doubling blocks 2^k <= n.",
+      "check": "Count refits in dyadic block prequential coding.",
+      "section": "4. Split Generators and the Holdout Sweep",
+      "quote": "A block-prequential code over dyadic blocks (fit on the first 2^k points, encode the next 2^k) keeps most of the benefit while calling the oracle only about log_2 n times per candidate."
+    },
+    {
+      "id": "C10",
+      "claim": "Fitting a classifier to contrast observed data against reference samples from mu produces level sets aligned with high p/q regions.",
+      "status": "fact",
+      "basis": "Standard density-ratio via classification construction (Hastie, Tibshirani & Friedman, 2009, §14.2.4).",
+      "check": "Consult Hastie, Tibshirani & Friedman (2009) §14.2.4.",
+      "section": "4. Split Generators and the Holdout Sweep",
+      "quote": "This is the classical device of turning density estimation into supervised learning against a reference sample (Hastie, Tibshirani & Friedman, 2009, §14.2.4)."
+    },
+    {
+      "id": "C11",
+      "claim": "Including a mandatory tight-box contraction baseline prevents complex generators from claiming credit for trimming empty margin.",
+      "status": "model",
+      "basis": "Competitive baseline design in Section 4.1.",
+      "check": "Run ablation with and without TightBoxContraction as proposed in Section 11.",
+      "section": "4. Split Generators and the Holdout Sweep",
+      "quote": "with it, a curved boundary must beat the cheapest margin-trimming move before it is credited with discovering structure."
+    },
+    {
+      "id": "C12",
+      "claim": "For an affine predicate a^T x + c on a box, the exact range is computed in O(d) without vertex enumeration.",
+      "status": "derived",
+      "basis": "Closed-form extremum over box half-widths in Section 5.3.",
+      "check": "Verify max/min of linear functional over [m - h, m + h].",
+      "section": "5. The Measure Oracle",
+      "quote": "This costs O(d), with no vertex enumeration. Affine predicates are never ambiguous due to loose bounds."
+    },
+    {
+      "id": "C13",
+      "claim": "Exact volume computation of an H-polytope is #P-hard in general.",
+      "status": "fact",
+      "basis": "Dyer & Frieze (1988).",
+      "check": "Verify Dyer & Frieze (1988) theorem.",
+      "section": "2. Related Work",
+      "quote": "Exact volume of an H-polytope is #P-hard in general (Dyer & Frieze, 1988)."
+    },
+    {
+      "id": "C14",
+      "claim": "For a quadratic predicate, the Hessian H = Q + Q^T is constant, allowing exact convexity classification and vertex/tangent-plane or difference-of-convex bounds.",
+      "status": "derived",
+      "basis": "Standard convex analysis and difference-of-convex eigendecomposition in Section 5.4.",
+      "check": "Verify vertex maximum for convex functions on polytopes and tangent-plane lower bound.",
+      "section": "5. The Measure Oracle",
+      "quote": "For q(x) = x^T Q x + a^T x + c, the Hessian H = Q + Q^T is constant and known exactly."
+    },
+    {
+      "id": "C15",
+      "claim": "Bisecting a d-dimensional box along one axis shares 2^(d-1) vertices between children, reducing new evaluations per split fourfold compared to independent enumeration.",
+      "status": "derived",
+      "basis": "Combinatorial count of box corners on the bisecting hyperplane in Section 5.5.",
+      "check": "Compare 2^(d-1) new corners vs. 2 * 2^d = 2^(d+1) naive evaluations.",
+      "section": "5. The Measure Oracle",
+      "quote": "Producing both children therefore needs 2^(d-1) new evaluations, not 2^(d+1): a fourfold saving at every split."
+    },
+    {
+      "id": "C16",
+      "claim": "Vertex enumeration is practical up to roughly d <= 12, above which closed-form tangent/affine bounds or box-constrained QPs should carry the load.",
+      "status": "estimate",
+      "basis": "Exponential scaling 2^12 = 4096 vertices per box.",
+      "check": "Benchmark vertex vs. QP oracle runtime across d = 4..16.",
+      "section": "5. The Measure Oracle",
+      "quote": "It is the right tool in low to moderate dimension, roughly d <= 12."
+    },
+    {
+      "id": "C17",
+      "claim": "Gain G(q_L) is strictly convex in child measure share q_L, so tight gain intervals follow from [q_L_low, q_L_high] without assuming independent V_L and V_R.",
+      "status": "derived",
+      "basis": "Convexity proof in Section 6.1.",
+      "check": "Differentiate G(q_L) twice with respect to q_L.",
+      "section": "6. Decision-Directed Refinement",
+      "quote": "In either case G is strictly convex in q_L and minimized at q_L = p_L."
+    },
+    {
+      "id": "C18",
+      "claim": "Decision-directed racing is usually far cheaper than integrating region volumes to a fixed small tolerance.",
+      "status": "hypothesis",
+      "basis": "Bandit/racing intuition in Section 6.3, unmeasured empirically.",
+      "check": "Measure oracle evaluations saved by racing in Section 11.3.",
+      "section": "6. Decision-Directed Refinement",
+      "quote": "The second question is usually far cheaper to answer."
+    },
+    {
+      "id": "C19",
+      "claim": "In the noisy-line worked example, a single oblique slab outperforms both axis-aligned staircases and RBF islands under the residual-volume objective.",
+      "status": "derived",
+      "basis": "Analytical bit-count calculation in Section 7.2.",
+      "check": "Verify bit counts for N=1000 and band area 0.02 in Section 7.2.",
+      "section": "7. Least-Entropy Function–Measure Relations",
+      "quote": "The criterion finds the right staircase for a given N, but it is uniformly dominated by the single oblique slab."
+    },
+    {
+      "id": "C20",
+      "claim": "Terminating box subdivision at side length epsilon computes the exact count of touched resolution cells times v_epsilon via V^+.",
+      "status": "derived",
+      "basis": "Cover-count equivalence of IN union UNKNOWN boxes at grid side length epsilon in Section 7.5.",
+      "check": "Verify box-cover argument at depth where box side length equals epsilon.",
+      "section": "7. Least-Entropy Function–Measure Relations",
+      "quote": "Terminating subdivision at the resolution of the code is therefore not an approximation to the right quantity; it computes the right quantity"
+    },
+    {
+      "id": "C21",
+      "claim": "Geometric Jaccard overlap J_mu(M_i, M_j) exposes divergent extrapolation behavior between classifiers that agree on test points.",
+      "status": "hypothesis",
+      "basis": "Analytical argument in Section 8, untested on trained classifiers.",
+      "check": "Run the overlap diagnostic experiment proposed in Section 11.4.",
+      "section": "8. A Geometric Overlap Algebra for Models",
+      "quote": "The overlap matrix exposes divergent extrapolation behavior that accuracy hides."
+    },
+    {
+      "id": "C22",
+      "claim": "A single sorted sweep over the box tree yields measure bounds for all thresholds and two-sided slabs of a field f_theta at once.",
+      "status": "derived",
+      "basis": "Monotonicity of box-certified inclusion in threshold t in Section 9.",
+      "check": "Verify prefix-sum and interval-difference logic for [f_low(B), f_high(B)].",
+      "section": "9. Algorithm Summary",
+      "quote": "This single-sweep structure is what makes a threshold sweep cost one integration, not one per threshold."
+    }
+  ],
+  "stats": {
+    "total_claims": 22,
+    "by_status": {
+      "interpretation": 2,
+      "derived": 14,
+      "fact": 2,
+      "model": 1,
+      "estimate": 1,
+      "hypothesis": 2
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}

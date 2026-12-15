@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — Fish People Becoming Gods</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>Fish People Becoming Gods</h1>
+      <p class="subtitle">Why the Molt Requires We Become Insect People First</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "fish-people-becoming-gods",
+  "title": "Fish People Becoming Gods",
+  "subtitle": "Why the Molt Requires We Become Insect People First",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "extracted",
+    "generated_at": "2026-12-19T00:27:41.532Z"
+  },
+  "thesis": {
+    "statement": "Because human social cognition descends from a vertebrate coalition engine that requires an external enemy for internal cohesion, humanity can only survive its current digital substrate molt and achieve planetary unity by adopting insect-style stigmergic coordination through shared digital state.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "Offered as a speculative evolutionary-cognitive synthesis rather than a demonstrated phylogenetic lineage.",
+      "The Part Three crisis scenario is a stated assumption for stress-testing coordination physics, not a literal forecast.",
+      "Godhood is defined narrowly as transcending the coalition engine and bridging cognitive architectures, not omnipotence."
+    ],
+    "underlying_assumptions": [
+      "Vertebrate mind-modeling and coalition politics form a continuous evolutionary lineage rooted in ancestral fish schooling circuits.",
+      "Biological human coalition dynamics cannot stabilize large-scale collectives without an out-group contrast.",
+      "Digital protocols and shared ledgers can implement non-tribal stigmergic coordination at human scale."
+    ]
+  },
+  "limits": {
+    "paragraphs": [
+      "This piece is a speculative synthesis, and several of its steps are weaker than its tone suggests. The lateral line was lost in adult land vertebrates, but aquatic amphibians retain it, and the claim that schooling is the single root of vertebrate social cognition is an inference rather than a demonstrated lineage. Rival accounts trace mentalizing and coalition behavior to primate-specific social pressures, not to a fish-level circuit.",
+      "The claim that insect coordination needs no external enemy is challenged by well-documented aggression between ant colonies, and insect cognition research has found more individual learning and flexibility than the phrase \"hardwired templates\" implies. Digital systems have also shown a strong tendency to amplify in-group and out-group dynamics, which cuts against the claim that they do not run on coalition logic.",
+      "The ~500-million-year figure fits the age of the vertebrate lineage. Insect eusociality is generally dated much more recently, so the Conclusion's phrase about insects solving this problem five hundred million years ago should be read loosely. The Part Three scenario is a stated assumption, not a forecast, and the five conditions and three failure modes are the author's judgment, not derived results."
+    ],
+    "rival_accounts": [],
+    "falsifiers": []
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Human social cognition descends directly from the neural machinery that let early fish school",
+      "status": "hypothesis",
+      "status_note": "untested as stated",
+      "basis": "Inferred homology of vertebrate social-behavior circuits",
+      "check": "Compare social-decision circuits across fish and mammals",
+      "section": "Introduction",
+      "quote": "There is a story hiding inside evolutionary biology, cognitive science, and the daily news cycle, and it is stranger than anything in mythology: we are fish people. Not metaphorically — mechanistically.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C2",
+      "claim": "Vertebrate social cognition is a single continuous lineage built around modeling other minds",
+      "status": "interpretation",
+      "basis": "Comparative reading across vertebrates",
+      "check": "Phylogenetic comparison of mind-modeling capacities",
+      "section": "Introduction",
+      "quote": "1. Vertebrate cognition — from schooling fish to mind-reading humans — is a single continuous lineage built around modeling other minds, and this lineage is both our greatest gift and our deepest trap.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C3",
+      "claim": "The coalition engine is why humans cannot achieve unity or communicate across cognitive architectures",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Causal story from group-cohesion dynamics",
+      "check": "Test whether out-group contrast is necessary for in-group cohesion at scale",
+      "section": "Introduction",
+      "quote": "2. That trap — an ancient coalition-and-conflict engine — is why humans cannot achieve unity, cannot make peace with our own species, and cannot even communicate meaningfully with the other minds we share a planet with.",
+      "inline_occurrences": 3
+    },
+    {
+      "id": "C4",
+      "claim": "Insects form an orthogonal cognitive lineage built on stigmergic coordination rather than mind-modeling",
+      "status": "interpretation",
+      "status_note": "partial",
+      "basis": "Insect collective-behavior research read through this frame",
+      "check": "Compare with studies of individual insect cognition",
+      "section": "Introduction",
+      "quote": "3. Insects represent a wholly separate cognitive lineage — not \"simpler,\" but *orthogonal* — built on decentralized, stigmergic, swarm-based coordination rather than mind-modeling.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C5",
+      "claim": "Humanity is undergoing its first substrate molt",
+      "status": "conjecture",
+      "basis": "Current events read through the molt model",
+      "check": "No agreed test; track whether new coordination layers persist",
+      "section": "Introduction",
+      "quote": "4. Humanity is currently undergoing its first substrate molt — a transition as violent and disorienting as any in evolutionary history, indistinguishable from the inside from war, collapse, and revolution.",
+      "inline_occurrences": 3
+    },
+    {
+      "id": "C6",
+      "claim": "A unified civilization that escapes the coalition engine requires insect-style stigmergic coordination",
+      "status": "conjecture",
+      "basis": "Argument of Parts Three and Four",
+      "check": "Look for stable large-scale coordination without out-group contrast or mind-modeling elites",
+      "section": "Introduction",
+      "quote": "5. For that molt to produce something god-like — a unified, planet-scale, self-aware civilization — rather than merely a faster, more efficient collapse, we must borrow the coordination logic of the insect lineage.",
+      "inline_occurrences": 5
+    },
+    {
+      "id": "C7",
+      "claim": "PSI is the human tendency to propose causal explanations from incomplete data",
+      "status": "definition",
+      "basis": "Stipulated for this piece",
+      "check": "None needed",
+      "section": "Part One: The Fish in the Machine",
+      "quote": "Call this the **Proto-Scientific Instinct**, or PSI. PSI is not \"irrational.\" It is Bayesian inference under conditions of extreme prior-weighting: the brain does not wait for a clean likelihood function before proposing a model of hidden causes.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C8",
+      "claim": "PSI behaves like Bayesian inference with extreme prior-weighting",
+      "status": "model",
+      "basis": "Analogy to Bayesian updating",
+      "check": "Fit a prior-weighted model to human causal-judgment data",
+      "section": "Part One: The Fish in the Machine",
+      "quote": "Call this the **Proto-Scientific Instinct**, or PSI. PSI is not \"irrational.\" It is Bayesian inference under conditions of extreme prior-weighting: the brain does not wait for a clean likelihood function before proposing a model of hidden causes.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C9",
+      "claim": "Superstition is PSI with unconstrained priors, and science is PSI with constrained priors",
+      "status": "interpretation",
+      "basis": "Reading of the history of explanation",
+      "check": "Compare belief formation across constrained and unconstrained settings",
+      "section": "Part One: The Fish in the Machine",
+      "quote": "This is why superstition is not a failure of rationality. It is PSI running with unconstrained priors. Astrology, omens, lucky numbers, rituals, conspiracy theories, and — later — physics, chemistry, and medicine are all outputs of the same machine.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C10",
+      "claim": "Schooling is the first large-scale cooperative causal modeling system in vertebrate history",
+      "status": "interpretation",
+      "basis": "Reading of schooling as distributed inference",
+      "check": "Compare with models of collective motion in fish",
+      "section": "Part One: The Fish in the Machine",
+      "quote": "This is not reflex. It is real-time, distributed causal inference among many independent agents — the first large-scale **Cooperative Causal Modeling** (CCM) system in the history of vertebrate life.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C11",
+      "claim": "The lateral line detects pressure gradients and water displacement, informing each fish about its neighbors",
+      "status": "fact",
+      "status_note": "citation to be added",
+      "basis": "Standard fish sensory biology",
+      "check": "Check any ichthyology text or review of schooling sensory cues",
+      "section": "Part One: The Fish in the Machine",
+      "quote": "This is not reflex. It is real-time, distributed causal inference among many independent agents — the first large-scale **Cooperative Causal Modeling** (CCM) system in the history of vertebrate life.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C12",
+      "claim": "Schooling predates and is the root of vertebrate social cognition",
+      "status": "hypothesis",
+      "basis": "Inference from ordering of lineages",
+      "check": "Phylogenetic dating of social-behavior traits",
+      "section": "Part One: The Fish in the Machine",
+      "quote": "This matters enormously, because schooling predates every other form of vertebrate social cognition. It predates flocking, herding, pack hunting, coalition politics, theory of mind, language, and superstition.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C13",
+      "claim": "Vertebrates that moved onto land lost the lateral line",
+      "status": "fact",
+      "status_note": "partial, aquatic amphibians retain it",
+      "basis": "Comparative anatomy of tetrapods",
+      "check": "Compare lateral-line presence across tetrapod groups",
+      "section": "Part One: The Fish in the Machine",
+      "quote": "When vertebrates crawled onto land, they lost the lateral line. The water-pressure sensing organ that made schooling possible had no function in air.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C14",
+      "claim": "The schooling circuit's function was repurposed in land vertebrates into spacing, flocking, pack coordination, coalition politics, and mind-modeling",
+      "status": "hypothesis",
+      "basis": "Functional analogy across lineages",
+      "check": "Comparative neuroscience of social circuits",
+      "section": "Part One: The Fish in the Machine",
+      "quote": "And so the schooling circuit mutated in function. On land, it became:",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C15",
+      "claim": "The coalition engine is ancestral vertebrate architecture requiring an external other for in-group cohesion",
+      "status": "hypothesis",
+      "basis": "Observed rivalry among groups in several taxa",
+      "check": "Test cohesion with and without out-groups across species",
+      "section": "Part Two: The Trap Inside the Gift",
+      "quote": "The same lineage that gave us empathy and cooperation also gave us something much darker: a coordination mechanism — the **coalition engine** — that requires an external \"other\" to stabilize internal cohesion. This is not a human invention.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C16",
+      "claim": "The coalition engine evolved for bands of a few dozen to a few hundred individuals",
+      "status": "estimate",
+      "status_note": "range only",
+      "basis": "Group-size ranges in primate and forager studies; citation to be added",
+      "check": "Compare group-size data from primatology and anthropology",
+      "section": "Part Two: The Trap Inside the Gift",
+      "quote": "This coalition engine worked beautifully at the scale it evolved for: bands of a few dozen to a few hundred individuals. Humans, however, scaled far beyond that ecological range.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C17",
+      "claim": "Unity in the biological substrate is a cognitive impossibility",
+      "status": "conjecture",
+      "basis": "Extrapolation from C15",
+      "check": "No clean test; look for counterexamples of durable large-scale unity",
+      "section": "Part Two: The Trap Inside the Gift",
+      "quote": "This is the actual, mechanistic reason humans cannot achieve unity. It is not merely that we have different nations, or different religions, or different economic interests.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C18",
+      "claim": "The insect and vertebrate lineages diverged before the schooling circuit evolved",
+      "status": "fact",
+      "status_note": "citation to be added",
+      "basis": "Animal phylogeny",
+      "check": "Compare divergence dates with dates for fish schooling",
+      "section": "Part Two: The Trap Inside the Gift",
+      "quote": "Insects sit entirely outside this brotherhood. Their lineage diverged before the schooling circuit ever evolved, and they solved the problem of group coordination in a completely different way: not through modeling other minds, but through **stigmergy** — coor...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C19",
+      "claim": "Ants have no theory of mind, belief-tracking, or intention inference",
+      "status": "interpretation",
+      "status_note": "absence of evidence",
+      "basis": "Lack of demonstrated mind-modeling in ants",
+      "check": "Review comparative cognition studies of social insects",
+      "section": "Part Two: The Trap Inside the Gift",
+      "quote": "Insects sit entirely outside this brotherhood. Their lineage diverged before the schooling circuit ever evolved, and they solved the problem of group coordination in a completely different way: not through modeling other minds, but through **stigmergy** — coor...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C20",
+      "claim": "Insects feel more alien to us than almost any animal, even more than imagined extraterrestrials",
+      "status": "guess",
+      "basis": "Author's intuition",
+      "check": "Survey how people rate alienness of animals versus imagined aliens",
+      "section": "Part Two: The Trap Inside the Gift",
+      "quote": "This is why insects feel more alien to us than almost any other animal on Earth — more alien, in a strange sense, than we imagine extraterrestrial life to be. We can imagine an alien with intentions, a mind, a goal.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C21",
+      "claim": "A species that cannot bridge cognitive architectures is not ready for contact with other minds",
+      "status": "normative",
+      "basis": "Author's standard for readiness",
+      "check": "None; a value judgment",
+      "section": "Part Two: The Trap Inside the Gift",
+      "quote": "*A species that cannot talk to the ants under its own feet is not ready to talk to the stars.*",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C22",
+      "claim": "A sufficiently advanced observer would judge humanity by its cognitive disunity rather than by its wars",
+      "status": "conjecture",
+      "basis": "Thought experiment",
+      "check": "None available",
+      "section": "Part Two: The Trap Inside the Gift",
+      "quote": "And this is the sharpest point: if humans cannot bridge the cognitive gap between our own vertebrate lineage and the insect lineage already sharing our planet — if we cannot even build a working model of ant or bee cognition well enough to communicate with it...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C23",
+      "claim": "Evolutionary history contains a handful of moments where a lineage replaced its cognitive architecture",
+      "status": "interpretation",
+      "basis": "Reading of major evolutionary transitions",
+      "check": "Compare with accounts of major evolutionary transitions",
+      "section": "Part Three: The Molt",
+      "quote": "Evolutionary history contains a handful of moments where a lineage did not merely adapt within its existing cognitive architecture, but replaced the architecture itself. I call such a replacement a **substrate molt**.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C24",
+      "claim": "A substrate molt is the replacement of a lineage's coordination architecture",
+      "status": "definition",
+      "basis": "Stipulated for this piece",
+      "check": "None needed",
+      "section": "Part Three: The Molt",
+      "quote": "Evolutionary history contains a handful of moments where a lineage did not merely adapt within its existing cognitive architecture, but replaced the architecture itself. I call such a replacement a **substrate molt**.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C25",
+      "claim": "The transition to insect eusociality was a substrate molt",
+      "status": "interpretation",
+      "basis": "Eusociality arose from solitary ancestors; the molt framing is the essay's",
+      "check": "Compare the molt framing with accounts of the origins of eusociality",
+      "section": "Part Three: The Molt",
+      "quote": "Evolutionary history contains a handful of moments where a lineage did not merely adapt within its existing cognitive architecture, but replaced the architecture itself. I call such a replacement a **substrate molt**.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C26",
+      "claim": "Digital systems do not run on coalition logic",
+      "status": "interpretation",
+      "status_note": "challenged by social-media dynamics",
+      "basis": "Contrast of protocol design with tribal identity",
+      "check": "Study whether platforms amplify in-group and out-group sorting",
+      "section": "Part Three: The Molt",
+      "quote": "Digital systems — networks, shared databases, real-time global communication, distributed ledgers, artificial agents — do not run on coalition logic. They do not require an external enemy to remain internally coherent.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C27",
+      "claim": "Digital coordination is functionally closer to insect stigmergy than to vertebrate mind-modeling",
+      "status": "model",
+      "basis": "Analogy through shared environment and signal",
+      "check": "Map digital protocols onto stigmergy definitions",
+      "section": "Part Three: The Molt",
+      "quote": "Digital systems — networks, shared databases, real-time global communication, distributed ledgers, artificial agents — do not run on coalition logic. They do not require an external enemy to remain internally coherent.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C28",
+      "claim": "Our digital coordination layer should behave stigmergically, through legible shared state, rather than through mind-modeling elites or tribal narrative",
+      "status": "normative",
+      "basis": "Author's design preference",
+      "check": "None; a value judgment",
+      "section": "Part Three: The Molt",
+      "quote": "This is the crucial and almost paradoxical insight: for humans to molt successfully, we do not need to become better fish. We need to become, in function, insect people.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C29",
+      "claim": "An escalating war, a climate crisis, resource shortages, mass unemployment, and martial-law-level rupture are visible on the horizon of current trends",
+      "status": "interpretation",
+      "basis": "Author's reading of current trends",
+      "check": "Compare with forecasts from independent trend analyses",
+      "section": "Part Three: The Molt",
+      "quote": "Assume, for a moment, the starting conditions of a plausible near future: an escalating world war, a worsening climate crisis, dwindling stockpiles of fuel, food, and weapons, mass unemployment, and a political rupture severe enough to trigger martial law.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C30",
+      "claim": "Under those conditions every legacy coordination layer begins failing simultaneously",
+      "status": "model",
+      "basis": "Scenario analysis",
+      "check": "Compare with historical cases of multi-system collapse",
+      "section": "Part Three: The Molt",
+      "quote": "Assume, for a moment, the starting conditions of a plausible near future: an escalating world war, a worsening climate crisis, dwindling stockpiles of fuel, food, and weapons, mass unemployment, and a political rupture severe enough to trigger martial law.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C31",
+      "claim": "A substrate invalidation event is indistinguishable from war and revolution from the inside",
+      "status": "interpretation",
+      "basis": "Reading of the scenario",
+      "check": "Compare with historical accounts of civilizational collapse",
+      "section": "Part Three: The Molt",
+      "quote": "This is not merely \"bad.\" This is what a substrate invalidation event looks like from the inside. It is indistinguishable, moment to moment, from war and revolution — because it is war and revolution, viewed at the surface level.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C32",
+      "claim": "Five conditions (persistent digital coordination, accessible knowledge, hybrid nodes, non-tribal trust, a check on predation) must hold for a molt rather than a collapse",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Author's analysis",
+      "check": "Compare with historical cases of recovery from collapse",
+      "section": "Part Three: The Molt",
+      "quote": "For this to be a molt rather than a mere collapse, specific things must happen.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C33",
+      "claim": "Tribal fortresses, captured digital coordination, or loss of shared reality would each prevent a molt",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Author's analysis",
+      "check": "Compare with historical cases of failed transitions",
+      "section": "Part Three: The Molt",
+      "quote": "Equally, specific failure modes must be avoided. If every surviving cluster reverts to closed tribal or ideological fortresses, the result is not a new substrate — it is feudalism with better radios.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C34",
+      "claim": "The outcome is decided by whether a new coordination physics establishes itself faster than the old one disintegrates",
+      "status": "conjecture",
+      "basis": "Race framing of the transition",
+      "check": "No agreed test",
+      "section": "Part Three: The Molt",
+      "quote": "The honest prognosis, under the stated assumptions, is genuinely uncertain. Some of the necessary conditions are visibly forming; others are not. This is not cause for either complacency or despair — it is simply the nature of substrate transitions.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C35",
+      "claim": "Godhood means a coordination capacity that transcends the vertebrate coalition engine",
+      "status": "definition",
+      "basis": "Stipulated for this piece",
+      "check": "None needed",
+      "section": "Part Four: Godhood, If We Earn It",
+      "quote": "Set aside the mythological connotations. In this framework, **godhood** does not mean omnipotence or immortality.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C36",
+      "claim": "A successful molt yields a digital overlay that lets human cognition escape its dependence on external conflict",
+      "status": "conjecture",
+      "basis": "Argument of Part Four",
+      "check": "No agreed test",
+      "section": "Part Four: Godhood, If We Earn It",
+      "quote": "This is what a successful molt produces: not a replacement of biological humanity, but an overlay — a digital coordination substrate that lets fish-people cognition finally escape the requirement of external conflict for internal coherence.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C37",
+      "claim": "Scaling up mind-modeling institutions cannot escape the coalition trap",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Follows from C15 if C15 holds",
+      "check": "Look for institutions that scale without out-group framing",
+      "section": "Part Four: Godhood, If We Earn It",
+      "quote": "The temptation, when imagining this future, is to picture humans simply building bigger and better versions of the same mind-modeling institutions — larger councils, smarter parliaments, more empathetic diplomacy.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C38",
+      "claim": "The insect model is the only coordination architecture shown to unify huge numbers of agents without belief-modeling or an external enemy",
+      "status": "interpretation",
+      "status_note": "challenged by inter-colony aggression",
+      "basis": "Reading of insect societies",
+      "check": "Compare with studies of conflict between colonies",
+      "section": "Part Four: Godhood, If We Earn It",
+      "quote": "The only coordination architecture on Earth that has ever demonstrated the ability to unify enormous numbers of agents *without* relying on modeling each other's beliefs, and *without* requiring an external enemy, is the insect model: stigmergic coordination t...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C39",
+      "claim": "Digital infrastructure can implement stigmergic coordination at human scale",
+      "status": "hypothesis",
+      "basis": "Existing open-data and ledger systems as partial examples",
+      "check": "Build and measure a working system",
+      "section": "Part Four: Godhood, If We Earn It",
+      "quote": "The only coordination architecture on Earth that has ever demonstrated the ability to unify enormous numbers of agents *without* relying on modeling each other's beliefs, and *without* requiring an external enemy, is the insect model: stigmergic coordination t...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C40",
+      "claim": "Stigmergy is older and more general than mind-modeling",
+      "status": "interpretation",
+      "status_note": "the \"became insect people\" wording is figurative",
+      "basis": "Reading of the history of coordination mechanisms",
+      "check": "Compare dates and distribution of the two mechanisms",
+      "section": "Part Four: Godhood, If We Earn It",
+      "quote": "*Fish people first became insect people once, long before there were fish at all — because stigmergy is, in the deepest sense, older and more general than mind-modeling.*",
+      "inline_occurrences": 1
+    }
+  ],
+  "stats": {
+    "total_claims": 40,
+    "by_status": {
+      "hypothesis": 9,
+      "interpretation": 12,
+      "conjecture": 6,
+      "definition": 3,
+      "model": 3,
+      "fact": 3,
+      "estimate": 1,
+      "guess": 1,
+      "normative": 2
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

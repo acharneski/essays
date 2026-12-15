@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "markdown2-a-specification-for-typed-recursively-composable-markdown",
+  "title": "Markdown2: A Specification for Typed, Recursively Composable Markdown",
+  "subtitle": "Working draft 0.2",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T00:55:00Z"
+  },
+  "thesis": {
+    "statement": "Adding a single heredoc-delimited, explicitly typed and encoded opaque resource primitive to CommonMark unifies attachments, frontmatter, diagrams, remote assets, nested documents, and multi-key encrypted sections while guaranteeing streaming parser determinism and fail-closed security—provided readers enforce strict no-sniffing type authority, incremental resource quotas, and per-node capability gates.",
+    "epistemic_status": "normative",
+    "qualifiers": [
+      "Viewers, handler registries, and specific encryption/compression decoder profiles are deliberately out of scope as companion specifications.",
+      "Inline base64 and encrypted payloads degrade git diffs and bloat repositories; repository workflows are advised to use policy-gated `encoding=\"uri\"` references.",
+      "Encrypted resources conceal content but cannot conceal existence, declared outer type, title, or byte length without profile-level padding."
+    ],
+    "underlying_assumptions": [
+      "Implementers can integrate resource-block recognition into the block-start phase of a CommonMark 0.31.2 parser rather than using regex pre-passes.",
+      "Authors will choose exact heredoc terminator tokens that do not appear bare (modulo trailing horizontal whitespace) inside payloads.",
+      "Independent implementations can agree on a minimal baseline of `rel` tokens and media types without Markdown2 becoming a media-type registry or layout platform."
+    ]
+  },
+  "limits": {
+    "summary": "As Working Draft 0.2, Markdown2's claims of independent multi-language implementability, CommonMark parity, and ecosystem adoption remain untested against independent implementations, and its strict no-sniffing and HTML-comment wrapper rules carry real authoring friction.",
+    "paragraphs": [
+      "First, the specification's primary design goal—that a developer in any language can implement Markdown2 correctly from this document alone without consulting the reference PWA—is an untested hypothesis. Edge-case interactions between CommonMark 0.31.2 block-start rules (lazy continuation, nested list-item indentation, blockquote markers) and Markdown2's `<!--` compatibility wrapper or committed `<<<TOKEN` blocks could still harbor ambiguities until multiple independent parsers pass Categories A–H.",
+      "Second, several key companion pieces—the Markdown2 Viewer API, Decoder Profiles (`age`, `gpg`, `zstd`, `br`), and `uri` scheme policies—are intentionally deferred out of scope. Until those companion specs exist, portable encrypted or non-gzip compressed documents depend on unstandardized external conventions, and readers may diverge on UX for batch capability grants and fallback stubs.",
+      "Third, the strictness of no-sniffing (`image/jpg` never routed to `image/jpeg`) and the fragility of the HTML-comment wrapper (which breaks in legacy CommonMark viewers if a textual payload contains `-->`, and requires authors to remember to wrap binary payloads) create real authoring friction. Conversely, inline base64 and non-deterministic encryption conflict directly with git-based version control, forcing repository users back onto `encoding=\"uri\"` where `uri` is locked by default."
+    ],
+    "rival_accounts": [
+      "Sidecar-directory / bundle format account (e.g., TextBundle, EPUB, ZIP-wrapped Markdown): Packaging Markdown alongside external binary assets in a container archive avoids inline base64 bloat and git-diff noise while keeping plain Markdown untouched.",
+      "MDX / custom-directive extension account: Using AST-aware fenced directives or JSX/component syntax integrates tightly with web toolchains rather than relying on opaque heredoc blocks.",
+      "Strict MIME-sniffing / permissive-alias reader account: Real-world viewers that normalize common author typos (like `image/jpg` -> `image/jpeg`) reduce author friction at minimal security cost if restricted to safe image decoders."
+    ],
+    "falsifiers": [
+      "Two independent implementers working solely from Draft 0.2 produce divergent parse trees or decode states on inputs in Compatibility Test Suite Categories A–E, G, or H.",
+      "A conforming CommonMark 0.31.2 block parser cannot integrate Markdown2's `<!--` wrapper lookahead and container-prefix stripping without breaking existing CommonMark suite fixtures.",
+      "In practice, authors overwhelmingly bypass strict `<<<TOKEN` syntax or strict no-sniffing in favor of permissive fence aliases, leaving the core primitive unused."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Embedding opaque resources that declare their type and encoding—and can nest recursively—subsumes attachments, embedded images, compressed assets, diagrams, remote resources, frontmatter, and encrypted sections under one primitive.",
+      "status": "interpretation",
+      "basis": "Unified data-model design reducing eight document features to Resource + Node + recursive `text/markdown` handler.",
+      "check": "Verify that all eight listed features map cleanly to Resource/Node combinations in §§3–7.",
+      "section": "1. Summary",
+      "quote": "Many apparent features fall out of this one primitive rather than being added as new syntax"
+    },
+    {
+      "id": "C2",
+      "claim": "Draft 0.2's goal is a specification small enough that someone can implement it correctly in any language from the spec alone without the reference implementation.",
+      "status": "hypothesis",
+      "basis": "Stated design goal; not yet validated by independent third-party implementations.",
+      "check": "Test whether independent implementers in Rust, Swift, or Java pass Categories A–H using only Draft 0.2.",
+      "section": "1. Summary",
+      "quote": "The design goal is a spec small enough that someone can implement it correctly from this document alone, in any language, without the reference implementation."
+    },
+    {
+      "id": "C3",
+      "claim": "A self-chosen, exact heredoc terminator lets authors paste arbitrary serializations unchanged, lets parsers slice payloads without copying, and eliminates parser disagreement on resource boundaries.",
+      "status": "derived",
+      "basis": "Follows from uninterpreted byte-exact line scanning for the declared terminator token.",
+      "check": "Verify against §4.1 Terminator rules and §8 ABNF grammar.",
+      "section": "2. Design Principles",
+      "quote": "A self-chosen, exact terminator gives three guarantees: authors can paste any existing serialisation in unchanged; parsers can slice payloads without copying; two parsers have no room to disagree about where a resource ends"
+    },
+    {
+      "id": "C4",
+      "claim": "Keeping `rel` on the parent-child Node rather than on the Resource avoids inventing custom MIME types like `application/x-markdown2-frontmatter+yaml`.",
+      "status": "interpretation",
+      "basis": "Separation of object identity (`type`) from document role (`rel`).",
+      "check": "Verify how `application/yaml` and `application/json` serve both `metadata` and `inline` roles via `Node.rel`.",
+      "section": "3.2 Node",
+      "quote": "Keeping rel off the resource avoids the classic MIME mistake of inventing semantic types such as application/x-markdown2-frontmatter+yaml."
+    },
+    {
+      "id": "C5",
+      "claim": "Committing the parser on `<<<TOKEN` (even when attributes are malformed) prevents a typo from turning an opaque payload back into Markdown.",
+      "status": "derived",
+      "basis": "Syntactic commitment rule ensures malformed openers emit `failed` nodes with opaque payloads.",
+      "check": "Verify Test Suite B.1–B.3 against §4.1 Commitment rules.",
+      "section": "4.1 Resource Blocks",
+      "quote": "Without this rule, a typo in an attribute would turn an opaque payload back into Markdown. That is exactly the failure the terminator exists to prevent."
+    },
+    {
+      "id": "C6",
+      "claim": "Draft 0.1's `x-` attribute reservation is withdrawn in favor of `vendor-name` extension attributes, following RFC 6648.",
+      "status": "fact",
+      "basis": "RFC 6648 explicitly deprecates `x-` parameter prefixes in application protocols.",
+      "check": "Verify RFC 6648 recommendations against `x-` prefixes.",
+      "section": "4.1 Resource Blocks",
+      "quote": "This follows the advice of RFC 6648 against x- prefixes, and draft 0.1's reservation of x- is withdrawn."
+    },
+    {
+      "id": "C7",
+      "claim": "Falling back to ordinary Markdown prose on an unterminated block makes parsers non-streaming and fails open by leaking raw ciphertext, private data, or attacker HTML into the prose renderer.",
+      "status": "derived",
+      "basis": "Backtracking requires whole-file buffering and reinterprets unclosed payloads as Markdown.",
+      "check": "Compare streaming state machines under backtracking vs. fail-closed `unterminated-resource` nodes.",
+      "section": "4.1 Resource Blocks",
+      "quote": "It made parsers non-streaming... It failed open. A mistyped or truncated closer dumped raw ciphertext, private data or attacker-chosen HTML straight into the prose renderer."
+    },
+    {
+      "id": "C8",
+      "claim": "Draft 0.1's top-level-only resource restriction combined with nesting `text/markdown` deadlocked inside list items, because the nested document inherited the same top-level restriction.",
+      "status": "derived",
+      "basis": "Logical consequence of applying top-level-only recognition recursively inside list containers.",
+      "check": "Verify that top-level-only recognition cannot place a resource inside a list item even via nesting.",
+      "section": "4.1 Resource Blocks",
+      "quote": "The nested document applies the same top-level restriction, so no resource could ever sit inside a list item."
+    },
+    {
+      "id": "C9",
+      "claim": "Recognizing resource blocks requires tracking open fenced code blocks, HTML blocks, and containers, so a regex pre-pass at column 0 cannot parse Markdown2.",
+      "status": "derived",
+      "basis": "CommonMark block-nesting context determines whether `<<<TOKEN` is literal code or a block opener.",
+      "check": "Test a regex pre-pass against `<<<TOKEN` inside a fenced code block.",
+      "section": "4.1 Resource Blocks",
+      "quote": "It therefore cannot be done by a regular-expression pre-pass that looks for <<< at column 0."
+    },
+    {
+      "id": "C10",
+      "claim": "YAML metadata handlers MUST use a safe-loading schema and MUST NOT instantiate application objects or resolve language-specific tags.",
+      "status": "normative",
+      "basis": "Prevents remote code execution via YAML deserialization gadgets (e.g., `!!python/object`).",
+      "check": "Verify Test Suite H.3 and safe-load behavior in standard YAML parsers.",
+      "section": "4.2 Frontmatter Shorthand",
+      "quote": "Handlers for application/yaml metadata MUST use a safe-loading schema, such as the YAML core or JSON schema. They MUST NOT instantiate application objects or resolve language-specific tags."
+    },
+    {
+      "id": "C11",
+      "claim": "Compressing secret data together with adversary-influenced data before encryption leaks plaintext information through ciphertext length (CRIME/BREACH).",
+      "status": "fact",
+      "basis": "Established cryptographic side-channel attack class (CRIME/BREACH).",
+      "check": "Verify CRIME/BREACH compression-oracle literature.",
+      "section": "5.3 Compression",
+      "quote": "Compressing secret data together with data an adversary can influence, then encrypting the result, leaks information through the ciphertext length. This is the CRIME/BREACH class of attack."
+    },
+    {
+      "id": "C12",
+      "claim": "Encryption decoder profiles MUST specify authenticated encryption (AEAD) so tampered ciphertext cannot decode into attacker-chosen bytes under a trusted type.",
+      "status": "normative",
+      "basis": "Unauthenticated encryption permits ciphertext malleability and type-handler exploitation.",
+      "check": "Verify RFC 5116 AEAD guarantees against chosen-ciphertext tampering.",
+      "section": "5.4 Encryption Decoders",
+      "quote": "Encryption decoder profiles MUST specify authenticated encryption (AEAD). A decoder that cannot detect tampering would pass modified bytes to a handler, under a type the author never vouched for."
+    },
+    {
+      "id": "C13",
+      "claim": "Permitting `file:` URI resolution by default exposes local files (such as `/etc/passwd`) and leaks credentials via UNC paths (`file://attacker/share`).",
+      "status": "fact",
+      "basis": "Known local-file-inclusion and SMB/NTLM credential-relay vulnerabilities.",
+      "check": "Verify security advisories on `file://` SSRF and SMB credential leakage.",
+      "section": "5.5 Capability Boundary and Decoder States",
+      "quote": "\"Local\" resolution is how documents read files they should not, such as file:///etc/passwd. It is also how they leak credentials, for example a file://attacker/share reference that triggers SMB authentication."
+    },
+    {
+      "id": "C14",
+      "claim": "Enforcing byte quotas only after a decoder finishes fails to stop decompression bombs, where a few kilobytes of gzip can expand to gigabytes mid-stream.",
+      "status": "fact",
+      "basis": "Standard DEFLATE/gzip expansion ratio (~1000:1+).",
+      "check": "Verify incremental streaming byte-counting against a gzip bomb (Test Suite H.1).",
+      "section": "6.3 Recursion Limits",
+      "quote": "Checking after decoding is too late: a few kilobytes of gzip can expand to gigabytes before such a check runs."
+    },
+    {
+      "id": "C15",
+      "claim": "Base64 payloads never contain `-->`, making the HTML comment compatibility wrapper safe for base64-encoded resources in legacy CommonMark viewers.",
+      "status": "derived",
+      "basis": "RFC 4648 base64 character set excludes `-` and `>`.",
+      "check": "Verify RFC 4648 base64 alphabet.",
+      "section": "7.1 Old Reader, New Document",
+      "quote": "This works only if the payload does not contain -->. Base64 never does."
+    },
+    {
+      "id": "C16",
+      "claim": "Inline base64 and non-deterministic encrypted payloads bloat repositories and defeat `git diff` review, so repository workflows should prefer `encoding=\"uri\"` with user-configured project trust.",
+      "status": "normative",
+      "basis": "Practical tradeoff between self-contained portability and line-oriented version control.",
+      "check": "Evaluate git repository diff/bloat behavior with inline base64 vs. `encoding=\"uri\"`.",
+      "section": "7.4 Authoring in Version Control (Informative)",
+      "quote": "In repositories, prefer encoding=\"uri\" with a relative reference to a separately tracked file, or to large-file storage. This keeps the prose diffable."
+    },
+    {
+      "id": "C17",
+      "claim": "Concealing an encrypted resource's true type with `type=\"application/octet-stream\"` fails under no-sniffing because the unlocked reader has no type to dispatch a handler on.",
+      "status": "derived",
+      "basis": "Consequence of authoritative typing (§6.1) without content sniffing.",
+      "check": "Trace unlocking an `application/octet-stream` resource under §5.5 and §6.1.",
+      "section": "11. Security Considerations",
+      "quote": "Draft 0.1 suggested application/octet-stream for this purpose. That advice is withdrawn: once such a resource is unlocked, the no-sniffing rule leaves the reader nothing to render."
+    },
+    {
+      "id": "C18",
+      "claim": "Every new feature proposal for Markdown2 should be rejected if a standalone developer could no longer implement it correctly from the spec alone.",
+      "status": "normative",
+      "basis": "Core minimalism criterion protecting spec self-containment.",
+      "check": "Apply the criterion to deferred features such as same-document references (§7.4) and registries (§10).",
+      "section": "10. Non-Goals",
+      "quote": "Each new feature proposal should be tested against one question: Can someone still implement this correctly from the spec alone?"
+    }
+  ],
+  "references": [
+    {
+      "key": "commonmark0312",
+      "citation": "CommonMark Spec, version 0.31.2."
+    },
+    {
+      "key": "rfc2119",
+      "citation": "Bradner, S. (1997). *Key words for use in RFCs to Indicate Requirement Levels*. BCP 14, RFC 2119 / RFC 8174."
+    },
+    {
+      "key": "rfc4648",
+      "citation": "Josefsson, S. (2006). *The Base16, Base32, and Base64 Data Encodings*. RFC 4648."
+    },
+    {
+      "key": "rfc6648",
+      "citation": "Saint-Andre, P., Crocker, D., & Nottingham, M. (2012). *Deprecating the \"X-\" Prefix and Similar Constructs in Application Protocols*. RFC 6648."
+    },
+    {
+      "key": "rfc7763",
+      "citation": "Leonard, S. (2016). *The text/markdown Media Type*. RFC 7763."
+    }
+  ],
+  "stats": {
+    "total_claims": 18,
+    "by_status": {
+      "interpretation": 2,
+      "hypothesis": 1,
+      "derived": 7,
+      "fact": 4,
+      "normative": 4
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}

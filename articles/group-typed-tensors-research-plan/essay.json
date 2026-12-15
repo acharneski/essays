@@ -1,0 +1,409 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "group-typed-tensors-research-plan",
+  "title": "Group-Typed Tensors and Relaxed Representations: A Research Plan",
+  "subtitle": "Typing tensor blocks by group representations and learning the groups themselves",
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2025-01-01",
+  "date_updated": "2025-01-01",
+  "classification": {
+    "type": "technical",
+    "mode": "formal",
+    "voice": "author",
+    "persona": null,
+    "numbering": "decimal",
+    "ledger": "optional",
+    "math": true,
+    "code_languages": [
+      "python"
+    ],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "This research plan formalizes group-typed tensors and relaxed group representations, combining per-block representation typing with a differentiable relaxation of group laws via learned element matrices and a soft Cayley table. Differentiable axiom penalties (homomorphism, identity, inverses, table associativity, and entropy sharpness) plus non-degeneracy constraints allow gradient descent to discover both the group law and its irreducible representation decomposition. The plan specifies a staged experimental roadmap starting from a cyclic-symmetry toy problem evaluated with basis-independent character invariants and scaling to product groups, Lie algebras, and typed equivariant network layers.",
+  "one_line_summary": "A formal research plan for learning group laws and per-block representation types via soft Cayley tables, differentiable axiom penalties, and character-based evaluation.",
+  "central_question": "Can neural networks learn both group laws and per-block group representations via differentiable axiom penalties and soft Cayley tables, verified through basis-independent character invariants?",
+  "topics": [
+    "group-theory",
+    "representation-learning",
+    "equivariance",
+    "symmetry-discovery"
+  ],
+  "tags": [
+    "group-typed-tensors",
+    "cayley-table",
+    "irreducible-representations",
+    "intertwiners",
+    "schurs-lemma",
+    "character-theory",
+    "lie-algebra",
+    "gumbel-sinkhorn",
+    "cyclic-group",
+    "disentanglement",
+    "pytorch"
+  ],
+  "thesis": {
+    "statement": "Combining per-block group-representation typing, a soft Cayley table with differentiable group-axiom and non-degeneracy penalties, and basis-independent character evaluation provides a testable pipeline for discovering both group laws and irreducible representation decompositions from data.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Research plan only; no experiments have been run yet",
+      "Literature positioning rests on a non-systematic reading",
+      "Full soft Cayley table scales as O(K^3), limiting direct table learning to moderate group orders"
+    ],
+    "underlying_assumptions": [
+      "Target symmetries are finite or compact (orthogonalizable) or admit metric-preserving constraints for non-compact Lie groups",
+      "Task loss plus identity anchoring and distinctness margins suffice to prevent collapse to trivial representations",
+      "Annealing temperature and sharpness weight will discretize the soft Cayley table cleanly"
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Existing work covers equivariant maps for declared groups, symmetry discovery without full group laws, or disentanglement definitions, but no single prior line combines a soft Cayley table, per-block typing, and character-based evaluation.",
+      "role": "premise",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C1",
+        "C2"
+      ],
+      "section_ref": "Positioning: What Exists and What This Plan Adds"
+    },
+    {
+      "id": "P2",
+      "statement": "Decomposing latent space as a direct sum of group-typed blocks strictly generalizes standard untyped embeddings because a block typed by the trivial group acts as an ordinary embedding dimension.",
+      "role": "definition",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C3",
+        "C4"
+      ],
+      "section_ref": "2.1 Group-Typed Tensor"
+    },
+    {
+      "id": "P3",
+      "statement": "Legal linear maps between typed blocks are intertwiners governed by Schur's lemma, and soft equivariance penalties allow learning intertwiners jointly with unknown representations.",
+      "role": "warrant",
+      "epistemic_status": "fact",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C5",
+        "C6"
+      ],
+      "section_ref": "2.2 Typed Linear Maps (Intertwiners)"
+    },
+    {
+      "id": "P4",
+      "statement": "Parameterizing K element matrices alongside a soft Cayley table P and enforcing homomorphism, identity, inverse, and table-associativity penalties ensures that the discretized table forms a valid group.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C7"
+      ],
+      "section_ref": "2.4 Relaxed Group (the Core Mechanism)"
+    },
+    {
+      "id": "P5",
+      "statement": "Identity anchoring, orthogonal parameterization, task pressure, and a pairwise distinctness margin rule out the zero-matrix and trivial-representation minimizers of the axiom penalties.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": [
+        "P4",
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C8",
+        "C9"
+      ],
+      "section_ref": "2.6 Non-Degeneracy"
+    },
+    {
+      "id": "P6",
+      "statement": "Evaluating learned representations via trace characters, irrep multiplicity projection, homomorphism residuals, and composition extrapolation avoids conjugation unidentifiability.",
+      "role": "warrant",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C10",
+        "C11"
+      ],
+      "section_ref": "3.4 Basis-Independent Evaluation"
+    },
+    {
+      "id": "P7",
+      "statement": "A five-phase roadmap scales the mechanism from known-table cyclic representations to unknown non-abelian group laws, product blocks, Lie algebras, and typed network layers with stop-gradient alternation.",
+      "role": "prescription",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C12"
+      ],
+      "section_ref": "Staged Roadmap"
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "The literature positioning rests on a non-systematic reading, so a prior work combining all three pieces may already exist in fast-moving symmetry discovery research.",
+      "kind": "limit",
+      "targets": [
+        "P1",
+        "C2"
+      ],
+      "author_response": "Flagged C2 as an interpretation pending a systematic literature search.",
+      "resolution": "open",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K2",
+      "statement": "When the symmetry group is known in advance, hard-constrained equivariant architectures may match or outperform the relaxed approach.",
+      "kind": "rival_account",
+      "targets": [
+        "THESIS"
+      ],
+      "author_response": "Scoped the expected benefit to settings where the group or its representation decomposition is unknown.",
+      "resolution": "scoped",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K3",
+      "statement": "Toy-problem success on small, abelian, faithful cyclic groups may not transfer to non-abelian groups, noisy real data, or multi-block networks.",
+      "kind": "limit",
+      "targets": [
+        "THESIS",
+        "P7",
+        "C11"
+      ],
+      "author_response": "Designed staged exit criteria across D_n, product groups, and Lie algebras, while noting Table 4 thresholds are pre-experimental.",
+      "resolution": "open",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K4",
+      "statement": "The soft Cayley table scales cubically O(K^3) in slot count, which becomes slow beyond K ~ 64 and may force switching to generators-plus-relations.",
+      "kind": "limit",
+      "targets": [
+        "P4"
+      ],
+      "author_response": "Proposed sampling triples/pairs in losses and moving to generators-plus-relations (L4) for larger groups.",
+      "resolution": "partially_conceded",
+      "section_ref": "Risks and Mitigations"
+    },
+    {
+      "id": "K5",
+      "statement": "Non-compact simple Lie groups (such as the Lorentz group) have no nontrivial finite-dimensional orthogonal representations, breaking the orthogonalization assumption.",
+      "kind": "undercutter",
+      "targets": [
+        "P5",
+        "C13"
+      ],
+      "author_response": "Noted that orthogonal constraints must be replaced by indefinite-metric constraints G^T eta G = eta for non-compact groups.",
+      "resolution": "scoped",
+      "section_ref": "Open Questions"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Hidden Cyclic Symmetry Toy Problem (C_n and Reducible Mixed-Irrep Variant)",
+      "kind": "thought_experiment",
+      "summary": "Orbits generated by C_n rotations on R^2 (and a 5D reducible variant 1 + R^(1) + R^(2) mixed by orthogonal Q) across four supervision tasks T1-T4.",
+      "illustrates": [
+        "P4",
+        "P6"
+      ],
+      "limitations": "Small, abelian, faithful baseline; no experiments executed yet.",
+      "section_ref": "Toy Problem: Recovering a Hidden Cyclic Symmetry"
+    },
+    {
+      "id": "E2",
+      "title": "RelaxedGroup PyTorch Module Sketch",
+      "kind": "pseudocode",
+      "summary": "PyTorch nn.Module sketch parameterizing skew-symmetric generators via matrix_exp, anchoring slot 0 to identity, and computing soft Cayley table and homomorphism loss.",
+      "illustrates": [
+        "P4",
+        "P5"
+      ],
+      "limitations": "Non-runnable sketch omitting imports, device handling, and remaining axiom/non-degeneracy penalties.",
+      "section_ref": "Implementation Sketch"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "In T1/L2 on C_4, estimated irrep multiplicities fail to fall within 0.05 of true integers or homomorphism residual exceeds 10^-3.",
+      "targets": [
+        "THESIS",
+        "C11"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "3.6 Success Criteria"
+    },
+    {
+      "criterion": "In T2/L3 across 20 random seeds, the discretized Cayley table fails to recover a valid group isomorphic to C_n in at least 80% of runs.",
+      "targets": [
+        "P4",
+        "C11"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "3.6 Success Criteria"
+    },
+    {
+      "criterion": "Ablating stop-gradient alternation in Phase 5 shows no difference in collapse rate to G -> I, or typed layers underperform hand-specified/unconstrained baselines.",
+      "targets": [
+        "P7",
+        "C12",
+        "C15"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "4.2 Typed Weights (Phase 5 Detail)"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Group-Typed Tensor",
+      "definition": "A tensor decomposed as a direct sum of blocks V_i, each carrying a representation rho_i: G_i -> GL(V_i), with product group action diag(rho_1(g_1), ..., rho_B(g_B)).",
+      "section_ref": "2.1 Group-Typed Tensor"
+    },
+    {
+      "term": "Intertwiner",
+      "definition": "A linear map W: V_i -> V_j commuting with the group action: W rho_i(g) = rho_j(g) W for all g in G.",
+      "section_ref": "2.2 Typed Linear Maps (Intertwiners)"
+    },
+    {
+      "term": "Manifold Structure (Terminology Note)",
+      "definition": "Representation spaces are vector spaces; manifold structure resides in the space of representations (homomorphisms modulo conjugation) and in group orbits G.x.",
+      "section_ref": "2.1 Group-Typed Tensor"
+    }
+  ],
+  "claims": [
+    { "id": "C1", "claim": "Several existing lines of work already cover territory closely related to group-typed and learned-symmetry representations", "status": "fact", "evidence_kind": "cited", "basis": "Papers cited in Table 1", "check": "Read the cited papers", "referenced_inline": true, "ledgered": true },
+    { "id": "C2", "claim": "No single work in Table 1 combines a learned soft Cayley table, per-block typing, and character-based evaluation", "status": "interpretation", "status_note": "literature search not systematic", "basis": "Comparison of the gaps in Table 1", "check": "Run a systematic literature search", "referenced_inline": true, "ledgered": true },
+    { "id": "C3", "claim": "Manifold structure lives in the space of representations and in orbits, not in the set of points of a representation space", "status": "definition", "basis": "Stipulated reading for this piece", "check": "Not applicable; stipulated", "referenced_inline": true, "ledgered": true },
+    { "id": "C4", "claim": "A block typed by the trivial group is an ordinary embedding dimension, so the framework generalizes the untyped setup", "status": "derived", "evidence_kind": "derived", "basis": "The trivial group acts as the identity", "check": "Check against the definitions in §2.1", "referenced_inline": true, "ledgered": true },
+    { "id": "C5", "claim": "The dimension of the intertwiner space is a sum over irreps of multiplicity products times the endomorphism dimension, which is 1, 2, or 4 over the reals", "status": "fact", "evidence_kind": "cited", "basis": "Schur's lemma [@serre1977]", "check": "Verify numerically on small groups", "referenced_inline": true, "ledgered": true },
+    { "id": "C6", "claim": "Representations of finite and compact groups can be made orthogonal", "status": "fact", "evidence_kind": "cited", "basis": "Averaging an inner product over the group [@serre1977]", "check": "Textbook proof; numeric check for C_n", "referenced_inline": true, "ledgered": true },
+    { "id": "C7", "claim": "Matrix associativity is automatic, while associativity of the soft table is not", "status": "derived", "evidence_kind": "derived", "basis": "Matrix multiplication is associative and P is unconstrained", "check": "Inspect the penalty definitions in §2.5", "referenced_inline": true, "ledgered": true },
+    { "id": "C8", "claim": "Zero matrices satisfy the homomorphism penalty, and identity matrices satisfy every axiom penalty given a valid table", "status": "derived", "evidence_kind": "derived", "basis": "Substitution into the penalties", "check": "Substitute and evaluate the losses", "referenced_inline": true, "ledgered": true },
+    { "id": "C9", "claim": "Annealing temperature and sharpness weight mirrors the Gumbel-Sinkhorn continuation strategy", "status": "model", "status_note": "analogy only", "evidence_kind": "cited", "basis": "[@mena2018]", "check": "Compare annealing schedules empirically", "referenced_inline": true, "ledgered": true },
+    { "id": "C10", "claim": "The character tr G_k is invariant under conjugation", "status": "derived", "evidence_kind": "derived", "basis": "tr(S G_k S^-1) = tr G_k", "check": "Numeric check with random S", "referenced_inline": true, "ledgered": true },
+    { "id": "C11", "claim": "The pipeline meets the success criteria in Table 4 on the toy problem", "status": "hypothesis", "status_note": "untested", "evidence_kind": "projected", "basis": "Design targets, no experiments yet", "check": "Run the milestones in Table 7", "referenced_inline": true, "ledgered": true },
+    { "id": "C12", "claim": "Stop-gradient alternation prevents collapse of the learned representation to G -> I", "status": "hypothesis", "status_note": "untested", "basis": "Reasoning about the trivial solution", "check": "Ablate the alternation in Phase 5", "referenced_inline": true, "ledgered": true },
+    { "id": "C13", "claim": "Non-compact simple Lie groups such as the Lorentz group have no nontrivial finite-dimensional orthogonal representations", "status": "fact", "evidence_kind": "cited", "basis": "[@knapp2002]", "check": "Consult a Lie group text", "referenced_inline": true, "ledgered": true },
+    { "id": "C14", "claim": "A relaxed group with nonzero residual acts as a useful inductive bias", "status": "hypothesis", "status_note": "untested", "basis": "Analogy to residual pathway priors [@finzi2021b]", "check": "Compare against unconstrained and exactly equivariant models", "referenced_inline": true, "ledgered": true },
+    { "id": "C15", "claim": "Training with a recovered group outperforms training with hand-picked augmentations", "status": "hypothesis", "status_note": "untested", "basis": "None yet", "check": "Compare on rotated MNIST and periodic time series", "referenced_inline": true, "ledgered": true },
+    { "id": "C16", "claim": "A single network can maintain many typed blocks, each with its own learned group, without collapse to the trivial type", "status": "hypothesis", "status_note": "untested", "basis": "None yet", "check": "Scale the number of blocks in Phase 3 and Phase 5", "referenced_inline": true, "ledgered": true }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "P5", "to": "P4", "relation": "supports" },
+    { "from": "P6", "to": "THESIS", "relation": "supports" },
+    { "from": "P7", "to": "THESIS", "relation": "supports" },
+    { "from": "K1", "to": "P1", "relation": "qualifies" },
+    { "from": "K2", "to": "THESIS", "relation": "qualifies" },
+    { "from": "K3", "to": "P7", "relation": "qualifies" },
+    { "from": "K4", "to": "P4", "relation": "qualifies" },
+    { "from": "K5", "to": "P5", "relation": "undercuts" },
+    { "from": "E1", "to": "P6", "relation": "illustrates" },
+    { "from": "E2", "to": "P4", "relation": "illustrates" }
+  ],
+  "symbols": [
+    { "symbol": "X, V_i, d_i", "meaning": "Typed latent space, block i, and its dimension", "section_ref": "Appendix A: Symbol Table" },
+    { "symbol": "G, G_i, rho_i", "meaning": "Product group, block group, and representation on V_i", "section_ref": "Appendix A: Symbol Table" },
+    { "symbol": "P", "meaning": "Soft Cayley table where P_ijk is the weight of slot k in the product of i and j", "section_ref": "Appendix A: Symbol Table" },
+    { "symbol": "chi, m_hat_alpha", "meaning": "Character tr(G_k) and estimated irrep multiplicity", "section_ref": "Appendix A: Symbol Table" }
+  ],
+  "artifacts": [
+    {
+      "kind": "code",
+      "title": "RelaxedGroup PyTorch Module Sketch",
+      "language": "python",
+      "summary": "nn.Module sketch implementing skew-symmetric orthogonal generators via matrix_exp, identity anchoring, soft Cayley table, and homomorphism loss.",
+      "runnable": false,
+      "section_ref": "Implementation Sketch"
+    }
+  ],
+  "tables": [
+    { "title": "Table 1: Existing lines of work and the gap this plan targets", "columns": ["Existing line of work", "What it does", "Gap this plan targets"], "summary": "Positions the plan against commutative irrep learning, EMLP/e3nn, symmetry discovery, disentanglement, and Gumbel-Sinkhorn.", "row_count": 5, "section_ref": "Positioning: What Exists and What This Plan Adds" },
+    { "title": "Table 2: Parameterization ladder from most to least constrained", "columns": ["Level", "Parameterization", "What is learned", "Built-in guarantees"], "summary": "Defines levels L0 through L4 from fixed oracle rotations to learned Lie algebras.", "row_count": 5, "section_ref": "2.7 Parameterization Ladder" },
+    { "title": "Table 3: Task variants, their supervision, and their losses", "columns": ["Task", "Supervision", "Task loss"], "summary": "Defines T1 indexed transitions, T2 unindexed orbits, T3 pairwise orbits, and T4 unknown order.", "row_count": 4, "section_ref": "3.3 Task Variants (Increasing Difficulty)" },
+    { "title": "Table 4: Success criteria by test", "columns": ["Test", "Criterion"], "summary": "Specifies quantitative targets for multiplicities, homomorphism residual, extrapolation, group recovery, and order discovery.", "row_count": 5, "section_ref": "3.6 Success Criteria" },
+    { "title": "Table 5: Staged roadmap with exit criteria", "columns": ["Phase", "Goal", "Groups", "Key new component", "Exit criterion"], "summary": "Outlines Phases 0 through 5 from oracle infrastructure to typed layers in real models.", "row_count": 6, "section_ref": "Staged Roadmap" },
+    { "title": "Table 6: Risks, their symptoms, and mitigations", "columns": ["Risk", "Symptom", "Mitigation"], "summary": "Maps 7 training and methodological risks to symptoms and mitigations.", "row_count": 7, "section_ref": "Risks and Mitigations" },
+    { "title": "Table 7: Immediate milestones and deliverables", "columns": ["Milestone", "Deliverable"], "summary": "Lists immediate Phase 0-2 deliverables.", "row_count": 4, "section_ref": "Immediate Next Actions" }
+  ],
+  "open_problems": [
+    { "id": "O1", "statement": "Replacing orthogonalization with indefinite-metric constraints for non-compact simple Lie groups.", "status": "open", "section_ref": "Open Questions" },
+    { "id": "O2", "statement": "Whether relaxed groups with nonzero residuals act as useful inductive biases or degrade into unconstrained models.", "status": "open", "section_ref": "Open Questions" },
+    { "id": "O3", "statement": "Whether training with recovered groups outperforms hand-picked data augmentations.", "status": "open", "section_ref": "Open Questions" },
+    { "id": "O4", "statement": "Whether multi-block networks can maintain many distinct learned groups without collapsing to trivial types.", "status": "open", "section_ref": "Open Questions" }
+  ],
+  "sections": [
+    { "index": 1, "heading": "Introduction", "level": 2, "summary": "Introduces group-typed tensor blocks and relaxed learnable group representations.", "point_ids": [] },
+    { "index": 2, "heading": "Positioning: What Exists and What This Plan Adds", "level": 2, "summary": "Contrasts prior equivariance and symmetry-discovery literature with the proposed three-part pipeline.", "point_ids": ["P1"] },
+    { "index": 3, "heading": "Mathematical Specification", "level": 2, "summary": "Defines typed blocks, intertwiners, equivariant nonlinearities, soft Cayley tables, axiom penalties, non-degeneracy, and the L0-L4 ladder.", "point_ids": ["P2", "P3", "P4", "P5"] },
+    { "index": 4, "heading": "Toy Problem: Recovering a Hidden Cyclic Symmetry", "level": 2, "summary": "Specifies C_n data generation, T1-T4 tasks, character-based evaluation, baselines, and success criteria.", "point_ids": ["P6"] },
+    { "index": 5, "heading": "Staged Roadmap", "level": 2, "summary": "Outlines Phases 0-5 including learned block assignment and stop-gradient typed weights.", "point_ids": ["P7"] },
+    { "index": 6, "heading": "Implementation Sketch", "level": 2, "summary": "Provides a PyTorch RelaxedGroup module sketch and training loop outline.", "point_ids": ["P4"] },
+    { "index": 7, "heading": "Risks and Mitigations", "level": 2, "summary": "Catalogs failure modes including trivial collapse, soft mixtures, quotient groups, and O(K^3) scaling.", "point_ids": ["P5"] },
+    { "index": 8, "heading": "Open Questions", "level": 2, "summary": "Raises open questions on non-compact groups, approximate symmetry, augmentation comparison, and multi-block scaling.", "point_ids": [] },
+    { "index": 9, "heading": "Immediate Next Actions", "level": 2, "summary": "Lists immediate Phase 0-2 milestones.", "point_ids": [] },
+    { "index": 10, "heading": "Limits", "level": 2, "summary": "Notes non-systematic literature search, hard-equivariant baselines, toy-problem scope, pre-experimental thresholds, and cubic table scaling.", "point_ids": [] },
+    { "index": 11, "heading": "Claim Ledger", "level": 2, "summary": "Documents claims C1-C16 with statuses, bases, and verification checks.", "point_ids": [] },
+    { "index": 12, "heading": "Appendix A: Symbol Table", "level": 2, "summary": "Collects mathematical symbols used in the plan.", "point_ids": [] },
+    { "index": 13, "heading": "References", "level": 2, "summary": "Lists 14 academic references.", "point_ids": [] }
+  ],
+  "citations": [
+    { "key": "benton2020", "title": "Learning Invariances in Neural Networks from Training Data", "authors": ["Gregory Benton", "Marc Finzi", "Pavel Izmailov", "Andrew Gordon Wilson"], "year": 2020, "publisher": "NeurIPS", "raw": "Benton, Gregory, Marc Finzi, Pavel Izmailov, and Andrew Gordon Wilson. \"Learning Invariances in Neural Networks from Training Data.\" NeurIPS, 2020." },
+    { "key": "chen2018", "title": "GradNorm: Gradient Normalization for Adaptive Loss Balancing in Deep Multitask Networks", "authors": ["Zhao Chen", "Vijay Badrinarayanan", "Chen-Yu Lee", "Andrew Rabinovich"], "year": 2018, "publisher": "ICML", "raw": "Chen, Zhao, Vijay Badrinarayanan, Chen-Yu Lee, and Andrew Rabinovich. \"GradNorm: Gradient Normalization for Adaptive Loss Balancing in Deep Multitask Networks.\" ICML, 2018." },
+    { "key": "cohen2014", "title": "Learning the Irreducible Representations of Commutative Lie Groups", "authors": ["Taco Cohen", "Max Welling"], "year": 2014, "publisher": "ICML", "raw": "Cohen, Taco, and Max Welling. \"Learning the Irreducible Representations of Commutative Lie Groups.\" ICML, 2014." },
+    { "key": "dehmamy2021", "title": "Automatic Symmetry Discovery with Lie Algebra Convolutional Network", "authors": ["Nima Dehmamy", "Robin Walters", "Yanchen Liu", "Dashun Wang", "Rose Yu"], "year": 2021, "publisher": "NeurIPS", "raw": "Dehmamy, Nima, Robin Walters, Yanchen Liu, Dashun Wang, and Rose Yu. \"Automatic Symmetry Discovery with Lie Algebra Convolutional Network.\" NeurIPS, 2021." },
+    { "key": "finzi2021a", "title": "A Practical Method for Constructing Equivariant Multilayer Perceptrons for Arbitrary Matrix Groups", "authors": ["Marc Finzi", "Max Welling", "Andrew Gordon Wilson"], "year": 2021, "publisher": "ICML", "raw": "Finzi, Marc, Max Welling, and Andrew Gordon Wilson. \"A Practical Method for Constructing Equivariant Multilayer Perceptrons for Arbitrary Matrix Groups.\" ICML, 2021." },
+    { "key": "finzi2021b", "title": "Residual Pathway Priors for Soft Equivariance Constraints", "authors": ["Marc Finzi", "Gregory Benton", "Andrew Gordon Wilson"], "year": 2021, "publisher": "NeurIPS", "raw": "Finzi, Marc, Gregory Benton, and Andrew Gordon Wilson. \"Residual Pathway Priors for Soft Equivariance Constraints.\" NeurIPS, 2021." },
+    { "key": "geiger2022", "title": "e3nn: Euclidean Neural Networks", "authors": ["Mario Geiger", "Tess Smidt"], "year": 2022, "publisher": "arXiv:2207.09453", "raw": "Geiger, Mario, and Tess Smidt. \"e3nn: Euclidean Neural Networks.\" arXiv:2207.09453, 2022." },
+    { "key": "higgins2018", "title": "Towards a Definition of Disentangled Representations", "authors": ["Irina Higgins", "David Amos", "David Pfau", "Sebastien Racaniere", "Loic Matthey", "Danilo Rezende", "Alexander Lerchner"], "year": 2018, "publisher": "arXiv:1812.02230", "raw": "Higgins, Irina, et al. \"Towards a Definition of Disentangled Representations.\" arXiv:1812.02230, 2018." },
+    { "key": "knapp2002", "title": "Lie Groups Beyond an Introduction", "authors": ["Anthony W. Knapp"], "year": 2002, "publisher": "Birkhauser", "raw": "Knapp, Anthony W. Lie Groups Beyond an Introduction. 2nd ed. Birkhauser, 2002." },
+    { "key": "mena2018", "title": "Learning Latent Permutations with Gumbel-Sinkhorn Networks", "authors": ["Gonzalo Mena", "David Belanger", "Scott Linderman", "Jasper Snoek"], "year": 2018, "publisher": "ICLR", "raw": "Mena, Gonzalo, David Belanger, Scott Linderman, and Jasper Snoek. \"Learning Latent Permutations with Gumbel-Sinkhorn Networks.\" ICLR, 2018." },
+    { "key": "serre1977", "title": "Linear Representations of Finite Groups", "authors": ["Jean-Pierre Serre"], "year": 1977, "publisher": "Springer", "raw": "Serre, Jean-Pierre. Linear Representations of Finite Groups. Springer, 1977." },
+    { "key": "thomas2018", "title": "Tensor Field Networks: Rotation- and Translation-Equivariant Neural Networks for 3D Point Clouds", "authors": ["Nathaniel Thomas", "Tess Smidt", "Steven Kearnes", "Lusann Yang", "Li Li", "Kai Kohlhoff", "Patrick Riley"], "year": 2018, "publisher": "arXiv:1802.08219", "raw": "Thomas, Nathaniel, et al. \"Tensor Field Networks: Rotation- and Translation-Equivariant Neural Networks for 3D Point Clouds.\" arXiv:1802.08219, 2018." },
+    { "key": "yang2023", "title": "Generative Adversarial Symmetry Discovery", "authors": ["Jianke Yang", "Robin Walters", "Nima Dehmamy", "Rose Yu"], "year": 2023, "publisher": "ICML", "raw": "Yang, Jianke, Robin Walters, Nima Dehmamy, and Rose Yu. \"Generative Adversarial Symmetry Discovery.\" ICML, 2023." },
+    { "key": "zhou2021", "title": "Meta-Learning Symmetries by Reparameterization", "authors": ["Allan Zhou", "Tom Knowles", "Chelsea Finn"], "year": 2021, "publisher": "ICLR", "raw": "Zhou, Allan, Tom Knowles, and Chelsea Finn. \"Meta-Learning Symmetries by Reparameterization.\" ICLR, 2021." }
+  ],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [],
+    "mentions_missing_works": []
+  },
+  "source": {
+    "original_path": "input/Group-Typed-Tensors-Research-Plan.md",
+    "format": "markdown",
+    "sha256": "382c2a81b0bcc7f45ec7bb0addc405d3d3bb59551eac31b460718c021f447772",
+    "ingested_at": "2026-12-19T00:27:39.853Z",
+    "word_count": 4397,
+    "auto_name_source": "frontmatter-slug",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "clean",
+    "notes": "Schema v1.1.0 cleanly captured the mathematical specification, parameterization ladder tables, open_problems, symbols, and Python implementation sketch.",
+    "deficiencies": [],
+    "unmapped_elements": []
+  }
+}

@@ -1,0 +1,708 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "markdown2-a-specification-for-typed-recursively-composable-markdown",
+  "title": "Markdown2: A Specification for Typed, Recursively Composable Markdown",
+  "subtitle": "Working draft 0.2",
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2026-12-19",
+  "date_updated": "2026-12-19",
+  "classification": {
+    "type": "technical",
+    "mode": "formal",
+    "voice": "author",
+    "persona": null,
+    "audience": "parser implementers, specification authors, and developer-tool builders",
+    "numbering": "decimal",
+    "ledger": "optional",
+    "math": false,
+    "code_languages": [
+      "abnf",
+      "javascript",
+      "yaml",
+      "json"
+    ],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "Markdown2 extends CommonMark with a single primitive: opaque, heredoc-delimited resource blocks that declare an authoritative media type, an ordered decoder stack (including compression, encryption, and URI retrieval), and a parent-child relationship token. Because `text/markdown` is itself a valid resource type, documents compose recursively by invoking the same handler rather than complicating the grammar. Draft 0.2 hardens parser determinism (commitment rules, fail-closed unterminated blocks, container-prefix placement), enforces strict no-sniffing type authority and per-resource capability boundaries, and specifies an ABNF grammar alongside a conformance test suite.",
+  "one_line_summary": "A minimal, fail-closed specification extending CommonMark with heredoc-delimited, explicitly typed and encoded opaque resources that compose recursively.",
+  "central_question": "How can a single opaque, explicitly typed and encoded resource primitive replace ad-hoc Markdown extensions while guaranteeing streaming parser determinism, graceful degradation, and capability-gated security?",
+  "topics": [
+    "markdown",
+    "file-formats",
+    "programming-languages-and-parsers",
+    "information-security",
+    "technical-specifications"
+  ],
+  "tags": [
+    "commonmark",
+    "heredoc",
+    "media-types",
+    "capability-security",
+    "fail-closed",
+    "abnf-grammar",
+    "aead-encryption",
+    "frontmatter",
+    "no-sniffing",
+    "compatibility-wrapper",
+    "rfc-2119"
+  ],
+  "thesis": {
+    "statement": "Adding a single heredoc-delimited, explicitly typed and encoded opaque resource primitive to CommonMark unifies attachments, frontmatter, diagrams, remote assets, nested documents, and multi-key encrypted sections while guaranteeing streaming parser determinism and fail-closed security—provided readers enforce strict no-sniffing type authority, incremental resource quotas, and per-node capability gates.",
+    "epistemic_status": "normative",
+    "qualifiers": [
+      "Viewers, handler registries, and specific encryption/compression decoder profiles are deliberately out of scope as companion specifications.",
+      "Inline base64 and encrypted payloads degrade git diffs and bloat repositories; repository workflows are advised to use policy-gated `encoding=\"uri\"` references.",
+      "Encrypted resources conceal content but cannot conceal existence, declared outer type, title, or byte length without profile-level padding."
+    ],
+    "underlying_assumptions": [
+      "Implementers can integrate resource-block recognition into the block-start phase of a CommonMark 0.31.2 parser rather than using regex pre-passes.",
+      "Authors will choose exact heredoc terminator tokens that do not appear bare (modulo trailing horizontal whitespace) inside payloads.",
+      "Independent implementations can agree on a minimal baseline of `rel` tokens and media types without Markdown2 becoming a media-type registry or layout platform."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "statement": "A single heredoc-style resource primitive (`<<<TOKEN ... TOKEN`) with `type`, `encoding`, and node `rel` replaces separate ad-hoc syntax for attachments, frontmatter, diagrams, remote assets, and nested/encrypted documents.",
+      "role": "sub_thesis",
+      "epistemic_status": "normative",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "1. Summary",
+      "source_quote": "Markdown2 is Markdown plus one new idea: you can embed opaque resources that declare their type and encoding, and those resources can nest inside each other."
+    },
+    {
+      "id": "P2",
+      "statement": "Keeping `rel` on the parent-child Node rather than on the Resource allows the same typed object (e.g., JSON) to serve as metadata, inline data, or an attachment without inventing custom MIME types.",
+      "role": "warrant",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "P1",
+        "THESIS"
+      ],
+      "section_ref": "3.2 Node",
+      "source_quote": "Keeping rel off the resource avoids the classic MIME mistake of inventing semantic types such as application/x-markdown2-frontmatter+yaml."
+    },
+    {
+      "id": "P3",
+      "statement": "Committing the parser on `<<<TOKEN` and failing closed on malformed openers or unterminated blocks enables single-pass streaming and prevents raw ciphertext or HTML from leaking into prose.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "4.1 Resource Blocks",
+      "source_quote": "A committed parser can stream. A failed node keeps the bytes behind the same fallback representation (§6.2) as any other resource that cannot be decoded."
+    },
+    {
+      "id": "P4",
+      "statement": "Treating `---` frontmatter as syntax sugar normalized to `rel=\"metadata\"` and `type=\"application/yaml\"` removes privileged parser state and lets nested or encrypted documents carry their own metadata.",
+      "role": "sub_thesis",
+      "epistemic_status": "normative",
+      "supports": [
+        "P1"
+      ],
+      "section_ref": "4.2 Frontmatter Shorthand",
+      "source_quote": "Conventional frontmatter is syntax sugar for the first resource. It is not privileged parser state."
+    },
+    {
+      "id": "P5",
+      "statement": "Separating `encoding` (left-to-right decoder stack including `base64`, `gzip`, `age`, `uri`) from `type` (authoritative media type) allows multi-layer capability gating and prevents content-sniffing attacks.",
+      "role": "mechanism",
+      "epistemic_status": "normative",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "5. Encodings and Decoders",
+      "source_quote": "encoding says undo this to obtain the object. type says this is the object."
+    },
+    {
+      "id": "P6",
+      "statement": "Enforcing decoding byte quotas incrementally during streaming and locking `uri` by default (with SSRF blocks on loopback/private IPs) mitigates decompression bombs, local-file disclosure, and SSRF.",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "6.3 Recursion Limits",
+      "source_quote": "Size limits MUST be enforced incrementally. Each decoder stage counts bytes as it produces them and aborts as soon as the quota is exceeded."
+    },
+    {
+      "id": "P7",
+      "statement": "An HTML comment compatibility wrapper (`<!-- ... -->`) hides binary/encrypted payloads from legacy CommonMark renderers while producing an identical parse tree in Markdown2 readers.",
+      "role": "mechanism",
+      "epistemic_status": "normative",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "7.1 Old Reader, New Document",
+      "source_quote": "The wrapper lines are discarded. The parse tree is identical to the unwrapped form."
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Draft 0.1's backtracking fallback to prose on unterminated blocks and top-level-only placement caused non-streaming buffering, fail-open data leaks, and deadlocks inside list items.",
+      "kind": "self_retraction",
+      "targets": [
+        "P3"
+      ],
+      "author_response": "Withdrawn in Draft 0.2: replaced by parser commitment, fail-closed `failed` nodes, and CommonMark container-prefix placement.",
+      "resolution": "rebutted",
+      "section_ref": "4.1 Resource Blocks"
+    },
+    {
+      "id": "K2",
+      "statement": "Strict no-sniffing rejects near-miss types like `image/jpg` instead of `image/jpeg`, which could frustrate authors.",
+      "kind": "limit",
+      "targets": [
+        "P5"
+      ],
+      "author_response": "No-sniffing is preserved for security; readers assist authors via advisory 'did you mean?' hints in the fallback UI without silently overriding type.",
+      "resolution": "scoped",
+      "section_ref": "6.2 Fallback"
+    },
+    {
+      "id": "K3",
+      "statement": "Inline base64 and non-deterministic encrypted payloads bloat git repositories and defeat line-oriented `git diff` review.",
+      "kind": "limit",
+      "targets": [
+        "P1",
+        "THESIS"
+      ],
+      "author_response": "Conceded as an inherent tradeoff between briefcase portability and repository health; §7.4 recommends `encoding=\"uri\"` with project-trusted relative paths in repos.",
+      "resolution": "conceded",
+      "section_ref": "7.4 Authoring in Version Control (Informative)"
+    },
+    {
+      "id": "K4",
+      "statement": "Compressing secrets together with attacker-influenced content before encryption leaks plaintext length (CRIME/BREACH).",
+      "kind": "limit",
+      "targets": [
+        "P5"
+      ],
+      "author_response": "Explicitly documented as a security hazard; authors are advised not to compress encrypted resources that mix secrets with attacker-influenced data.",
+      "resolution": "scoped",
+      "section_ref": "5.3 Compression"
+    },
+    {
+      "id": "K5",
+      "statement": "Pure minimalism without any baseline `rel` tokens or media type names causes incompatible dialects within months.",
+      "kind": "limit",
+      "targets": [
+        "THESIS"
+      ],
+      "author_response": "Conceded: Appendix A fixes a minimal day-one baseline of 5 `rel` tokens and 6 media types while deferring to IANA.",
+      "resolution": "scoped",
+      "section_ref": "10. Non-Goals"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Nested Markdown containing triple-backtick JS fences",
+      "kind": "case_study",
+      "summary": "A `<<<SECTION type=\"text/markdown\"` block embeds fenced JavaScript containing literal triple backticks without escaping or parser confusion.",
+      "illustrates": [
+        "P1",
+        "P3"
+      ],
+      "limitations": "Requires choosing a terminator token (`SECTION`) that does not appear as a standalone line in the payload.",
+      "section_ref": "4.1 Resource Blocks"
+    },
+    {
+      "id": "E2",
+      "title": "Diagram inside a numbered list item",
+      "kind": "case_study",
+      "summary": "A `<<<NET type=\"image/svg+xml\" encoding=\"base64 gzip\"` block indented inside step 2 of an ordered list demonstrates container-prefix placement.",
+      "illustrates": [
+        "P1"
+      ],
+      "limitations": "Lazy continuation is disallowed; omitting the list indentation prefix terminates the resource as `failed`.",
+      "section_ref": "4.1 Resource Blocks"
+    },
+    {
+      "id": "E3",
+      "title": "Two-person escrow via layered `base64 age age` encoding",
+      "kind": "case_study",
+      "summary": "An encrypted PDF uses `encoding=\"base64 age age\"` so it remains `locked` until both legal and finance keys are granted, without exposing intermediate ciphertext to handlers.",
+      "illustrates": [
+        "P5"
+      ],
+      "limitations": "Existence, outer title, and ciphertext size remain visible.",
+      "section_ref": "5.4 Encryption Decoders"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Two conforming parsers following §4.1 and §8 produce different parse trees or node states on any valid or malformed input in Compatibility Test Suite categories A–E, G, H.",
+      "targets": [
+        "P3",
+        "THESIS"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "12. Compatibility Test Suite (Outline)"
+    },
+    {
+      "criterion": "A standalone developer cannot implement a conforming parser from the specification alone without consulting the reference PWA implementation.",
+      "targets": [
+        "THESIS"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "1. Summary"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Resource",
+      "definition": "An opaque payload paired with an authoritative media `type`, an ordered `encoding` decoder stack, and descriptive `attributes`.",
+      "section_ref": "3.1 Resource"
+    },
+    {
+      "term": "Node",
+      "definition": "The document tree wrapper pairing a `Resource` with an optional parent-child relationship token `rel` (defaulting to `inline`).",
+      "section_ref": "3.2 Node"
+    },
+    {
+      "term": "Commitment",
+      "definition": "The parser rule that `<<<TOKEN` followed by space, tab, or EOL permanently commits the parser to scanning for `TOKEN`, even if attributes on the opener line are malformed.",
+      "section_ref": "4.1 Resource Blocks"
+    },
+    {
+      "term": "Capability boundary",
+      "definition": "The gate between decoders requiring external authority (network, filesystem, cryptographic keys) and handlers, which never receive bytes until all gated stages are explicitly granted.",
+      "section_ref": "5.5 Capability Boundary and Decoder States"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Heredoc-style exact terminators guarantee that authors can paste arbitrary serializations unchanged, parsers can slice payloads without copying, and two parsers cannot disagree on where a resource ends.",
+      "status": "derived",
+      "basis": "Follows from byte-exact, uninterpreted line scanning for the self-chosen terminator token.",
+      "check": "Verify against §8 ABNF grammar and Compatibility Test Suite Category A.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "Recognizing resource blocks requires knowing whether a fenced code block, HTML block, or container is open, so regex pre-passes at column 0 cannot parse Markdown2 correctly.",
+      "status": "derived",
+      "basis": "CommonMark block-nesting rules govern container prefixes and code-fence opacity.",
+      "check": "Test a regex pre-pass against a `<<<TOKEN` line inside a fenced code block or list item.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "Falling back to ordinary Markdown prose on an unterminated block forces whole-file buffering and fails open by leaking raw ciphertext or attacker-chosen HTML into the renderer.",
+      "status": "derived",
+      "basis": "Post-hoc backtracking requires buffering until EOF and reinterprets unclosed payloads as Markdown.",
+      "check": "Trace parser behavior on an unclosed encrypted or HTML resource block under backtracking vs. fail-closed rules.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Allowing local `file:` URI resolution by default enables documents to read sensitive local files or leak SMB credentials via `file://attacker/share`.",
+      "status": "fact",
+      "basis": "Well-documented local-file-inclusion and Windows/SMB NTLM credential-leakage vectors.",
+      "check": "Verify CVE/security literature on `file://` UNC path credential leaks and local file disclosure.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Compressing secret data together with adversary-influenced data before encryption leaks information through ciphertext length (CRIME/BREACH).",
+      "status": "fact",
+      "basis": "Established cryptographic side-channel result (Kelsey 2002; Rizzo & Duong 2012 CRIME).",
+      "check": "Verify CRIME/BREACH compression-oracle literature.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C6",
+      "claim": "Enforcing decompression byte quotas only after a decoder finishes fails to stop gzip bombs, where a few kilobytes can expand to gigabytes before the check runs.",
+      "status": "fact",
+      "basis": "Standard property of DEFLATE/gzip compression ratios (~1032:1).",
+      "check": "Verify incremental streaming quota enforcement against a 10 KB -> 10 GB gzip bomb.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C7",
+      "claim": "Draft 0.1's recommendation to conceal an encrypted resource's type with `type=\"application/octet-stream\"` fails under no-sniffing because the unlocked reader has no type to dispatch a handler on.",
+      "status": "derived",
+      "basis": "Consequence of authoritative typing (§6.1) combined with single-layer encryption.",
+      "check": "Trace decoding of `type=\"application/octet-stream\"` under §5.5 and §6.1.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C8",
+      "claim": "Base64 payloads never contain `-->`, making the HTML comment compatibility wrapper safe for base64-encoded binary and encrypted blocks in legacy CommonMark viewers.",
+      "status": "derived",
+      "basis": "RFC 4648 base64 alphabet (`A-Z`, `a-z`, `0-9`, `+`, `/`, `=`) excludes `-` and `>`.",
+      "check": "Check RFC 4648 standard and URL-safe base64 character sets.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P2",
+      "to": "P1",
+      "relation": "supports"
+    },
+    {
+      "from": "P3",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P4",
+      "to": "P1",
+      "relation": "supports"
+    },
+    {
+      "from": "P5",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P6",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P7",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "K1",
+      "to": "P3",
+      "relation": "attacks"
+    },
+    {
+      "from": "K2",
+      "to": "P5",
+      "relation": "qualifies"
+    },
+    {
+      "from": "K3",
+      "to": "THESIS",
+      "relation": "qualifies"
+    },
+    {
+      "from": "K4",
+      "to": "P5",
+      "relation": "qualifies"
+    },
+    {
+      "from": "K5",
+      "to": "THESIS",
+      "relation": "qualifies"
+    },
+    {
+      "from": "E1",
+      "to": "P1",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E2",
+      "to": "P1",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E3",
+      "to": "P5",
+      "relation": "illustrates"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "code",
+      "title": "Resource, Node, and Document data model",
+      "language": "text",
+      "summary": "Core data structures separating Resource (type, encoding, payload, attributes) from Node (rel, resource) and Document (implicit text/markdown).",
+      "runnable": false,
+      "section_ref": "3. Data Model"
+    },
+    {
+      "kind": "code",
+      "title": "Minimal ABNF grammar",
+      "language": "abnf",
+      "summary": "Line-oriented ABNF grammar covering frontmatter, HTML-comment wrapper, committed opener, attributes, payload, and exact closer.",
+      "runnable": false,
+      "section_ref": "8. Minimal Grammar"
+    },
+    {
+      "kind": "api",
+      "title": "Markdown2 Viewer API sketch",
+      "language": "text",
+      "summary": "Out-of-scope companion handler registry keyed by (capability, media_type) via can() and perform().",
+      "runnable": false,
+      "section_ref": "9. Companion Specifications (Out of Scope Here)"
+    }
+  ],
+  "tables": [
+    {
+      "title": "Resource block attributes",
+      "columns": [
+        "Attribute",
+        "Required",
+        "Meaning"
+      ],
+      "summary": "Defines core attributes: type, encoding, rel, title, filename.",
+      "row_count": 5,
+      "section_ref": "4.1 Resource Blocks"
+    },
+    {
+      "title": "Core and optional decoders",
+      "columns": [
+        "Decoder",
+        "Input -> Output"
+      ],
+      "summary": "Specifies required decoders (utf-8, base64, gzip) and optional uri decoder.",
+      "row_count": 4,
+      "section_ref": "5.2 Core Decoders"
+    },
+    {
+      "title": "Resource decode states",
+      "columns": [
+        "State",
+        "Meaning"
+      ],
+      "summary": "Defines the four mutually exclusive decode states: decoded, locked, unsupported, failed.",
+      "row_count": 4,
+      "section_ref": "5.5 Capability Boundary and Decoder States"
+    },
+    {
+      "title": "Baseline rel tokens and media types",
+      "columns": [
+        "Token / Content",
+        "Meaning / Media type"
+      ],
+      "summary": "Appendix A baseline of 5 rel tokens and 6 common media type strings.",
+      "row_count": 11,
+      "section_ref": "Appendix A. Baseline Relationships and Media Types"
+    }
+  ],
+  "procedures": [
+    {
+      "title": "Compatibility Test Suite (Categories A–H)",
+      "mode_or_level": "Normative conformance suite (A–E, G, H required; F informative)",
+      "steps": [
+        "A. Terminators: test opacity, whitespace rules, token matching, empty payloads, and fail-closed unterminated blocks.",
+        "B. Attributes and openers: test missing type, duplicate attributes, commitment on malformed openers, and quoting.",
+        "C. Decoder stacks: test base64, gzip, uri ordering/locking, layered age encryption, and static precedence.",
+        "D. Frontmatter: test --- shorthand equivalence, ... closing, nested frontmatter, and fail-closed behavior.",
+        "E. Nesting and placement: test 3-level nesting, encrypted nesting, depth limits, and list/blockquote prefix stripping.",
+        "F. Compatibility (informative): test legacy CommonMark degradation, fence aliases, and HTML comment wrapper.",
+        "G. Type authority: test strict no-sniffing and advisory 'did you mean?' hints.",
+        "H. Limits and safety: test gzip bombs, resource counts, safe YAML loading, safe file saving, and SSRF refusal."
+      ],
+      "section_ref": "12. Compatibility Test Suite (Outline)"
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "1. Summary",
+      "level": 2,
+      "voice": "author",
+      "summary": "Introduces Markdown2's single opaque typed-resource primitive, summarizes Draft 0.2 changes from 7-perspective review, and adopts BCP 14 keywords.",
+      "point_ids": [
+        "P1"
+      ]
+    },
+    {
+      "index": 2,
+      "heading": "2. Design Principles",
+      "level": 2,
+      "voice": "author",
+      "summary": "States eight core principles: one primitive, opacity, separation of concerns, authoritative types, user agency, graceful degradation, fail-closed errors, and non-platform scope.",
+      "point_ids": [
+        "P1",
+        "P5"
+      ]
+    },
+    {
+      "index": 3,
+      "heading": "3. Data Model",
+      "level": 2,
+      "voice": "author",
+      "summary": "Defines Resource, Node (carrying rel), and Document (recursive text/markdown invocation).",
+      "point_ids": [
+        "P2"
+      ]
+    },
+    {
+      "index": 4,
+      "heading": "4. Syntax",
+      "level": 2,
+      "voice": "author",
+      "summary": "Specifies heredoc resource-block syntax, commitment rules, attributes, terminator matching, fail-closed unterminated blocks, container placement, and frontmatter shorthand.",
+      "point_ids": [
+        "P3",
+        "P4"
+      ]
+    },
+    {
+      "index": 5,
+      "heading": "5. Encodings and Decoders",
+      "level": 2,
+      "voice": "author",
+      "summary": "Defines the left-to-right decoder stack (utf-8, base64, gzip, uri, AEAD encryption), layered encryption, decode state precedence, and capability gates.",
+      "point_ids": [
+        "P5"
+      ]
+    },
+    {
+      "index": 6,
+      "heading": "6. Types and Handlers",
+      "level": 2,
+      "voice": "author",
+      "summary": "Enforces strict no-sniffing type authority, safe fallback stubs with 'did you mean?' hints, safe saving, and incremental recursion/size quotas.",
+      "point_ids": [
+        "P6"
+      ]
+    },
+    {
+      "index": 7,
+      "heading": "7. Compatibility",
+      "level": 2,
+      "voice": "author",
+      "summary": "Defines the HTML-comment wrapper for legacy viewers, fence compatibility aliases, RFC 7763 media-type variant, and version-control authoring guidance.",
+      "point_ids": [
+        "P7"
+      ]
+    },
+    {
+      "index": 8,
+      "heading": "8. Minimal Grammar",
+      "level": 2,
+      "voice": "author",
+      "summary": "Provides the line-oriented ABNF grammar and disambiguation rules for Markdown2.",
+      "point_ids": [
+        "P3"
+      ]
+    },
+    {
+      "index": 9,
+      "heading": "9. Companion Specifications (Out of Scope Here)",
+      "level": 2,
+      "voice": "author",
+      "summary": "Separates out the Markdown2 Viewer API, Decoder Profiles, and the reference PWA implementation.",
+      "point_ids": []
+    },
+    {
+      "index": 10,
+      "heading": "10. Non-Goals",
+      "level": 2,
+      "voice": "author",
+      "summary": "Explicitly excludes dependency management, scripting, layout, event buses, and media-type registries.",
+      "point_ids": []
+    },
+    {
+      "index": 11,
+      "heading": "11. Security Considerations",
+      "level": 2,
+      "voice": "author",
+      "summary": "Consolidates security guarantees: no implicit authority, fail-closed parsing, no parser differentials, no sniffing, handler sandboxing, safe YAML/saving, quotas, AEAD, and length leakage.",
+      "point_ids": [
+        "P6"
+      ]
+    },
+    {
+      "index": 12,
+      "heading": "12. Compatibility Test Suite (Outline)",
+      "level": 2,
+      "voice": "author",
+      "summary": "Outlines conformance test categories A–H covering terminators, attributes, decoders, frontmatter, nesting, compatibility, type authority, and safety.",
+      "point_ids": []
+    },
+    {
+      "index": 13,
+      "heading": "13. Normative References",
+      "level": 2,
+      "voice": "author",
+      "summary": "Lists normative RFC/BCP/CommonMark references and informative cryptographic/IANA references.",
+      "point_ids": []
+    },
+    {
+      "index": 14,
+      "heading": "Appendix A. Baseline Relationships and Media Types",
+      "level": 2,
+      "voice": "author",
+      "summary": "Fixes 5 baseline rel tokens and 6 common media type strings for day-one interoperability.",
+      "point_ids": []
+    }
+  ],
+  "citations": [
+    {
+      "key": "commonmark0312",
+      "title": "CommonMark Spec, version 0.31.2",
+      "raw": "CommonMark Spec, version 0.31.2."
+    },
+    {
+      "key": "rfc2119",
+      "title": "Key words for use in RFCs to Indicate Requirement Levels",
+      "year": 1997,
+      "raw": "BCP 14: RFC 2119 and RFC 8174, Key words for use in RFCs to Indicate Requirement Levels."
+    },
+    {
+      "key": "rfc4648",
+      "title": "The Base16, Base32, and Base64 Data Encodings",
+      "year": 2006,
+      "raw": "RFC 4648, The Base16, Base32, and Base64 Data Encodings."
+    },
+    {
+      "key": "rfc6838",
+      "title": "Media Type Specifications and Registration Procedures",
+      "year": 2013,
+      "raw": "RFC 6838, Media Type Specifications and Registration Procedures."
+    },
+    {
+      "key": "rfc7763",
+      "title": "The text/markdown Media Type",
+      "year": 2016,
+      "raw": "RFC 7763, The text/markdown Media Type."
+    },
+    {
+      "key": "rfc9512",
+      "title": "YAML Media Type",
+      "year": 2024,
+      "raw": "RFC 9512, YAML Media Type."
+    }
+  ],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [],
+    "mentions_missing_works": []
+  },
+  "source": {
+    "original_path": "input/markdown2.md",
+    "format": "markdown",
+    "sha256": "2591d2503935c825453091c5e129b4c4bfeaa4ccaea23d59ac156d8b48c23d92",
+    "ingested_at": "2026-12-19T00:27:42.188Z",
+    "word_count": 6610,
+    "auto_name_source": "detected-title",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "clean",
+    "notes": "The v1.1.0 schema's artifacts, tables, procedures, and formal/normative epistemic statuses captured this technical specification cleanly.",
+    "deficiencies": [],
+    "unmapped_elements": []
+  }
+}

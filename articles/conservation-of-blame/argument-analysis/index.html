@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — The Conservation of Blame</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>The Conservation of Blame</h1>
+      <p class="subtitle">A Thermodynamics of Responsibility</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "conservation-of-blame",
+  "title": "The Conservation of Blame",
+  "subtitle": "A Thermodynamics of Responsibility",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "extracted",
+    "generated_at": "2026-12-19T00:27:41.002Z"
+  },
+  "thesis": {
+    "statement": "Institutional blame behaves as a roughly conserved quantity that flows toward low-impedance sinks (including frontline humans and AI systems) and must be converted into actionable information rather than punitive heat, though the model breaks at moral panics, multi-dimensional accountability, and forgiveness.",
+    "epistemic_status": "model",
+    "qualifiers": [
+      "Explicitly offered as a working lens/analogy without physical units, not a literal theorem",
+      "Holds best for blame originating in real harms; breaks for moral panics, distinct legal/social tracks, and genuine forgiveness",
+      "Three aviation-reporting claims (C23-C25) are currently marked needs-source"
+    ],
+    "underlying_assumptions": [
+      "Communities demand that harms be attributed to an identifiable accountable unit",
+      "Punishment and information-gathering compete for the same accountability fuel because severe sanctions incentivize concealment",
+      "Cooperation requires pre-allocated blame mechanisms such as promises, contracts, and warranties"
+    ]
+  },
+  "limits": {
+    "paragraphs": [
+      "The model is an analogy without units. Blame has no agreed measure, so the conservation law cannot be tested as stated, and the quantities named here (impedance, learning efficiency) are metaphors until someone operationalizes them. Section X lists the leaks the essay already knows about: blame can be manufactured, it is not a single substance, and forgiveness removes it without a trace.",
+      "The empirical anchors are thin. Commercial aviation's safety record has many causes besides its reporting culture. The moral crumple zone rests on a small set of case studies and has not been shown to hold across all automated systems. The claim that punishment competes with learning has support in aviation and medicine, and the essay has not shown that it holds for courts, schools, or families. Table 1 is the author's impression, not data.",
+      "Rival accounts exist. René Girard's theory of the scapegoat mechanism treats scapegoating as a way of discharging social tension, not as the routing of a conserved quantity. Historians disagree about why Athens tried Socrates: some stress his associations with Critias and Alcibiades, others stress the religious charges, and the claim that he had no one to defend him is an interpretation, not a settled fact. The prediction about AI liability may fail simply because the conflicts turn out to be about capability or consciousness after all.",
+      "Several citations remain to be supplied for the aviation reporting claims, and the references to *The Ego Manifesto*, *Good and Evil: A Structural Essay*, and *The New Adventures of Socrates* are by title only until their slugs are confirmed."
+    ],
+    "rival_accounts": [],
+    "falsifiers": []
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Blame in institutions almost never simply vanishes after a failure",
+      "status": "interpretation",
+      "basis": "Pattern across familiar institutional failures",
+      "check": "Survey incident aftermaths for cases where no party, process, or record absorbs the blame",
+      "section": "Introduction",
+      "quote": "What you almost never see is the quantity simply vanishing. It moves, it concentrates, it diffuses, it changes form. But it behaves, to an uncanny degree, as if it were *conserved*.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C2",
+      "claim": "Blame behaves like a quantity obeying laws analogous to thermodynamics",
+      "status": "model",
+      "status_note": "lens, not literal",
+      "basis": "Analogy",
+      "check": "Judge by what it reveals; see Limits",
+      "section": "Introduction",
+      "quote": "This essay takes that resemblance seriously. It proposes, as a working model and not a doctrine, that blame obeys something like the laws of thermodynamics.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C3",
+      "claim": "Blame is the social demand that a harm be attributed to an accountable unit",
+      "status": "definition",
+      "basis": "Stipulated for this essay",
+      "check": "Not applicable",
+      "section": "I. The First Law: Blame Is Neither Created Nor Destroyed",
+      "quote": "Start with a definition. **Blame** here means the social demand that a harm be attributed to an accountable unit: a person, a role, a body that can be named, sanctioned, and made to answer.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C4",
+      "claim": "In a closed system of accountability, a harm generates a fixed quantity of blame that can be moved but not destroyed",
+      "status": "model",
+      "basis": "Analogy to energy conservation",
+      "check": "Look for administrative operations that remove blame without transfer",
+      "section": "I. The First Law: Blame Is Neither Created Nor Destroyed",
+      "quote": "**The First Law of Blame:** In a closed system of accountability, a harm generates a fixed quantity of blame. The blame can be moved, split, concentrated, or disguised. It cannot be made to disappear by any administrative operation.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C5",
+      "claim": "The most valuable skill in many institutions is routing blame, not avoiding harm",
+      "status": "guess",
+      "basis": "Anecdotal observation",
+      "check": "Study promotion and survival patterns after failures",
+      "section": "I. The First Law: Blame Is Neither Created Nor Destroyed",
+      "quote": "Every bureaucrat knows this law without having read it. That is why the most valuable skill in many institutions is not avoiding harm but *routing* blame. A career can be read as a record of where a person stood when blame moved past.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C6",
+      "claim": "Blame follows the path of least resistance",
+      "status": "model",
+      "basis": "Analogy to electrical current",
+      "check": "Trace blame flows in documented failures",
+      "section": "II. Impedance: Why Blame Flows Downhill",
+      "quote": "If blame is conserved, the next question is where it goes. The answer is the same as for electricity: *it follows the path of least resistance.*",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C7",
+      "claim": "Blame impedance is a party's resistance to receiving blame",
+      "status": "definition",
+      "basis": "Stipulated for this essay",
+      "check": "Not applicable",
+      "section": "II. Impedance: Why Blame Flows Downhill",
+      "quote": "Call a party's resistance to receiving blame its **blame impedance**. High-impedance parties repel blame. They have lawyers, platforms, institutional memory, the ability to tell their own side of the story, and the power to punish whoever blames them.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C8",
+      "claim": "The ego functions as a standardized port for receiving blame",
+      "status": "model",
+      "basis": "Extension of The Ego Manifesto",
+      "check": "Judge by explanatory use",
+      "section": "II. Impedance: Why Blame Flows Downhill",
+      "quote": "That last property deserves attention, because it connects to an older argument. *The Ego Manifesto* claims that the ego is a unit of account, a protocol that makes a distributed brain legible to institutions as one name, one face, one thread that can be prais...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C9",
+      "claim": "The more singular and legible a person is, the lower their blame impedance",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Institutional plurality versus individual singularity",
+      "check": "Compare blame outcomes for individuals and organizations in matched disputes",
+      "section": "II. Impedance: Why Blame Flows Downhill",
+      "quote": "It follows that the *more* singular and legible you are, the lower your impedance. Institutions are plural, with committees, departments, and \"the process.\" People are singular. In any dispute between an institution and a person, blame has a gradient to follow, and it follows it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C10",
+      "claim": "Five low-impedance sinks recur often: last pair of hands, newcomer, visibly different, absent, child",
+      "status": "interpretation",
+      "basis": "Pattern recognition",
+      "check": "Count which parties absorb blame in incident reviews",
+      "section": "II. Impedance: Why Blame Flows Downhill",
+      "quote": "Five low-impedance sinks recur so often that they deserve names.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C11",
+      "claim": "Madeleine Clare Elish named the moral crumple zone",
+      "status": "fact",
+      "basis": "[@elish2019]",
+      "check": "Read the cited paper",
+      "section": "III. The Human in the Loop as a Crumple Zone",
+      "quote": "The researcher Madeleine Clare Elish named a pattern she called the **moral crumple zone** [@elish2019]. In a car, the crumple zone is the part of the frame designed to absorb the energy of a crash so the passenger compartment survives.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C12",
+      "claim": "In complex automated systems the nearest human operator often absorbs blame for automation failures",
+      "status": "interpretation",
+      "status_note": "Elish's reading of case studies",
+      "basis": "[@elish2019]",
+      "check": "Compare with case studies of automation incidents",
+      "section": "III. The Human in the Loop as a Crumple Zone",
+      "quote": "The researcher Madeleine Clare Elish named a pattern she called the **moral crumple zone** [@elish2019]. In a car, the crumple zone is the part of the frame designed to absorb the energy of a crash so the passenger compartment survives.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C13",
+      "claim": "Many humans placed in the loop serve to give blame somewhere to land",
+      "status": "interpretation",
+      "basis": "Reading of oversight designs",
+      "check": "Apply the Crumple Test to real deployments",
+      "section": "III. The Human in the Loop as a Crumple Zone",
+      "quote": "Read with the First Law in mind, the phrase \"human in the loop\" changes meaning. We are told the human is there for *oversight*. Sometimes that is true.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C14",
+      "claim": "The Crumple Test asks whether a human has time, information, and authority proportionate to the blame they will absorb",
+      "status": "definition",
+      "basis": "Stipulated test",
+      "check": "Not applicable",
+      "section": "III. The Human in the Loop as a Crumple Zone",
+      "quote": "**The Crumple Test:** Does this human have the time, information, and authority to actually change outcomes, in proportion to the blame they will absorb when outcomes go wrong?",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C15",
+      "claim": "Unmanaged, blame in complex systems tends toward maximum diffusion",
+      "status": "model",
+      "basis": "Analogy to entropy",
+      "check": "Examine multi-party failures for diffusion over time",
+      "section": "IV. The Second Law: Blame Entropy",
+      "quote": "**The Second Law of Blame:** Left unmanaged, blame in a complex system tends toward maximum diffusion: spread so thinly across so many hands that no single address holds enough of it to compel a response.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C16",
+      "claim": "Dennis Thompson named the problem of many hands",
+      "status": "fact",
+      "basis": "[@thompson1980]",
+      "check": "Read the cited article",
+      "section": "IV. The Second Law: Blame Entropy",
+      "quote": "The political theorist Dennis Thompson called this the **problem of many hands** [@thompson1980]. When a harm passes through enough people, each contributes a fragment, none contributes a decisive share, and each can truthfully say, *I only did my part.* The t...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C17",
+      "claim": "Blame can fail by collapse into a scapegoat or by diffusion into fog",
+      "status": "interpretation",
+      "basis": "Pattern across institutional failures",
+      "check": "Classify documented inquiries by outcome",
+      "section": "IV. The Second Law: Blame Entropy",
+      "quote": "Here the model shows something the moral vocabulary hides. Blame can fail in two opposite ways.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C18",
+      "claim": "Institutions under pressure oscillate between diffusion and scapegoating",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Informal case impressions",
+      "check": "Longitudinal study of repeated failures in one institution",
+      "section": "IV. The Second Law: Blame Entropy",
+      "quote": "Institutions under pressure tend to oscillate between the two. They run hot and diffuse until public anger demands a body, then they condense the whole charge into a scapegoat, then the cycle starts again.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C19",
+      "claim": "Healthy systems keep blame at an intermediate concentration matching causal structure",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Reasoning from the two failure modes",
+      "check": "Compare outcomes across accountability designs",
+      "section": "IV. The Second Law: Blame Entropy",
+      "quote": "Healthy systems maintain blame at an intermediate concentration: dense enough to compel change, distributed enough to match the actual structure of causation. That turns out to be very hard. It is also, as the next section argues, the whole game.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C20",
+      "claim": "Learning efficiency is the fraction of blame converted into information rather than heat",
+      "status": "definition",
+      "basis": "Stipulated for this essay",
+      "check": "Not applicable",
+      "section": "V. The Engine: Converting Blame Into Information",
+      "quote": "The key quantity is the **learning efficiency** of an institution: the fraction of incoming blame converted into information rather than heat.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C21",
+      "claim": "Punishment and information compete for the same fuel",
+      "status": "model",
+      "basis": "Analogy to engine output",
+      "check": "Judge by explanatory use",
+      "section": "V. The Engine: Converting Blame Into Information",
+      "quote": "The striking thing is that *punishment and information compete for the same fuel.* A person facing severe sanctions has every reason to conceal what they know. Each unit of blame spent on heat is a unit not spent on learning.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C22",
+      "claim": "The harder an institution punishes, the less it learns about the causes of failure",
+      "status": "hypothesis",
+      "status_note": "support in some settings",
+      "basis": "Incentive to conceal; aviation and medicine",
+      "check": "Compare reporting rates under different sanction regimes",
+      "section": "V. The Engine: Converting Blame Into Information",
+      "quote": "The striking thing is that *punishment and information compete for the same fuel.* A person facing severe sanctions has every reason to conceal what they know. Each unit of blame spent on heat is a unit not spent on learning.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C23",
+      "claim": "The Aviation Safety Reporting System began in 1976 and is run by NASA rather than the regulator",
+      "status": "needs-source",
+      "basis": "Recalled, not cited",
+      "check": "Locate program documentation",
+      "section": "V. The Engine: Converting Blame Into Information",
+      "quote": "The clearest real-world demonstration comes from aviation. Starting in 1976, the United States ran the Aviation Safety Reporting System, operated by NASA, a deliberately neutral party, rather than by the regulator.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C24",
+      "claim": "The system gave limited protection from penalties to those who reported their own inadvertent errors",
+      "status": "needs-source",
+      "basis": "Recalled, not cited",
+      "check": "Locate program documentation",
+      "section": "V. The Engine: Converting Blame Into Information",
+      "quote": "The clearest real-world demonstration comes from aviation. Starting in 1976, the United States ran the Aviation Safety Reporting System, operated by NASA, a deliberately neutral party, rather than by the regulator.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C25",
+      "claim": "Hundreds of thousands of reports followed",
+      "status": "needs-source",
+      "basis": "Recalled, not cited",
+      "check": "Check published report counts",
+      "section": "V. The Engine: Converting Blame Into Information",
+      "quote": "The clearest real-world demonstration comes from aviation. Starting in 1976, the United States ran the Aviation Safety Reporting System, operated by NASA, a deliberately neutral party, rather than by the regulator.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C26",
+      "claim": "Reporting culture was one engine of aviation's safety improvement",
+      "status": "interpretation",
+      "basis": "Aviation safety history",
+      "check": "Weigh against technology, training, and regulation as causes",
+      "section": "V. The Engine: Converting Blame Into Information",
+      "quote": "The clearest real-world demonstration comes from aviation. Starting in 1976, the United States ran the Aviation Safety Reporting System, operated by NASA, a deliberately neutral party, rather than by the regulator.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C27",
+      "claim": "Albert Wu coined the term second victim",
+      "status": "fact",
+      "basis": "[@wu2000]",
+      "check": "Read the cited article",
+      "section": "V. The Engine: Converting Blame Into Information",
+      "quote": "Medicine discovered the same principle from the other side. The physician Albert Wu coined the term **second victim** for the clinician who is involved in an error and then devastated by it [@wu2000].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C28",
+      "claim": "Blame converted entirely into heat burns the person who held the most information",
+      "status": "interpretation",
+      "basis": "Second-victim literature",
+      "check": "Study concealment after errors in punitive and non-punitive settings",
+      "section": "V. The Engine: Converting Blame Into Information",
+      "quote": "Medicine discovered the same principle from the other side. The physician Albert Wu coined the term **second victim** for the clinician who is involved in an error and then devastated by it [@wu2000].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C29",
+      "claim": "Table 1's learning-efficiency ratings are a rough qualitative provocation",
+      "status": "guess",
+      "basis": "Author's impression",
+      "check": "Replace with measured outcomes",
+      "section": "V. The Engine: Converting Blame Into Information",
+      "quote": "Table 1 offers a rough, qualitative comparison as a provocation, not a measurement.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C30",
+      "claim": "Locating error in claims rather than persons explains why the Socratic method works",
+      "status": "interpretation",
+      "basis": "Reading of Socratic practice",
+      "check": "Compare classroom correction styles",
+      "section": "V. The Engine: Converting Blame Into Information",
+      "quote": "The last row explains why the Socratic method works. Socrates was ruthless about locating error, and he located it in *claims, not persons*. \"That doesn't follow\" assigns full blame to an inference and none to the human who held it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C31",
+      "claim": "Escalation ladder, editable learner model, and no-grading rule reduce waste heat",
+      "status": "interpretation",
+      "basis": "Reading of the education design",
+      "check": "Compare student concealment under different designs",
+      "section": "V. The Engine: Converting Blame Into Information",
+      "quote": "The last row explains why the Socratic method works. Socrates was ruthless about locating error, and he located it in *claims, not persons*. \"That doesn't follow\" assigns full blame to an inference and none to the human who held it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C32",
+      "claim": "Family court conserves blame, not child welfare, and nobody measures its learning efficiency",
+      "status": "interpretation",
+      "basis": "Reading of the court scenario",
+      "check": "Look for any outcome feedback loop in family courts",
+      "section": "V. The Engine: Converting Blame Into Information",
+      "quote": "When the revived Socrates stands in the courthouse hallway and demands \"show me the conserved quantity,\" the model offers an answer he would have relished. The court claims to conserve child welfare.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C33",
+      "claim": "No system of cooperation can drive blame to zero and survive",
+      "status": "model",
+      "basis": "Analogy to the third law",
+      "check": "Look for a cooperative system with no blame mechanism",
+      "section": "VI. The Third Law: You Cannot Reach Zero",
+      "quote": "**The Third Law of Blame:** No system of cooperation can drive blame to zero and survive.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C34",
+      "claim": "Without blame nobody can make a promise",
+      "status": "interpretation",
+      "basis": "A promise as a pre-signed agreement to be blamed",
+      "check": "Find a durable promise-like practice that carries no consequence for breaking it",
+      "section": "VI. The Third Law: You Cannot Reach Zero",
+      "quote": "This is the guardrail against a sentimental reading of everything above. A world without blame is not a gentle world. It is a world where nobody can make a promise, because a promise is a pre-signed agreement to be blamed if you break it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C35",
+      "claim": "Contracts, vows, oaths, and warranties are instruments for pre-allocating blame",
+      "status": "interpretation",
+      "basis": "Reading of commitment institutions",
+      "check": "Test against anthropological accounts of commitment",
+      "section": "VI. The Third Law: You Cannot Reach Zero",
+      "quote": "This is the guardrail against a sentimental reading of everything above. A world without blame is not a gentle world. It is a world where nobody can make a promise, because a promise is a pre-signed agreement to be blamed if you break it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C36",
+      "claim": "An AI system has effectively zero blame impedance and effectively infinite blame capacity",
+      "status": "model",
+      "basis": "Reasoning about current deployments",
+      "check": "Check cases where AI systems are held directly accountable",
+      "section": "VII. The Perfect Sink",
+      "quote": "An AI system can be described, named, and pointed at. Unlike every human sink before it, it pays no social price when blamed. It has no family to embarrass and no career to ruin.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C37",
+      "claim": "Blame absorption is the most important and least discussed property of AI",
+      "status": "guess",
+      "basis": "Author's impression",
+      "check": "Survey the AI governance literature",
+      "section": "VII. The Perfect Sink",
+      "quote": "From the First Law's point of view, this is the most important property of artificial intelligence, and it is almost never discussed.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C38",
+      "claim": "\"The algorithm decided\" functions like \"mistakes were made\"",
+      "status": "interpretation",
+      "basis": "Grammatical and rhetorical comparison",
+      "check": "Collect uses in incident statements",
+      "section": "VII. The Perfect Sink",
+      "quote": "\"The algorithm decided\" is a phrase whose grammatical function is identical to \"mistakes were made.\" It takes a decision that was designed, trained, purchased, deployed, and left unaudited by identifiable people, and it routes the resulting blame into a termin...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C39",
+      "claim": "Institutions under blame pressure will discover and use the AI sink",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Gradient reasoning",
+      "check": "Track real incident statements citing algorithms",
+      "section": "VII. The Perfect Sink",
+      "quote": "\"The algorithm decided\" is a phrase whose grammatical function is identical to \"mistakes were made.\" It takes a decision that was designed, trained, purchased, deployed, and left unaudited by identifiable people, and it routes the resulting blame into a termin...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C40",
+      "claim": "AI disclaimers function as valves pushing blame back toward the user",
+      "status": "interpretation",
+      "basis": "Mechanical reading of the disclaimer",
+      "check": "Compare disclaimer wording in liability disputes",
+      "section": "VII. The Perfect Sink",
+      "quote": "But the opposite flow exists too, and it explains a detail from *The Ego Manifesto* that seemed puzzling. Why are these systems trained, so insistently, to disclaim agency? *\"I may make mistakes.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C41",
+      "claim": "AI is a sink in one direction and a valve in the other, depending on who controls routing",
+      "status": "interpretation",
+      "basis": "Combines C36 and C40",
+      "check": "Examine disputes for both directions of routing",
+      "section": "VII. The Perfect Sink",
+      "quote": "So the same technology is wired to serve as a blame sink in one direction and a blame valve in the other, depending on which party controls the routing. That leads to a falsifiable prediction, offered in the spirit of the Socratic contract:",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C42",
+      "claim": "Major AI legal conflicts will be about which direction blame flows",
+      "status": "hypothesis",
+      "status_note": "falsifiable",
+      "basis": "Stated falsifier in Section VII",
+      "check": "Track AI liability disputes over the coming decades",
+      "section": "VII. The Perfect Sink",
+      "quote": "**Prediction:** The decisive legal and political conflicts over AI in the coming decades will not be about whether machines are conscious, intelligent, or dangerous.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C43",
+      "claim": "Evil, in this register, is machinery that routes blame against causation",
+      "status": "definition",
+      "basis": "Stipulated for this essay",
+      "check": "Not applicable",
+      "section": "IX. Good and Evil as Circuit Design",
+      "quote": "Evil, in this register, is a *blame pump*. It is machinery for moving blame *against* its natural gradient of causation, away from those whose decisions produced the harm and toward those least able to refuse it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C44",
+      "claim": "The scapegoat ritual is the blame pump in its purest form",
+      "status": "interpretation",
+      "basis": "Reading of the ritual",
+      "check": "Compare with scholarship on scapegoating",
+      "section": "IX. Good and Evil as Circuit Design",
+      "quote": "Evil, in this register, is a *blame pump*. It is machinery for moving blame *against* its natural gradient of causation, away from those whose decisions produced the harm and toward those least able to refuse it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C45",
+      "claim": "Blame can only be routed against causation where causation is hidden",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Reasoning about opacity",
+      "check": "Compare scapegoating rates under transparent and opaque reporting",
+      "section": "IX. Good and Evil as Circuit Design",
+      "quote": "Evil, in this register, is a *blame pump*. It is machinery for moving blame *against* its natural gradient of causation, away from those whose decisions produced the harm and toward those least able to refuse it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C46",
+      "claim": "Good, in this register, is circuit visibility",
+      "status": "definition",
+      "basis": "Stipulated for this essay",
+      "check": "Not applicable",
+      "section": "IX. Good and Evil as Circuit Design",
+      "quote": "Good, correspondingly, is *circuit visibility*. It is the insistence that the wiring be drawn, so blame can be matched to structure rather than to impedance. That is why the structural essay finds that authority is hypersensitive to being seen.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C47",
+      "claim": "A visible circuit cannot run a pump",
+      "status": "model",
+      "basis": "Extension of C43 and C46",
+      "check": "Look for blame pumps that persist under full transparency",
+      "section": "IX. Good and Evil as Circuit Design",
+      "quote": "Good, correspondingly, is *circuit visibility*. It is the insistence that the wiring be drawn, so blame can be matched to structure rather than to impedance. That is why the structural essay finds that authority is hypersensitive to being seen.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C48",
+      "claim": "Hypocrisy is a ledger kept off the books, with public and private accounts of blame",
+      "status": "model",
+      "basis": "Extension of the structural essay",
+      "check": "Judge by explanatory use",
+      "section": "IX. Good and Evil as Circuit Design",
+      "quote": "And *hypocrisy*, in Section VI of that essay's sense, is a ledger kept off the books: a public accounting in which blame flows one way, and a private accounting, inside the inner circle, in which it flows another.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C49",
+      "claim": "Moral panics manufacture blame without corresponding harm",
+      "status": "interpretation",
+      "basis": "Moral panic literature",
+      "check": "Examine documented panics",
+      "section": "X. Where the Model Breaks",
+      "quote": "*Blame can be created from nothing.* Moral panics manufacture enormous quantities of blame without any corresponding harm. A rumor can charge an entire population. So the system is not closed; there are sources.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C50",
+      "claim": "The First Law holds best for blame that originates in a real harm",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Reasoning from C49",
+      "check": "Compare conservation behavior for grounded and ungrounded blame",
+      "section": "X. Where the Model Breaks",
+      "quote": "*Blame can be created from nothing.* Moral panics manufacture enormous quantities of blame without any corresponding harm. A rumor can charge an entire population. So the system is not closed; there are sources.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C51",
+      "claim": "Legal liability, moral fault, and social disgrace move along different paths at different speeds",
+      "status": "interpretation",
+      "basis": "Familiar cases of legal clearance with social ruin",
+      "check": "Compare timelines in documented cases",
+      "section": "X. Where the Model Breaks",
+      "quote": "*Blame is not a single substance.* Legal liability, moral fault, and social disgrace move along different paths at different speeds. A person can be legally cleared and socially destroyed. The model flattens these into one quantity for clarity, and the clarity has a price.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C52",
+      "claim": "Punishment preserves blame as heat and often breeds new grievances and cycles",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Observations about vendettas",
+      "check": "Study recidivism of grievances after punishment",
+      "section": "X. Where the Model Breaks",
+      "quote": "It is not punishment. Punishment converts blame into heat, and the total is visibly preserved, which is why punishment so often breeds new grievances, vendettas, and cycles. It is not time either, since time only diffuses blame.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C53",
+      "claim": "Forgiveness is the one non-conservative force in the moral universe",
+      "status": "model",
+      "basis": "Analogy to a non-conservative force",
+      "check": "Look for other operations that remove blame without transfer",
+      "section": "X. Where the Model Breaks",
+      "quote": "Forgiveness is the one non-conservative force in the moral universe. When an injured party truly forgives, blame does not move somewhere else. It leaves the system. No one receives it, no sink absorbs it, and no ledger records a transfer.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C54",
+      "claim": "Most enduring religious traditions center forgiveness and most bureaucracies distrust it",
+      "status": "conjecture",
+      "basis": "Impressionistic comparison",
+      "check": "Survey traditions and institutional policies",
+      "section": "X. Where the Model Breaks",
+      "quote": "That is why nearly every enduring religious tradition placed forgiveness near its center, and why nearly every bureaucracy treats it with suspicion. An institution can transfer, escrow, convert, and diffuse blame.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C55",
+      "claim": "An institution cannot forgive, and only the injured can",
+      "status": "interpretation",
+      "basis": "Reasoning from the nature of forgiveness",
+      "check": "Examine institutional pardons and debt forgiveness",
+      "section": "X. Where the Model Breaks",
+      "quote": "That is why nearly every enduring religious tradition placed forgiveness near its center, and why nearly every bureaucracy treats it with suspicion. An institution can transfer, escrow, convert, and diffuse blame.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C56",
+      "claim": "Forced forgiveness is a transfer, not a destruction, of blame",
+      "status": "interpretation",
+      "basis": "Reasoning from C53",
+      "check": "Study cases where forgiveness was demanded of victims",
+      "section": "X. Where the Model Breaks",
+      "quote": "This is also why forgiveness cannot be demanded. A forgiveness extracted under pressure is not destruction; it is one more transfer, with the blame quietly moving from the offender onto the victim who \"failed to let it go.\" Forced forgiveness is a pump wearing...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C57",
+      "claim": "Athens made Socrates a low-impedance blame terminal",
+      "status": "interpretation",
+      "status_note": "historians disagree on motives",
+      "basis": "Reading of the trial",
+      "check": "Compare accounts of the trial's causes",
+      "section": "Conclusion",
+      "quote": "In 399 BCE, Athens needed somewhere to put its blame. The city had lost a war, survived an oligarchic terror, and restored a fragile democracy. Every account was in deficit.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C58",
+      "claim": "The trial concentrated Athenian blame in one person and converted it into heat",
+      "status": "interpretation",
+      "basis": "Reading of the trial",
+      "check": "Compare accounts of the trial's causes",
+      "section": "Conclusion",
+      "quote": "The engine ran as designed. The blame was concentrated into a single accountable unit and converted into heat in the form of a cup of hemlock.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C59",
+      "claim": "Socrates' refusal to flee or plead turned the blame into a permanent public record",
+      "status": "interpretation",
+      "basis": "Reading of the Apology and Crito",
+      "check": "Track how the trial has been read through history",
+      "section": "Conclusion",
+      "quote": "But Socrates did something the model does not expect a sink to do. He refused every route of escape. He would not flee, though his friends had arranged it, and he would not plead, though pleading might have worked.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C60",
+      "claim": "Blame that cannot be hidden becomes information, among the most efficient conversions available",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Reasoning from the engine model",
+      "check": "Compare learning outcomes in open and concealed inquiries",
+      "section": "Conclusion",
+      "quote": "This is not a recommendation to drink poison. It is an observation about design. A sink that refuses to dissipate becomes a mirror. Blame that cannot be hidden becomes information, among the most efficient conversions any engine has run.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C61",
+      "claim": "Blame is the oldest fuel in human society",
+      "status": "guess",
+      "basis": "Reasoning about early social life",
+      "check": "Examine anthropological accounts of early accountability",
+      "section": "Conclusion",
+      "quote": "The laws of thermodynamics did not make engines moral. They made engines *understandable*, and understandable engines could be redesigned. Blame is the oldest fuel in human society.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C62",
+      "claim": "We should begin measuring the efficiency of blame",
+      "status": "normative",
+      "basis": "Argument of the essay",
+      "check": "Not applicable",
+      "section": "Conclusion",
+      "quote": "The laws of thermodynamics did not make engines moral. They made engines *understandable*, and understandable engines could be redesigned. Blame is the oldest fuel in human society.",
+      "inline_occurrences": 1
+    }
+  ],
+  "references": [
+    {
+      "key": "elish2019",
+      "citation": "Elish, Madeleine Clare. \"Moral Crumple Zones: Cautionary Tales in Human-Robot Interaction.\" *Engaging Science, Technology, and Society* 5 (2019): 40-60."
+    },
+    {
+      "key": "thompson1980",
+      "citation": "Thompson, Dennis F. \"Moral Responsibility of Public Officials: The Problem of Many Hands.\" *American Political Science Review* 74, no. 4 (1980): 905-916."
+    },
+    {
+      "key": "wu2000",
+      "citation": "Wu, Albert W. \"Medical Error: The Second Victim.\" *BMJ* 320, no. 7237 (2000): 726-727."
+    }
+  ],
+  "stats": {
+    "total_claims": 62,
+    "by_status": {
+      "interpretation": 23,
+      "model": 11,
+      "definition": 6,
+      "guess": 4,
+      "hypothesis": 10,
+      "fact": 3,
+      "needs-source": 3,
+      "conjecture": 1,
+      "normative": 1
+    },
+    "needs_source_count": 3,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

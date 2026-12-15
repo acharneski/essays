@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="evolutionary-biology, evo-devo, fitness-landscapes, artificial-life, paleobiology, coordination-depth, evolutionary-self-smoothing, preemption-by-adequacy, generative-entrenchment, reusability, grn-kernel, character-identity-network, stem-group-erasure, stochastic-tunneling, clonal-interference, avida, facilitated-variation" />
+    <meta name="description" content="Evolutionary primitives—defined by high coordination depth and high time-normalized reuse—compile past discontinuities into inherited gradients, causing…" />
+    <title>Compiling the Discontinuities: Coordination Depth, Toolkit Maturation, and the Declining Rate of Evolutionary Primitives — Cognotik Essays</title>
+    <link rel="canonical" href="https://essays.cognotik.com/articles/compiling-the-discontinuities-coordination-depth-toolkit-maturation-and/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="Compiling the Discontinuities: Coordination Depth, Toolkit Maturation, and the Declining Rate of Evolutionary Primitives — Cognotik Essays" />
+    <meta property="og:description" content="Evolutionary primitives—defined by high coordination depth and high time-normalized reuse—compile past discontinuities into inherited gradients, causing…" />
+    <meta property="og:url" content="https://essays.cognotik.com/articles/compiling-the-discontinuities-coordination-depth-toolkit-maturation-and/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Compiling the Discontinuities: Coordination Depth, Toolkit Maturation, and the Declining Rate of Evolutionary Primitives — Cognotik Essays" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2026-12-19" />
+    <meta property="article:modified_time" content="2026-12-19" />
+    <meta property="article:section" content="Physics &amp; Computation" />
+    <meta property="article:tag" content="evolutionary-biology" />
+    <meta property="article:tag" content="evo-devo" />
+    <meta property="article:tag" content="fitness-landscapes" />
+    <meta property="article:tag" content="artificial-life" />
+    <meta property="article:tag" content="paleobiology" />
+    <meta property="article:tag" content="coordination-depth" />
+    <meta property="article:tag" content="evolutionary-self-smoothing" />
+    <meta property="article:tag" content="preemption-by-adequacy" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Compiling the Discontinuities: Coordination Depth, Toolkit Maturation, and the Declining Rate of Evolutionary Primitives — Cognotik Essays" />
+    <meta name="twitter:description" content="Evolutionary primitives—defined by high coordination depth and high time-normalized reuse—compile past discontinuities into inherited gradients, causing…" />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Compiling the Discontinuities: Coordination Depth, Toolkit Maturation, and the Declining Rate of Evolutionary Primitives — Cognotik Essays" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/essay-page.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(window.renderMathInElement){renderMathInElement(document.getElementById('essay-body'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","@id":"https://essays.cognotik.com/articles/compiling-the-discontinuities-coordination-depth-toolkit-maturation-and/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://essays.cognotik.com/articles/compiling-the-discontinuities-coordination-depth-toolkit-maturation-and/"},"url":"https://essays.cognotik.com/articles/compiling-the-discontinuities-coordination-depth-toolkit-maturation-and/","headline":"Compiling the Discontinuities: Coordination Depth, Toolkit Maturation, and the Declining Rate of Evolutionary Primitives","description":"Evolutionary primitives—defined by high coordination depth and high time-normalized reuse—compile past discontinuities into inherited gradients, causing…","abstract":"This paper distinguishes configurational evolutionary novelty (rearranging existing developmental machinery) from primitive novelty (creating a new reusable developmental capability at a standardized molecular grain of GRN kernels, ChINs, and CoRCs). It formalizes the distinction via coordination depth K, valley depth V, and time-normalized reusability (windowed R_dt and instantaneous metric compression R_pot), then argues that evolution exhibits 'evolutionary self-smoothing': as primitives accumulate, they shorten future adaptive paths, entrench ancient components, and allow fast K=1 configurations to preempt slow high-K structural innovations. After correcting a chronological misreading of fruit and legumes at the K-Pg boundary and guarding against right-censoring and stem-group erasure, the paper specifies four controlled computational experiments and a five-step empirical paleobiological test.","inLanguage":"en","datePublished":"2026-12-19","dateModified":"2026-12-19","wordCount":9451,"timeRequired":"PT41M","articleSection":"Physics & Computation","keywords":"evolutionary-biology, evo-devo, fitness-landscapes, artificial-life, paleobiology, coordination-depth, evolutionary-self-smoothing, preemption-by-adequacy, generative-entrenchment, reusability, grn-kernel, character-identity-network, stem-group-erasure, stochastic-tunneling, clonal-interference, avida, facilitated-variation","image":["https://essays.cognotik.com/og-image.png"],"author":[{"@type":"Organization","name":"SimiaCryptus","url":"https://essays.cognotik.com/"}],"publisher":{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"}},"isPartOf":{"@id":"https://essays.cognotik.com/#website"}},{"@type":"BreadcrumbList","@id":"https://essays.cognotik.com/articles/compiling-the-discontinuities-coordination-depth-toolkit-maturation-and/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Essays","item":"https://essays.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Essays","item":"https://essays.cognotik.com/articles/"},{"@type":"ListItem","position":3,"name":"Compiling the Discontinuities: Coordination Depth, Toolkit Maturation, and the Declining Rate of Evolutionary Primitives","item":"https://essays.cognotik.com/articles/compiling-the-discontinuities-coordination-depth-toolkit-maturation-and/"}]}]}</script>
+  </head>
+  <body style="--entry-accent: #a78bfa">
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a class="reader-brand" href="../../?essay=compiling-the-discontinuities-coordination-depth-toolkit-maturation-and">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="../">All Essays</a>
+        <span class="reader-meta-pill">41 min read · 9,451 words</span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+      <div class="reader-bar-actions">
+        
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="typo-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="typo-popout-menu" title="Typography &amp; layout settings">Aa ▾</button>
+          <div class="reader-popout-panel" id="typo-popout-menu" role="dialog" aria-label="Typography settings" hidden>
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="theme-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-popout-menu" title="Colour theme">Theme ▾</button>
+          <div class="reader-popout-panel" id="theme-popout-menu" role="dialog" aria-label="Colour theme" hidden>
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">⇪ Share</button>
+        <a class="reader-nav-link" href="essay.md" download="compiling-the-discontinuities-coordination-depth-toolkit-maturation-and.md">.md ↓</a>
+        <a class="reader-nav-link" href="essay.json" target="_blank" rel="noopener">essay.json ↗</a>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Cognotik Essays</a></li>
+        <li><a href="../">Archive</a></li>
+        <li><a href="../#physics-and-cs">Physics &amp; Computation</a></li>
+        <li aria-current="page">Compiling the Discontinuities: Coordination Depth, Toolkit Maturation, and the Declining Rate of Evolutionary Primitives</li>
+      </ol>
+    </nav>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header class="essay-header">
+            <div class="essay-eyebrow">
+              <a class="domain-badge" href="../#physics-and-cs">Physics &amp; Computation</a>
+              <span class="meta-chip">41 min read</span>
+              <span class="meta-chip">9,451 words</span>
+              <span class="meta-chip">8 tracked claims</span>
+              <time class="meta-chip" datetime="2026-12-19">2026-12-19</time>
+            </div>
+            <h1 class="essay-title">Compiling the Discontinuities: Coordination Depth, Toolkit Maturation, and the Declining Rate of Evolutionary Primitives</h1>
+            
+            <div class="essay-abstract-box">
+              <span class="essay-abstract-label">Summary</span>
+              This paper distinguishes configurational evolutionary novelty (rearranging existing developmental machinery) from primitive novelty (creating a new reusable developmental capability at a standardized molecular grain of GRN kernels, ChINs, and CoRCs). It formalizes the distinction via coordination depth K, valley depth V, and time-normalized reusability (windowed R_dt and instantaneous metric compression R_pot), then argues that evolution exhibits &#39;evolutionary self-smoothing&#39;: as primitives accumulate, they shorten future adaptive paths, entrench ancient components, and allow fast K=1 configurations to preempt slow high-K structural innovations. After correcting a chronological misreading of fruit and legumes at the K-Pg boundary and guarding against right-censoring and stem-group erasure, the paper specifies four controlled computational experiments and a five-step empirical paleobiological test.
+            </div>
+            <div class="essay-tags" aria-label="Topics and tags"><span class="essay-tag">evolutionary-biology</span><span class="essay-tag">evo-devo</span><span class="essay-tag">fitness-landscapes</span><span class="essay-tag">artificial-life</span><span class="essay-tag">paleobiology</span><span class="essay-tag">coordination-depth</span><span class="essay-tag">evolutionary-self-smoothing</span><span class="essay-tag">preemption-by-adequacy</span><span class="essay-tag">generative-entrenchment</span><span class="essay-tag">reusability</span></div>
+          </header>
+
+          
+          <details class="essay-toc">
+        <summary>Table of Contents (13 sections)</summary>
+        <nav aria-label="Table of contents">
+          <ol>
+            <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#1-the-intuition">1. The Intuition</a></li>
+          <li><a href="#2-a-chronological-correction-invention-incubation-radiation">2. A Chronological Correction: Invention, Incubation, Radiation</a></li>
+          <li><a href="#3-what-counts-as-new">3. What Counts as &quot;New&quot;?</a></li>
+          <li><a href="#4-formalizing-the-evolutionary-gradient">4. Formalizing the Evolutionary Gradient</a></li>
+          <li><a href="#5-coordination-depth-versus-fitness-valleys">5. Coordination Depth Versus Fitness Valleys</a></li>
+          <li><a href="#6-the-mechanism-evolutionary-self-smoothing">6. The Mechanism: Evolutionary Self-Smoothing</a></li>
+          <li><a href="#7-relation-to-existing-theory">7. Relation to Existing Theory</a></li>
+          <li><a href="#8-experimental-program">8. Experimental Program</a></li>
+          <li><a href="#9-controls-and-methodological-traps">9. Controls and Methodological Traps</a></li>
+          <li><a href="#10-toward-an-empirical-test-in-the-biological-record">10. Toward an Empirical Test in the Biological Record</a></li>
+          <li><a href="#11-implications-and-caveats">11. Implications and Caveats</a></li>
+          <li><a href="#12-conclusion">12. Conclusion</a></li>
+          </ol>
+        </nav>
+      </details>
+
+          <div id="essay-body" class="essay-body md2-surface" data-md-src="essay.md">
+            <h2 id="abstract">Abstract</h2>
+<p>Evolution is usually told as a steady stream of novelty: fins become legs, legs become wings, flowers appear, fruit appears, mammals radiate. This paper argues that the stream is not uniform. Evolutionary novelty comes in two kinds that behave differently over deep time.</p>
+<ul>
+<li><strong>Configurational novelty</strong> is the rearrangement, resizing, redeployment, and specialization of machinery that already exists.</li>
+<li><strong>Primitive novelty</strong> is the creation of a new reusable developmental capability. Examples include the feather follicle, the hair follicle, the flower-and-fruit reproductive architecture, the seed, and the eukaryotic cell.</li>
+</ul>
+<p>We propose that the two can be separated by a measurable property, <em>coordination depth</em>. This is the minimum number of mutually dependent changes that must coexist before an innovation becomes visible to selection. Primitive status also requires a second, independent property: high <em>reusability</em>. We measure reusability in a time-normalized way so that old innovations are not favored simply because they are old.</p>
+<p>We then argue for a secular trend. Each successful primitive enlarges the space of cheap, smooth, low-coordination adaptations. Developmental entrenchment also makes ancient machinery harder to replace. Adequate configurational solutions, which are reached quickly, capture the selective gradients that slower structural innovations would need. Over time, the biosphere therefore converts structural search into gradient search. Its surface diversity can keep growing while the rate at which it adds new operators to its &quot;instruction set&quot; falls.</p>
+<p>We formalize the idea and relate it to fitness valleys, epistasis, clonal interference, developmental bias, and evolvability. We correct a common chronological misreading involving fruit, legumes, and the end-Cretaceous extinction. We also identify several ways the predicted pattern could appear as an artifact:</p>
+<ul>
+<li>right-censoring of reusability;</li>
+<li>stem-group extinction that inflates apparent coordination depth;</li>
+<li>maintenance costs that silently convert plateau width into valley depth;</li>
+<li>algebraic saturation of finite task spaces.</li>
+</ul>
+<p>Finally, we propose four computational experiments, each designed with controls against these artifacts. The experiments could show the predicted dynamic, which we call <em>evolutionary self-smoothing</em>, and could also show it to be false.</p>
+<hr />
+<h2 id="1-the-intuition">1. The Intuition</h2>
+<p>Start with a plain observation. Evolution seems to build its basic toolkit early and then spend most of its time repurposing and perfecting that toolkit. Genuinely new tools look hard to stumble on. They seem to need several random traits to come together before any of them shows utility. Once the possibilities have been &quot;stubbed out&quot;, later evolution mostly fills them in.</p>
+<p>Evolutionary developmental biology supports much of this. Very different animal bodies are built with deeply conserved regulatory genes. Much morphological novelty comes from changing <em>when</em>, <em>where</em>, and <em>how strongly</em> old machinery is deployed, not from inventing new machinery. An ancestral lineage does not just leave its descendants DNA. It leaves them something closer to an <strong>evolutionary API</strong>. Once a <code>limb()</code> routine exists, evolution can produce</p>
+<pre><code>limb → leg / wing / flipper / paddle / hand / digging claw</code></pre>
+<p>far more cheaply than it could discover separate appendage-building mechanisms from scratch.</p>
+<p>A ratchet follows from this. Suppose an ancient component takes part in fifty developmental pathways. Changing the component itself is then dangerous, because every mutation that alters it ripples through every caller. Selection works more and more by wrapping, duplicating, re-regulating, and specializing old parts. Anyone who has maintained mature software will recognize the pattern.</p>
+<p>The software analogy has a limit, which we return to later. Biological modules are not cleanly encapsulated subroutines. They are pleiotropic, cross-talking regulatory systems. That difference changes how entrenchment works and must be built into any model that takes the analogy seriously.</p>
+<p>The aim of this paper is to turn that intuition into a claim that can be tested. That requires three things:</p>
+<ol>
+<li>A precise sense in which some innovations are &quot;new&quot; and others are not.</li>
+<li>A quantity that measures the difference.</li>
+<li>A mechanism that would make the rate of genuinely new innovations decline over time.</li>
+</ol>
+<hr />
+<h2 id="2-a-chronological-correction-invention-incubation-radiation">2. A Chronological Correction: Invention, Incubation, Radiation</h2>
+<p>A popular version of this story says that fruits and beans appeared at the end of the dinosaurs. The idea is that the chaos of the end-Cretaceous extinction produced new primitive elements of the ecosystem. That chronology is wrong, and the reason it is wrong sharpens the theory.</p>
+<p><strong>Fruits predate the extinction.</strong> A fruit is the mature ovary of a flowering plant, so fruit exists wherever angiosperms exist. Angiosperms diversified heavily during the Cretaceous, while non-avian dinosaurs were still alive. This diversification, together with the insects and terrestrial animals that interacted with flowering plants, is sometimes called the Cretaceous Terrestrial Revolution.</p>
+<p><strong>Fleshy fruit is a recurring configuration on top of the fruit primitive.</strong> Fleshy, animal-dispersed fruit appears to have evolved from dry-fruited ancestors many times across the angiosperms. In the framework developed below, this is a strong hint. Something that evolves repeatedly is probably cheap to reach once its prerequisites exist.</p>
+<p><strong>Beans are a lineage-specific elaboration.</strong> A bean is the seed of a legume, and the pod that encloses it is botanically a fruit. Legumes are one very successful branch built on flowering-plant reproductive machinery.</p>
+<p><strong>The fossil record over-reports radiation and under-reports origin.</strong> Molecular dating of angiosperm origins has long sat awkwardly against their conspicuous appearance in the fossil record. Early angiosperm history may be largely undocumented. Much of what is documented comes from dispersed pollen and detached leaves. &quot;We begin to see a lot of X&quot; is not the same as &quot;X was invented then.&quot; The same filter has a second effect that matters later in this paper. Stem lineages that carried intermediate forms tend to go extinct and leave little trace. The record therefore hides when something was invented and also <em>how gradually</em> it was built.</p>
+<p>This suggests that the history of any primitive has at least three phases:</p>
+<p class="math-block">$$
+\text{invention time} \;\rightarrow\; \text{incubation time} \;\rightarrow\; \text{radiation time}
+$$</p>
+<p>The fossil record is most sensitive to radiation time. Narrative compression then turns all three phases into a single sentence: <em>&quot;And then fruit appeared.&quot;</em> The reality may look more like software that existed obscurely for ages until its dependencies, its environment, and its users finally lined up.</p>
+<p>On this reading, the end-Cretaceous extinction did not invent fruit, beans, or the flowering-plant toolkit. It removed incumbents and opened large regions of ecological state space to machinery that already existed. Mass extinctions matter to the theory, but as <strong>accelerators of radiation</strong>, not as generators of primitives. This makes the underlying claim stronger: <em>genuinely new features come out of deep time, through long incubation, not out of sudden catastrophe.</em></p>
+<hr />
+<h2 id="3-what-counts-as-new">3. What Counts as &quot;New&quot;?</h2>
+<p>The theory needs a strict notion of novelty. A loose one would count every dramatic phenotype as an invention.</p>
+<p>Consider the wing. Bird, bat, and pterosaur wings look like great innovations. Structurally, though, a wing is an arm with an aerodynamic surface:</p>
+<p class="math-block">$$
+\text{appendage} + \text{surface area} + \text{musculature} + \text{altered proportions} \;\rightarrow\; \text{aerodynamic function}
+$$</p>
+<p>That is exactly why powered flight and gliding have evolved many times, in insects, pterosaurs, birds, bats, and in gliding mammals, reptiles, amphibians, and fish. Most of the machinery was already there. The interesting invention is not &quot;flight&quot; but whatever underlying machinery made flight cheap to reach.</p>
+<p>Now compare the <strong>feather</strong>. The feather needs more care than it usually gets, because the theropod fossil record forces us to locate the primitive precisely. Feather structures in non-avian dinosaurs show a sequence of at least five morphological stages:</p>
+<ul>
+<li>a simple hollow filament;</li>
+<li>tufts of filaments;</li>
+<li>branching with a central shaft;</li>
+<li>symmetric vanes;</li>
+<li>asymmetric aerodynamic vanes.</li>
+</ul>
+<p>Each stage plausibly had its own uses, such as insulation, display, or brooding. The transitions between stages look like adjustments to how signaling pathways such as BMP and Shh pattern an existing follicle. In our terms they are low-coordination, configurational shifts along a gradient.</p>
+<p>The candidate primitive is the first step: the <strong>tubular β-keratin follicle</strong>. This is an invagination of the skin that produces a cylindrical, continuously growing appendage, unlike a flat scale placode. Much of its molecular signaling was co-opted from older skin-appendage programs. Hair, feathers, and reptilian scales appear to share deep developmental machinery. Even so, the follicle introduced a new kind of generative structure that later lineages could reuse in many directions:</p>
+<pre><code>feather follicle → filament → down / contour / display / waterproofing / sensing / aerodynamic vanes</code></pre>
+<p>Flight sits <em>downstream</em> of the follicle, and most of the &quot;feather&quot; sits downstream of it too.</p>
+<p>The correction is instructive. A primitive is usually smaller and earlier than the dramatic structure we name. The theropod record shows the stepwise path only because stem-group feathers were unusually well preserved. Where intermediates are lost, the same history would look like a single high-coordination leap. Section 5.6 returns to this problem.</p>
+<p>This gives a working definition:</p>
+<blockquote><p><strong>A biological primitive is an evolutionary innovation that creates a new reusable developmental capability, rather than a new phenotype assembled from existing capabilities.</strong></p></blockquote>
+<p>Co-option does not disqualify an innovation. If it did, almost nothing after the first cells would count as new. The question is not whether old parts were used. It is whether the result adds a new <em>operator</em> to later evolutionary search.</p>
+<h3 id="31-standardizing-the-grain">3.1 Standardizing the grain</h3>
+<p>&quot;Capability&quot; is slippery. Almost every morphological trait, including feathers, wings, and camera eyes, is built by co-opting deeper regulatory networks. Counting the &quot;parts&quot; of an innovation is therefore subjective unless every innovation is measured at the same level of organization. Without a fixed grain, it is easy to count a feather as many parts and a wing as few, or the reverse, depending on the conclusion one wants.</p>
+<p>We therefore anchor developmental primitives at a single molecular grain. A level-3 primitive is a new instance of one of the following:</p>
+<ul>
+<li>a <strong>Gene Regulatory Network (GRN) kernel</strong>, a conserved, recursively wired subcircuit that specifies a developmental field;</li>
+<li>a <strong>Character Identity Network (ChIN)</strong>, the regulatory network that gives a homologous character its individual identity independent of its shape;</li>
+<li>a <strong>Cell-Type Core Regulatory Complex (CoRC)</strong>, the set of cooperating transcription factors that defines a distinct cell type.</li>
+</ul>
+<p>On this grain, the feather follicle counts because it plausibly corresponds to a new ChIN. The wing does not, because it re-parameterizes existing limb and integument networks. Innovations at other levels, such as whole-cell endosymbioses or metabolic pathways, are not discarded. They are catalogued at their own level and compared within it, not mixed with developmental primitives.</p>
+<p>With this definition and grain, a rough hierarchy of abstraction emerges:</p>
+<ol>
+<li><strong>New substrate</strong>: membranes, replicating polymers, chromosomes.</li>
+<li><strong>New machinery</strong>: photosynthesis, the eukaryotic cell, multicellularity.</li>
+<li><strong>New developmental primitives</strong>: new GRN kernels, ChINs, and CoRCs, such as those underlying muscle, neurons, skeletal tissue, feather and hair follicles, seeds, flowers, and fruit.</li>
+<li><strong>New compositions</strong>: wings, hands, trunks, branched and vaned feathers, specialized dentition, particular fruit forms.</li>
+<li><strong>Optimization</strong>: a faster cheetah, better camouflage, a drought-tolerant grass.</li>
+</ol>
+<p>The hypothesis predicts a long migration of evolutionary activity from levels 1–3 toward levels 4–5.</p>
+<p>This definition still relies on judgment. The next section replaces judgment with geometry.</p>
+<hr />
+<h2 id="4-formalizing-the-evolutionary-gradient">4. Formalizing the Evolutionary Gradient</h2>
+<p>The key question is: <em>how many things had to change at once before the change became beneficial?</em> This separates <strong>smooth learning</strong> from <strong>structural discontinuity</strong>.</p>
+<h3 id="41-smooth-accessibility">4.1 Smooth accessibility</h3>
+<p>Let <span class="math-inline">$A$</span> be an ancestral state, <span class="math-inline">$B$</span> a derived state, and <span class="math-inline">$F$</span> fitness in a given environment. Suppose there is a path of small changes</p>
+<p class="math-block">$$
+A \rightarrow A_1 \rightarrow A_2 \rightarrow \cdots \rightarrow B, \qquad F(A_{i+1}) \geq F(A_i).
+$$</p>
+<p>Then <span class="math-inline">$B$</span> is <strong>selectively accessible</strong>. It may look spectacular, but it is not structurally new in our sense. Selection can push the lineage along at every step. &quot;Wing&quot; is a category we apply to the endpoint, and evolution never meets a categorical boundary on the way.</p>
+<p>The classic example is the eye. Nilsson and Pelger&#39;s well-known model showed that a light-sensitive patch can become a camera-type eye through small, individually advantageous steps, given photoreceptors and pigment. Camera eyes have evolved more than once. The step that was plausibly hard came earlier: light-sensitive proteins and the photoreceptor cell types that use them. That was a primitive. The eye built on it is a configuration.</p>
+<h3 id="42-structural-discontinuity">4.2 Structural discontinuity</h3>
+<p>Now suppose <span class="math-inline">$B$</span> needs changes <span class="math-inline">$x$</span>, <span class="math-inline">$y$</span>, and <span class="math-inline">$z$</span>, where</p>
+<p class="math-block">$$
+F(A+x) \le F(A), \quad F(A+y) \le F(A), \quad F(A+z) \le F(A),
+$$</p>
+<p>but</p>
+<p class="math-block">$$
+F(A+x+y+z) \gg F(A).
+$$</p>
+<p>None of the components points toward the new capability on its own. The utility exists only in the conjunction. This is a real discontinuity in the adaptive landscape.</p>
+<h3 id="43-three-quantities">4.3 Three quantities</h3>
+<p>To measure the difference, consider all evolutionary paths <span class="math-inline">$P$</span> from <span class="math-inline">$A$</span> to <span class="math-inline">$B$</span> that are permitted by the inherited genotype–phenotype map. We define three quantities.</p>
+<p><strong>Coordination depth.</strong></p>
+<p class="math-block">$$
+K(A \rightarrow B) = \min_{P} \; \max_{s \in P} \; |\Delta_s|
+$$</p>
+<p>Here <span class="math-inline">$\Delta_s$</span> is the smallest set of mutually dependent modifications that must be present together at step <span class="math-inline">$s$</span> before the step pays off. &quot;Together&quot; does not mean within one generation. Components can accumulate under drift or for unrelated reasons. <span class="math-inline">$|\Delta_s|$</span> counts the components whose <em>present</em> utility depends on the eventual conjunction. Components are counted at the standardized grain of Section 3.1: cooperating regulatory inputs or sub-circuits, not anatomical parts.</p>
+<ul>
+<li><span class="math-inline">$K = 1$</span>: ordinary smooth adaptation.</li>
+<li><span class="math-inline">$K = 2$</span>: a pairwise dependency, such as reciprocal sign epistasis.</li>
+<li>Large <span class="math-inline">$K$</span>: a structural discontinuity.</li>
+<li><span class="math-inline">$K = \infty$</span> (no finite path under the current map): the innovation is unreachable unless the genotype–phenotype map itself changes first. Evolution sometimes has to evolve a new search operator, not just find a new point.</li>
+</ul>
+<p><strong>Valley depth.</strong></p>
+<p class="math-block">$$
+V(A \rightarrow B) = \min_{P} \; \max_{s \in P} \; \big[F(A) - F(s)\big]^{+}
+$$</p>
+<p>This is the largest fitness deficit along the cheapest route. It is the quantity the fitness-valley literature usually means.</p>
+<p><strong>Reusability.</strong> The obvious definition is cumulative: the number of later adaptations whose shortest path uses <span class="math-inline">$B$</span>. That definition has a fatal flaw. Cumulative reuse is an integral over all time after <span class="math-inline">$B$</span>&#39;s origin. An innovation that arose 500 million years ago has had vast time and branching opportunity to collect dependents. An equally profound innovation that arose five million years ago has had almost none. If primitives are defined by cumulative <span class="math-inline">$R$</span>, then even under a constant-rate null model the origin rate of &quot;high-<span class="math-inline">$K$</span>, high-<span class="math-inline">$R$</span>&quot; innovations will decline toward the present. The decline would be produced purely by right-censoring, together with the macroevolutionary &quot;push of the past&quot; that inflates the apparent success of early-originating clades. The hypothesis would be confirmed by the calendar.</p>
+<p>We therefore use one of two time-normalized measures.</p>
+<p><em>Windowed reusability</em> counts downstream reuse within a fixed window <span class="math-inline">$\Delta t$</span> after origin, normalized by the diversification rate <span class="math-inline">$\lambda$</span> of the bearing lineages over that window:</p>
+<p class="math-block">$$
+R_{\Delta t}(B) = \frac{\big|\{\text{adaptations using } B \text{ arising in } [t_B,\, t_B + \Delta t]\}\big|}{\lambda_{[t_B,\, t_B+\Delta t]}}
+$$</p>
+<p>The window is fixed in generations in simulation, or at roughly <span class="math-inline">$50$</span> Myr in the fossil record. Every innovation is then judged over the same horizon. Innovations younger than <span class="math-inline">$\Delta t$</span> are excluded rather than scored low.</p>
+<p><em>Potential reusability</em>, or instantaneous metric compression, measures how much <span class="math-inline">$B$</span> shortens paths across a standardized test suite <span class="math-inline">$\mathcal{T}$</span> of phenotype pairs at the moment it enters the library <span class="math-inline">$L$</span>:</p>
+<p class="math-block">$$
+R_{\text{pot}}(B) = \frac{1}{|\mathcal{T}|} \sum_{(x,y) \in \mathcal{T}} \Big[\, d_L(x, y) - d_{L \cup \{B\}}(x, y) \,\Big].
+$$</p>
+<p><span class="math-inline">$R_{\text{pot}}$</span> requires no future at all. It is the natural measure in simulation, where <span class="math-inline">$d_L$</span> can be computed. <span class="math-inline">$R_{\Delta t}$</span> is the practical measure for the biological record. Both could be refined to count the <em>diversity</em> of downstream gradients that <span class="math-inline">$B$</span> opens, not just their number.</p>
+<p>Each innovation then has a profile</p>
+<p class="math-block">$$
+\text{Innovation profile} = (K,\; V,\; R_{\Delta t} \text{ or } R_{\text{pot}}).
+$$</p>
+<p>The feather follicle plausibly has high <span class="math-inline">$K$</span> and high <span class="math-inline">$R$</span>. A wing, assembled from an existing limb and existing surface-producing machinery, has low <span class="math-inline">$K$</span> even though its ecological consequences were very large. So do branched and vaned feathers, built on an existing follicle.</p>
+<h3 id="44-why-primitive-status-needs-two-properties">4.4 Why primitive status needs two properties</h3>
+<p>Defining a primitive as &quot;anything with high <span class="math-inline">$K$</span>&quot; would make the hypothesis circular. Finding that high-<span class="math-inline">$K$</span> innovations are rare would just restate that improbable things are improbable. A primitive therefore has to meet two independent conditions:</p>
+<p class="math-block">$$
+\text{primitive} \;=\; \text{high coordination cost} \;\wedge\; \text{high time-normalized reuse}.
+$$</p>
+<p>The time normalization is part of the definition, not a refinement. Without it, the second condition brings back a different circularity: old things look reusable because they are old.</p>
+<p>The theory is not that difficult things are rare. It is that <strong>a rare difficult thing changes the geometry of future evolution enough to make future difficult things less necessary.</strong></p>
+<hr />
+<h2 id="5-coordination-depth-versus-fitness-valleys">5. Coordination Depth Versus Fitness Valleys</h2>
+<p>Coordination depth is related to the established idea of fitness valleys, but it is not the same.</p>
+<h3 id="51-what-the-valley-literature-captures">5.1 What the valley literature captures</h3>
+<p>Population genetics has a rich vocabulary for innovations that cannot be reached by monotonic ascent:</p>
+<ul>
+<li><strong>Sign epistasis.</strong> A mutation&#39;s effect changes sign depending on genetic background.</li>
+<li><strong>Reciprocal sign epistasis.</strong> Two mutations each reverse the sign of the other&#39;s effect. This produces multiple peaks and blocks monotonic paths. It has been shown experimentally in microbes and proteins.</li>
+<li><strong>Valley crossing and stochastic tunneling.</strong> Populations reach a higher peak through a deleterious intermediate, either by drift in small populations or because a double mutant arises before the single mutant is purged in large ones.</li>
+<li><strong>Compensatory evolution, neutral networks, and evolutionary detours.</strong> These are alternative routes around barriers.</li>
+</ul>
+<h3 id="52-depth-versus-width">5.2 Depth versus width</h3>
+<p>Valley depth <span class="math-inline">$V$</span> measures <em>how bad</em> the worst intermediate is. Coordination depth <span class="math-inline">$K$</span> measures <em>how wide</em> the coordinated move must be. They are independent axes:</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Low <span class="math-inline">$K$</span></th><th>High <span class="math-inline">$K$</span></th></tr></thead><tbody><tr><td><strong>Low <span class="math-inline">$V$</span></strong></td><td>Smooth ascent (wing proportions)</td><td>Wide but flat plateau: many neutral components must accumulate silently</td></tr>
+<tr><td><strong>High <span class="math-inline">$V$</span></strong></td><td>Narrow, deep valley: one bad intermediate</td><td>Wide, deep barrier: rare and transformative</td></tr></tbody></table></div>
+<p>A narrow, deep valley can be crossed by a single unlucky but survivable mutation. A wide, flat plateau has no single bad step, but needs several individually useless components to coexist before any advantage appears. Selection gives no guidance across the plateau, and drift tends to erode partial assemblies.</p>
+<p>In physical terms, <span class="math-inline">$V$</span> is like an <strong>energy barrier</strong>, while <span class="math-inline">$K$</span> is like a <strong>critical nucleus size</strong>. In a first-order phase transition, a new phase becomes self-sustaining only once a cluster is large enough. Below that size it dissolves. A structural primitive is a nucleation event in phenotype space.</p>
+<p>The independence of the two axes is easy to lose in practice. Suppose each incomplete component carries a small fitness cost <span class="math-inline">$c$</span>, for example the cost of making a protein that does nothing yet. A plateau of width <span class="math-inline">$K$</span> then becomes a valley of depth</p>
+<p class="math-block">$$
+V = (K - 1)\,c.
+$$</p>
+<p>Width has been silently converted into depth. Any model or argument that charges a maintenance cost for partial assemblies is studying a mixture of <span class="math-inline">$K$</span> and <span class="math-inline">$V$</span>. It cannot claim that width alone drives a result. Section 8 treats this as a design constraint.</p>
+<h3 id="53-where-the-valley-framing-stops">5.3 Where the valley framing stops</h3>
+<p>Most valley research deals with a handful of mutations in proteins or microbial genomes. The questions here are one level higher: feather follicles, fruit, new cell types, new ecological interfaces. At that level, the barrier may come less from fitness loss and more from <strong>integration cost</strong>. A new structure has to be produced, regulated, energetically supplied, developmentally integrated, and kept viable through intermediate states. It also has to give selection something to see before the full system exists. That is a <span class="math-inline">$K$</span> problem more than a <span class="math-inline">$V$</span> problem.</p>
+<h3 id="54-candidate-structural-discontinuities">5.4 Candidate structural discontinuities</h3>
+<p>The following cases illustrate the range. The classifications are hypotheses to test, not settled facts.</p>
+<ul>
+<li>*<em>Aerobic citrate use in Lenski&#39;s long-term </em>E. coli<em> experiment.</em><em> After more than 30,000 generations, one of twelve populations evolved the ability to grow on citrate in the presence of oxygen. Replay experiments showed that earlier </em>potentiating<em> mutations made later </em>actualizing* mutations possible. The actualizing step involved a duplication that put a citrate transporter under a new promoter. This is a laboratory example of an innovation with <span class="math-inline">$K &gt; 1$</span>, where some components accumulated without being selected for that function. It is the clearest experimental illustration of incubation time.</li>
+<li><strong>Complex logic functions in Avida.</strong> In Lenski, Ofria, Pennock, and Adami&#39;s digital-evolution work, the most complex logic function evolved only when simpler functions were rewarded first as stepping stones. Some steps along successful lineages were deleterious when they occurred. Complex features arose by building on and repurposing simpler ones.</li>
+<li><strong>Eukaryogenesis</strong> (a level-2 event, catalogued at its own grain). Turning an endosymbiont into an integrated organelle needed coordinated changes in energy metabolism, gene transfer, protein import, and host regulation. It appears to have happened once, at least in the sense that all known eukaryotes descend from one such event. Its reusability is effectively all complex life.</li>
+<li><strong>Feather and hair follicles.</strong> Each is a new skin-appendage ChIN built from co-opted signaling. Each has a single origin within its lineage and very high downstream reuse. The later elaborations of each, such as feather branching and vanes or the many forms of mammalian pelage, are configurations.</li>
+<li><strong>The flower–fruit reproductive architecture.</strong> Enclosed ovules, coordinated floral organ identity, and a ripening ovary form a package whose regulatory parts are interdependent.</li>
+<li><strong>Vertebrate adaptive immunity.</strong> Recombination-based receptor diversity requires the recombination machinery, recombinable receptor genes, selection of cells against self, and supporting cell types. This is plausibly a high-<span class="math-inline">$K$</span> conjunction.</li>
+</ul>
+<p>Some contrasting cases look like <em>low-<span class="math-inline">$K$</span> configurations given their prerequisites</em>. Each has evolved many times:</p>
+<ul>
+<li><strong>Wings and gliding surfaces</strong>: many origins.</li>
+<li><strong>Camera eyes</strong>: several origins, given opsins.</li>
+<li><strong>C₄ photosynthesis</strong>: dozens of independent origins in flowering plants, given C₃ machinery and the right anatomical preconditions.</li>
+<li><strong>Fleshy fruit</strong>: many origins from dry-fruited ancestors.</li>
+<li><strong>Live birth and placenta-like structures</strong>: many origins across fish, reptiles, and mammals.</li>
+</ul>
+<h3 id="55-convergence-frequency-suggestive-but-not-a-measure">5.5 Convergence frequency: suggestive, but not a measure</h3>
+<p>The comparison suggests a heuristic. Something nature has invented a dozen times is probably reachable by a smooth gradient. Something invented once and then reused for hundreds of millions of years looks like a primitive.</p>
+<p>The heuristic is useful for generating hypotheses, but it cannot serve as the primary measure of <span class="math-inline">$K$</span>. A single origin has two explanations that convergence data cannot separate:</p>
+<ul>
+<li>the trait was <strong>intrinsically hard</strong> to assemble (high <span class="math-inline">$K$</span>); or</li>
+<li>it was <strong>easy to assemble</strong>, but the first lineage to evolve it radiated and occupied the ecological opportunity, so no second origin could gain a foothold (low <span class="math-inline">$K$</span> plus preemption, Section 6.3).</li>
+</ul>
+<p>Using single-origin status to infer high <span class="math-inline">$K$</span>, and then using high <span class="math-inline">$K$</span> to test for preemption, is circular. The preemption mechanism itself predicts single origins. Convergence frequency therefore stays in this paper as a heuristic for choosing candidates. Section 10 replaces it with a direct molecular estimate.</p>
+<h3 id="56-stem-group-erasure">5.6 Stem-group erasure</h3>
+<p>A second bias works in the same direction. When stem lineages carrying intermediate forms go extinct and leave poor fossils, the stepwise <span class="math-inline">$K=1$</span> scaffolding that led to an innovation disappears. Comparing surviving crown groups then suggests a large saltational jump: high apparent <span class="math-inline">$K$</span> where the true path was gradual. The feather is the cautionary case. Without the exceptional theropod record, &quot;the feather&quot; would look like a single high-<span class="math-inline">$K$</span> event, when only its follicle may deserve that label. Any empirical estimate of <span class="math-inline">$K$</span> from living taxa is an upper bound until extinct intermediates have been accounted for.</p>
+<hr />
+<h2 id="6-the-mechanism-evolutionary-self-smoothing">6. The Mechanism: Evolutionary Self-Smoothing</h2>
+<p>Why would the rate of primitive innovation fall over time? &quot;The easy inventions were found first&quot; is not enough. That explanation would apply equally to a fixed, finite set of possible inventions. We propose three mechanisms that act together, and each is in principle testable.</p>
+<h3 id="61-the-library-changes-the-metric">6.1 The library changes the metric</h3>
+<p>Let <span class="math-inline">$L$</span> be the current library of developmental primitives, and let <span class="math-inline">$d_L(x, y)$</span> be the shortest mutational distance between phenotypes <span class="math-inline">$x$</span> and <span class="math-inline">$y$</span> under that library. When a primitive <span class="math-inline">$p$</span> enters the library,</p>
+<p class="math-block">$$
+d_{L \cup \{p\}}(x, y) \;\le\; d_L(x, y)
+$$</p>
+<p>for a large set of future phenotype pairs. A primitive is a point in phenotype space, but it is also a <strong>change to the metric</strong> of that space. It turns regions that once required high-<span class="math-inline">$K$</span> conjunctions into regions reachable by <span class="math-inline">$K = 1$</span> steps. In effect, it compiles a past discontinuity into an inherited gradient.</p>
+<p>This inequality restates two established ideas in a common currency:</p>
+<ul>
+<li><strong>Kirschner and Gerhart&#39;s facilitated variation.</strong> Conserved core processes make useful phenotypic variation cheap to generate.</li>
+<li><strong>Neutral-network percolation</strong>, as developed by Schuster, Fontana, and Wagner. Extended networks of equivalent genotypes bring many distinct phenotypes within a few mutations of one another.</li>
+</ul>
+<p>What the metric framing adds is a quantity that can be tracked through time. The same quantity defines potential reusability <span class="math-inline">$R_{\text{pot}}$</span> in Section 4.3.</p>
+<p>As the library grows, more and more environmental problems have nearby solutions. The landscape becomes progressively smoother <em>relative to the organisms searching it</em>. It is not becoming intrinsically simpler. The searcher is gaining better coordinates.</p>
+<p>One biological effect pushes the other way. Phenotypic plasticity and mechanical accommodation can let existing tissues absorb a new structure before genetic support for it exists. Bone remodeling under load, as in Wolff&#39;s law, is an example. When old primitives scaffold new ones in this way, they <em>lower</em> the <span class="math-inline">$K$</span> of future primitives instead of making those primitives unnecessary. Self-smoothing predicts that the reduction in <em>need</em> outweighs this reduction in <em>cost</em>. That is an empirical bet, not a given.</p>
+<h3 id="62-entrenchment-raises-replacement-cost">6.2 Entrenchment raises replacement cost</h3>
+<p>Old primitives gather dependents, which philosophers of biology such as Wimsatt call <em>generative entrenchment</em>. A component used by many downstream developmental processes is under strong stabilizing selection, because changing it breaks every caller. The toolkit therefore becomes both more reusable and harder to replace. A new primitive that would compete with an entrenched one, rather than add to it, faces a cost that grows with the incumbent&#39;s dependency count.</p>
+<p>In biology this cost is larger than in software, because biological modules are poorly encapsulated. A pleiotropic transcription factor does not have a clean interface. Its &quot;callers&quot; are not only the pathways that use it deliberately but also every pathway it leaks into. Entrenchment comes from cross-talk as well as from explicit reuse.</p>
+<h3 id="63-preemption-by-adequacy">6.3 Preemption by adequacy</h3>
+<p>The third mechanism is the most distinctive and the least appreciated. Suppose a new environmental challenge can be met in either of two ways:</p>
+<ul>
+<li>a <strong>mediocre solution</strong> built by recombining three existing modules, which is reachable smoothly and soon; or</li>
+<li>a <strong>superior solution</strong> that needs a five-part new module, which is reachable only through a long, unselected assembly.</li>
+</ul>
+<p>The mediocre solution arrives first and spreads. Once it is fixed, it <em>removes most of the selective advantage</em> that the unfinished structural innovation would have had. The gradient that might eventually have rewarded the new primitive has been captured.</p>
+<blockquote><p><strong>Existing tools do not merely offer alternatives to primitive innovation. They preempt the selective gradient that might have supported it.</strong></p></blockquote>
+<p>This is clonal interference and ecological incumbency, extended across levels of coordination. In ordinary clonal interference, beneficial mutations in an asexual population compete, and the one that sweeps first eliminates the others. Here the competitors are not alternative point mutations. They are a fast <span class="math-inline">$K=1$</span> configuration and a slow high-<span class="math-inline">$K$</span> structural incubation.</p>
+<p>The race can be stated as a waiting-time inequality. Consider a population of size <span class="math-inline">$N$</span> with per-component mutation rate <span class="math-inline">$\mu$</span>. Let <span class="math-inline">$s_1$</span> be the selective advantage of the adequate configuration. The configuration&#39;s expected time to appear and then sweep is approximately</p>
+<p class="math-block">$$
+\tau_{\text{config}} + t_{\text{sweep}} \;\approx\; \frac{1}{N \mu s_1} \;+\; \frac{\ln(N s_1)}{s_1}.
+$$</p>
+<p>Now consider a primitive that needs <span class="math-inline">$K$</span> components present together in one genome before any of them is purged or eroded. Its nucleation time, by stochastic tunneling, scales roughly as</p>
+<p class="math-block">$$
+\tau_{\text{prim}} \;\propto\; \frac{1}{N \mu^{K}}.
+$$</p>
+<p>The exponent is softened when intermediates are strictly neutral and can drift to fixation one at a time. Preemption occurs whenever</p>
+<p class="math-block">$$
+\tau_{\text{config}} + t_{\text{sweep}} \;&lt;\; \tau_{\text{prim}}.
+$$</p>
+<p>Because <span class="math-inline">$\tau_{\text{prim}}$</span> grows geometrically in <span class="math-inline">$K$</span> while the configuration&#39;s time grows only logarithmically in <span class="math-inline">$N$</span>, the inequality holds for almost any realistic <span class="math-inline">$K \geq 3$</span> once an adequate configuration exists. Several population-level factors modulate it:</p>
+<ul>
+<li><strong>Effective population size</strong> <span class="math-inline">$N_e$</span>. Large populations tunnel more easily but also sweep configurations faster. Small populations rely on drift across plateaus.</li>
+<li><strong>Spatial deme structure.</strong> Subdivision shelters local partial assemblies from global sweeps. It acts as a natural form of the &quot;reserved space&quot; tested in Experiment 3.</li>
+<li><strong>Recombination.</strong> Recombination breaks up partial assemblies before they are complete, but it also lets components assembled in different lineages come together.</li>
+</ul>
+<p>This is stronger than developmental constraint. A mature toolkit does not just make new primitives harder to build. It <strong>occupies the ecological solution space</strong> that would have rewarded them. The implication is uncomfortable: <em>local evolvability can competitively suppress global evolvability.</em></p>
+<h3 id="64-the-hypothesis">6.4 The hypothesis</h3>
+<p>Putting the three mechanisms together:</p>
+<blockquote><p><strong>The history of life shows a declining rate of high-coordination, high-reusability innovations. Each successful primitive expands the space of low-coordination adaptive solutions, developmental entrenchment raises the cost of replacing the accumulated architecture, and adequate configurational solutions preempt the selective gradients that would support new primitives.</strong></p></blockquote>
+<p>The surface prediction looks paradoxical:</p>
+<p class="math-block">$$
+\frac{d\,(\text{configurational novelty})}{dt} &gt; 0 \qquad \text{while} \qquad \frac{d\,(\text{primitive novelty})}{dt} &lt; 0.
+$$</p>
+<p>A mature biosphere can become <em>more</em> morphologically diverse while becoming <em>less</em> fundamentally innovative. A rainforest with millions of exquisitely specialized species may be an ancient biological platform doing an enormous amount of combinatorial computation, with almost nothing added to its instruction set.</p>
+<p>Earth&#39;s history then looks less like an accumulation of species and more like <strong>platform maturation</strong>:</p>
+<p class="math-block">$$
+\text{primitive invention} \rightarrow \text{primitive proliferation} \rightarrow \text{compositional explosion} \rightarrow \text{optimization}.
+$$</p>
+<p>The Cambrian and the Cretaceous Terrestrial Revolution are then not just interesting episodes in a uniformly creative process. They may be <strong>dwindling rounds of platform construction</strong>, after which most evolution runs on the platform.</p>
+<hr />
+<h2 id="7-relation-to-existing-theory">7. Relation to Existing Theory</h2>
+<p>Biology recognizes nearly every mechanism in the hypothesis. What is missing is the combination, together with a shared metric.</p>
+<ul>
+<li><strong>Developmental bias and constraint.</strong> Development does not map genetic variation uniformly onto phenotype space. Some forms are easy to produce and others are nearly impossible. Modern treatments stress that bias actively <em>channels</em> variation, not just limits it. Our <span class="math-inline">$K$</span> is a way of quantifying that channeling for a particular target.</li>
+<li><strong>Evolvability, facilitated variation, and neutral networks.</strong> Kirschner and Gerhart&#39;s facilitated variation describes conserved core processes that are recombined and re-regulated to generate useful variation cheaply. Neutral-network theory explains why so many phenotypes lie close together. Both are the positive side of self-smoothing, and Section 6.1 states them as a single metric inequality. Our addition is the claim that the same facilitation lowers the <em>need</em> for, and the <em>opportunity</em> for, new core processes.</li>
+<li><strong>Clonal interference.</strong> Competing beneficial lineages in asexual populations limit one another&#39;s fixation. Preemption by adequacy carries this logic across levels of coordination, from competing point mutations to a competition between fast configurations and slow structural incubations.</li>
+<li><strong>Exaptation, co-option, bricolage.</strong> Jacob&#39;s &quot;evolution as tinkerer&quot; fits low-<span class="math-inline">$K$</span> configurations well. Coordination depth helps separate tinkering from the rarer events that give the tinkerer new parts.</li>
+<li><strong>Constructive neutral evolution and scaffolding.</strong> These explain how high-<span class="math-inline">$K$</span> conjunctions can assemble without stepwise selection, and they supply the mechanism behind incubation time. Deep time lets life build up <em>dormant compatibility</em>.</li>
+<li><strong>Key innovations.</strong> These are classified by their <em>consequences</em>, such as ecological access and diversification, not by their <em>construction cost</em>. A trait can be a key innovation and structurally easy.</li>
+<li><strong>Major transitions.</strong> Maynard Smith and Szathmáry&#39;s major transitions concern changes in individuality and information transmission. That category is narrower than ours and points in a different direction.</li>
+<li><strong>Historical contingency and lock-in.</strong> Path dependence and &quot;frozen accidents&quot; describe entrenchment but do not usually predict a <em>secular decline</em> in a specific innovation class.</li>
+<li><strong>Fitness-landscape theory.</strong> Kauffman&#39;s NK model and its successors capture ruggedness and local optima on a <em>fixed</em> landscape. Self-smoothing needs a landscape whose effective geometry <em>changes as the searcher accumulates structure</em>.</li>
+</ul>
+<p>Two rival explanations must be beaten, not merely acknowledged.</p>
+<p>The first is <strong>demographic</strong>. The shift from microbes to large multicellular organisms brought a large drop in effective population size and the spread of obligate sexual recombination. Both suppress stochastic tunneling across high-<span class="math-inline">$K$</span> plateaus, as the inequality in Section 6.3 shows, regardless of toolkit maturity. A slowdown in primitives after the Cambrian could be a population-genetic consequence of being large and few, with no need for self-smoothing.</p>
+<p>The second is <strong>passive exhaustion</strong>. There may be only a finite number of physically and chemically workable developmental motifs, and ecological niche space may simply saturate.</p>
+<p>Self-smoothing makes predictions that neither rival makes: the declining primitive rate should co-occur with <em>falling adaptation latency</em> and <em>rising reuse</em>, and the decline should depend on reuse being possible. The experimental controls below are built to separate these explanations.</p>
+<p>The empirical question has been raised explicitly in the macroevolutionary literature: has the frequency of different modes of diversification changed over the history of life? The field lacks a common rule for comparing a wing, a feather, a fruit, a new cell type, a symbiosis, and a new level of individuality. Coordination depth, valley depth, and time-normalized reusability, measured at a standardized grain, together offer one.</p>
+<p>There is also a close analogy in machine learning. Ordinary adaptation resembles <em>parameter learning</em> within a fixed representation. Structural innovation resembles <em>architecture search</em> or <em>representation learning</em>. Put simply:</p>
+<blockquote><p><strong>Adaptation searches within a phenotype-generating language. Structural innovation modifies the language.</strong></p></blockquote>
+<p>Once the language is rich, most problems can be expressed through nearby parameter changes. That reduces the pressure on the language itself to change.</p>
+<hr />
+<h2 id="8-experimental-program">8. Experimental Program</h2>
+<p>The fossil record cannot easily separate self-smoothing from simpler explanations, such as a finite pool of possible inventions, survivorship bias, poor preservation of early forms, or demographic change. Computation can. The goal is not just to show that rugged landscapes produce local optima, which is easy and already known. The goal is to show a specific causal chain:</p>
+<p class="math-block">$$
+\text{primitive fixation} \rightarrow \text{shorter future adaptive paths} \rightarrow \text{more reuse} \rightarrow \text{preemption of competing primitives} \rightarrow \text{declining structural fixation}.
+$$</p>
+<p>Every experiment below needs an <strong>evolving search space</strong>, a world in which the searcher&#39;s accumulated structure changes the effective geometry of later search. Standard NK models are useful baselines. However, their genome dimensions and neighborhood relations are fixed, so they cannot represent life adding operators to its own evolutionary language.</p>
+<p>A successful model should produce four curves at the same time:</p>
+<ol>
+<li>Phenotypic or ecological diversity <strong>increases</strong>.</li>
+<li>Adaptation latency to new environments <strong>decreases</strong>.</li>
+<li>Reuse of existing primitives <strong>increases</strong>.</li>
+<li>The fixation rate of new primitives <strong>decreases</strong>.</li>
+</ol>
+<p>The hypothesis predicts that all four occur together. Any one of them alone is uninteresting.</p>
+<p>Two design rules apply to every experiment.</p>
+<p><strong>Separate width from depth.</strong> Incomplete prerequisite sets must <em>not</em> carry a maintenance cost by default. As Section 5.2 showed, such a cost turns a plateau of width <span class="math-inline">$K$</span> into a valley of depth <span class="math-inline">$(K-1)c$</span>. Each experiment instead sweeps a two-dimensional grid over <span class="math-inline">$K$</span> and <span class="math-inline">$V$</span>. It covers at least a <strong>strictly neutral regime</strong> (<span class="math-inline">$V = 0$</span>, high <span class="math-inline">$K$</span>), in which partial assemblies cost nothing but give nothing, and a <strong>costly regime</strong> (<span class="math-inline">$V &gt; 0$</span>, high <span class="math-inline">$K$</span>). If self-smoothing and preemption appear in the neutral regime, then combinatorial width alone is enough to drive them.</p>
+<p><strong>Score reusability with <span class="math-inline">$R_{\text{pot}}$</span>.</strong> In simulation, the metric <span class="math-inline">$d_L$</span> can be computed directly. Primitives are therefore scored by instantaneous metric compression at the moment of origin, not by how many descendants they later accumulate. This rules out right-censoring by construction.</p>
+<p>We present the four experiments in order of priority. The first two set up the basic dynamic. The third tests the most distinctive mechanism. The fourth tests entrenchment in the most literal form available.</p>
+<hr />
+<h3 id="experiment-1-hypergraph-innovation-chemistry">Experiment 1: Hypergraph Innovation Chemistry</h3>
+<p><strong>Purpose.</strong> Isolate the logic of prerequisites, with coordination depth as an explicit, controllable parameter.</p>
+<p><strong>Representation.</strong> Each biological capability is a node, for example <em>membrane, adhesion, pigment, contractility, signal, tube, branching, storage, dispersal</em>. A structural innovation is a <strong>directed hyperedge</strong>:</p>
+<p class="math-block">$$
+\{a, b, c\} \rightarrow d.
+$$</p>
+<p>An ordinary graph edge needs only one predecessor. A hyperedge fires only when <em>all</em> its prerequisites are present. Coordination depth is then simply the <strong>arity</strong> of the hyperedge. For example:</p>
+<p class="math-block">$$
+\{\text{storage tissue},\ \text{developmental enclosure},\ \text{disperser attraction}\} \rightarrow \text{fruit-like interface}.
+$$</p>
+<p>The products of hyperedges become nodes that later hyperedges can use as prerequisites. This is what makes the system an expanding toolkit and not a fixed tech tree.</p>
+<p><strong>Avoiding a built-in conclusion.</strong> If the experimenter specifies all hyperedges in advance, the result is designed into the world. Instead, generate potential capabilities <em>procedurally</em> from random compositional rules over a set of atomic features. Let successful combinations become named, reusable nodes through <strong>chunking</strong>. This produces a kind of <em>evolutionary compilation</em>. Once <span class="math-inline">$\{a, b, c\} \rightarrow d$</span> has fired, later evolution treats <span class="math-inline">$d$</span> as a single unit. The set of atomic features must itself be able to grow (see the expanding-basis control in Section 9). Otherwise the closure of the toolkit is bounded from the start.</p>
+<p><strong>Dynamics.</strong> Each lineage holds a capability set <span class="math-inline">$S$</span> and a set of partial assemblies. In each generation:</p>
+<ul>
+<li>capabilities can be lost, duplicated, or slightly modified;</li>
+<li>partial assemblies are neutral or costly, according to the <span class="math-inline">$(K, V)$</span> sweep;</li>
+<li>completed hyperedges earn ecological reward;</li>
+<li>existing capabilities can be combined to exploit niches;</li>
+<li>lineages compete for a finite, renewing set of niches.</li>
+</ul>
+<p><strong>Predictions.</strong></p>
+<ul>
+<li>In early history, most niches need capabilities that do not yet exist, so the rare completion of a hyperedge has a very large effect.</li>
+<li>Primitive count grows quickly at first, and the number of possible combinations grows faster than linearly.</li>
+<li>Later, the <strong>closure</strong> of the accumulated toolkit, <span class="math-inline">$\operatorname{closure}(S)$</span>, reaches enough of niche space that most new niches can be exploited with arity-1 or arity-2 moves.</li>
+<li>The fixation rate of high-arity hyperedges falls even though such hyperedges remain available, including in the strictly neutral regime.</li>
+</ul>
+<p><strong>Strengths.</strong> This is the cleanest test of &quot;toolkit completion&quot;, because the central quantity is directly observable. It is cheap to run and easy to sweep across parameters.</p>
+<p><strong>Weaknesses.</strong> It abstracts away genetics, development, and population structure. It shows that the logic works, not that biology follows it.</p>
+<hr />
+<h3 id="experiment-2-evolutionary-chunking-on-compositional-tasks">Experiment 2: Evolutionary Chunking on Compositional Tasks</h3>
+<p><strong>Purpose.</strong> Show directly that primitives <em>change the metric of phenotype space</em>, which is mechanism 6.1.</p>
+<p><strong>Representation.</strong> Individuals solve tasks represented as expression trees, or equivalently as small Boolean circuits. At first, every solution must be built from atomic operations such as <code>COPY</code> and <code>NOT</code>. Macros arise through a purely blind mutational operator, <code>ENCAPSULATE_RANDOM_SUBTREE</code>. It wraps an arbitrary subtree of an individual&#39;s own genome into a heritable macro:</p>
+<pre><code>before:  (A (B C) (D E))
+after:   M1(A, E)          ; M1 encapsulates the former subtree</code></pre>
+<p>No global observer counts which subtrees recur across the population. A useful macro must earn its place through selection on the lineages that carry it, exactly as a co-opted module must in biology. An observer that compiled frequent patterns would amount to an intelligent designer handing out abstractions.</p>
+<p>A structural operator is not handed out by a single lucky mutation. It becomes functional only when <span class="math-inline">$k$</span> coordinated pieces exist, for example a detector, routing, state, output binding, and regulation. Until then it is neutral or costly, according to the <span class="math-inline">$(K, V)$</span> sweep. This gives the experiment a tunable <span class="math-inline">$K$</span>.</p>
+<p><strong>Leaky encapsulation.</strong> Perfectly encapsulated macros flatter the software analogy. A second regime should make macros share global registers or state, so that invoking one has side effects on others. In this regime, pleiotropy is the default and insulation must itself evolve. A more biologically grounded alternative replaces trees with a <strong>Wagner-style GRN matrix model</strong>,</p>
+<p class="math-block">$$
+S(t+1) = \sigma\big(W \cdot S(t)\big).
+$$</p>
+<p>In that model, a primitive is a new stable attractor of the network, reachable only by coordinated changes to several entries of <span class="math-inline">$W$</span> (<span class="math-inline">$K &gt; 1$</span>). A configuration is an upstream regulatory switch that routes development into an existing attractor (<span class="math-inline">$K = 1$</span>). If self-smoothing survives the move from clean macros to leaky macros and attractors, the software analogy has done its job and can be set aside.</p>
+<p><strong>Environment.</strong> Tasks are drawn from a generative grammar with recurring latent substructures. Each epoch brings a new task. Fitness is</p>
+<p class="math-block">$$
+W(g, E) = \operatorname{accuracy}(g, E) - \lambda \, \operatorname{cost}(g).
+$$</p>
+<p>Some tasks can be solved by recombining existing macros. Others are much cheaper if a new operator is discovered. Once an <code>AND</code>-like or <code>XOR</code>-like operator exists, a large family of previously difficult functions becomes smoothly reachable.</p>
+<p>This creates a trap. Once the evolved macros span a functionally complete basis (<code>NAND</code> alone suffices for Boolean logic), every future task in a fixed grammar is expressible. Primitive invention must then fall to zero by theorem, not by self-smoothing. The grammar must therefore periodically gain genuinely orthogonal structure, under the expanding-basis control of Section 9.</p>
+<p><strong>Measurements.</strong></p>
+<ul>
+<li>Number of macros created, and their birth and extinction rates.</li>
+<li>Adaptation time per new task.</li>
+<li>Mean description length of phenotypes, measured in the current library and in the original atomic language.</li>
+<li><span class="math-inline">$R_{\text{pot}}$</span> of each macro at its origin, and its realized reuse count over a fixed window.</li>
+<li>Age distribution of heavily reused macros.</li>
+<li>Fraction of mutations operating <em>inside</em> old macros versus <em>above</em> them, that is, wiring macros together.</li>
+<li>Mutational distance <span class="math-inline">$d_L(x, y)$</span> between successive task solutions, tracked as <span class="math-inline">$L$</span> grows.</li>
+</ul>
+<p><strong>Predictions.</strong> Evolution moves <em>upward in abstraction</em>. Early lineages invent subtrees. Later lineages wire macros together. Description length in the evolved library falls while description length in the atomic language rises, which means phenotypes become more complex but cheaper to reach. New-macro creation peaks and then declines, while adaptation keeps accelerating. The decline should persist after orthogonal task structure is injected, though it should show a transient rebound with each injection.</p>
+<p><strong>Key comparison.</strong> Run matched populations with and without macro inheritance. If the declining primitive rate disappears when macros cannot be inherited, then reuse is causal and the decline is not simple exhaustion.</p>
+<hr />
+<h3 id="experiment-3-preemption-by-adequacy">Experiment 3: Preemption by Adequacy</h3>
+<p><strong>Purpose.</strong> Test the most distinctive and least obvious mechanism: that mature toolkits actively suppress structural innovation by capturing its selective gradient (Section 6.3). Of the four experiments, this is the one most likely to produce a nontrivial result instead of merely formalizing saturation.</p>
+<p><strong>Design.</strong> Present two populations with the same sequence of new challenges, inside the framework of Experiment 1 or 2.</p>
+<ul>
+<li><strong>Population A (mature toolkit):</strong> inherits a large library of adequate, reusable primitives.</li>
+<li><strong>Population B (impoverished toolkit):</strong> inherits a small library.</li>
+</ul>
+<p>The populations differ <em>only</em> in their inherited library. They must have identical maintenance costs on partial assemblies, identical mutation rates, identical population sizes, and the same <span class="math-inline">$(K, V)$</span> settings. An earlier version of this design gave Population B cheaper partial assemblies. That confounds the test: if B then invented more primitives, the result would show that B&#39;s genetics were subsidized, not that A suffered from preemption.</p>
+<p>Each challenge allows two kinds of solution:</p>
+<ol>
+<li>a <strong>low-quality reuse solution</strong>, reachable smoothly and soon from a rich library;</li>
+<li>a <strong>high-quality structural solution</strong>, which needs <span class="math-inline">$k$</span> coordinated components.</li>
+</ol>
+<p>Run the populations under three conditions: in isolation, in mixed competition for shared niches, and in mixed competition with reserved ecological space for unfinished innovations.</p>
+<p><strong>Intra-population tracker.</strong> The two-population test is complemented by a measurement inside a single mature population, which is closer to how preemption would occur in nature. Tag every sub-lineage that carries a nascent high-<span class="math-inline">$K$</span> partial assembly. Record how often that sub-lineage is driven extinct by a sibling lineage sweeping on a quick <span class="math-inline">$K=1$</span> macro recombination. Compare the observed rate with the waiting-time inequality of Section 6.3, varying population size, deme structure, and recombination rate. This is clonal interference measured directly at the level where the theory places it.</p>
+<p><strong>Predictions.</strong></p>
+<ul>
+<li>In isolation, A adapts first. B adapts more slowly but sometimes discovers a fundamentally better primitive.</li>
+<li>In mixed competition, A often eliminates B <em>before</em> B&#39;s structural solution matures. The superior primitive is never fixed anywhere.</li>
+<li>With reserved space, which acts as a no-preemption control, B&#39;s structural solutions mature and can eventually displace A&#39;s mediocre ones.</li>
+<li>Within a single mature population, partial assemblies are lost to sibling sweeps more often than to drift or to their own costs. The loss rate rises with the size of the library, and it should also appear in the strictly neutral regime.</li>
+</ul>
+<p><strong>Biological reading.</strong> This experiment also bears on mass extinctions. Removing incumbents is a form of reserved space. If preemption is real, extinctions should not create primitives. They should <em>release</em> primitives already incubating in marginal lineages. That matches the correction in Section 2.</p>
+<p><strong>Falsification.</strong> If structural solutions fix at the same rate whether or not adequate reuse solutions are available, preemption is not operating. The decline in primitive rate would then need another explanation.</p>
+<hr />
+<h3 id="experiment-4-digital-organisms-with-an-evolvable-instruction-set">Experiment 4: Digital Organisms with an Evolvable Instruction Set</h3>
+<p><strong>Purpose.</strong> Test entrenchment (Section 6.2) in its most literal form, and check that the dynamic survives in self-replicating organisms with open-ended ecology.</p>
+<p><strong>Design.</strong> Digital-evolution platforms in the Avida tradition use self-replicating programs built from a fixed instruction set such as <code>COPY</code>, <code>MOVE</code>, <code>ADD</code>, <code>JUMP</code>, and <code>SENSE</code>. Organisms earn energy by replicating and by performing environmental functions. The change here is to <strong>make parts of the interpreter heritable</strong>. A new instruction becomes functional only when several genomic regions cooperate:</p>
+<ul>
+<li>an opcode recognizer;</li>
+<li>operand routing;</li>
+<li>execution logic;</li>
+<li>a state update;</li>
+<li>a replication-safe encoding.</li>
+</ul>
+<p>Once complete, the new instruction can be called cheaply anywhere in descendants&#39; programs. This is a real addition of an operator, not just a longer program. As in Experiment 2, a leaky regime should let opcodes share interpreter state, so that their side effects reach beyond the code that calls them.</p>
+<p><strong>Predictions.</strong></p>
+<ul>
+<li>Early lineages gain useful opcodes. Once the instruction set is expressive enough, later problems are solved by ordinary programming.</li>
+<li>Program-level behavioral diversity keeps growing.</li>
+<li>Opcode invention declines, and the mean age of heavily used opcodes rises.</li>
+<li><strong>Entrenchment emerges on its own.</strong> An opcode called from hundreds of sites becomes nearly frozen, because any change to its interpreter breaks every caller. The organisms literally acquire <em>legacy APIs</em>. In the leaky regime, entrenchment should be stronger and should appear sooner, because callers include everything the opcode leaks into.</li>
+</ul>
+<p><strong>Measurements.</strong> Opcode birth and death rates, call-site counts per opcode, the mutational tolerance of interpreter regions as a function of call-site count, and the fraction of fitness earned through ancient versus recent opcodes.</p>
+<p><strong>Why it matters.</strong> Experiments 1–3 can be criticized as too abstract. Experiment 4 puts the full theory into a system with replication, mutation, competition, and open-ended function, where entrenchment arises from dependency rather than being imposed by the modeler.</p>
+<hr />
+<h3 id="81-shared-instrumentation">8.1 Shared instrumentation</h3>
+<p>All four experiments should record, per generation:</p>
+<pre><code>mean fitness                      phenotype diversity
+primitive count                   primitive birth / extinction rate
+adaptation latency                mean primitive age
+R_pot at origin                   windowed reuse count
+mean K of newly fixed innovations mean V of newly fixed innovations
+fraction of fitness from old primitives
+partial assemblies lost to sibling sweeps</code></pre>
+<p>The signature of self-smoothing is:</p>
+<pre><code>primitive births:     spike, then decline
+primitive reuse:      rise
+phenotype diversity:  continue rising
+adaptation latency:   decline
+primitive mean age:   rise
+coordination depth:   decline</code></pre>
+<p>Mutation-class probabilities, such as rewiring, duplication, partial-assembly accumulation, loss, and completion, must be <strong>swept</strong>, not fixed. So must the <span class="math-inline">$(K, V)$</span> grid. A result that depends on one hand-tuned setting is not a result.</p>
+<h3 id="82-the-simulated-fossil-filter">8.2 The simulated fossil filter</h3>
+<p>The simulations also allow a test that the fossil record cannot perform on itself. At the end of each run of Experiments 1–4, prune 95–99% of extinct lineages from the simulated phylogeny, with stepping-stone lineages pruned preferentially, as taphonomy and competitive extinction tend to do. Then reconstruct <span class="math-inline">$K$</span> for each innovation using only the surviving &quot;crown taxa&quot;, as a comparative biologist would. Finally, compare the reconstructed <span class="math-inline">$K$</span> with the true <span class="math-inline">$K$</span> recorded during the run.</p>
+<p>We expect the filter to inflate apparent <span class="math-inline">$K$</span> systematically. Gradual <span class="math-inline">$K=1$</span> paths whose intermediates were outcompeted should look like saltational leaps. Preemption makes this worse, because it is precisely the lineages carrying intermediate forms that get eliminated. Measuring the size of this inflation, and showing which innovations it affects, would give paleobiology a calibration. It connects these simulations to the empirical program in Section 10.</p>
+<hr />
+<h2 id="9-controls-and-methodological-traps">9. Controls and Methodological Traps</h2>
+<p>The hypothesis is easy to &quot;confirm&quot; by accident. Each of the following controls rules out a specific cheap explanation.</p>
+<ol>
+<li><strong>Out-of-distribution / expanding-basis control.</strong> Generating ever-new tasks from a fixed grammar is not enough. Once the evolved toolkit becomes functionally complete over that grammar, primitive invention must stop by theorem. The control therefore periodically injects genuinely orthogonal task structure: new atomic variables, new physics, or new input modalities that <em>cannot</em> be expressed in the existing macro basis without new primitives. Self-smoothing predicts that the primitive rate stays depressed, relative to an impoverished-toolkit baseline, even after such injections. Saturation predicts a full reset.</li>
+<li><strong>Coupon-collector null.</strong> Compare the observed decay of primitive births with an analytic <strong>passive coupon-collector model</strong>: random sampling from a finite pool of possible primitives with no metric compression. Self-smoothing must produce a decay that is faster than this null, or shaped differently from it, and the difference must disappear when reuse is disabled.</li>
+<li><strong>No-reuse control.</strong> New primitives solve one task but cannot be reused. If the effect disappears, reusability is causal.</li>
+<li><strong>No-preemption control.</strong> Reserve ecological space for unfinished innovations (Experiment 3). This tests whether smooth solutions suppress structural ones.</li>
+<li><strong>No-entrenchment control.</strong> Let old primitives be replaced without breaking downstream users. This separates legacy dependency from simple toolkit abundance.</li>
+<li><strong>Fixed-library control.</strong> Forbid primitive invention after initialization. This measures how much apparent novelty recombination alone can produce.</li>
+<li><strong>Complexity-normalized environment.</strong> Make sure later tasks are not intrinsically easier. Difficulty must be measured against a <em>fixed atomic language</em>, not the currently evolved toolkit. Otherwise &quot;later problems are easier&quot; is trivially true.</li>
+<li><strong>Width–depth separation.</strong> Report every result in both the strictly neutral and the costly regime. A result that appears only when partial assemblies are costly is a valley-depth result, not a coordination-depth result.</li>
+<li><strong>Parameter parity.</strong> Any comparison between populations must hold all genetic parameters fixed except the one under test.</li>
+</ol>
+<p>The deepest trap is the <strong>tautology trap</strong> from Section 4.4, and it has two forms.</p>
+<ul>
+<li>If &quot;primitive&quot; just means &quot;required <span class="math-inline">$k$</span> simultaneous changes&quot;, rarity follows by definition.</li>
+<li>If &quot;primitive&quot; means &quot;high cumulative reuse&quot;, a decline toward the present follows from right-censoring.</li>
+</ul>
+<p>Primitive status must require <em>both</em> high <span class="math-inline">$K$</span> <em>and</em> high <em>time-normalized</em> reuse. The causal chain, not the declining rate alone, is the observable that matters.</p>
+<hr />
+<h2 id="10-toward-an-empirical-test-in-the-biological-record">10. Toward an Empirical Test in the Biological Record</h2>
+<p>The simulations test whether the mechanism is coherent. The biological claim needs a separate empirical program:</p>
+<ol>
+<li><strong>Catalog innovations</strong> across the tree of life at the standardized grain of Section 3.1: new cell-type CoRCs, GRN kernels, and ChINs. Catalog level-1 and level-2 events (substrates, symbioses, metabolic machinery) separately at their own grain.</li>
+<li><strong>Estimate <span class="math-inline">$K$</span> directly</strong> through <strong>molecular bricolage depth</strong>. This is the number of cooperating transcription factors, or previously independent sub-circuits, that were wired together at the stem node of a novel CoRC or kernel. It can be inferred with comparative single-cell transcriptomics (scRNA-seq) and ancestral sequence reconstruction. Convergence frequency is used only to choose candidates, for the reasons given in Section 5.5. Every estimate is treated as an upper bound and corrected using inflation factors calibrated by the simulated fossil filter of Section 8.2.</li>
+<li><strong>Estimate <span class="math-inline">$R_{\Delta t}$</span></strong> as the number and diversity of lineage-specific adaptations that depend on the innovation within a fixed window after its origin (on the order of <span class="math-inline">$50$</span> Myr), normalized by the diversification rate of the bearing clade. Innovations younger than the window are excluded rather than scored.</li>
+<li><strong>Date invention, not radiation</strong>, using molecular clocks and ancestral-state reconstruction instead of first conspicuous fossil appearance.</li>
+<li><strong>Test for a secular trend</strong> in the rate of high-<span class="math-inline">$K$</span>, high-<span class="math-inline">$R_{\Delta t}$</span> innovations. The regression should include as explicit covariates: - effective population size <span class="math-inline">$N_e$</span>; - lineage survival rates; - preservation potential; - clade size; - the pull of the recent.</li>
+</ol>
+<p>The <span class="math-inline">$N_e$</span> covariate is essential. Without it, a declining primitive rate could simply reflect the transition from huge microbial populations to small populations of macroscopic eukaryotes, which tunnel across plateaus far less easily (Section 6.3). Self-smoothing predicts a decline that remains <em>within</em> clades of comparable <span class="math-inline">$N_e$</span>.</p>
+<p>The hypothesis predicts a curve heavily weighted toward early history, with a few late spikes associated with long incubation times. The preemption confound also has to be addressed directly. For a candidate primitive with a single origin, ask whether the phylogeny shows <em>failed parallel attempts</em>: partial regulatory assemblies or structures in other lineages that never radiated. Such traces would support preemption over intrinsic difficulty, and they are exactly what the bricolage-depth measure can detect where morphology cannot.</p>
+<hr />
+<h2 id="11-implications-and-caveats">11. Implications and Caveats</h2>
+<p><strong>Novelty is not ending; it is moving upward in abstraction.</strong> The strong form of the original intuition was that &quot;new innovations are increasingly rare to the point of almost extinction.&quot; The defensible form is narrower. <em>Primitive</em> novelty may be approaching extinction. <em>Configurational</em> novelty may be accelerating. Evolution does not stop innovating. The place where innovation happens moves up a level.</p>
+<p><strong>Future biospheres would be new products on an ancient runtime.</strong> Give Earth another five hundred million years and there will be spectacular organisms. The hypothesis predicts that they will be ingenious rearrangements of very old machinery, something like <em>bilateral body plan + neurons + muscle + connective tissue + circulation + modified appendages + existing sensory proteins + regulatory change</em>, and not anything comparable in depth to the eukaryotic cell or the flower.</p>
+<p><strong>Caveats that could weaken the thesis:</strong></p>
+<ul>
+<li><strong>Microbial and horizontal innovation.</strong> Horizontal gene transfer, viral gene capture, and microbial metabolic invention may keep producing high-<span class="math-inline">$K$</span> novelty well below the level of morphology. Novel enzymatic pathways for degrading synthetic compounds are one example. The decline may be specific to large multicellular organisms with entrenched development.</li>
+<li><strong>Demography rather than geometry.</strong> Small effective populations and obligate recombination may explain much of the slowdown on their own. If the decline disappears once <span class="math-inline">$N_e$</span> is controlled for, self-smoothing is at most a secondary cause.</li>
+<li><strong>Plasticity as a scaffold.</strong> Phenotypic plasticity and mechanical accommodation may let old primitives <em>lower</em> the <span class="math-inline">$K$</span> of new ones, which works against self-smoothing (Section 6.1). Which effect dominates is an empirical question.</li>
+<li><strong>Symbiosis as a bypass.</strong> Endosymbiosis assembles a high-<span class="math-inline">$K$</span> conjunction by merging two already-complete systems instead of building pieces one at a time. If symbiotic mergers remain available, the primitive rate may not fall toward zero.</li>
+<li><strong>Environmental reshaping of landscapes.</strong> Large environmental shifts can turn inaccessible paths into selectable ones, temporarily lowering <span class="math-inline">$K$</span> for some targets.</li>
+<li><strong>New substrates.</strong> Culture and technology are arguably a new substrate, level 1 in the hierarchy. On that view, the biosphere&#39;s most recent primitive is not a tissue but a second inheritance system that searches by different rules.</li>
+<li><strong>Measurement uncertainty.</strong> <span class="math-inline">$K$</span> is difficult to estimate for ancient innovations. Stem-group extinction biases estimates upward, and every proxy carries bias. The feather shows how easily a gradual sequence can be mistaken for a leap.</li>
+</ul>
+<hr />
+<h2 id="12-conclusion">12. Conclusion</h2>
+<p>The core of the argument is a single distinction. Some evolutionary change follows gradients and some must cross discontinuities. Coordination depth, the minimum number of mutually dependent changes that must coexist before an innovation is visible to selection, makes the distinction measurable. Paired with time-normalized reusability and measured at a standardized regulatory grain, it identifies the rare innovations that rebuild the toolkit, as opposed to the countless innovations that use it.</p>
+<p>From there the historical claim follows. Each primitive compiles a past discontinuity into an inherited gradient. Each entrenched primitive becomes harder to replace. Each adequate configuration absorbs the selective pressure that might have rewarded a better primitive. That last mechanism is a race between a fast sweep and a slow nucleation, and it can be written as a waiting-time inequality. Evolution gradually turns structural search into gradient search, and becomes, in effect, a bootstrapping process. Wings evolve a dozen times because the arm was already there. Feathers diversify into down, display plumes, and flight vanes because the follicle was already there. The follicle, hair, fruit, and the eukaryotic cell are the instructions that made later invention cheap.</p>
+<p>The four experiments described here would test the claim directly, in worlds where the searcher&#39;s accumulated structure reshapes the space it searches: hypergraph innovation chemistry, compositional chunking, preemption by adequacy, and evolvable instruction sets. Each is guarded against the ways the result could be produced by artifact rather than mechanism:</p>
+<ul>
+<li>separating plateau width from valley depth;</li>
+<li>holding parameters equal between compared populations;</li>
+<li>expanding the task basis so the toolkit cannot simply saturate;</li>
+<li>scoring reuse without rewarding age.</li>
+</ul>
+<p>A simulated fossil filter adds a further test: it measures how much the biological record should be expected to exaggerate the leaps in the history of life.</p>
+<p>If the predicted signature appears under these controls, we would have computational evidence of evolutionary self-smoothing. The prediction is that primitive births spike and then fade, reuse and diversity climb, and adaptation accelerates. If the signature does not appear, the history of life may be a more evenly creative process than this paper argues. Either outcome would be informative.</p>
+          </div>
+
+          <section class="essay-dossier-section" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Structured Essay Dossier</h2>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+          <h3>Central Question</h3>
+          <p>Why does the rate of genuinely new evolutionary primitives appear to decline over deep time even as morphological and ecological diversity continues to grow?</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Thesis <span class="meta-chip">[hypothesis]</span></h3>
+          <p>Evolutionary novelty splits into low-coordination configurational rearrangements and high-coordination, high-reusability developmental primitives; as primitives accumulate, metric compression, generative entrenchment, and preemption by adequate configurations drive &#39;evolutionary self-smoothing,&#39; causing configurational diversity to rise while the rate of new primitive invention declines.</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Key Arguments (7)</h3>
+          <ul>
+            <li>Fossil records over-report radiation time and under-report invention and incubation time; mass extinctions like K-Pg accelerate radiation of pre-existing angiosperm/fruit machinery rather than inventing primitives.</li>
+            <li>A biological primitive must be defined at a standardized molecular grain (GRN kernel, ChIN, or CoRC) and satisfy two independent criteria: high coordination depth K and high time-normalized reusability (R_dt or R_pot).</li>
+            <li>Coordination depth K (plateau width / critical nucleus size) is independent of fitness-valley depth V, though charging maintenance cost c per partial assembly silently converts width into valley depth V = (K-1)c.</li>
+            <li>Adding a primitive p to library L compresses mutational distances d_{L U {p}}(x, y) &lt;= d_L(x, y), turning past structural discontinuities into K=1 inherited gradients.</li>
+            <li>Generative entrenchment—amplified in biology by pleiotropy and regulatory cross-talk—makes ancient primitives progressively harder to replace as downstream callers accumulate.</li>
+            <li>Preemption by adequacy suppresses structural innovation: a fast K=1 configurational solution sweeps before a slow high-K primitive can nucleate, capturing the selective gradient.</li>
+            <li>Four controlled computational experiments (hypergraph innovation chemistry, compositional chunking, preemption by adequacy, and evolvable instruction sets) can test self-smoothing without fossil-record confounds.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>Counterpoints &amp; Limits (6)</h3>
+          <ul>
+            <li>Demographic shift: the transition from large microbial populations to smaller, sexually recombining multicellular populations suppresses stochastic tunneling across high-K plateaus regardless of toolkit maturity.</li>
+            <li>Passive exhaustion / coupon-collector saturation: there may simply be a finite number of physically workable developmental motifs or tasks in a fixed grammar.</li>
+            <li>Right-censoring and the &#39;push of the past&#39;: cumulative reuse automatically favors older innovations, creating a spurious decline in high-K, high-R primitives toward the present even under a constant-rate null.</li>
+            <li>Stem-group erasure: extinction of intermediate lineages makes gradual K=1 paths (like theropod feather stages) appear as high-K saltational leaps in living crown taxa.</li>
+            <li>Using single-origin convergence frequency to infer high K is circular when preemption itself predicts single origins.</li>
+            <li>Endosymbiosis, horizontal gene transfer, phenotypic plasticity, and cultural inheritance can bypass or lower coordination barriers late in evolutionary history.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>What Would Falsify This (3)</h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+        </article>
+
+        
+        <nav class="reading-pager" aria-label="Reading order navigation">
+        <a class="pager-link" href="../born-again-software-freedom-after-cheap-reconstruction/">
+          <span class="pager-dir">← Previous Essay</span>
+          <span class="pager-title">Born Again: Software Freedom After Cheap Reconstruction</span>
+        </a>
+        <a class="pager-link pager-link-next" href="../complex-analysis-for-neural-networks/">
+          <span class="pager-dir">Next Essay →</span>
+          <span class="pager-title">Complex Analysis for Neural Networks</span>
+        </a>
+      </nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+          <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Previous: Cognotik Tools">← Tools</a>
+          <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+          <span class="cognotik-ring-footer-nodes">
+            <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+            <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+            <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+            <a class="cognotik-ring-footer-link is-current" href="https://essays.cognotik.com/" aria-current="page"><span aria-hidden="true">§</span> Essays</a>
+          </span>
+          <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Next: Cognotik Games">Games →</a>
+        </nav>
+        <div>
+          <strong>Cognotik Essays</strong> · Systems, Incentives, and the Things We Build
+        </div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="../../">3D Library</a>
+          <a href="../../articles/">All Essays</a>
+          <a href="../../feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/themes.js"></script>
+    <script type="module">
+      import { enhanceStaticEssayPage } from '../../js/md2-reader.js';
+      enhanceStaticEssayPage();
+    </script>
+  </body>
+</html>

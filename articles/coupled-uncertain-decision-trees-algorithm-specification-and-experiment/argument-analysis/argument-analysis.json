@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "coupled-uncertain-decision-trees-algorithm-specification-and-experiment",
+  "title": "Coupled Uncertain Decision Trees: Algorithm Specification and Experiment Plan",
+  "subtitle": null,
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T00:55:00Z"
+  },
+  "thesis": {
+    "statement": "Compiling box-uncertain observations into persistent point-trees coupled with a strict epistemic firewall between hard anchor-based support contraction and soft leave-one-out variational inference enables joint partition learning, backward uncertainty tightening, and honest characterization of competing latent Rashomon theories without self-consumption or false certainty.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "First prototype scope is restricted to bounded numeric features, axis-aligned box uncertainty, categorical/partial labels, and fixed-topology core operations before structural learning.",
+      "Explicitly concedes that uncertain decision trees themselves are not novel; novelty claims are restricted to the persistent coupled point-tree, joint anchor contraction with partial-label disambiguation, the hard/soft firewall, and the latent Rashomon set.",
+      "Acknowledges that BOUNDS envelopes are inner or conditional approximations rather than certified global outer bounds for the non-convex coupled problem."
+    ],
+    "underlying_assumptions": [
+      "Independent axis-aligned box uncertainty is a useful first-approximation representation, though E5 tests its breakdown under correlated diagonal uncertainty.",
+      "Sufficient singleton-label anchors exist (10-20% anchor floor in experiments, or subtree anchors) for Clopper-Pearson exclusion tests to operate without becoming inert in high dimensions.",
+      "The free-energy objective F(θ) accurately captures the trade-off between label explanation and divergence from the geometric prior π."
+    ]
+  },
+  "limits": {
+    "summary": "This is a pre-implementation specification and experiment plan whose empirical hypotheses are entirely untested; its hardest architectural risks are anchor scarcity in high dimensions, non-convexity of BOUNDS envelopes, fragment blowup near curved boundaries, and unverified novelty against credal/Rashomon tree literature.",
+    "paragraphs": [
+      "First, because no experiments have been executed yet, every performance, calibration, and latent-recovery claim (H1.1 through H11) is a hypothesis awaiting the 6-gate experimental suite. In particular, the hard layer's reliance on singleton-label anchors inside single leaves may become nearly inert in moderate-to-high dimensions (such as d=30 in Breast Cancer Wisconsin) unless subtree anchors or wide-interval floors are present.",
+      "Second, the coupled problem is non-convex because leaf semantics Φ depend on fragment masses W. As Section 5.6 candidly states, neither the ensemble envelope nor the local convex envelope is a certified global outer bound, meaning BOUNDS can still underestimate true model-space uncertainty even after CHALLENGE saturates.",
+      "Third, the axis-aligned box representation cannot express correlated feature uncertainty (tested in E5), and fixed-topology CHALLENGE cannot discover explanations requiring splits absent from the master tree without topology-union extensions. Finally, Section 9 notes that novelty claims across eight related literatures (uncertain, credal, soft, partial-label, and Rashomon trees) have not yet been verified against specific citations."
+    ],
+    "rival_accounts": [
+      "Conventional probabilistic-routing uncertain trees or bootstrap ensembles (B3/B7) may achieve comparable predictive accuracy with far lower implementation and fragment-management complexity if latent reconstruction is not required.",
+      "Polytope or union-of-boxes representations may be necessary from the outset in real-world sensor or medical domains where feature measurement errors are strongly correlated.",
+      "Existing credal decision tree or Rashomon-set algorithms in the literature may already address substantial portions of the uncertainty-quantification goals without persistent point-tree compilation."
+    ],
+    "falsifiers": [
+      "Experiment E0 showing any divergence from standard CART under S1 on exact degenerate-interval data.",
+      "Experiments E1 or E3 showing non-zero false exclusion under clean labels, negative latent information gain, or confident mass (>0.9) on wrong modes.",
+      "Experiment E6 showing that even with leave-one-out, marginalization, and the firewall, mass concentration and false certainty grow monotonically under collective initialization.",
+      "Experiment E7 showing that Level 0 box contraction underperforms relaxed contraction levels on calibration, false certainty, or latent recovery."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Probabilistic routing of uncertain instances through decision trees is established machinery, whereas persistent coupled point-trees, joint anchor contraction with partial-label disambiguation, the hard/soft firewall, and latent Rashomon sets are the proposed novel contributions.",
+      "status": "needs-source",
+      "status_note": "Prior literature areas are listed in §9 for future verification without formal citations",
+      "basis": "Author's novelty scoping in Sections 1 and 9.",
+      "check": "Conduct systematic literature review across uncertain, credal, partial-label, and Rashomon decision-tree papers.",
+      "section": "1. Purpose",
+      "quote": "Probabilistic routing of uncertain instances through decision trees is established machinery. What this specification treats as the novel part, and what the experiments should test, is the combination of four things"
+    },
+    {
+      "id": "C2",
+      "claim": "Factorizing geometric prior mass π_{in} along tree edges using 1D length ratios avoids forming d-dimensional volumes and prevents floating-point underflow at moderate dimension (d=30).",
+      "status": "derived",
+      "basis": "Product of per-dimension interval ratios equals box volume ratio while keeping intermediate factors in (0, 1].",
+      "check": "Verify numerical precision on d=30 Breast Cancer Wisconsin intervals in E10.",
+      "section": "3.3 Compiled observation (point-tree)",
+      "quote": "d-dimensional volumes are never formed. This avoids floating-point underflow at moderate dimension (d = 30 in E10)."
+    },
+    {
+      "id": "C3",
+      "claim": "A theory space filtered by a different loss than the one its anchor theory θ_0 minimizes would be incoherent because perturbed theories could appear to fit better than θ_0.",
+      "status": "derived",
+      "basis": "Optimization consistency requirement between θ_0 and the sublevel set T_ε.",
+      "check": "Verify that defining T_ε with F(θ) guarantees F(θ_0) is the minimum over discovered restarts.",
+      "section": "3.5 Theory",
+      "quote": "A theory space filtered by a different loss than the one its anchor theory minimizes would be incoherent: perturbed theories could appear to fit better than θ_0."
+    },
+    {
+      "id": "C4",
+      "claim": "Leave-one-out statistics remove direct i → ℓ → i self-consumption but do not block collective feedback (i → ℓ → i' → ℓ → i) where symmetric observations herd onto an arbitrary answer.",
+      "status": "derived",
+      "basis": "Graph analysis of symmetric multi-observation coupling in variational updates.",
+      "check": "Test collective initialization under E3 and E6.",
+      "section": "4. Design Principles",
+      "quote": "Leave-one-out removes the direct cycle i → ℓ → i. It does not by itself remove two other routes to self-reinforcement"
+    },
+    {
+      "id": "C5",
+      "claim": "Strict inequality routing at threshold t prevents non-degenerate intervals touching t from spawning zero-volume fragments while keeping exact point intervals at t consistent with x_j < t.",
+      "status": "derived",
+      "basis": "Case analysis of interval endpoints relative to split test x_j < t.",
+      "check": "Verify the 'No degenerate fragments' property in the §7 randomized test suite.",
+      "section": "5.1 Compilation",
+      "quote": "A non-degenerate interval that merely touches t at its upper end is routed left only, rather than spawning a zero-volume fragment [t, t] on the right."
+    },
+    {
+      "id": "C6",
+      "claim": "Applying uncorrected Clopper-Pearson exclusion tests across L leaves and C classes makes false exclusions near-certain in deep trees, requiring family-wise correction α'_{excl} = α_{excl} / (L · C).",
+      "status": "derived",
+      "basis": "Multiple-hypothesis testing error inflation across L × C cells.",
+      "check": "Verify family-wise error control in E1 and E9.",
+      "section": "5.3 SUPPORT SOLVE (monotone contraction)",
+      "quote": "An uncorrected level makes false exclusions in deep trees close to certain."
+    },
+    {
+      "id": "C7",
+      "claim": "SUPPORT SOLVE is guaranteed to terminate and is independent of observation order because supports only shrink through finitely many thresholds under synchronous frozen-exclusion sweeps.",
+      "status": "derived",
+      "basis": "Monotone contraction on a finite threshold grid with synchronous sweeps.",
+      "check": "Run order-invariance randomized property checks from §7.",
+      "section": "5.3 SUPPORT SOLVE (monotone contraction)",
+      "quote": "Termination is guaranteed: supports only shrink, and only through a finite set of thresholds."
+    },
+    {
+      "id": "C8",
+      "claim": "Alternating between w_i and q_i on partial labels creates within-point self-consumption invisible to leave-one-out, so partial labels must be marginalized during SOLVE.",
+      "status": "derived",
+      "basis": "Feedback loop between a single observation's latent position and its own soft label estimate.",
+      "check": "Compare marginalized vs. alternating updates (A11) in Experiment E6.",
+      "section": "5.4 SOLVE (distribution solve within fixed support)",
+      "quote": "Alternating between w_i and q_i would let a point's tentative location sharpen its own label, and that label sharpen its location. This is within-point self-consumption that leave-one-out cannot see."
+    },
+    {
+      "id": "C9",
+      "claim": "Repelling from the nearest previous theory rather than the sum of all previous theories prevents complementary theories on the simplex from summing to a constant and canceling repulsion.",
+      "status": "derived",
+      "basis": "Simplex geometry of complementary probability vectors.",
+      "check": "Verify CHALLENGE repulsion behavior on symmetric 2-theory synthetic cases (E2).",
+      "section": "5.5 CHALLENGE (near-equivalent alternative theories)",
+      "quote": "Repelling from the sum of all previous theories is not used. On the simplex, two complementary previous theories sum to a near-constant, and their repulsion cancels."
+    },
+    {
+      "id": "C10",
+      "claim": "With leaf semantics Φ fixed, maximizing or minimizing fragment mass w_{iℓ*} under a per-observation free-energy budget has a monotone exponential-tilt solution found exactly by 1D bisection.",
+      "status": "derived",
+      "basis": "Convexity of KL-regularized linear objective and monotonicity in Lagrange multiplier ν.",
+      "check": "Verify bisection convergence and envelope nesting in §7.",
+      "section": "5.6 BOUNDS (fragment mass envelopes)",
+      "quote": "The constraint is monotone in ν ≥ 0, so the bound is found exactly by a one-dimensional bisection on ν."
+    },
+    {
+      "id": "C11",
+      "claim": "Neither the ensemble envelope nor the local convex envelope is a certified global outer bound because Φ depends on W and the coupled problem is non-convex.",
+      "status": "fact",
+      "basis": "Mathematical structure of coupled non-convex optimization.",
+      "check": "Confirm non-convexity of F(W, Φ(W)) and enforce UI disclosure requirement.",
+      "section": "5.6 BOUNDS (fragment mass envelopes)",
+      "quote": "Neither estimate is a certified global bound, because Φ depends on W and the full problem is non-convex."
+    },
+    {
+      "id": "C12",
+      "claim": "Using anchor count as a tree-growth stopping criterion would halt growth after two or three splits once boxes straddle multiple dimensions.",
+      "status": "interpretation",
+      "basis": "Geometric scaling of box straddling across orthogonal splits.",
+      "check": "Track per-node anchor counts vs. depth in E4 and E10.",
+      "section": "5.9 Structural learning of the master tree",
+      "quote": "Once boxes straddle splits on two or more dimensions, almost no observation fits inside a deep node. An anchor-count rule would halt growth after two or three splits regardless of the data."
+    },
+    {
+      "id": "C13",
+      "claim": "Centering corrupted intervals on the true latent point leaks the answer through the midpoint and invalidates latent-recovery metrics.",
+      "status": "fact",
+      "basis": "Statistical artifact of symmetric midpoint leakage.",
+      "check": "Verify uniform random truth placement within intervals in §8.1.",
+      "section": "8.1 Common protocol",
+      "quote": "Intervals are never centered on the truth, because centering leaks the answer through the midpoint and invalidates every latent-recovery metric."
+    },
+    {
+      "id": "C14",
+      "claim": "Fragment-level metrics are confounded by tree depth because shattering an observation into more fragments mechanically lowers its largest fragment mass.",
+      "status": "derived",
+      "basis": "Normalization of probability mass over increasing partition cardinality.",
+      "check": "Compare fragment-level vs. fixed evaluation-cell metrics in E4.",
+      "section": "8.2 Metrics",
+      "quote": "Shattering an observation into more fragments mechanically lowers its largest fragment mass, which can flatter or penalize a deeper tree for reasons unrelated to what it has learned."
+    },
+    {
+      "id": "C15",
+      "claim": "In Experiment E1 (Uncertain XOR), support solve trims straddling observations at small widths with zero false exclusion, and latent recovery exceeds prior baseline B5 while approaching oracles B6-T and B6.",
+      "status": "hypothesis",
+      "basis": "Pre-registered experimental hypothesis H1.1-H1.2.",
+      "check": "Execute Experiment E1 at stage gate 2.",
+      "section": "8.5 Experiment E1 — Uncertain XOR (core functionality)",
+      "quote": "H1.1: At small widths, support solve trims straddling observations toward the correct quadrant with zero false exclusion."
+    },
+    {
+      "id": "C16",
+      "claim": "In Experiment E2, CHALLENGE discovers at least two near-equally predictive theories leaning on different correlated features (x vs. y) with a flat diversity-fit curve.",
+      "status": "hypothesis",
+      "basis": "Pre-registered experimental hypothesis H2.1-H2.2.",
+      "check": "Execute Experiment E2(a) and E2(b) with topology union.",
+      "section": "8.6 Experiment E2 — Redundant equivalent theories (CHALLENGE)",
+      "quote": "H2.1: With both features uncertain, CHALLENGE finds at least two accepted theories: they have similar predictive performance; they have materially different latent reconstructions; one leans on the x-split and the other on the y-split."
+    },
+    {
+      "id": "C17",
+      "claim": "In Experiment E6, removing leave-one-out, alternating partial-label updates, or leaking weights into support causes mass concentration and false certainty to increase monotonically without improving true-cell mass.",
+      "status": "hypothesis",
+      "basis": "Pre-registered self-reinforcement hypothesis H6.2.",
+      "check": "Execute Experiment E6 at stage gate 3.",
+      "section": "8.10 Experiment E6 — Self-reinforcement stress test",
+      "quote": "Without leave-one-out, with alternating label updates, or with weight-to-support leakage, mass concentration and false certainty increase monotonically with iteration count while true-cell mass does not."
+    },
+    {
+      "id": "C18",
+      "claim": "Level 0 box contraction matches or beats relaxed contraction levels (1, 2, free) on false exclusion, false certainty, and calibration in Experiment E7.",
+      "status": "hypothesis",
+      "basis": "Pre-registered hypothesis H7.1 testing the specification's central crispness bet.",
+      "check": "Execute Experiment E7 at stage gate 4 with verified active anchor floor.",
+      "section": "8.11 Experiment E7 — Crispness versus flexibility (contraction levels)",
+      "quote": "This experiment tests the specification's central bet: that the crisp version performs disproportionately well because it preserves a strong invariant."
+    },
+    {
+      "id": "C19",
+      "claim": "Ranking observation-feature pairs by expected envelope reduction in Experiment E11 shrinks total envelope width and theory count substantially more per measurement than random or widest-interval selection.",
+      "status": "hypothesis",
+      "basis": "Pre-registered hypothesis for measurement recommendation.",
+      "check": "Execute Experiment E11 on E2 and Breast Cancer at stage gate 5.",
+      "section": "8.15 Experiment E11 — Measurement recommendation",
+      "quote": "Recommended reveals reduce total envelope width and the theory count substantially more than both alternatives, per measurement."
+    }
+  ],
+  "references": [],
+  "stats": {
+    "total_claims": 19,
+    "by_status": {
+      "needs-source": 1,
+      "derived": 10,
+      "fact": 2,
+      "interpretation": 1,
+      "hypothesis": 5
+    },
+    "needs_source_count": 1,
+    "unnumbered_tag_count": 0
+  }
+}

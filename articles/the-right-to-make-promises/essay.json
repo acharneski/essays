@@ -1,0 +1,1313 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "the-right-to-make-promises",
+  "title": "The Right to Make Promises",
+  "subtitle": "Commitment, forgiveness, and the physics of social time",
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2025-01-01",
+  "date_updated": "2025-01-01",
+  "classification": {
+    "type": "essay",
+    "mode": "argumentative",
+    "voice": "author",
+    "persona": null,
+    "numbering": "roman",
+    "ledger": "required",
+    "math": true,
+    "code_languages": [
+      "pseudocode"
+    ],
+    "lifecycle": "draft",
+    "content_flags": [
+      "religion",
+      "real-persons",
+      "speculative-history"
+    ]
+  },
+  "abstract": "Synthesizing Nietzsche's account of promising, Hannah Arendt's pairing of promising and forgiveness, and Bailis et al.'s distributed-systems theorem of invariant confluence, this essay models social commitments as constraint insertion and forgiveness as operations on a constraint ledger. Because set intersection and compensating cancellations commute, promising and individual forgiveness are coordination-free, whereas spending against a bound and collective debt resets (like ancient Jubilees or bankruptcy stays) do not commute and therefore require a consistent global cut—a shared 'now.' Extending this lens through Lorentzian trust cones, no-signaling locality (externalities), XOR-SAT phase transitions (fluid, coherent, frozen, unsatisfiable), and semiring destructive interference, the essay conjectures that social time exists primarily to make collective starting over possible and proposes a testable agent-based simulation.",
+  "one_line_summary": "Unifies Nietzsche, Arendt, and distributed-systems invariant confluence to argue that while promising and individual forgiveness are coordination-free, collective resets require a shared social clock.",
+  "central_question": "Which social operations of commitment, bounded exchange, and forgiveness can happen without coordination, and why do societies require a shared 'now' to forgive collectively?",
+  "topics": [
+    "promises",
+    "forgiveness",
+    "distributed-systems",
+    "social-time",
+    "constraint-networks",
+    "arendt",
+    "institutions",
+    "economics"
+  ],
+  "tags": [
+    "nietzsche",
+    "hannah-arendt",
+    "invariant-confluence",
+    "crdt",
+    "pn-counter",
+    "chandy-lamport",
+    "trust-cone",
+    "lorentzian-embeddings",
+    "jubilee",
+    "andurarum",
+    "bankruptcy",
+    "phase-transitions",
+    "xor-sat",
+    "annealing",
+    "semiring-interference",
+    "externalities",
+    "simulation"
+  ],
+  "thesis": {
+    "statement": "Promising (monotone constraint intersection) and individual forgiveness (compensating entries) are commutative and therefore coordination-free, whereas spending against a bound and collective forgiveness (global reset) fail invariant confluence and require a consistent global cut—suggesting that much of what we call social time exists to make collective starting over possible.",
+    "epistemic_status": "conjecture",
+    "qualifiers": [
+      "Offered as a formal lens rather than an identity claim that social systems literally are constraint networks.",
+      "The constraint-network phase diagram for societies is conjectural and may have smeared thresholds in real non-random networks.",
+      "Coordination can be achieved by mechanisms other than a calendar (hierarchy, bilateral netting, conservative local bounds), so the requirement is coordination in general rather than calendars specifically."
+    ],
+    "underlying_assumptions": [
+      "Promising can be fruitfully modeled as narrowing an agent's set of admissible futures by set intersection.",
+      "Human action faces Arendt's dual problems of unpredictability and irreversibility.",
+      "Distributed-systems theorems on commutativity and invariant confluence illuminate structural constraints on social institutions."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "statement": "A promise narrows an agent's admissible futures via set intersection (Ω ↦ Ω ∩ K_c); because intersection is commutative, associative, and idempotent, pure promises form a CRDT that converges without a shared clock.",
+      "role": "sub_thesis",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C1",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "E1"
+      ],
+      "section_ref": "I. A Promise Is a Constraint",
+      "source_quote": "The striking consequence is that promises need no clock. ... Commitment, in its pure form, is a conflict-free replicated data type (CRDT)"
+    },
+    {
+      "id": "P2",
+      "statement": "Social time's arrow is the accumulation and rigidification of commitments and records: a society's historical depth is the depth of its commitment structure.",
+      "role": "mechanism",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16"
+      ],
+      "section_ref": "II. Social Time Is the Arrow of Rigidification",
+      "source_quote": "A civilization is a clock built out of promises. Its tick is the insertion of commitments, and its arrow is the direction in which they harden."
+    },
+    {
+      "id": "P3",
+      "statement": "Trust forms an asymmetric, transitive partial order ('trust cones') in which social accessibility separates from geographic proximity, and institutions act as machines for widening cone apertures across multiple independent constraint blocks.",
+      "role": "definition",
+      "epistemic_status": "model",
+      "supports": [
+        "P2",
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "E2"
+      ],
+      "section_ref": "III. The Trust Cone",
+      "source_quote": "An institution is a machine for widening cone apertures. ... Trust is not a scalar. It is membership in an intersection of cones"
+    },
+    {
+      "id": "P4",
+      "statement": "Individual forgiveness recorded as a compensating entry (a PN-counter) commutes and needs no clock, but spending against a bound violates invariant confluence and collective reset ('all debts cancelled') does not commute with concurrent increments—requiring a Chandy-Lamport consistent global cut.",
+      "role": "sub_thesis",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "E3"
+      ],
+      "section_ref": "IV. The Price of a Bound",
+      "source_quote": "Individual forgiveness, recorded as a compensating entry, is coordination-free. ... Assignments do not commute with concurrent increments. ... that question has no meaning without a shared cut across the whole network"
+    },
+    {
+      "id": "P5",
+      "statement": "Historical mass-forgiveness institutions—Mesopotamian andurārum, the biblical Jubilee announced by trumpet, Yom Kippur, and modern bankruptcy automatic stays—are calendrical synchronization signals that supply the global cut a collective reset requires.",
+      "role": "inference",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "P4",
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C27",
+        "C28",
+        "C29",
+        "C30",
+        "C31",
+        "E4"
+      ],
+      "section_ref": "IV. The Price of a Bound",
+      "source_quote": "A society that wants to forgive collectively, and not merely one debt at a time, must first agree on what time it is. The trumpet is a clock signal."
+    },
+    {
+      "id": "P6",
+      "statement": "The physical no-signaling selection principle translates socially into consent as locality: an admissible promise may constrain only futures within the promiser's consent cone, making externalities and binding future generations signaling violations.",
+      "role": "warrant",
+      "epistemic_status": "normative",
+      "supports": [
+        "P3",
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C32",
+        "C33",
+        "E5"
+      ],
+      "section_ref": "V. No Signaling, No Externality",
+      "source_quote": "you may refine your own future, but you may not reach outside your cone. Consent is the social form of locality."
+    },
+    {
+      "id": "P7",
+      "statement": "By analogy with random XOR-SAT phase transitions, growing commitment density pushes societies from fluid to coherent to frozen (backbone collapse of mobility) to unsatisfiable (cascading default or unclocked violent revolution), making periodic synchronized resets ('annealing') necessary to stay near a healthy critical point.",
+      "role": "mechanism",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C34",
+        "C35",
+        "C36",
+        "C37",
+        "C38",
+        "C39",
+        "E6"
+      ],
+      "section_ref": "VI. The Phase Diagram of a Society",
+      "source_quote": "The ancient jubilee can be read as annealing ... A society that never forgives does not become more just. It becomes rigid, then frozen, then impossible."
+    },
+    {
+      "id": "P8",
+      "statement": "Forgiveness is not deletion of the past (forgetting) but destructive interference in a richer semiring: the historical record stays rigid while a new release weight cancels the future obligation, reopening the future without unwriting the past.",
+      "role": "definition",
+      "epistemic_status": "model",
+      "supports": [
+        "P4",
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C40",
+        "C41"
+      ],
+      "section_ref": "VII. Forgiveness Is Not Forgetting",
+      "source_quote": "This is what forgiveness is: not deletion, but interference. ... The past stays rigid. The future reopens."
+    },
+    {
+      "id": "P9",
+      "statement": "Scientific theories are promises made to reality (an uncompromising creditor that never declares a jubilee, where falsification is default), whereas mathematical theorems are promises whose payment is internal to the axioms and therefore can never default.",
+      "role": "inference",
+      "epistemic_status": "model",
+      "supports": [
+        "P1"
+      ],
+      "evidence_ids": [
+        "C42",
+        "C43",
+        "C44"
+      ],
+      "section_ref": "VIII. Science Is a Promise Made to Reality",
+      "source_quote": "A scientific theory is a promise about the future. ... An experiment is the moment of payment. Falsification is default."
+    },
+    {
+      "id": "P10",
+      "statement": "A minimal network simulation with credit commitments, individual forgiveness rate φ, and synchronized reset period T yields four falsifiable predictions about mobility collapse, trust-radius stalling, limits of individual forgiveness, and optimal reset period T*.",
+      "role": "prescription",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "P7",
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C45",
+        "C46",
+        "C47",
+        "C48",
+        "E7"
+      ],
+      "section_ref": "IX. A Model You Could Run",
+      "source_quote": "If none of these hold, the essay's central analogy is decorative, and we should say so."
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Analogy is not identity: the fact that promising shares the algebra of constraint insertion does not prove social systems are constraint networks in any deep ontological sense.",
+      "kind": "limit",
+      "targets": [
+        "THESIS",
+        "C4"
+      ],
+      "author_response": "Acknowledged directly: the formalism is a lens whose value depends on predicting something we did not already believe (tested via Section IX).",
+      "resolution": "scoped",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K2",
+      "statement": "Real social commitment networks are neither random nor sparse like random XOR-SAT instances, so sharp clustering and unsatisfiability phase thresholds may be smeared beyond recognition or absent.",
+      "kind": "undercutter",
+      "targets": [
+        "P7",
+        "C35"
+      ],
+      "author_response": "Conceded as conjectural; the phase diagram is framed as hypotheses to be tested in simulation and against historical mobility data rather than as a theorem.",
+      "resolution": "open",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K3",
+      "statement": "Historical jubilees and debt cancellations were political acts—often deployed by kings to check rival creditor elites—rather than purely technical synchronization protocols.",
+      "kind": "rival_account",
+      "targets": [
+        "P5",
+        "C31"
+      ],
+      "author_response": "Granted: satisfying a synchronization requirement does not prove that requirement was the historical motive for proclamations.",
+      "resolution": "conceded",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K4",
+      "statement": "Distributed coordination can be achieved without a global calendar via hierarchy, bilateral netting, or conservative local bounds.",
+      "kind": "limit",
+      "targets": [
+        "THESIS",
+        "P4",
+        "P5"
+      ],
+      "author_response": "Scoped the claim: bounded spending and collective reset require some form of coordination, not specifically a calendar.",
+      "resolution": "scoped",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K5",
+      "statement": "Forgiveness in Arendt's sense is relational and interpersonal, not merely arithmetic; a compensating entry captures the formal structure of release but not its lived human meaning.",
+      "kind": "limit",
+      "targets": [
+        "P4",
+        "P8",
+        "C40"
+      ],
+      "author_response": "Conceded explicitly: the algebraic model captures the structure of release without claiming to exhaust its human meaning.",
+      "resolution": "conceded",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K6",
+      "statement": "Several historical claims (C9 on medieval Mediterranean credit, C15 on Mesopotamian cuneiform accounting) currently lack citations, and the essay relies on companion essays whose physics/embedding results are not re-derived here.",
+      "kind": "concession",
+      "targets": [
+        "P1",
+        "P2",
+        "C9",
+        "C15"
+      ],
+      "author_response": "Flagged transparently as pre-publication work required before moving past draft status.",
+      "resolution": "open",
+      "section_ref": "Limits"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Medieval Mediterranean Merchant Credit Networks",
+      "kind": "historical",
+      "summary": "Merchants exchanged commitments across months of sailing time without a calendar finer than the season, illustrating how pure commitment networks converge without coordination.",
+      "illustrates": [
+        "P1"
+      ],
+      "limitations": "Explicitly marked as needs-source (C9) and applies to pure promises rather than bounded clearing.",
+      "section_ref": "I. A Promise Is a Constraint"
+    },
+    {
+      "id": "E2",
+      "title": "Next-Door Neighbor vs. Overseas Trading Partner",
+      "kind": "analogy",
+      "summary": "A next-door neighbor may be spacelike (outside any shared enforceable constraint), while an overseas trading partner lies inside one's trust cone via courts, banks, and insurers; similarly, trusting a colleague with work differs from trusting them with secrets across distinct Lorentzian blocks.",
+      "illustrates": [
+        "P3"
+      ],
+      "limitations": "Structural analogy borrowed from Lorentzian embeddings; does not claim social trust obeys relativistic spacetime geometry literally.",
+      "section_ref": "III. The Trust Cone"
+    },
+    {
+      "id": "E3",
+      "title": "Double-Withdrawal Failure and Blockchain Consensus",
+      "kind": "formal_derivation",
+      "summary": "Two replicas seeing a balance of 10 each approve a withdrawal of 8, violating a non-negative bound upon merge; banks, clearing houses, and energy-intensive blockchains exist to manufacture a global clock ordering non-idempotent spends.",
+      "illustrates": [
+        "P4"
+      ],
+      "limitations": "Does not exhaust all coordination designs; cheaper consensus or bilateral netting can substitute for proof-of-work.",
+      "section_ref": "IV. The Price of a Bound"
+    },
+    {
+      "id": "E4",
+      "title": "Mesopotamian Andurārum, Biblical Jubilee, Yom Kippur, and Bankruptcy Stay",
+      "kind": "historical",
+      "summary": "Royal Mesopotamian debt proclamations, the Leviticus 25 Jubilee sounded by trumpet on the Day of Atonement, communal Yom Kippur, and the modern bankruptcy automatic stay (11 U.S.C. § 362) all supply synchronized global cuts for collective reset.",
+      "illustrates": [
+        "P5"
+      ],
+      "limitations": "Political motives (e.g., kings checking creditor elites) coexisted with synchronization requirements; calendrical form is not the sole cause.",
+      "section_ref": "IV. The Price of a Bound"
+    },
+    {
+      "id": "E5",
+      "title": "Downstream River Pollution and Constitutional Entrenchment",
+      "kind": "analogy",
+      "summary": "A polluting factory alters downstream admissible futures without consent (a signaling violation / externality), and a founder binding unborn successors changes marginals outside any channel of consent.",
+      "illustrates": [
+        "P6"
+      ],
+      "limitations": "Structural analogy from physical no-signaling to normative consent.",
+      "section_ref": "V. No Signaling, No Externality"
+    },
+    {
+      "id": "E6",
+      "title": "Sparse Random XOR-SAT Phase Transitions",
+      "kind": "empirical",
+      "summary": "Mézard, Ricci-Tersenghi, and Zecchina (2003) show that random XOR constraint problems pass sharply from connected solutions to clustered frozen backbones to unsatisfiability, inspiring the four-phase social model and jubilee-as-annealing analogy.",
+      "illustrates": [
+        "P7"
+      ],
+      "limitations": "Real social commitment networks are neither random nor sparse in the same way, so sharp thresholds remain conjectural.",
+      "section_ref": "VI. The Phase Diagram of a Society"
+    },
+    {
+      "id": "E7",
+      "title": "Minimal Agent-Based Commitment and Reset Simulation",
+      "kind": "thought_experiment",
+      "summary": "A pseudocode network simulation of N agents inserting regular and credit commitments, applying individual forgiveness at rate φ, and performing synchronized global resets every T steps while measuring mobility, trust radius, frozen backbone fraction, and default cascades.",
+      "illustrates": [
+        "P7",
+        "P10"
+      ],
+      "limitations": "Presented as a non-runnable pseudocode sketch; none of the four predictions (C45–C48) have yet been run or verified.",
+      "section_ref": "IX. A Model You Could Run"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Running the Section IX network simulation falsifies all four concrete hypotheses (C45: sharp mobility collapse before unsatisfiability at φ=0, T=∞; C46: trust radius stalling at the threshold; C47: individual forgiveness failing to prevent freezing under high credit; C48: an intermediate optimal reset period T* with power-law default cascades), rendering the essay's central analogy decorative.",
+      "targets": [
+        "THESIS",
+        "P7",
+        "P10",
+        "C45",
+        "C46",
+        "C47",
+        "C48"
+      ],
+      "section_ref": "IX. A Model You Could Run"
+    },
+    {
+      "criterion": "Discovery of historical examples of large-scale uncalendared, uncoordinated mass debt forgiveness that converged without conflict or ambiguity.",
+      "targets": [
+        "P5",
+        "C27"
+      ],
+      "section_ref": "Claim Ledger"
+    },
+    {
+      "criterion": "Demonstration that the algebraic analogy yields no novel predictions beyond what is already believed in social theory or distributed systems.",
+      "targets": [
+        "THESIS",
+        "C4"
+      ],
+      "section_ref": "Limits"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Promise (formal)",
+      "definition": "An operation that shrinks an agent's set of admissible futures Ω to Ω ∩ K_c, where K_c is the set of futures in which the promise c is kept.",
+      "section_ref": "I. A Promise Is a Constraint"
+    },
+    {
+      "term": "Trust cone",
+      "definition": "The set of agents y reachable from agent x by a chain of enforceable constraint running from x's expectations to y's behavior.",
+      "section_ref": "III. The Trust Cone"
+    },
+    {
+      "term": "Institution",
+      "definition": "A machine for widening trust-cone apertures, turning spacelike strangers into timelike counterparties across legal, financial, or reputational constraint blocks.",
+      "section_ref": "III. The Trust Cone"
+    },
+    {
+      "term": "Invariant confluence",
+      "definition": "The distributed-systems criterion (Bailis et al., 2015) under which replicas can accept operations independently without coordination and still converge, holding exactly when merging locally valid states always yields a valid state.",
+      "section_ref": "Introduction"
+    },
+    {
+      "term": "Forgiveness (formal)",
+      "definition": "Non-monotone refinement via destructive interference in a richer semiring: inserting a new release weight that cancels an obligation weight to zero without deleting the historical record.",
+      "section_ref": "VII. Forgiveness Is Not Forgetting"
+    },
+    {
+      "term": "Revolution (constraint-network sense)",
+      "definition": "A collective reset performed without a shared clock, and therefore violent, contested, and asymmetric.",
+      "section_ref": "VI. The Phase Diagram of a Society"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Nietzsche opens the second essay of the Genealogy with the question of breeding an animal with the right to make promises",
+      "status": "fact",
+      "status_note": null,
+      "basis": "[@nietzsche1887]",
+      "check": "Read the opening of the second essay",
+      "referenced_inline": true
+    },
+    {
+      "id": "C2",
+      "claim": "Arendt names unpredictability and irreversibility as the two defects of action, with promising and forgiveness as their remedies",
+      "status": "fact",
+      "status_note": null,
+      "basis": "[@arendt1958]",
+      "check": "Read the chapter on action",
+      "referenced_inline": true
+    },
+    {
+      "id": "C3",
+      "claim": "Invariant confluence characterizes when replicas can operate without coordination and still preserve invariants",
+      "status": "fact",
+      "status_note": null,
+      "basis": "[@bailis2015]",
+      "check": "Read the paper's main theorem",
+      "referenced_inline": true
+    },
+    {
+      "id": "C4",
+      "claim": "Promising, forgiveness and distributed-systems coordination are instances of one structure",
+      "status": "model",
+      "status_note": "analogy used as a lens",
+      "basis": "Algebraic parallels in Sections I and IV",
+      "check": "Test whether it predicts something not already believed",
+      "referenced_inline": true
+    },
+    {
+      "id": "C5",
+      "claim": "Which forms of forgiveness need coordination is fixed by which operations commute",
+      "status": "derived",
+      "status_note": "given the model in C4",
+      "basis": "Commutativity of intersection and addition, non-commutativity of assignment",
+      "check": "Check the algebra of each operation",
+      "referenced_inline": true
+    },
+    {
+      "id": "C6",
+      "claim": "Social time exists mainly to make certain kinds of forgiveness possible",
+      "status": "conjecture",
+      "status_note": null,
+      "basis": "Argument of Sections I to VII",
+      "check": "No direct test; see C45 to C48 for related simulations",
+      "referenced_inline": true
+    },
+    {
+      "id": "C7",
+      "claim": "Making a promise is intersecting the admissible set of futures with the set of futures in which it is kept",
+      "status": "model",
+      "status_note": null,
+      "basis": "Set intersection",
+      "check": "Formalize in a commitment logic and check closure properties",
+      "referenced_inline": true
+    },
+    {
+      "id": "C8",
+      "claim": "Promises modeled as intersections compose without a shared clock",
+      "status": "derived",
+      "status_note": "given C7",
+      "basis": "Intersection is commutative, associative and idempotent",
+      "check": "Verify the algebraic identities",
+      "referenced_inline": true
+    },
+    {
+      "id": "C9",
+      "claim": "Medieval Mediterranean merchants ran credit networks over months of sailing time without a calendar finer than the season",
+      "status": "needs-source",
+      "status_note": null,
+      "basis": "None yet",
+      "check": "Consult economic histories of medieval trade credit",
+      "referenced_inline": true
+    },
+    {
+      "id": "C10",
+      "claim": "Such networks worked because a network of promises converges without coordination",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Reading of C8 and C9",
+      "check": "Compare with historical cases where credit required clearing",
+      "referenced_inline": true
+    },
+    {
+      "id": "C11",
+      "claim": "A person of their word is a region of high rigidity held in place by redundant structure",
+      "status": "model",
+      "status_note": null,
+      "basis": "Analogy to rigidity of constraint networks",
+      "check": "Operationalize rigidity and compare with measured reliability",
+      "referenced_inline": true
+    },
+    {
+      "id": "C12",
+      "claim": "Time's arrow is the direction in which constraints accumulate and regions harden",
+      "status": "conjecture",
+      "status_note": null,
+      "basis": "Speculative proposal from the companion physics essays",
+      "check": "None currently",
+      "referenced_inline": true
+    },
+    {
+      "id": "C13",
+      "claim": "Anthropologists describe immediate-return foraging societies as living in a shallow time",
+      "status": "secondhand",
+      "status_note": "fairness to actual peoples unchecked",
+      "basis": "Anthropological literature, not checked here",
+      "check": "Consult ethnographic sources",
+      "referenced_inline": true
+    },
+    {
+      "id": "C14",
+      "claim": "The depth of a society's time is the depth of its commitment structure",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Structural argument in Section II",
+      "check": "Compare record-keeping depth with institutional depth across societies",
+      "referenced_inline": true
+    },
+    {
+      "id": "C15",
+      "claim": "Writing was invented in Mesopotamia mostly to record obligations",
+      "status": "needs-source",
+      "status_note": null,
+      "basis": "None yet",
+      "check": "Consult histories of early cuneiform accounting",
+      "referenced_inline": true
+    },
+    {
+      "id": "C16",
+      "claim": "A civilization is a clock built out of promises",
+      "status": "model",
+      "status_note": null,
+      "basis": "Analogy of commitments to ticks",
+      "check": "Test whether it predicts timing of institutional change",
+      "referenced_inline": true
+    },
+    {
+      "id": "C17",
+      "claim": "Agent y is in the trust cone of x when a chain of enforceable constraint runs from x's expectations to y's behavior",
+      "status": "definition",
+      "status_note": null,
+      "basis": "Stipulated for this piece",
+      "check": "None needed",
+      "referenced_inline": true
+    },
+    {
+      "id": "C18",
+      "claim": "In the trust order, proximity and accessibility come apart",
+      "status": "model",
+      "status_note": null,
+      "basis": "Analogy to Lorentzian embeddings",
+      "check": "Compare geographic distance with enforceable-contract reach",
+      "referenced_inline": true
+    },
+    {
+      "id": "C19",
+      "claim": "An institution is a machine for widening cone apertures",
+      "status": "model",
+      "status_note": null,
+      "basis": "Courts, money and law as examples",
+      "check": "Identify institutions that fail to widen any cone",
+      "referenced_inline": true
+    },
+    {
+      "id": "C20",
+      "claim": "The history of civilization can be read as the history of opening the trust cone",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Sequence from kin to global payments",
+      "check": "Compare with histories of trade and law",
+      "referenced_inline": true
+    },
+    {
+      "id": "C21",
+      "claim": "Trust across several families of constraint is membership in the intersection of cones",
+      "status": "model",
+      "status_note": null,
+      "basis": "Product of Lorentzian blocks",
+      "check": "Check cases where one block does imply another",
+      "referenced_inline": true
+    },
+    {
+      "id": "C22",
+      "claim": "Individual forgiveness recorded as a compensating entry is coordination-free",
+      "status": "derived",
+      "status_note": null,
+      "basis": "PN-counter convergence",
+      "check": "Verify convergence under reordering and duplication",
+      "referenced_inline": true
+    },
+    {
+      "id": "C23",
+      "claim": "Enforcing a bound on non-idempotent quantities requires coordination",
+      "status": "fact",
+      "status_note": null,
+      "basis": "[@bailis2015]",
+      "check": "Reproduce the double-withdrawal example",
+      "referenced_inline": true
+    },
+    {
+      "id": "C24",
+      "claim": "Ledgers, banks, clearing houses and notaries exist to impose an order on non-idempotent operations",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Reading of C23",
+      "check": "Examine institutional histories of clearing",
+      "referenced_inline": true
+    },
+    {
+      "id": "C25",
+      "claim": "A blockchain is an expensive way to manufacture a global clock, and its energy use is the price of a shared now",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Reading of consensus protocols",
+      "check": "Compare with cheaper consensus designs",
+      "referenced_inline": true
+    },
+    {
+      "id": "C26",
+      "claim": "Collective reset requires a consistent global cut",
+      "status": "derived",
+      "status_note": null,
+      "basis": "Assignment does not commute with concurrent increments; [@chandy1985]",
+      "check": "Model concurrent loans and resets and look for divergence",
+      "referenced_inline": true
+    },
+    {
+      "id": "C27",
+      "claim": "Mass forgiveness has been calendrical",
+      "status": "interpretation",
+      "status_note": "historically suggestive",
+      "basis": "Cases in Section IV",
+      "check": "Search for uncalendared mass forgiveness",
+      "referenced_inline": true
+    },
+    {
+      "id": "C28",
+      "claim": "Mesopotamian kings proclaimed andurārum at accession or on fixed occasions",
+      "status": "secondhand",
+      "status_note": null,
+      "basis": "[@hudson2018]",
+      "check": "Consult Mesopotamian royal edicts directly",
+      "referenced_inline": true
+    },
+    {
+      "id": "C29",
+      "claim": "Leviticus places the Jubilee after seven sabbaths of years, announced by a trumpet on the Day of Atonement",
+      "status": "fact",
+      "status_note": null,
+      "basis": "Leviticus 25:8-10",
+      "check": "Read the passage",
+      "referenced_inline": true
+    },
+    {
+      "id": "C30",
+      "claim": "Modern bankruptcy filing triggers an automatic stay that freezes claims at a single instant",
+      "status": "fact",
+      "status_note": null,
+      "basis": "Automatic-stay provisions such as 11 U.S.C. 362",
+      "check": "Read the statute",
+      "referenced_inline": true
+    },
+    {
+      "id": "C31",
+      "claim": "Calendrical jubilees reflect the synchronization requirement of a reset",
+      "status": "interpretation",
+      "status_note": "historically suggestive",
+      "basis": "C26 and C27",
+      "check": "Compare with political explanations of jubilees",
+      "referenced_inline": true
+    },
+    {
+      "id": "C32",
+      "claim": "Externalities are signaling violations",
+      "status": "model",
+      "status_note": "structural analogy",
+      "basis": "Constraint propagation outside the cone",
+      "check": "Check whether the analogy yields a new policy prediction",
+      "referenced_inline": true
+    },
+    {
+      "id": "C33",
+      "claim": "You may refine your own future but may not reach outside your cone",
+      "status": "normative",
+      "status_note": null,
+      "basis": "Consent as the social form of locality",
+      "check": "Compare with competing theories of consent",
+      "referenced_inline": true
+    },
+    {
+      "id": "C34",
+      "claim": "Sparse random XOR constraint problems show a connected regime, a clustered regime and an unsatisfiable regime",
+      "status": "fact",
+      "status_note": null,
+      "basis": "[@mezard2003]",
+      "check": "Read the cited analysis",
+      "referenced_inline": true
+    },
+    {
+      "id": "C35",
+      "claim": "Societies' commitment networks show the same phases as constraint networks",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Simulation proposed in Section IX",
+      "check": "Run the simulation and compare with historical mobility data",
+      "referenced_inline": true
+    },
+    {
+      "id": "C36",
+      "claim": "Michael Hudson summarized the historical record as 'debts that can't be paid won't be paid'",
+      "status": "secondhand",
+      "status_note": null,
+      "basis": "[@hudson2018]",
+      "check": "Locate the phrase in Hudson's work",
+      "referenced_inline": true
+    },
+    {
+      "id": "C37",
+      "claim": "Revolution is a reset performed without a shared clock",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Reading of C26",
+      "check": "Compare revolutions with negotiated debt cancellations",
+      "referenced_inline": true
+    },
+    {
+      "id": "C38",
+      "claim": "A jubilee acts like annealing, keeping a network out of the frozen phase",
+      "status": "model",
+      "status_note": null,
+      "basis": "Analogy to heat treatment and optimization",
+      "check": "Compare simulated reset schedules",
+      "referenced_inline": true
+    },
+    {
+      "id": "C39",
+      "claim": "A healthy regime sits near a critical point",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Section VI argument",
+      "check": "Check C48 in simulation",
+      "referenced_inline": true
+    },
+    {
+      "id": "C40",
+      "claim": "Forgiveness is destructive interference, not deletion",
+      "status": "model",
+      "status_note": "formal model of a conceptual distinction",
+      "basis": "Semiring weights that cancel",
+      "check": "Check against accounts of forgiveness that require forgetting",
+      "referenced_inline": true
+    },
+    {
+      "id": "C41",
+      "claim": "Human freedom has the non-monotone signature that quantum strangeness has",
+      "status": "conjecture",
+      "status_note": null,
+      "basis": "Analogy to loss of monotonicity",
+      "check": "None currently",
+      "referenced_inline": true
+    },
+    {
+      "id": "C42",
+      "claim": "A scientific theory is a promise, an experiment is payment, and falsification is default",
+      "status": "model",
+      "status_note": null,
+      "basis": "Analogy to credit",
+      "check": "Check against accounts of theory revision",
+      "referenced_inline": true
+    },
+    {
+      "id": "C43",
+      "claim": "A proved theorem cannot default",
+      "status": "derived",
+      "status_note": "relative to the axioms",
+      "basis": "Truth in every model of the axioms",
+      "check": "Verify the proof",
+      "referenced_inline": true
+    },
+    {
+      "id": "C44",
+      "claim": "The experience of proof feels like discovery because a valid proof is a promise already kept",
+      "status": "conjecture",
+      "status_note": null,
+      "basis": "Section VIII argument",
+      "check": "Survey mathematicians' reports",
+      "referenced_inline": true
+    },
+    {
+      "id": "C45",
+      "claim": "With no forgiveness or reset, mobility collapses sharply at a clustering threshold well before unsatisfiability",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Simulation design in Section IX",
+      "check": "Run the simulation with phi = 0 and T = infinity",
+      "referenced_inline": true
+    },
+    {
+      "id": "C46",
+      "claim": "Trust radius grows with density up to the threshold and then stalls",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Simulation design in Section IX",
+      "check": "Measure mean cone size across densities",
+      "referenced_inline": true
+    },
+    {
+      "id": "C47",
+      "claim": "Individual forgiveness alone delays but does not prevent freezing when credit fraction is high",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Simulation design in Section IX",
+      "check": "Vary phi at high credit fraction",
+      "referenced_inline": true
+    },
+    {
+      "id": "C48",
+      "claim": "An intermediate reset period maximizes long-run trust radius and yields power-law default cascades",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Simulation design in Section IX",
+      "check": "Sweep T and fit cascade-size distributions",
+      "referenced_inline": true
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Set intersection is commutative, associative, and idempotent, so pure commitments need no shared clock."
+    },
+    {
+      "from": "P2",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Accumulating commitments establish the arrow of social time."
+    },
+    {
+      "from": "P3",
+      "to": "P2",
+      "relation": "supports",
+      "warrant": "Institutions widen trust cones by chaining enforceable constraints across distance."
+    },
+    {
+      "from": "P4",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Commutative compensating entries are free, whereas bounded spends and global resets require coordination."
+    },
+    {
+      "from": "P5",
+      "to": "P4",
+      "relation": "supports",
+      "warrant": "Historical calendrical jubilees and bankruptcy stays instantiate synchronized global cuts."
+    },
+    {
+      "from": "P6",
+      "to": "P3",
+      "relation": "qualifies",
+      "warrant": "Admissible promises must stay within the promiser's consent cone to avoid externalities."
+    },
+    {
+      "from": "P7",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Without periodic resets to anneal constraint density, commitment networks freeze or collapse into unclocked revolution."
+    },
+    {
+      "from": "P8",
+      "to": "P4",
+      "relation": "defines",
+      "warrant": "Distinguishes forgiveness as non-monotone interference from deletion of historical records."
+    },
+    {
+      "from": "P9",
+      "to": "P1",
+      "relation": "illustrates",
+      "warrant": "Extends the commitment lens to scientific theories and mathematical proof."
+    },
+    {
+      "from": "P10",
+      "to": "P7",
+      "relation": "supports",
+      "warrant": "Provides four concrete simulation hypotheses to test the phase-transition analogy."
+    },
+    {
+      "from": "E3",
+      "to": "P4",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "E4",
+      "to": "P5",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "E6",
+      "to": "P7",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "E7",
+      "to": "P10",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "K1",
+      "to": "THESIS",
+      "relation": "qualifies",
+      "warrant": null
+    },
+    {
+      "from": "K2",
+      "to": "P7",
+      "relation": "undercuts",
+      "warrant": "Real social networks lack the sparse random structure of XOR-SAT."
+    },
+    {
+      "from": "K3",
+      "to": "P5",
+      "relation": "attacks",
+      "warrant": "Political motives of kings against creditor elites offer a rival historical explanation for jubilees."
+    },
+    {
+      "from": "K4",
+      "to": "THESIS",
+      "relation": "qualifies",
+      "warrant": "Non-calendrical coordination mechanisms exist."
+    },
+    {
+      "from": "K5",
+      "to": "P8",
+      "relation": "qualifies",
+      "warrant": "Interpersonal meaning of forgiveness exceeds algebraic cancellation."
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "Introduction",
+      "level": 2,
+      "summary": "Introduces Nietzsche on promising, Arendt on promising and forgiveness, and Bailis et al. on invariant confluence, proposing that they describe a single structure in which social time exists primarily to enable collective forgiveness.",
+      "point_ids": []
+    },
+    {
+      "index": 2,
+      "heading": "I. A Promise Is a Constraint",
+      "level": 2,
+      "summary": "Formalizes promising as set intersection over admissible futures (Ω ↦ Ω ∩ K_c), showing that pure promises form a coordination-free CRDT and interpreting Nietzsche's promise-making animal as a region of high constraint rigidity.",
+      "point_ids": [
+        "P1"
+      ]
+    },
+    {
+      "index": 3,
+      "heading": "II. Social Time Is the Arrow of Rigidification",
+      "level": 2,
+      "summary": "Defines a society's past as densely constrained by accumulated commitments and records, arguing that the depth of social time is the depth of its commitment structure.",
+      "point_ids": [
+        "P2"
+      ]
+    },
+    {
+      "index": 4,
+      "heading": "III. The Trust Cone",
+      "level": 2,
+      "summary": "Borrows Lorentzian light-cone geometry to define trust cones, portraying institutions as machines that widen cone apertures and trust as membership in an intersection of multi-domain constraint blocks.",
+      "point_ids": [
+        "P3"
+      ]
+    },
+    {
+      "index": 5,
+      "heading": "IV. The Price of a Bound",
+      "level": 2,
+      "summary": "Contrasts four ledger operations—commit, cancel (PN-counter), spend against a bound, and collective reset—proving that bounded spends and global resets require a consistent global cut, which explains calendrical jubilees and bankruptcy stays.",
+      "point_ids": [
+        "P4",
+        "P5"
+      ]
+    },
+    {
+      "index": 6,
+      "heading": "V. No Signaling, No Externality",
+      "level": 2,
+      "summary": "Maps physical no-signaling onto social consent as locality, framing externalities (such as river pollution) and binding unborn successors as inadmissible constraints reaching outside one's cone.",
+      "point_ids": [
+        "P6"
+      ]
+    },
+    {
+      "index": 7,
+      "heading": "VI. The Phase Diagram of a Society",
+      "level": 2,
+      "summary": "Applies random XOR-SAT phase transitions (fluid, coherent, frozen, unsatisfiable) to commitment networks, interpreting revolution as an unclocked reset and jubilees as periodic annealing toward a healthy critical point.",
+      "point_ids": [
+        "P7"
+      ]
+    },
+    {
+      "index": 8,
+      "heading": "VII. Forgiveness Is Not Forgetting",
+      "level": 2,
+      "summary": "Separates rigid past records from weighted future obligations using semiring destructive interference, showing how forgiveness reopens the future without deleting the past.",
+      "point_ids": [
+        "P8"
+      ]
+    },
+    {
+      "index": 9,
+      "heading": "VIII. Science Is a Promise Made to Reality",
+      "level": 2,
+      "summary": "Extends the commitment lens to science (theories as promises to an unforgiving creditor, falsification as default) and mathematics (proved theorems as promises already kept).",
+      "point_ids": [
+        "P9"
+      ]
+    },
+    {
+      "index": 10,
+      "heading": "IX. A Model You Could Run",
+      "level": 2,
+      "summary": "Specifies a minimal pseudocode network simulation with credit commitments, individual forgiveness rate φ, and synchronized reset period T, stating four falsifiable predictions (C45–C48).",
+      "point_ids": [
+        "P10"
+      ]
+    },
+    {
+      "index": 11,
+      "heading": "Conclusion",
+      "level": 2,
+      "summary": "Synthesizes the asymmetry between promising and collective forgiveness, concluding that shared time is less the precondition for working together than the precondition for starting over.",
+      "point_ids": []
+    },
+    {
+      "index": 12,
+      "heading": "Limits",
+      "level": 2,
+      "summary": "Lists six explicit limitations: analogy vs. identity, conjectural phase thresholds, political motives of historical jubilees, alternative coordination mechanisms, interpersonal depth of forgiveness, and pending citations.",
+      "point_ids": []
+    },
+    {
+      "index": 13,
+      "heading": "Claim Ledger",
+      "level": 2,
+      "summary": "Enumerates claims C1 through C48 with epistemic status, basis, and verification check.",
+      "point_ids": []
+    },
+    {
+      "index": 14,
+      "heading": "References",
+      "level": 2,
+      "summary": "Provides six formal bibliographic citations (Nietzsche, Arendt, Bailis et al., Chandy & Lamport, Hudson, Mézard et al.).",
+      "point_ids": []
+    }
+  ],
+  "citations": [
+    {
+      "key": "nietzsche1887",
+      "title": "On the Genealogy of Morality",
+      "authors": [
+        "Friedrich Nietzsche"
+      ],
+      "year": 1887,
+      "publisher": null,
+      "url": null,
+      "accessed": null,
+      "raw": "[@nietzsche1887] Nietzsche, Friedrich. On the Genealogy of Morality. 1887."
+    },
+    {
+      "key": "arendt1958",
+      "title": "The Human Condition",
+      "authors": [
+        "Hannah Arendt"
+      ],
+      "year": 1958,
+      "publisher": "University of Chicago Press",
+      "url": null,
+      "accessed": null,
+      "raw": "[@arendt1958] Arendt, Hannah. The Human Condition. University of Chicago Press, 1958."
+    },
+    {
+      "key": "bailis2015",
+      "title": "Coordination Avoidance in Database Systems",
+      "authors": [
+        "Peter Bailis",
+        "Alan Fekete",
+        "Michael J. Franklin",
+        "Ali Ghodsi",
+        "Joseph M. Hellerstein",
+        "Ion Stoica"
+      ],
+      "year": 2015,
+      "publisher": "Proceedings of the VLDB Endowment 8(3)",
+      "url": null,
+      "accessed": null,
+      "raw": "[@bailis2015] Bailis, Peter, Alan Fekete, Michael J. Franklin, Ali Ghodsi, Joseph M. Hellerstein, and Ion Stoica. \"Coordination Avoidance in Database Systems.\" Proceedings of the VLDB Endowment 8(3), 2015."
+    },
+    {
+      "key": "chandy1985",
+      "title": "Distributed Snapshots: Determining Global States of Distributed Systems",
+      "authors": [
+        "K. Mani Chandy",
+        "Leslie Lamport"
+      ],
+      "year": 1985,
+      "publisher": "ACM Transactions on Computer Systems 3(1)",
+      "url": null,
+      "accessed": null,
+      "raw": "[@chandy1985] Chandy, K. Mani, and Leslie Lamport. \"Distributed Snapshots: Determining Global States of Distributed Systems.\" ACM Transactions on Computer Systems 3(1), 1985."
+    },
+    {
+      "key": "hudson2018",
+      "title": "...and forgive them their debts: Lending, Foreclosure and Redemption from Bronze Age Finance to the Jubilee Year",
+      "authors": [
+        "Michael Hudson"
+      ],
+      "year": 2018,
+      "publisher": "ISLET-Verlag",
+      "url": null,
+      "accessed": null,
+      "raw": "[@hudson2018] Hudson, Michael. ...and forgive them their debts: Lending, Foreclosure and Redemption from Bronze Age Finance to the Jubilee Year. ISLET-Verlag, 2018."
+    },
+    {
+      "key": "mezard2003",
+      "title": "Two Solutions to Diluted p-Spin Models and XORSAT Problems",
+      "authors": [
+        "Marc Mézard",
+        "Federico Ricci-Tersenghi",
+        "Riccardo Zecchina"
+      ],
+      "year": 2003,
+      "publisher": "Journal of Statistical Physics 111",
+      "url": null,
+      "accessed": null,
+      "raw": "[@mezard2003] Mézard, Marc, Federico Ricci-Tersenghi, and Riccardo Zecchina. \"Two Solutions to Diluted p-Spin Models and XORSAT Problems.\" Journal of Statistical Physics 111, 2003."
+    },
+    {
+      "key": null,
+      "title": "Leviticus 25:8-10",
+      "authors": [],
+      "year": null,
+      "publisher": null,
+      "url": null,
+      "accessed": null,
+      "raw": "Leviticus 25:8-10 (Jubilee after seven sabbaths of years, announced by a trumpet on the Day of Atonement)."
+    },
+    {
+      "key": null,
+      "title": "11 U.S.C. § 362 (Automatic Stay)",
+      "authors": [],
+      "year": null,
+      "publisher": "United States Code",
+      "url": null,
+      "accessed": null,
+      "raw": "Automatic-stay provisions such as 11 U.S.C. 362."
+    }
+  ],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [
+      "companion physics essays on precipitation and quantum structure",
+      "companion Lorentzian embedding essay",
+      "incentive alignment essay",
+      "apprenticeship of understanding essay"
+    ],
+    "mentions_missing_works": [
+      "economic histories of medieval Mediterranean trade credit (needed for C9)",
+      "histories of early Mesopotamian cuneiform accounting (needed for C15)"
+    ]
+  },
+  "source": {
+    "original_path": "markdown/the-right-to-make-promises.md",
+    "format": "markdown",
+    "sha256": "caca3d9b67a6267c81ea61e0ba210e5969c9b5703e289b3a6cabafb1f33a2760",
+    "ingested_at": "2026-12-15T12:30:00.329Z",
+    "word_count": 5469,
+    "auto_name_source": "frontmatter-slug",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "minor_gaps",
+    "notes": "The essay's Toulmin structure, 48-claim epistemic ledger, limits, and citations fit the schema very well. Minor friction arose around Section IX's structured pseudocode simulation specification and two unnumbered inline epistemic tags.",
+    "deficiencies": [
+      {
+        "category": "missing_field",
+        "field_path": "$",
+        "description": "Section IX ('A Model You Could Run') specifies a formal agent-based simulation with state variables, parameters (phi, T), pseudocode loop, observables, and four linked hypotheses. Representing it only as a thought_experiment in examples[] flattens its formal model specification.",
+        "evidence_in_text": "Section IX: 'initialize agents A, network E, admissible sets D_a ... with rate phi: forgive(random obligation) ... every T steps: reset(all obligations) ... measure: mobility, trust radius, frozen fraction, default cascades'",
+        "proposed_change": "Add an optional top-level 'models' or 'simulations' array of { id, title, parameters[], observables[], pseudocode_summary, hypothesis_ids[], section_ref }.",
+        "severity": "medium"
+      },
+      {
+        "category": "ambiguity",
+        "field_path": "$.claims[]",
+        "description": "The essay contains two inline epistemic tags without Claim Ledger IDs ('[conjecture]' at the end of Section IV's Thesis block and the final sentence of Conclusion). Because claims[].id requires '^C\\d+$', unnumbered inline epistemic tags cannot be represented in claims[] without inventing non-authorial IDs.",
+        "evidence_in_text": "Section IV: 'Thesis: Promising is free. ... [conjecture]' and Conclusion: 'It is truer to say that it is the precondition for starting over. [conjecture]'",
+        "proposed_change": "Clarify in schema-guide.md whether unnumbered inline tags should be omitted from claims[] or allow optional 'unnumbered_claims' / relaxed IDs for draft essays.",
+        "severity": "low"
+      }
+    ],
+    "unmapped_elements": [
+      {
+        "kind": "simulation_specification",
+        "summary": "Pseudocode agent-based network simulation in Section IX with parameters (N, credit_prob, phi, T) and four measured observables (mobility, trust radius, frozen fraction, default cascades).",
+        "reason": "Flattened into examples[] (E7) and claims[] (C45–C48); no dedicated schema structure for computational model parameters and observables."
+      },
+      {
+        "kind": "unnumbered_inline_epistemic_tags",
+        "summary": "Two unnumbered inline '[conjecture]' tags in Section IV (Thesis statement) and Conclusion (final sentence) that do not appear in the Claim Ledger.",
+        "reason": "claims[].id pattern '^C\\d+$' only accommodates ledger-numbered claims."
+      }
+    ]
+  }
+}

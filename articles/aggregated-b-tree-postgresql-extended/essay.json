@@ -1,0 +1,884 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "aggregated-b-tree-postgresql-extended",
+  "title": "The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL",
+  "subtitle": "A design for monoidal subtree aggregates in an append-mostly, partition-isolated Index AM",
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2025-01-01",
+  "date_updated": "2025-01-01",
+  "classification": {
+    "type": "technical",
+    "mode": "expository",
+    "voice": "author",
+    "persona": null,
+    "numbering": "decimal",
+    "ledger": "optional",
+    "math": true,
+    "code_languages": [
+      "c",
+      "sql"
+    ],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "This design proposal specifies the Aggregated B-Tree (abtree), a PostgreSQL Index Access Method that embeds fixed-width monoidal subtree aggregates into internal B-tree pages and intra-page headers to compute range aggregates and running totals in O(log N) time. To preserve PostgreSQL's MVCC snapshot isolation without O(K) Visibility Map scans, abtree introduces a synchronous CLEAN/DIRTY downlink epoch protocol paired with append-only table partitioning and VACUUM FREEZE on historical partitions. It avoids Lehman-Yao lock inversions via top-down DIRTY flagging with backend-private delta batching, and ensures crash safety and standby compatibility through Generic WAL.",
+  "one_line_summary": "A PostgreSQL Index Access Method design for O(log N) monoidal range aggregates using fixed-width accumulators, CLEAN/DIRTY MVCC epochs, and Generic WAL.",
+  "central_question": "How can a PostgreSQL B-tree index natively compute O(log N) monoidal range and prefix aggregates while preserving Lehman-Yao concurrency, MVCC snapshot isolation, and WAL crash recovery?",
+  "topics": [
+    "postgresql",
+    "b-tree",
+    "index-access-method",
+    "mvcc",
+    "write-ahead-log",
+    "aggregation"
+  ],
+  "tags": [
+    "aggregated-b-tree",
+    "monoid",
+    "lehman-yao",
+    "generic-wal",
+    "fenwick-tree",
+    "prefix-sum",
+    "vacuum-freeze",
+    "table-partitioning",
+    "append-only",
+    "query-planner",
+    "simd",
+    "full-page-writes"
+  ],
+  "thesis": {
+    "statement": "Embedding fixed-width monoidal partial aggregates into PostgreSQL B-tree internal downlinks and leaf headers enables O(log N) range and prefix aggregations inside the Index Access Method when paired with a CLEAN/DIRTY MVCC epoch protocol, append-only partitioning, top-down DIRTY flagging with local delta batching, and Generic WAL.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Design proposal only; performance, WAL-volume, contention, and recovery claims are unmeasured",
+      "Targets append-mostly, declaratively partitioned workloads where historical partitions are frozen via VACUUM FREEZE",
+      "Restricts aggregated payloads to fixed-width, memory-aligned integer or fixed-point types"
+    ],
+    "underlying_assumptions": [
+      "Workloads can tolerate an append-only invariant prohibiting in-place updates and deletes on aggregated columns",
+      "Top-down DIRTY flagging during descent does not introduce lock-order inversions under concurrent splits and vacuum",
+      "Historical partitions remain frozen long enough for CLEAN fast-path gains to outweigh reduced fan-out"
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Any associative monoid supports O(log N) range aggregation over a B-tree via canonical segment-tree decomposition, and invertible monoids (Abelian groups) reduce range queries to two prefix lookups.",
+      "role": "premise",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "section_ref": "1.1 Monoidal Properties and Aggregation Algebra"
+    },
+    {
+      "id": "P2",
+      "statement": "Because IEEE-754 floats are non-associative and varlena NUMERIC accumulators risk internal page relocations and cascade splits, abtree restricts internal monoids to fixed-width aligned int4, int8, and inline int128 types.",
+      "role": "definition",
+      "epistemic_status": "definition",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "section_ref": "1.2 Numerical Representation Hazards"
+    },
+    {
+      "id": "P3",
+      "statement": "The Conservation Invariant and Split Invariant ensure that internal downlink aggregates remain algebraically consistent across Lehman-Yao splits without blocking concurrent readers.",
+      "role": "warrant",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C9",
+        "C10",
+        "C23"
+      ],
+      "section_ref": "1.3 Tree Invariants and Lehman-Yao Concurrency"
+    },
+    {
+      "id": "P4",
+      "statement": "Augmenting PostgreSQL 8 KB pages with fixed-width leaf/downlink payloads, opaque page aggregates, and an implicit in-page Fenwick structure bounds intra-page prefix evaluation to O(log K).",
+      "role": "mechanism",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "section_ref": "2. PostgreSQL Storage Layer Representation"
+    },
+    {
+      "id": "P5",
+      "statement": "Checking PostgreSQL's Visibility Map for an index subtree cannot be O(1) because heap tuples are physically scattered independently of index key order.",
+      "role": "premise",
+      "epistemic_status": "derived",
+      "supports": [
+        "P6"
+      ],
+      "evidence_ids": [
+        "C14",
+        "C15"
+      ],
+      "section_ref": "3.1 The Subtree Visibility Fallacy"
+    },
+    {
+      "id": "P6",
+      "statement": "The synchronous CLEAN/DIRTY downlink epoch protocol guarantees MVCC correctness by falling back to leaf-level snapshot checks on DIRTY paths and enabling O(1) subtree bypasses only after VACUUM FREEZE marks descendant tuples ALL_FROZEN.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C16",
+        "C32"
+      ],
+      "section_ref": "3.2 The Synchronous CLEAN / DIRTY Epoch Architecture"
+    },
+    {
+      "id": "P7",
+      "statement": "Pairing an append-only invariant with declarative range partitioning confines DIRTY churn to shallow active partitions (h <= 3) while closed historical partitions stay CLEAN.",
+      "role": "prescription",
+      "epistemic_status": "definition",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C17",
+        "C18"
+      ],
+      "section_ref": "3.3 Target Operational Profile: Append-Only Partitioning"
+    },
+    {
+      "id": "P8",
+      "statement": "Top-down DIRTY flagging during descent combined with backend-private delta batching and conditional parent latching avoids both ABBA lock-order deadlocks and READ COMMITTED staleness from asynchronous queues.",
+      "role": "mechanism",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C19",
+        "C20",
+        "C21",
+        "C22"
+      ],
+      "section_ref": "4. Concurrency Control and Write Propagation"
+    },
+    {
+      "id": "P9",
+      "statement": "Using PostgreSQL's Generic WAL instead of a custom resource manager ensures standby replay and crash recovery without extension code, while append-only clustering and shallow partitions cap full-page-write amplification.",
+      "role": "mechanism",
+      "epistemic_status": "fact",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C34"
+      ],
+      "section_ref": "5. Crash Recovery and Generic WAL Logging"
+    },
+    {
+      "id": "P10",
+      "statement": "Hooking create_upper_paths_hook allows the optimizer to replace O(K) sequential/index scans with O(log N) CustomScan aggregate plans, eliminating row-lock serialization on summary tables.",
+      "role": "sub_thesis",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C28",
+        "C30",
+        "C31"
+      ],
+      "section_ref": "7. PostgreSQL Query Planner and Optimizer Integration"
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "This document is a design proposal with no implementation; all latency targets, WAL-volume estimates, contention reductions, and recovery profiles are unmeasured.",
+      "kind": "limit",
+      "targets": [
+        "THESIS",
+        "P4",
+        "P8",
+        "P10"
+      ],
+      "author_response": "Explicitly marked Table 1 timings and Section 8 EXPLAIN plans as illustrative design targets and tagged performance claims as hypothesis or guess.",
+      "resolution": "conceded",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K2",
+      "statement": "Top-down DIRTY marking during descent assumes no lock-order inversions occur under real concurrent split and vacuum interleavings, which remains untested.",
+      "kind": "undercutter",
+      "targets": [
+        "P8",
+        "C22"
+      ],
+      "author_response": "Acknowledged as a hypothesis requiring stress testing against concurrent splits and vacuum.",
+      "resolution": "open",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K3",
+      "statement": "Because every insert marks its ancestor path DIRTY, the CLEAN fast path only accelerates frozen historical partitions; active partitions degrade to conventional index-scan cost plus fan-out overhead.",
+      "kind": "limit",
+      "targets": [
+        "THESIS",
+        "P6",
+        "P7"
+      ],
+      "author_response": "Scoped the design to append-mostly partitioned tables where historical partitions are frozen and active partitions remain shallow.",
+      "resolution": "scoped",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K4",
+      "statement": "The split posting algebra in §4.3 relies on an invertible monoid; non-invertible monoids (MIN/MAX) require a recompute step that is mentioned but not specified.",
+      "kind": "limit",
+      "targets": [
+        "P3",
+        "C23"
+      ],
+      "author_response": "Added a note in §4.3 indicating recomputation from L's new page aggregate for MIN/MAX, while acknowledging full specification is pending.",
+      "resolution": "partially_conceded",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K5",
+      "statement": "The in-page Fenwick-plus-SIMD hypothesis (§2.5) may not vectorize cleanly because Fenwick tree queries touch scattered power-of-two indices rather than contiguous memory.",
+      "kind": "undercutter",
+      "targets": [
+        "P4",
+        "C13"
+      ],
+      "author_response": "Explicitly flagged as an untested hypothesis in Limits.",
+      "resolution": "open",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K6",
+      "statement": "Trigger-maintained summary tables, materialized views, BRIN indexes, columnar rollup stores, and time-series continuous aggregates can outperform abtree when writes are non-append-only or recent-data snapshot isolation dominates.",
+      "kind": "rival_account",
+      "targets": [
+        "THESIS"
+      ],
+      "author_response": "Conceded that rival architectures are preferable outside append-mostly, historical-range workloads.",
+      "resolution": "scoped",
+      "section_ref": "Limits"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Partitioned Account Ledger DDL and Illustrative EXPLAIN Plan",
+      "kind": "pseudocode",
+      "summary": "Illustrative SQL DDL creating a monthly partitioned account_ledger table, an abtree index on (account_id, entry_time) INCLUDE (amount), VACUUM FREEZE, and a synthetic EXPLAIN ANALYZE plan.",
+      "illustrates": [
+        "P7",
+        "P10"
+      ],
+      "limitations": "Non-runnable SQL sketch; row counts and 0.418 ms execution time are invented design illustrations.",
+      "section_ref": "8. DDL and User-Facing Interface"
+    },
+    {
+      "id": "E2",
+      "title": "C Struct Sketches for Page Opaque, Leaf, and Internal Downlink Tuples",
+      "kind": "pseudocode",
+      "summary": "C struct definitions for ABTreePageOpaqueData, ABTreeLeafTupleData, and ABTreeInternalTupleData showing fixed-width aggregates and CLEAN/DIRTY flags.",
+      "illustrates": [
+        "P2",
+        "P4"
+      ],
+      "limitations": "Simplified logical layouts using Datum keys[] and int64 payloads rather than PostgreSQL index tuple encoding or int128 fields.",
+      "section_ref": "2. PostgreSQL Storage Layer Representation"
+    },
+    {
+      "id": "E3",
+      "title": "Generic WAL Internal Delta Logging Sketch",
+      "kind": "pseudocode",
+      "summary": "C function abtree_log_internal_update demonstrating GenericXLogStart, GenericXLogRegisterBuffer, and GenericXLogFinish for internal aggregate updates.",
+      "illustrates": [
+        "P9"
+      ],
+      "limitations": "Not compilable standalone; assumes caller holds exclusive buffer lock.",
+      "section_ref": "5.1 Rejection of Custom Rmgr in Favor of Generic WAL"
+    },
+    {
+      "id": "E4",
+      "title": "Range Traversal and Upper-Paths Planner Hook Sketches",
+      "kind": "pseudocode",
+      "summary": "Simplified C routines abtree_eval_range_aggregate and abtree_upper_paths_hook illustrating CLEAN fast-path accumulation and Aggref interception.",
+      "illustrates": [
+        "P6",
+        "P10"
+      ],
+      "limitations": "Single-boundary descent omits right-link handling and second boundary; window-function matching and helper functions are unimplemented.",
+      "section_ref": "6. Access Method Interface Implementation"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Benchmarking a prototype against nbtree + GroupAggregate on multi-million-row frozen partitions fails to show orders-of-magnitude latency reduction.",
+      "targets": [
+        "THESIS",
+        "P10",
+        "C28"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "7.2 Cost Model: Aggregated Scan vs. Table Scan"
+    },
+    {
+      "criterion": "Stress-testing concurrent inserts, Lehman-Yao splits, and VACUUM FREEZE produces ABBA buffer deadlocks or invariant violations under top-down DIRTY marking.",
+      "targets": [
+        "P8",
+        "C22"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "4.2 Micro-Epoch Local Batching and Top-Down Flagging"
+    },
+    {
+      "criterion": "Measuring WAL bytes generated under full_page_writes=on shows unacceptable amplification (>8x) even with append-only clustering and partition isolation.",
+      "targets": [
+        "P9",
+        "C27"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "5.2 Mitigating Full Page Writes Amplification"
+    },
+    {
+      "criterion": "Microbenchmarking the implicit Fenwick-plus-SIMD intra-page prefix sum shows no speedup over a sequential leaf scan.",
+      "targets": [
+        "P4",
+        "C13"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "2.5 Intra-Page Fast Prefix Evaluation"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Monoid",
+      "definition": "An algebraic structure (S, +, e) with closure, associativity, and an identity element e.",
+      "section_ref": "1.1 Monoidal Properties and Aggregation Algebra"
+    },
+    {
+      "term": "Conservation Invariant",
+      "definition": "For any internal downlink tuple D_i pointing to child page C_i, Agg(D_i) equals the monoidal combination of all tuple aggregates in C_i.",
+      "section_ref": "1.3 Tree Invariants and Lehman-Yao Concurrency"
+    },
+    {
+      "term": "Split Invariant",
+      "definition": "When page C splits into C_left and C_right, Agg(C) = Agg(C_left) + Agg(C_right).",
+      "section_ref": "1.3 Tree Invariants and Lehman-Yao Concurrency"
+    },
+    {
+      "term": "CLEAN / DIRTY Downlink",
+      "definition": "An internal downlink state flag indicating whether all descendant heap tuples are verified ALL_FROZEN (CLEAN, permitting O(1) subtree aggregation) or potentially contain uncommitted/unfrozen tuples (DIRTY, requiring leaf traversal).",
+      "section_ref": "3.2 The Synchronous CLEAN / DIRTY Epoch Architecture"
+    },
+    {
+      "term": "Append-Only Invariant",
+      "definition": "Design constraint prohibiting in-place updates and row deletions on aggregated columns to prevent DIRTY churn and HOT bypasses.",
+      "section_ref": "3.3 Target Operational Profile: Append-Only Partitioning"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "In a standard B-tree index, internal pages only route traversal and leaf tuples hold index keys with heap TIDs",
+      "status": "fact",
+      "evidence_kind": "cited",
+      "basis": "nbtree README [@pgdg2025b]",
+      "check": "Read the nbtree README and page layout",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C2",
+      "claim": "The index versus executor divide is historical rather than algorithmic, since a B-tree is an augmented interval tree",
+      "status": "interpretation",
+      "basis": "Structural analogy",
+      "check": "Compare with augmented-tree literature",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C3",
+      "claim": "An index holding monoidal partial aggregates can answer range aggregates in O(log N) when the aggregates consulted are visible to the snapshot",
+      "status": "derived",
+      "status_note": "assumes CLEAN downlinks",
+      "evidence_kind": "derived",
+      "basis": "Sections 1.1 and 3.2",
+      "check": "Count pages touched in a prototype",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C4",
+      "claim": "For an invertible monoid, a range aggregate equals the upper prefix aggregate minus the prefix just below the lower bound",
+      "status": "derived",
+      "evidence_kind": "derived",
+      "basis": "Group inverse property",
+      "check": "Compare against a brute-force scan",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C5",
+      "claim": "A range query over a non-invertible monoid combines at most 2(h-1)(B-1) sub-aggregates",
+      "status": "derived",
+      "evidence_kind": "derived",
+      "basis": "At most B-1 whole siblings per non-leaf level on each of two boundary paths",
+      "check": "Instrument the sub-aggregate count",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C6",
+      "claim": "IEEE-754 floating-point addition is not associative in general",
+      "status": "fact",
+      "evidence_kind": "cited",
+      "basis": "[@goldberg1991]",
+      "check": "Evaluate both groupings on chosen values",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C7",
+      "claim": "Growth of a variable-length numeric accumulator would cause relocations and page splits during routine leaf inserts",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Page storage mechanics",
+      "check": "Prototype a numeric payload and measure split rate",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C8",
+      "claim": "abtree supports only fixed-width monoid types",
+      "status": "definition",
+      "basis": "Design constraint of this piece",
+      "check": "Inspect the operator class definitions",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C9",
+      "claim": "nbtree implements Lehman-Yao with high keys and right-links",
+      "status": "fact",
+      "evidence_kind": "cited",
+      "basis": "[@lehman1981]; [@pgdg2025b]",
+      "check": "Read the nbtree README",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C10",
+      "claim": "A downlink aggregate must equal the combination of the tuples directly beneath it",
+      "status": "definition",
+      "basis": "Design requirement",
+      "check": "Verify with an amcheck-style consistency checker",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C11",
+      "claim": "PostgreSQL pages are 8 KB by default, with line pointers growing forward and tuple data growing backward",
+      "status": "fact",
+      "evidence_kind": "cited",
+      "basis": "[@pgdg2025c]",
+      "check": "Inspect a page with pageinspect",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C12",
+      "claim": "A leaf page holds roughly 200 to 400 tuples",
+      "status": "estimate",
+      "evidence_kind": "projected",
+      "basis": "8 KB page divided by roughly 20 to 40 bytes per tuple",
+      "check": "Compute from the actual tuple size",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C13",
+      "claim": "An in-page Fenwick structure with SIMD gives O(log K) page-local prefix sums",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "[@fenwick1994]; design reasoning",
+      "check": "Microbenchmark against a linear scan",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C14",
+      "claim": "Heap tuples carry xmin and xmax while index tuples do not",
+      "status": "fact",
+      "evidence_kind": "cited",
+      "basis": "[@pgdg2025c]",
+      "check": "Inspect heap and index tuples with pageinspect",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C15",
+      "claim": "A Visibility Map check of a subtree cannot be O(1) without descending to leaf TIDs",
+      "status": "derived",
+      "evidence_kind": "derived",
+      "basis": "Heap placement is independent of index key order",
+      "check": "Count VM lookups on an unclustered table",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C16",
+      "claim": "Under the append-only invariant, a CLEAN downlink never exposes an uncommitted or invisible row",
+      "status": "derived",
+      "evidence_kind": "derived",
+      "basis": "Frozen tuples are visible to all; CLEAN is set only after the freeze check",
+      "check": "Test concurrent snapshots during VACUUM FREEZE",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C17",
+      "claim": "abtree enforces a strict append-only invariant",
+      "status": "definition",
+      "basis": "Design constraint of this piece",
+      "check": "Check that updates and deletes are rejected",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C18",
+      "claim": "A height-three tree with 200 to 400 entries per page holds about 8 million to 60 million tuples",
+      "status": "estimate",
+      "evidence_kind": "projected",
+      "basis": "200 to 400 entries per page, cubed",
+      "check": "Recompute with measured fan-outs",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C19",
+      "claim": "In standard nbtree, an insert modifies one leaf and parents change only on splits",
+      "status": "fact",
+      "evidence_kind": "cited",
+      "basis": "[@pgdg2025b]",
+      "check": "Trace WAL records for inserts",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C20",
+      "claim": "Synchronous bottom-up delta locking can create ABBA buffer deadlocks",
+      "status": "interpretation",
+      "basis": "Lock-order inversion argument",
+      "check": "Stress a prototype with deadlock logging",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C21",
+      "claim": "An asynchronous delta queue breaks READ COMMITTED visibility of committed deltas",
+      "status": "interpretation",
+      "basis": "Staleness argument",
+      "check": "Run a commit-then-read test",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C22",
+      "claim": "Top-down DIRTY marking during descent avoids lock inversions",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Strict top-down lock order",
+      "check": "Stress concurrent inserts, splits, and vacuum",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C23",
+      "claim": "Posting a split downlink leaves the net parent aggregate unchanged for invertible monoids",
+      "status": "derived",
+      "evidence_kind": "derived",
+      "basis": "Algebra in section 4.3",
+      "check": "Check invariants after concurrent splits",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C24",
+      "claim": "A missing custom resource manager prevents WAL replay and breaks recovery",
+      "status": "fact",
+      "evidence_kind": "cited",
+      "basis": "[@pgdg2025g]",
+      "check": "Start recovery without the extension loaded",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C25",
+      "claim": "Core PostgreSQL replays Generic WAL records without extension code",
+      "status": "fact",
+      "evidence_kind": "cited",
+      "basis": "[@pgdg2025a]",
+      "check": "Replay on a standby without the extension",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C26",
+      "claim": "With full_page_writes on, the first modification after a checkpoint emits a full page image",
+      "status": "fact",
+      "evidence_kind": "cited",
+      "basis": "[@pgdg2025e]",
+      "check": "Inspect WAL with pg_waldump",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C27",
+      "claim": "Modifying internal pages on every insert could raise WAL volume by 3x to 8x",
+      "status": "guess",
+      "evidence_kind": "projected",
+      "basis": "No measurement",
+      "check": "Compare WAL bytes with nbtree in a prototype",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C28",
+      "claim": "For multi-million-row ranges with mostly CLEAN downlinks, query cost drops by several orders of magnitude",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "evidence_kind": "projected",
+      "basis": "Cost model in section 7.2",
+      "check": "Benchmark against nbtree plus aggregation",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C29",
+      "claim": "The timings in Table 1 are achievable design targets",
+      "status": "guess",
+      "evidence_kind": "illustrative",
+      "basis": "No measurement",
+      "check": "Benchmark each scan pattern",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C30",
+      "claim": "Concurrent updates to the same summary row serialize on its row lock",
+      "status": "fact",
+      "evidence_kind": "cited",
+      "basis": "[@pgdg2025d]",
+      "check": "Run concurrent updates and inspect pg_locks",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C31",
+      "claim": "Replacing summary tables with an append-only abtree lowers write contention on hot accounts",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Removal of row-level serialization",
+      "check": "Compare throughput on a hot-account workload",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C32",
+      "claim": "DIRTY downlinks force leaf traversal with snapshot checks, so uncommitted data is not returned",
+      "status": "derived",
+      "evidence_kind": "derived",
+      "basis": "Protocol in section 3.2",
+      "check": "Test with open transactions during scans",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C33",
+      "claim": "Scan cost under DIRTY downlinks approaches an index-only scan plus fan-out overhead",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Fallback path is a leaf scan",
+      "check": "Benchmark a fully DIRTY tree",
+      "referenced_inline": true,
+      "ledgered": true
+    },
+    {
+      "id": "C34",
+      "claim": "Recovery time with Generic WAL stays close to vanilla PostgreSQL",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "No custom replay logic",
+      "check": "Measure crash recovery time on equal workloads",
+      "referenced_inline": true,
+      "ledgered": true
+    }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "P5", "to": "P6", "relation": "supports" },
+    { "from": "P6", "to": "THESIS", "relation": "supports" },
+    { "from": "P7", "to": "THESIS", "relation": "supports" },
+    { "from": "P8", "to": "THESIS", "relation": "supports" },
+    { "from": "P9", "to": "THESIS", "relation": "supports" },
+    { "from": "P10", "to": "THESIS", "relation": "supports" },
+    { "from": "K1", "to": "THESIS", "relation": "qualifies" },
+    { "from": "K2", "to": "P8", "relation": "undercuts" },
+    { "from": "K3", "to": "P6", "relation": "qualifies" },
+    { "from": "K4", "to": "P3", "relation": "qualifies" },
+    { "from": "K5", "to": "P4", "relation": "undercuts" },
+    { "from": "K6", "to": "THESIS", "relation": "attacks" },
+    { "from": "E1", "to": "P10", "relation": "illustrates" },
+    { "from": "E2", "to": "P4", "relation": "illustrates" },
+    { "from": "E3", "to": "P9", "relation": "illustrates" }
+  ],
+  "formal_results": [
+    {
+      "id": "F1",
+      "kind": "proposition",
+      "title": "Invertible Monoid Range Decomposition",
+      "statement": "For an Abelian group monoid, RangeAgg(t1, t2) = PrefixAgg(t2) - PrefixAgg(t1^-).",
+      "proof_or_complexity": "O(log N) via two prefix traversals.",
+      "section_ref": "1.1 Monoidal Properties and Aggregation Algebra",
+      "claim_ids": ["C4"]
+    },
+    {
+      "id": "F2",
+      "kind": "proposition",
+      "title": "Non-Invertible Monoid Canonical Segment Decomposition",
+      "statement": "A range query over a non-invertible monoid combines at most 2(h-1)(B-1) sub-aggregates along the two boundary paths.",
+      "proof_or_complexity": "O(log N) in tree height h for fixed fan-out B.",
+      "section_ref": "1.1 Monoidal Properties and Aggregation Algebra",
+      "claim_ids": ["C5"]
+    },
+    {
+      "id": "F3",
+      "kind": "invariant",
+      "title": "Conservation and Split Invariants",
+      "statement": "Downlink aggregates equal the monoidal sum of direct child aggregates, and splitting C into L and R preserves Agg(C) = Agg(L) + Agg(R) with zero net parent delta.",
+      "section_ref": "1.3 Tree Invariants and Lehman-Yao Concurrency",
+      "claim_ids": ["C10", "C23"]
+    }
+  ],
+  "symbols": [
+    { "symbol": "S, (+), e", "meaning": "Carrier set, associative binary operation, and identity element of the monoid", "section_ref": "Appendix A: Symbol Table" },
+    { "symbol": "N, K", "meaning": "Total indexed rows (N) and matching range rows or leaf tuple count (K)", "section_ref": "Appendix A: Symbol Table" },
+    { "symbol": "h, B", "meaning": "Tree height (h) and page fan-out (B)", "section_ref": "Appendix A: Symbol Table" },
+    { "symbol": "D_i, C_i", "meaning": "Internal downlink tuple and its target child page", "section_ref": "Appendix A: Symbol Table" },
+    { "symbol": "L, R", "meaning": "Left and right pages produced by a page split", "section_ref": "Appendix A: Symbol Table" }
+  ],
+  "artifacts": [
+    {
+      "kind": "diagram",
+      "title": "abtree Disk Page Layout and Visibility Scattering Diagrams",
+      "summary": "ASCII diagrams of 8 KB page layout, VM scattering problem, CLEAN/DIRTY state machine, top-down flagging flow, and planner hook pipeline.",
+      "section_ref": "2.1 Disk Page Layout and Fixed-Width Tuples"
+    },
+    {
+      "kind": "code",
+      "title": "abtree C Structs, Generic WAL, IndexAmRoutine, and Planner Hook Sketches",
+      "language": "c",
+      "summary": "Illustrative C declarations and functions for ABTreePageOpaqueData, leaf/internal tuples, abtree_log_internal_update, abtree_handler, abtree_eval_range_aggregate, and abtree_upper_paths_hook.",
+      "runnable": false,
+      "section_ref": "2.2 Special Space Metadata"
+    },
+    {
+      "kind": "sql",
+      "title": "Partitioned Account Ledger DDL and Illustrative EXPLAIN ANALYZE",
+      "language": "sql",
+      "summary": "Intended SQL interface creating pg_abtree, partitioned account_ledger, abtree index, VACUUM FREEZE, and synthetic EXPLAIN ANALYZE output.",
+      "runnable": false,
+      "section_ref": "8. DDL and User-Facing Interface"
+    }
+  ],
+  "tables": [
+    {
+      "title": "Table 1: Design-target comparison of scan patterns",
+      "columns": ["Scan Pattern / Metric", "Standard B-Tree + GroupAggregate", "Columnar Chunk Rollup", "Aggregated B-Tree (abtree)"],
+      "summary": "Compares running totals, point prefixes, write latency, MVCC isolation, and storage overhead across standard B-tree, columnar rollup, and abtree design targets.",
+      "row_count": 5,
+      "section_ref": "7.2 Cost Model: Aggregated Scan vs. Table Scan"
+    }
+  ],
+  "sections": [
+    { "index": 1, "heading": "Introduction", "level": 2, "summary": "Frames the historical separation of index locators and executor computation and proposes abtree for O(log N) monoidal range aggregates.", "point_ids": ["P1"] },
+    { "index": 2, "heading": "1. Mathematical and Algorithmic Foundations", "level": 2, "summary": "Defines monoidal algebra, fixed-width representation constraints, and Conservation/Split invariants under Lehman-Yao.", "point_ids": ["P1", "P2", "P3"] },
+    { "index": 3, "heading": "2. PostgreSQL Storage Layer Representation", "level": 2, "summary": "Specifies 8 KB page layout, special space, leaf/internal tuple structs, and in-page Fenwick/SIMD prefix sums.", "point_ids": ["P4"] },
+    { "index": 4, "heading": "3. Transaction Isolation, MVCC, and Visibility", "level": 2, "summary": "Refutes O(1) Visibility Map checks and introduces the CLEAN/DIRTY downlink epoch protocol with append-only partitioning.", "point_ids": ["P5", "P6", "P7"] },
+    { "index": 5, "heading": "4. Concurrency Control and Write Propagation", "level": 2, "summary": "Rejects bottom-up locking and async queues in favor of top-down DIRTY flagging, local delta batching, and split algebra.", "point_ids": ["P8", "P3"] },
+    { "index": 6, "heading": "5. Crash Recovery and Generic WAL Logging", "level": 2, "summary": "Adopts Generic WAL over custom resource managers and mitigates full-page-write amplification.", "point_ids": ["P9"] },
+    { "index": 7, "heading": "6. Access Method Interface Implementation", "level": 2, "summary": "Sketches IndexAmRoutine registration and range-aggregate descent with CLEAN fast-path.", "point_ids": ["P6"] },
+    { "index": 8, "heading": "7. PostgreSQL Query Planner and Optimizer Integration", "level": 2, "summary": "Sketches create_upper_paths_hook interception and compares abtree vs. standard scan cost models.", "point_ids": ["P10"] },
+    { "index": 9, "heading": "8. DDL and User-Facing Interface", "level": 2, "summary": "Provides illustrative SQL DDL and synthetic EXPLAIN ANALYZE output for a partitioned ledger.", "point_ids": ["P7", "P10"] },
+    { "index": 10, "heading": "9. Comprehensive Trade-off Analysis and Failure Modes", "level": 2, "summary": "Analyzes write-path contention vs. summary tables and degradation/RTO behavior under DIRTY churn.", "point_ids": ["P9", "P10"] },
+    { "index": 11, "heading": "Conclusion", "level": 2, "summary": "Synthesizes the architectural components and notes their conditional dependence on untested hypotheses.", "point_ids": ["P1", "P6", "P9"] },
+    { "index": 12, "heading": "Limits", "level": 2, "summary": "Catalogs unmeasured design targets, simplified code sketches, untested lock-order and SIMD hypotheses, and rival architectures.", "point_ids": [] },
+    { "index": 13, "heading": "Claim Ledger", "level": 2, "summary": "Lists claims C1-C34 with epistemic statuses, bases, and verification checks.", "point_ids": [] },
+    { "index": 14, "heading": "References", "level": 2, "summary": "Lists academic and PostgreSQL documentation citations.", "point_ids": [] },
+    { "index": 15, "heading": "Appendix A: Symbol Table", "level": 2, "summary": "Defines mathematical symbols used throughout the specification.", "point_ids": [] }
+  ],
+  "citations": [
+    { "key": "fenwick1994", "title": "A New Data Structure for Cumulative Frequency Tables", "authors": ["Peter M. Fenwick"], "year": 1994, "publisher": "Software: Practice and Experience 24(3)", "raw": "Fenwick, Peter M. A New Data Structure for Cumulative Frequency Tables. Software: Practice and Experience 24(3), 1994." },
+    { "key": "goldberg1991", "title": "What Every Computer Scientist Should Know About Floating-Point Arithmetic", "authors": ["David Goldberg"], "year": 1991, "publisher": "ACM Computing Surveys 23(1)", "raw": "Goldberg, David. What Every Computer Scientist Should Know About Floating-Point Arithmetic. ACM Computing Surveys 23(1), 1991." },
+    { "key": "lehman1981", "title": "Efficient Locking for Concurrent Operations on B-Trees", "authors": ["Philip L. Lehman", "S. Bing Yao"], "year": 1981, "publisher": "ACM Transactions on Database Systems 6(4)", "raw": "Lehman, Philip L., and S. Bing Yao. Efficient Locking for Concurrent Operations on B-Trees. ACM Transactions on Database Systems 6(4), 1981." },
+    { "key": "pgdg2025a", "title": "PostgreSQL Documentation: Generic WAL Records", "authors": ["PostgreSQL Global Development Group"], "year": 2025, "url": "https://www.postgresql.org/docs/current/generic-wal.html", "accessed": "2025-01-01", "raw": "PostgreSQL Global Development Group. PostgreSQL Documentation: Generic WAL Records." },
+    { "key": "pgdg2025b", "title": "nbtree README", "authors": ["PostgreSQL Global Development Group"], "year": 2025, "url": "https://github.com/postgres/postgres/blob/master/src/backend/access/nbtree/README", "accessed": "2025-01-01", "raw": "PostgreSQL Global Development Group. nbtree README, src/backend/access/nbtree/README." },
+    { "key": "pgdg2025c", "title": "PostgreSQL Documentation: Database Page Layout", "authors": ["PostgreSQL Global Development Group"], "year": 2025, "url": "https://www.postgresql.org/docs/current/storage-page-layout.html", "accessed": "2025-01-01", "raw": "PostgreSQL Global Development Group. PostgreSQL Documentation: Database Page Layout." },
+    { "key": "pgdg2025d", "title": "PostgreSQL Documentation: Explicit Locking", "authors": ["PostgreSQL Global Development Group"], "year": 2025, "url": "https://www.postgresql.org/docs/current/explicit-locking.html", "accessed": "2025-01-01", "raw": "PostgreSQL Global Development Group. PostgreSQL Documentation: Explicit Locking." },
+    { "key": "pgdg2025e", "title": "PostgreSQL Documentation: Write Ahead Log Configuration", "authors": ["PostgreSQL Global Development Group"], "year": 2025, "url": "https://www.postgresql.org/docs/current/runtime-config-wal.html", "accessed": "2025-01-01", "raw": "PostgreSQL Global Development Group. PostgreSQL Documentation: Write Ahead Log Configuration." },
+    { "key": "pgdg2025g", "title": "PostgreSQL Documentation: Custom WAL Resource Managers", "authors": ["PostgreSQL Global Development Group"], "year": 2025, "url": "https://www.postgresql.org/docs/current/custom-rmgr.html", "accessed": "2025-01-01", "raw": "PostgreSQL Global Development Group. PostgreSQL Documentation: Custom WAL Resource Managers." },
+    { "key": "pgdg2025h", "title": "PostgreSQL Documentation: Visibility Map", "authors": ["PostgreSQL Global Development Group"], "year": 2025, "url": "https://www.postgresql.org/docs/current/storage-vm.html", "accessed": "2025-01-01", "raw": "PostgreSQL Global Development Group. PostgreSQL Documentation: Visibility Map." },
+    { "key": "pgdg2025i", "title": "PostgreSQL Documentation: Index Access Method Interface Definition", "authors": ["PostgreSQL Global Development Group"], "year": 2025, "url": "https://www.postgresql.org/docs/current/indexam.html", "accessed": "2025-01-01", "raw": "PostgreSQL Global Development Group. PostgreSQL Documentation: Index Access Method Interface Definition." }
+  ],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [],
+    "mentions_missing_works": []
+  },
+  "source": {
+    "original_path": "input/Aggregated-B-Tree-PostgreSQL-Extended.md",
+    "format": "markdown",
+    "sha256": "de01501caaa122cf5a1cd896eff586c2f68496f72afb89f7e79f9ab934e286a7",
+    "ingested_at": "2026-12-19T00:27:39.684Z",
+    "word_count": 6366,
+    "auto_name_source": "frontmatter-slug",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "clean",
+    "notes": "Schema v1.1.0 accommodated the technical design specification well, including formal_results, symbols, artifacts, tables, and the 34-claim ledger.",
+    "deficiencies": [],
+    "unmapped_elements": []
+  }
+}

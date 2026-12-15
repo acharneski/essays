@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — The Function, Not the Failure</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>The Function, Not the Failure</h1>
+      <p class="subtitle">Parents&#39; distress in adversarial custody cases as a predictable injury</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "the-function-not-the-failure",
+  "title": "The Function, Not the Failure",
+  "subtitle": "Parents' distress in adversarial custody cases as a predictable injury",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-18T22:47:00Z"
+  },
+  "thesis": {
+    "statement": "The distress parents—most visibly fathers—develop during prolonged adversarial custody cases where allegations operate as proof is often an accurate, functional response to a hostile environment rather than an internal disorder; treating it as pathology misplaces the cause and enables the custody process to turn predictable strain against them.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "Does not claim that mental illness is never present in custody litigants or that every restriction on a parent is unjust.",
+      "Does not claim that allegations are generally false or that family courts intend cruelty.",
+      "Does not diagnose any individual or advise parents to avoid mental health treatment.",
+      "Focuses on fathers as a specific case while acknowledging that mothers—including protective mothers—experience versions of the same institutional loop."
+    ],
+    "underlying_assumptions": [
+      "Adversarial family-court processes can allow uncorroborated allegations to trigger prolonged parental restrictions before formal evidentiary findings.",
+      "A healthy nervous system subjected to sustained deprivation of foundational needs (physiological stability, safety, belonging, esteem) predictably exhibits symptoms that overlap with clinical diagnoses.",
+      "Institutional incentives—asymmetric blame for judges and hourly or appointment-based fees for evaluators and guardians ad litem—shape litigation outcomes without requiring individual malice.",
+      "Clinicians, evaluators, and judges frequently struggle to distinguish litigation-induced distress from pre-existing psychiatric risk."
+    ]
+  },
+  "limits": {
+    "summary": "The essay presents a coherent structural and psychological lens, but its empirical core is largely unsourced—including two explicit pending citation markers—and it risks overstating the contrast between environmental injury and clinical diagnosis.",
+    "paragraphs": [
+      "The most glaring limitation of the essay is empirical grounding. Although it characterizes fathers as the most visibly affected population, describes allegations as 'more often bargained over than decided,' asserts that providers depend on court-referred caseloads, and argues that standard cognitive therapies stall with custody litigants, it cites no peer-reviewed studies, court dockets, statutory texts, or Ohio fee records. Two HTML comments inside essay.md explicitly flag missing evidence: research on chronic stress and substance use, and Ohio data on GAL fees and court-ordered program costs. Until those empirical links are supplied, the essay functions as a plausible interpretive framework rather than an established empirical finding.",
+      "The essay also leans heavily on a sharp dichotomy between Maslow's hierarchy of needs and the DSM, treating diagnostic frameworks as if they only model internal malfunction. In practice, contemporary clinical frameworks explicitly include stressor- and environment-linked conditions—such as adjustment disorders, acute stress disorder, and PTSD—and clinicians routinely weigh situational factors when assessing symptoms. Likewise, calling depression 'energy conservation' or dissociation 'load shedding' offers intuitive functional analogies, but does not distinguish adaptive responses from severe, impairing psychopathology that genuinely compromises parenting capacity or safety.",
+      "Finally, the essay faces a selection-bias and base-rate vulnerability. In contested, prolonged custody cases—which are themselves a small subset of all divorces and parenting allocations—pre-existing personality pathology, high-conflict dynamics, coercive control, and substance misuse are more likely to be overrepresented compared to uncontested cases. By focusing on the experience of accused fathers without quantifying how often allegations are substantiated, unsubstantiated, or strategically misused, the essay leaves open how large the 'accurate response to unjust process' population actually is relative to the population of parents whose distress predates litigation."
+    ],
+    "rival_accounts": [
+      "Selection and base-rate account: Parents who end up in multi-year contested custody litigation disproportionately enter the process with pre-existing mental health vulnerabilities, poor emotion regulation, or substance-use issues; the court process amplifies and surfaces those issues rather than creating them de novo.",
+      "Child-safety precaution account: Family courts prioritize error-asymmetry toward protecting children because false negatives (leaving a child with an unsafe parent) carry catastrophic, irreversible risks; what looks like 'identity-based presumption' may reflect rational risk management under severe information poverty rather than bias or fee-seeking.",
+      "Standard clinical stress-diathesis account: Rather than contradicting the DSM, chronic custody litigation acts as a classic environmental trigger in a diathesis-stress model—precipitating genuine depressive, anxiety, or substance-use disorders that respond to evidence-based treatment (including problem-solving, ACT, or trauma-focused therapies) even while the external stressor continues.",
+      "Mutual high-conflict escalation account: Prolonged disputes are often driven by reciprocal antagonism between both parents and adversarial litigation strategies by counsel, rather than a one-sided credibility asymmetry inflicted by institutional incentives."
+    ],
+    "falsifiers": [
+      "Longitudinal cohort data comparing parents entering contested vs. uncontested custody cases showing that observed psychiatric symptoms overwhelmingly predated the filing and did not spike after unsubstantiated allegations or temporary restrictions.",
+      "Court-docket audits in Ohio (or comparable jurisdictions) finding that contested allegations are routinely adjudicated with explicit evidentiary findings on a tight timeline, and that interim restrictions do not persist without corroboration.",
+      "Public fee and referral audits showing that mandated evaluators, GALs, and supervision providers receive fixed salaries or capped retainers unrelated to caseload expansion, or that expanded intervention orders do not correlate with provider financial incentives.",
+      "Controlled clinical trials demonstrating that standard CBT or comparable cognitive interventions perform just as well for active custody litigants as for matched general-population stress cohorts, contradicting the claim that accurate threat appraisals cause standard treatment to stall."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Fathers make up most of the parents whose suffering in contested family-court processes is routinely misread.",
+      "status": "needs-source",
+      "status_note": "Demographic prevalence claim without citation or base-rate comparison.",
+      "basis": "Introductory framing assertion in the essay.",
+      "check": "Compare gender-disaggregated empirical studies of contested custody filings, temporary restriction orders, and parent-reported psychological distress in family court.",
+      "section": "Introduction",
+      "quote": "There is a group of parents whose suffering is routinely misread. Most are fathers.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C2",
+      "claim": "Parents pulled into contested family-court processes are sometimes accused without corroborating evidence of being dangerous or unfit and spend years in a system where an allegation can work as functional proof.",
+      "status": "interpretation",
+      "status_note": "Qualitative characterization; prevalence and frequency are not quantified in the essay.",
+      "basis": "Structural observation framed in the Introduction and developed in Section I.",
+      "check": "Audit random samples of contested custody dockets for cases with uncorroborated allegations, duration to evidentiary hearing, and interim parenting-time restrictions.",
+      "section": "Introduction",
+      "quote": "They have been pulled into a contested family-court process, sometimes accused without corroborating evidence of being dangerous or unfit, and they spend years in a system where an allegation can work as functional proof.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C3",
+      "claim": "When contested-custody parents react with anxiety, depression, anger, isolation, or numbing, the court process can treat those responses as further evidence of unfitness.",
+      "status": "interpretation",
+      "basis": "Institutional-process analysis linking litigation distress to subsequent evaluative inferences.",
+      "check": "Review GAL reports, custody evaluations, and hearing transcripts to see how often litigation-period distress symptoms are cited as indicators of unfitness without baseline comparison.",
+      "section": "Introduction",
+      "quote": "the same process that produced those responses can treat them as further evidence of the unfitness it suspected from the start.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C4",
+      "claim": "The distress many parents develop in prolonged custody disputes is often not internal mental illness, but a nervous system responding accurately to incentives and presumptions that produce repeatable psychological injury.",
+      "status": "interpretation",
+      "basis": "Central thesis reframing clinical symptoms as environmental injury.",
+      "check": "Compare symptom trajectories and pre-/post-litigation mental health histories in longitudinal samples of parents facing prolonged contested custody.",
+      "section": "Introduction",
+      "quote": "What happens to these parents is often not mental illness in the sense of internal malfunction. It is a nervous system responding accurately to its surroundings.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C5",
+      "claim": "Norms originally meant to correct historical disbelief have hardened in some settings into default presumptions where credibility follows identity rather than evidence.",
+      "status": "contested",
+      "status_note": "Counter-position holds that disbelief of abuse victims—especially mothers and children—remains the more prevalent failure in family courts.",
+      "basis": "Cross-referenced to sibling essay 'Credibility Follows Evidence'; no primary empirical citation included here.",
+      "check": "Examine empirical studies of family-court allegation substantiation and custody outcomes by parent gender (e.g., abuse claims vs. alienation counterclaims).",
+      "section": "I. When Presumption Replaces Evidence",
+      "quote": "Norms that began as corrections to historical disbelief have, in some settings, hardened into default presumptions.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C6",
+      "claim": "Family-court judges face asymmetric blame: they are rarely faulted for restricting parental contact, and may be faulted severely for failing to restrict it.",
+      "status": "interpretation",
+      "basis": "Asymmetric risk/blame-avoidance analysis cross-referenced to 'The Church of CYA'.",
+      "check": "Review judicial discipline records, appellate reversal rates, and media coverage comparing errors of over-restriction versus under-restriction in custody cases.",
+      "section": "I. When Presumption Replaces Evidence",
+      "quote": "a judge is rarely faulted for restricting contact, and may be faulted badly for not doing so.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C7",
+      "claim": "Many professionals involved in contested custody cases are paid by the hour or by the appointment.",
+      "status": "needs-source",
+      "status_note": "Plausible generalization about attorneys, GALs, and evaluators, but unsourced for prevalence and fee structures across jurisdictions.",
+      "basis": "Asserted without citation in Section I.",
+      "check": "Consult state rules of superintendence (e.g., Ohio Sup.R. 48), county court fee schedules, and public compensation disclosures for appointed GALs and evaluators.",
+      "section": "I. When Presumption Replaces Evidence",
+      "quote": "Many of the professionals involved are paid by the hour or by the appointment.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C8",
+      "claim": "Under asymmetric blame and hourly or appointment-based fees, an allegation against a parent need only be raised—not proven—to produce effects and shift the burden of disproof onto the accused parent.",
+      "status": "interpretation",
+      "basis": "Incentive-mechanism synthesis from C6 and C7.",
+      "check": "Measure how often temporary custody restrictions follow uncorroborated filings prior to an evidentiary hearing, and how long interim orders remain in place.",
+      "section": "I. When Presumption Replaces Evidence",
+      "quote": "Under those conditions, an allegation against a parent does not need to be proven to have effects. It needs only to be raised. The burden of disproof falls on the parent.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C9",
+      "claim": "Once raised in contested family-court proceedings, an allegation is more often bargained over than formally decided.",
+      "status": "needs-source",
+      "status_note": "Quantitative claim about frequency of settlement/bargaining versus formal adjudication lacks citation.",
+      "basis": "Cross-referenced to sibling essay 'Splitting the Baby'; no docket data cited.",
+      "check": "Audit family-court case-disposition records to compare the share of allegations resolved by stipulated agreement or mediation versus adjudicated findings of fact.",
+      "section": "I. When Presumption Replaces Evidence",
+      "quote": "Once raised, an allegation is more often bargained over than decided",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C10",
+      "claim": "A 'trust cascade' is the generalization of distrust from a single judge, evaluator, or ruling to the court system, the state, and the surrounding culture.",
+      "status": "definition",
+      "basis": "Stipulated term introduced by the author in Section II.",
+      "check": "Evaluate whether the defined concept corresponds cleanly to established procedural-justice and institutional-trust constructs.",
+      "section": "II. From a Lost Hearing to a Lost World",
+      "quote": "Call it a trust cascade. It starts narrowly, with distrust of one judge, one evaluator, one ruling. It does not stay narrow.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C11",
+      "claim": "A parent's broadening distrust of courts, the state, and culture after years of repeated adverse rulings is an inference from repeated experience rather than paranoia or ideology.",
+      "status": "interpretation",
+      "basis": "Procedural-justice inference drawn from cumulative adverse institutional exposure.",
+      "check": "Compare longitudinal trust-in-institutions surveys of litigants who perceive procedural fairness versus those who experience repeated uncorroborated adverse orders.",
+      "section": "II. From a Lost Hearing to a Lost World",
+      "quote": "This is not paranoia. It is inference from repeated experience.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C12",
+      "claim": "Clinical diagnostic frameworks such as the DSM are built to describe internal malfunction and are less suited to describing a healthy system reacting to a malfunctioning environment.",
+      "status": "contested",
+      "status_note": "Clinicians note the DSM explicitly includes environment- and stressor-linked categories (e.g., adjustment disorder, acute stress disorder, PTSD) and contextual specifiers.",
+      "basis": "Critique of diagnostic framing in Section III.",
+      "check": "Review DSM-5-TR criteria for trauma- and stressor-related disorders and psychiatric literature on contextual diagnosis and medicalization of social distress.",
+      "section": "III. Maslow, Not the DSM",
+      "quote": "Diagnostic frameworks are built to describe a system malfunctioning on its own. They are less suited to describing a system working correctly inside a malfunctioning environment.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C13",
+      "claim": "Abraham Maslow's hierarchy of needs is a more useful lens than the DSM for prolonged contested custody distress because it examines the removal of physiological stability, safety, belonging, esteem, and self-actualization.",
+      "status": "model",
+      "basis": "Conceptual analogy mapping Maslow's five-tier hierarchy onto custody-litigation losses.",
+      "check": "Assess whether environmental-deprivation assessment improves clinical formulation or legal decision-making compared to standard diagnostic assessment.",
+      "section": "III. Maslow, Not the DSM",
+      "quote": "Abraham Maslow's hierarchy of needs is a more useful lens here. It does not ask what is wrong with a person's brain. It asks what has been removed from his environment",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C14",
+      "claim": "When the foundational layers of a parent's needs are under sustained attack during custody litigation, distress is the expected output of a healthy person under real deprivation rather than evidence of disorder.",
+      "status": "interpretation",
+      "basis": "Inference from the Maslow deprivation lens applied in Section III.",
+      "check": "Test whether distress severity scales more strongly with objective deprivation metrics (lost parenting time, legal debt, stigma) than with pre-litigation psychiatric history.",
+      "section": "III. Maslow, Not the DSM",
+      "quote": "When the base of that hierarchy is under sustained attack, distress is not evidence of disorder. It is the expected output of a healthy person under real deprivation.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C15",
+      "claim": "Anxiety in a contested custody litigant can function as accurate threat detection when minor events like a text message or scheduling conflict can become a court motion.",
+      "status": "interpretation",
+      "basis": "Functional reinterpretation of hypervigilance under legal scrutiny.",
+      "check": "Examine how often routine communication or scheduling disputes trigger contempt or modification motions in high-conflict custody dockets.",
+      "section": "IV. Symptom as Function",
+      "quote": "A parent who has learned that a text message or a scheduling conflict can become a motion is not irrational when his body stays on alert. His nervous system has modeled his environment correctly.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C16",
+      "claim": "Depression in a contested custody case often functions as the mind conserving energy in a contest that cannot currently be won by effort.",
+      "status": "hypothesis",
+      "status_note": "Draws on adaptive/energy-conservation models of depression that remain debated in clinical psychology.",
+      "basis": "Functional interpretation offered in Section IV without supporting study.",
+      "check": "Evaluate empirical literature on learned helplessness and depressive withdrawal in prolonged legal disputes, distinguishing adaptive disengagement from clinical major depression.",
+      "section": "IV. Symptom as Function",
+      "quote": "Depression is often the mind conserving energy in a contest that cannot currently be won by effort.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C17",
+      "claim": "Deep, sustained anger in prolonged custody litigation often reflects moral injury—the wound of repeatedly witnessing perceived violations of fairness without recourse.",
+      "status": "model",
+      "status_note": "Adapts the clinical/ethics concept of moral injury (originally developed in military and institutional contexts) as a lens for custody litigants.",
+      "basis": "Analogical application of moral injury in Section IV.",
+      "check": "Compare validated moral-injury scale profiles in custody litigants against betrayal-trauma and general-anger populations.",
+      "section": "IV. Symptom as Function",
+      "quote": "Anger, deep and sustained rather than explosive, is often what clinicians call moral injury: the wound of watching, repeatedly and without recourse, a violation of what one understands fairness to mean.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C18",
+      "claim": "Isolation in a contested custody case often works as risk management when written statements—such as messages in a court-ordered co-parenting app—can be discovered and reframed as instability.",
+      "status": "interpretation",
+      "basis": "Structural reading of discovery risk; cross-referenced to 'Every Word an Exhibit'.",
+      "check": "Survey custody litigants and family-law attorneys on social withdrawal behavior tied to discovery anxiety and co-parenting app surveillance.",
+      "section": "IV. Symptom as Function",
+      "quote": "Isolation often works as risk management. When any statement or relationship can be discovered and reframed as instability, pulling back from exposure is not simply avoidance.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C19",
+      "claim": "Heightened substance-use risk under chronic, inescapable stress is a well-documented coping response rather than a character flaw.",
+      "status": "needs-source",
+      "status_note": "Explicitly flagged in essay.md with HTML comment: <!-- CITE: research on chronic stress and substance use; avoid overstating causation. -->",
+      "basis": "Pending empirical citation in Section IV.",
+      "check": "Cite peer-reviewed reviews on chronic psychosocial stress and substance-use vulnerability while avoiding deterministic causal claims.",
+      "section": "IV. Symptom as Function",
+      "quote": "Under chronic, inescapable stress, people seek relief through whatever channels remain. That is a well-documented response, not a character flaw.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C20",
+      "claim": "Seeking therapy during a contested custody case can feel like and create a legal liability because therapy records and attendance can come up in litigation.",
+      "status": "needs-source",
+      "status_note": "Depends on state privilege statutes, exceptions, and judicial practice; no statute or case law is cited directly in this essay.",
+      "basis": "Section IV cross-reference to 'Paying to Be Watched' Section VI and reform priority 14.",
+      "check": "Check Ohio psychotherapist-patient privilege law (e.g., ORC 2317.02, 4732.19) and published case law governing discovery or testimony about therapy records in custody proceedings.",
+      "section": "IV. Symptom as Function",
+      "quote": "Yet therapy records and attendance can come up in litigation. The process can make help-seeking feel like a liability",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C21",
+      "claim": "Dissociation during prolonged custody litigation can function as the mind shedding load when threatening, contradictory information exceeds processing capacity.",
+      "status": "hypothesis",
+      "basis": "Cognitive-load functional framing in Section IV without cited clinical data on custody litigants.",
+      "check": "Assess empirical research linking chronic adversarial legal stress to dissociative symptoms.",
+      "section": "IV. Symptom as Function",
+      "quote": "Dissociation, the sense of unreality or of not trusting one's own perceptions, can be the mind shedding load when the volume of threatening, contradictory information exceeds what can be processed.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C22",
+      "claim": "Court-ordered interventions triggered by litigation distress—evaluations, counseling, supervised visitation, testing, and parenting classes—often carry fees paid to providers whose caseloads depend on referrals, feeding a loop of more distress and more cost.",
+      "status": "needs-source",
+      "status_note": "Explicitly flagged in essay.md with HTML comment: <!-- CITE: Ohio data on GAL fees and court-ordered program costs, if obtainable via records requests (priority 12). -->",
+      "basis": "Section V feedback-loop description; empirical Ohio fee and referral data pending.",
+      "check": "Obtain Ohio county-level public records on GAL billing, evaluator fees, supervised-visitation provider contracts, and repeat referral rates.",
+      "section": "V. The Loop",
+      "quote": "That can trigger more intervention: evaluations, counseling, supervised visitation, testing, parenting classes, often with fees attached and run by providers whose caseloads depend on referrals.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C23",
+      "claim": "The self-reinforcing loop—distress read as risk, risk justifying intervention, intervention creating more distress and cost—requires no deliberate design, only misaligned incentives repeated across thousands of cases.",
+      "status": "model",
+      "basis": "Systems-dynamics / emergent-incentive explanation in Section V.",
+      "check": "Test whether jurisdictions with fixed-fee/salaried neutral evaluators or strict exit criteria show shorter, lower-cost intervention loops than fee-for-service systems.",
+      "section": "V. The Loop",
+      "quote": "Nobody needs to design it. It needs only incentives that point the wrong way, repeated across thousands of cases.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C24",
+      "claim": "Standard cognitive therapies aimed at correcting distorted beliefs can stall with custody litigants because their beliefs about the process being slow, costly, and stacked against them are often at least partly accurate.",
+      "status": "hypothesis",
+      "basis": "Clinical mechanism reasoning in Section VI; no outcome study or trial cited.",
+      "check": "Compare treatment response rates of cognitive-restructuring CBT versus acceptance/regulation-based therapies (e.g., ACT, DBT) in active custody litigants.",
+      "section": "VI. Why Standard Treatment Can Stall",
+      "quote": "Many cognitive approaches help people recognize beliefs about their situation that are distorted and correct them. In this population, the beliefs are often at least partly accurate.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C25",
+      "claim": "Therapy during active custody litigation can help a person regulate responses and endure strain, but it cannot remove an external structural stressor.",
+      "status": "interpretation",
+      "basis": "Distinction between internal coping and external legal reality, illustrated by the 'burning building' analogy.",
+      "check": "Assess whether clinical outcomes improve when symptom stabilization is paired with legal/structural resolution versus therapy alone.",
+      "section": "VI. Why Standard Treatment Can Stall",
+      "quote": "You cannot reframe your way out of a burning building, but you can learn to move through the smoke without panicking.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C26",
+      "claim": "Fixing the structural injury requires evidentiary findings before continuing restrictions, expedited post-emergency hearings, public outcome and appointment data, transparent GAL/evaluator rates and rotation, protecting objections from 'high conflict' labels, and cross-group coalitions.",
+      "status": "normative",
+      "basis": "Policy prescriptions mapped to reform priorities 4, 5, 9, 10, and 12 in Section VII.",
+      "check": "Evaluate each proposed reform against procedural-justice benchmarks, child-safety outcomes, and judicial capacity in pilot jurisdictions.",
+      "section": "VII. Two Scales of Response",
+      "quote": "The structural problem is a process that cannot reliably tell true claims from false ones.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C27",
+      "claim": "Parents currently enduring contested litigation should prioritize staying steady over proving innocence—by shrinking the job, keeping a factual log, building one trustworthy connection, managing substance risk as a hazard, and getting care after asking counsel about confidentiality.",
+      "status": "normative",
+      "basis": "Practical survival guidance offered as general information in Section VII.",
+      "check": "Review consistency with clinical harm-reduction guidance and legal confidentiality advice across jurisdictions.",
+      "section": "VII. Two Scales of Response",
+      "quote": "The goal is not to prove your innocence to the world. It is to stay alive and steady until conditions change.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C28",
+      "claim": "Recovery from custody-litigation injury resembles physical rehabilitation rather than returning to 'normal,' requiring deliberate rebuilding of safety, belonging, esteem, agency, broader identity, self-trust, and a future independent of institutional amends.",
+      "status": "normative",
+      "basis": "Post-litigation rehabilitation framework derived from the injury metaphor in Section VIII.",
+      "check": "Assess alignment with evidence-based trauma recovery and post-adversarial rehabilitation frameworks.",
+      "section": "VIII. Recovery From Injury",
+      "quote": "It is closer to rehabilitation after a physical injury. The scar remains and function returns unevenly, but movement, purpose, and a livable life become possible again.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C29",
+      "claim": "Courts must still consider mental health when it bears on child safety, but distress produced by the custody process itself is weak evidence of pre-existing unfitness and should be weighed that way.",
+      "status": "normative",
+      "basis": "Evidentiary-weighting principle stated in response to the child-safety objection in Section IX.",
+      "check": "Compare how forensic custody evaluation standards (e.g., APA Guidelines for Child Custody Evaluations) instruct evaluators to differentiate situational stress from enduring parental incapacity.",
+      "section": "IX. The Strongest Objections",
+      "quote": "Distress that the process itself produced is weak evidence of pre-existing unfitness, and it should be weighed that way.",
+      "inline_occurrences": 0
+    },
+    {
+      "id": "C30",
+      "claim": "Every custody restriction or supervision order should state a reason and a review date, and no adverse inference should be drawn from starting or declining mental health treatment.",
+      "status": "normative",
+      "status_note": "Appears as a trailing bullet after the Conclusion prose (line 166), apparently displaced from Section VII's institutional reform list.",
+      "basis": "Policy prescriptions mapped to reform priorities 13 and 14.",
+      "check": "Evaluate statutory and constitutional feasibility of mandatory review dates and evidentiary exclusions for treatment decisions in Ohio family courts.",
+      "section": "Conclusion",
+      "quote": "every restriction states a reason and a review date, and no adverse inference is drawn from starting or declining treatment",
+      "inline_occurrences": 0
+    }
+  ],
+  "references": [
+    {
+      "key": "orc-3109-04",
+      "citation": "Ohio Revised Code § 3109.04 (Allocating parental rights and responsibilities for care of children). Listed in essay YAML front matter."
+    },
+    {
+      "key": "ohio-sup-r-48",
+      "citation": "Supreme Court of Ohio, Rules of Superintendence Rule 48 (Guardians ad Litem). Listed in essay YAML front matter."
+    },
+    {
+      "key": "maslow1943",
+      "citation": "Maslow, Abraham H. (1943). Hierarchy of needs framework referenced in Section III."
+    },
+    {
+      "key": "dsm",
+      "citation": "American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders (DSM). Referenced as diagnostic frameworks in Section III."
+    }
+  ],
+  "stats": {
+    "total_claims": 30,
+    "by_status": {
+      "needs-source": 6,
+      "interpretation": 10,
+      "contested": 2,
+      "definition": 1,
+      "model": 3,
+      "hypothesis": 3,
+      "normative": 5
+    },
+    "needs_source_count": 6,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

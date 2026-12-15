@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination</h1>
+      
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "contractive-knot-theory-knots-as-persistent-forms-of-slack-elimination",
+  "title": "Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination",
+  "subtitle": null,
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T00:40:00Z"
+  },
+  "thesis": {
+    "statement": "Everyday knots—including topologically trivial tangles that refuse to untie under tightening—are best classified as nontrivial terminal patterns of a directed, slack-eliminating reduction system modulo neutral moves, with the barrier-weighted attractor graph serving as the primary invariant.",
+    "epistemic_status": "model",
+    "qualifiers": [
+      "The baseline toy-model ladder captures the frictionless, torsion-free limit; friction and twist enter as relevant control parameters creating additional protected sectors.",
+      "Empirical universality and phase-transition claims are explicitly posed as hypotheses pending execution of the Section 8.4 enumeration protocol."
+    ],
+    "underlying_assumptions": [
+      "Physical parameters such as tube thickness and tension act below the abstraction boundary as regularizations inducing effective contraction operators.",
+      "Intrinsic linear or cyclic order along the strand and an encounter structure suffice to capture tightening resistance without full Euclidean geometry.",
+      "Directed accessibility (preorder) rather than symmetric equivalence captures the irreversibility of slack removal."
+    ]
+  },
+  "limits": {
+    "summary": "The paper is mathematically rigorous in its finite rewriting definitions and Propositions 1-4, but it reports zero empirical results from its own enumeration protocol, leaving universality, Model C trapping, and phase transitions untested, while its renormalization-group vocabulary outruns discrete terminating dynamics.",
+    "paragraphs": [
+      "As the authors candidly note in Section 8.4, the paper is 'one experiment short of its own test': it specifies an exhaustive enumeration and corpus-clustering protocol across Models A, B, and C, but reports no computational census, basin sizes, or depth spectra. Consequently, the central programmatic claims—that universality classes exist across microscopic rules and that trapped fraction f(n, lambda) exhibits scaling phase behavior—remain unverified hypotheses.",
+      "The paper uses renormalization-group terminology ('relevant parameters', 'universality classes', 'renormalization operator R_C'), while acknowledging in Section 4.4 that for discrete terminating systems R_C stops after a few steps and behaves more like inherent-structure descent or normal-form projection. Whether depth-filtered attractor-graph equivalence actually yields nontrivial universality classes rather than realization-specific combinatorics is open.",
+      "In Section 2 and Section 9.3, friction and twist are separated out as relevant parameters that create slipknots, hitches, and plectonemes. Yet for everyday physical knots (shoelaces, sailing hitches, surgical sutures), friction and twist are not minor perturbations—they are the dominant stabilizing mechanisms, meaning the frictionless toy models may miss most of what makes real-world knots hold."
+    ],
+    "rival_accounts": [
+      "Physical-mechanics primacy: everyday knot persistence is fundamentally a continuum mechanics and Coulomb-friction phenomenon (capstan locking, elastic bending, Kirchhoff rods) that cannot be captured by frictionless combinatorial rewriting.",
+      "Classical-invariant + energy-landscape view: existing frameworks—combining ambient isotopy classes with ropelength or Möbius energy minima—already explain local trapping without inverting topology into metadata.",
+      "Grid/diagram-artifact view: non-confluence and finite-depth traps in Model A or lattice BFACF may reflect discretization artifacts of Reidemeister or cubic-lattice moves rather than universal physical attractors."
+    ],
+    "falsifiers": [
+      "Executing the Section 8.4 enumeration protocol reveals that Model C (flat) and virtual Model A have no nontrivial trapping or that Models A and B share no depth-filtered attractor-graph structure or scaling exponents.",
+      "The Applebaum et al. (2024) corpus of 2.6 million hard unknots fragments into thousands of unrelated, non-universal terminal patterns with no stable basin clustering.",
+      "Non-terminating continuous realizations yield primarily oscillating or propagating structures rather than stationary localized contraction patterns."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Classical knot theory classifies closed curves up to ambient isotopy, where a closed overhand knot is trivial even though pulling the cord tightens rather than unties it.",
+      "status": "fact",
+      "basis": "Standard definition of mathematical knot theory and ambient isotopy of S^1 in R^3.",
+      "check": "Verify that a closed loop containing an overhand tangle is ambient-isotopic to the unknot.",
+      "section": "1. Introduction: an inversion",
+      "quote": "Take a long cord, tie an overhand knot in its middle, and join the two ends. The resulting closed curve is the unknot."
+    },
+    {
+      "id": "C2",
+      "claim": "Contractive knot theory inverts classical knot theory by classifying irreversible contraction forms of a directed reduction system and treating topological type as an optional conserved label.",
+      "status": "model",
+      "basis": "Programmatic framing of the paper's abstraction.",
+      "check": "Evaluate whether the formal definitions in Section 4 operate without requiring ambient isotopy as the primary classification.",
+      "section": "1. Introduction: an inversion",
+      "quote": "Topology classifies reversible deformation classes. Contractive knot theory classifies irreversible contraction forms."
+    },
+    {
+      "id": "C3",
+      "claim": "Noninvertibility (erasing deformation history) is a property of any dissipative contraction, including frictionless gradient flows, rather than the signature of Coulomb friction.",
+      "status": "interpretation",
+      "basis": "Distinction between many-to-one descent maps and capstan-law frictional locking.",
+      "check": "Verify that frictionless curve-shortening or energy-descent flows map distinct initial states to identical local minima.",
+      "section": "2. The abstraction boundary",
+      "quote": "Any dissipative descent erases history, including a frictionless gradient flow. Noninvertibility is a property every contraction has, not the signature of friction."
+    },
+    {
+      "id": "C4",
+      "claim": "Slipknots, hitches, and plectonemes collapse in frictionless, torsion-free cords and become stable fixed points only when Coulomb friction or conserved twist is present.",
+      "status": "fact",
+      "basis": "Follows from the capstan relation T_out = T_in e^{mu Theta} and Calugareanu's theorem Lk = Tw + Wr, as documented in knot mechanics.",
+      "check": "Check Patil et al. (2020) and Maddocks & Keller (1987) on frictional self-locking and twist-writhe conversion.",
+      "section": "2. The abstraction boundary",
+      "quote": "Slipknots, hitches and plectonemes are stable in a frictional or twisted cord, yet collapse completely in a frictionless, torsion-free one."
+    },
+    {
+      "id": "C5",
+      "claim": "Slack-eliminating reduction defines a preorder (reflexive, transitive, non-symmetric) on configurations, permitting configurations to be topologically trivial yet unreachable from the trivial state by contraction alone.",
+      "status": "derived",
+      "basis": "Follows from Axiom A1 (monotonicity) and the existence of strict complexity-decreasing steps.",
+      "check": "Verify preorder axioms for ->_C* and non-symmetry whenever c(y) < c(x).",
+      "section": "3. Equivalence versus reduction",
+      "quote": "This relation is reflexive and transitive, so it is a preorder. It is generally not symmetric."
+    },
+    {
+      "id": "C6",
+      "claim": "Every configuration under an admissible operator satisfying A1-A2 has at least one terminal contractive descendant, and every terminal class is a fixed point of R_C when L and N are idempotent and preserve terminality.",
+      "status": "derived",
+      "basis": "Proved in Proposition 1 directly from finite termination modulo neutrality (A2).",
+      "check": "Audit the 4-line proof of Proposition 1 in Section 6.",
+      "section": "6. Basic structural results",
+      "quote": "If C satisfies A1–A2, every configuration has at least one contractive descendant whose class is terminal."
+    },
+    {
+      "id": "C7",
+      "claim": "Every topologically protected pattern is contractively protected under any admissible operator whose moves respect topological equivalence.",
+      "status": "derived",
+      "basis": "Proved in Proposition 2: if every contractive step preserves ~, reaching [1] implies x ~ 1.",
+      "check": "Verify the contrapositive in Proposition 2.",
+      "section": "6. Basic structural results",
+      "quote": "If x \\not\\sim \\mathbf{1}, then x does not lie in the weak basin of \\mathbf{1} for any admissible C whose moves lie inside the realization's notion of topological equivalence."
+    },
+    {
+      "id": "C8",
+      "claim": "In the diagrammatic realization (R1-, R2- modulo R3), contractive trapping is not an ambient isotopy invariant.",
+      "status": "derived",
+      "basis": "Proved in Proposition 3 using Goeritz (1934) and Kauffman-Lambropoulou (2006) hard unknot diagrams.",
+      "check": "Verify that the Culprit diagram is an unknot admitting no R1- or R2- move in its R3-orbit.",
+      "section": "6. Basic structural results",
+      "quote": "In this realization there exist topologically equivalent states x \\sim y such that x is contractively trapped and y is not."
+    },
+    {
+      "id": "C9",
+      "claim": "In the diagrammatic realization modulo R3, contraction is non-confluent even within the unknot class, splitting it into multiple overlapping basins generated by local critical pairs and coherence peaks.",
+      "status": "derived",
+      "basis": "Proved in Proposition 4 via Baader & Nipkow (1998) Church-Rosser equivalence and Huet's (1980) local coherence criterion.",
+      "check": "Verify that a hard unknot H and trivial diagram O are equivalent under Reidemeister moves yet terminal in distinct R3-classes.",
+      "section": "6. Basic structural results",
+      "quote": "In the diagrammatic realization of Proposition 3, taken modulo R3, the reduction \\Rightarrow_C is not confluent."
+    },
+    {
+      "id": "C10",
+      "claim": "Lackenby (2015) established a polynomial upper bound of at most (236c)^11 Reidemeister moves to unknot a c-crossing unknot diagram, making diagrammatic contractive depth decidable.",
+      "status": "fact",
+      "basis": "Cited from Lackenby (2015), Annals of Mathematics 182, 491-564.",
+      "check": "Verify the (236c)^11 bound in Lackenby (2015).",
+      "section": "6. Basic structural results",
+      "quote": "Lackenby (2015) improved it to a polynomial bound, at most (236c)^{11} moves for a diagram with c crossings"
+    },
+    {
+      "id": "C11",
+      "claim": "Applebaum et al. (2024) constructed a dataset of roughly 2.6 million distinct hard unknot diagrams, mostly with fewer than 35 crossings.",
+      "status": "fact",
+      "basis": "Cited from Applebaum et al. (2024), arXiv:2409.09032.",
+      "check": "Verify dataset size and crossing-number range in arXiv:2409.09032.",
+      "section": "7. Related work and the location of the gap",
+      "quote": "Applebaum et al. (2024) used reinforcement learning to search for unknotting sequences and report a dataset of roughly 2.6 million distinct hard unknot diagrams, most with fewer than 35 crossings."
+    },
+    {
+      "id": "C12",
+      "claim": "Pieranski, Przybyl, and Stasiak (2001) demonstrated Gordian unknots: closed tubes of finite thickness that are topologically trivial but cannot be deformed into a round circle without self-intersection.",
+      "status": "fact",
+      "basis": "Cited from Pieranski, Przybyl, and Stasiak (2001), European Physical Journal E 6.",
+      "check": "Verify Gordian unknot construction in Pieranski et al. (2001).",
+      "section": "7. Related work and the location of the gap",
+      "quote": "Pieranski, Przybyl and Stasiak (2001) used simulations to construct closed tubes of finite length and thickness that are topologically trivial but cannot be deformed into a round circle without violating the thickness constraint."
+    },
+    {
+      "id": "C13",
+      "claim": "Replacing scalar slack with a slack-accessibility graph S_x of redexes and neutral transport turns trapping into a cut/connectivity property of the transport graph.",
+      "status": "conjecture",
+      "basis": "Explicitly marked by the authors as an open possibility ('We do not know whether such an invariant exists').",
+      "check": "Test whether min-cut or flow invariants on S_x predict terminal survival in Model A or B.",
+      "section": "5. Two conceptual refinements",
+      "quote": "We do not know whether such an invariant exists. If it does, the slogan becomes literal: a knot is a defect in slack conductivity."
+    },
+    {
+      "id": "C14",
+      "claim": "Full BFACF moves are ergodic within each knot type for lattice polygons, whereas restricted (-2, 0) contractive dynamics is non-ergodic and produces frozen states.",
+      "status": "fact",
+      "basis": "Cited from Janse van Rensburg & Whittington (1991) and Madras & Slade (1993).",
+      "check": "Verify BFACF ergodicity and (-2, 0) trapping results in Janse van Rensburg & Whittington (1991).",
+      "section": "8. Minimal toy models",
+      "quote": "First, the full BFACF move set is ergodic within each knot type for lattice polygons (Janse van Rensburg and Whittington, 1991)."
+    },
+    {
+      "id": "C15",
+      "claim": "In the worked Model A trace, an 11-crossing word with a nested trefoil and two curls reduces via R1-, isolated-interval excision, and relabeling to the terminal multiset {T, T}.",
+      "status": "derived",
+      "basis": "Explicit step-by-step symbolic derivation in Section 8.5.",
+      "check": "Replay the two R1- steps and isolated-interval excision on the word in Section 8.5.",
+      "section": "8. Minimal toy models",
+      "quote": "Normalization. Relabeling gives the multiset {T, T}."
+    },
+    {
+      "id": "C16",
+      "claim": "Different microscopic contraction rules (such as Models A, B, and thick-tube flows) belong to common universality classes detectable via depth-filtered attractor graphs or trapped-fraction scaling f(n, lambda).",
+      "status": "hypothesis",
+      "basis": "Central empirical prediction of the program, untested in the paper.",
+      "check": "Run the Section 8.4 enumeration protocol across Models A, B, and C and compare scaling exponents.",
+      "section": "9. Phases, hierarchy and protected sectors",
+      "quote": "Very different microscopic rules, such as Models A and B or a continuous thick-tube flow, should show the same transition and the same scaling exponents if they belong to one class."
+    },
+    {
+      "id": "C17",
+      "claim": "Contraction patterns fall into three protected sectors—topological, contractive, and operator-specific—corresponding to three kinds of contractive charge.",
+      "status": "model",
+      "basis": "Structural stratification of terminal patterns by which moves can annihilate them.",
+      "check": "Verify whether every terminal pattern in framed/frictional Model A falls cleanly into one of the three sectors.",
+      "section": "9. Phases, hierarchy and protected sectors",
+      "quote": "The three sectors then correspond to three kinds of charge"
+    }
+  ],
+  "references": [
+    {
+      "key": "applebaum2024",
+      "citation": "Applebaum, T., Blackwell, S., Davies, A., Edlich, T., Juhász, A., Lackenby, M., Tomašev, N., and Zheng, D. (2024). The unknotting number, hard unknot diagrams, and reinforcement learning. arXiv:2409.09032."
+    },
+    {
+      "key": "baader1998",
+      "citation": "Baader, F., and Nipkow, T. (1998). Term Rewriting and All That. Cambridge University Press."
+    },
+    {
+      "key": "goeritz1934",
+      "citation": "Goeritz, L. (1934). Bemerkungen zur Knotentheorie. Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg, 10, 201–210."
+    },
+    {
+      "key": "huet1980",
+      "citation": "Huet, G. (1980). Confluent reductions: abstract properties and applications to term rewriting systems. Journal of the ACM, 27, 797–821."
+    },
+    {
+      "key": "janse1991",
+      "citation": "Janse van Rensburg, E. J., and Whittington, S. G. (1991). The BFACF algorithm and knotted polygons. Journal of Physics A, 24, 5553–5567."
+    },
+    {
+      "key": "kauffman2006",
+      "citation": "Kauffman, L. H., and Lambropoulou, S. (2006). Hard unknots and collapsing tangles. arXiv:math/0601525."
+    },
+    {
+      "key": "lackenby2015",
+      "citation": "Lackenby, M. (2015). A polynomial upper bound on Reidemeister moves. Annals of Mathematics, 182, 491–564."
+    },
+    {
+      "key": "madras1993",
+      "citation": "Madras, N., and Slade, G. (1993). The Self-Avoiding Walk. Birkhäuser."
+    },
+    {
+      "key": "patil2020",
+      "citation": "Patil, V. P., Sandt, J. D., Kolle, M., and Dunkel, J. (2020). Topological mechanics of knots and tangles. Science, 367, 71–75."
+    },
+    {
+      "key": "pieranski2001",
+      "citation": "Pieranski, P., Przybyl, S., and Stasiak, A. (2001). Gordian unknots. European Physical Journal E, 6, 123–128."
+    }
+  ],
+  "stats": {
+    "total_claims": 17,
+    "by_status": {
+      "fact": 6,
+      "model": 2,
+      "interpretation": 1,
+      "derived": 6,
+      "conjecture": 1,
+      "hypothesis": 1
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

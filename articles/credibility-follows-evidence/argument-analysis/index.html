@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — Credibility Follows Evidence</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>Credibility Follows Evidence</h1>
+      <p class="subtitle">Why &quot;always believe&quot; fails accusers and accused alike</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "credibility-follows-evidence",
+  "title": "Credibility Follows Evidence",
+  "subtitle": "Why \"always believe\" fails accusers and accused alike",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-18T22:46:00Z"
+  },
+  "thesis": {
+    "statement": "Any rule that assigns truth by the identity of the speaker rather than by the evidence is incompatible with due process and equal treatment, and ultimately harms both the wrongly accused and genuine survivors; credibility must follow evidence for every claim and every speaker.",
+    "epistemic_status": "normative",
+    "qualifiers": [
+      "Targets automatic credibility as a literal institutional decision rule ('always believe'), not the corrective principle 'take claims seriously and investigate'.",
+      "Does not claim that most abuse allegations are false, that women lie more than men, or that abuse reports should be met with suspicion.",
+      "Does not argue for weakening or raising the barrier to fast, low-barrier ex parte emergency protection orders under ORC § 3113.31.",
+      "Focused concretely on adversarial legal and institutional proceedings, especially Ohio family courts."
+    ],
+    "underlying_assumptions": [
+      "Equal treatment before the law requires that sex and speaker identity be irrelevant to how a person's credibility is judged.",
+      "Human judgment is fallible, making procedural safeguards (presumption of innocence, burden of proof, confrontation, findings before consequences) necessary to prevent oppression.",
+      "Individuals and institutions respond predictably to the incentives and risk asymmetries created by decision rules.",
+      "The evidentiary value of genuine abuse reports depends on an institution's perceived ability to separate corroborated claims from bare assertions."
+    ]
+  },
+  "limits": {
+    "summary": "The essay presents a coherent structural critique of literal identity-based credibility rules, but it lacks cited primary decisions documenting where that literal rule operates in practice and relies on untested signaling-theory hypotheses for its spillover and deterrence claims.",
+    "paragraphs": [
+      "The essay's sharpest empirical vulnerability is the gap between its target and its evidence. It explicitly concedes that 'take every claim seriously and investigate' is defensible and narrows its attack to the literal decision rule 'always believe.' Yet the draft contains no citations—and includes an inline editorial placeholder asking for published decisions from campus, workplace, and Ohio family-court proceedings. Without documented cases showing that literal identity-based deference (rather than ordinary precautionary risk aversion or contested fact-finding) is actually driving outcomes, the essay remains vulnerable to the objection that it critiques an overstated version of an evolving norm.",
+      "Several load-bearing causal steps rest on theoretical deduction from signaling economics rather than empirical verification. The claims that pooling corroborated reports with bare assertions measurably erodes judicial and public trust in genuine survivors (C17), and that penalizing knowingly false allegations protects genuine reporters (C24), are plausible hypotheses. They are not established facts. Critics in domestic-violence scholarship argue that penalties for false reporting can produce a chilling effect—deterring genuine survivors whose accounts lack third-party corroboration because they fear being disbelieved and sanctioned.",
+      "Finally, the essay's historical analogies and error-cost framing flatten important asymmetries. Invoking Emmett Till, the Scottsboro Boys, and the Central Park Five powerfully illustrates how unchecked accusation compounds racial bias, but it compares civil precautionary orders to Jim Crow racial violence, capital jeopardy, and coerced confessions. In family court, Type I errors (wrongly restricting contact) and Type II errors (failing to protect a child from severe abuse) are not symmetrical in severity or irreversibility. Moreover, the proposal for expedited full hearings and written findings across all 88 Ohio counties does not specify resource costs, docket impacts, or the exact evidentiary standard required to keep an emergency restriction in place."
+    ],
+    "rival_accounts": [
+      "Precautionary child-safety risk aversion rather than identity-based deference: family-court judges may impose interim contact restrictions on unverified allegations because of statutory child-safety mandates and irreversible harm asymmetry, regardless of the accuser's gender.",
+      "Resource constraints and docket inertia: delayed full hearings and missing written findings across Ohio's 88 counties may stem from overloaded dockets, magistrate shortages, and procedural bottlenecks rather than ideological adherence to an 'always believe' norm.",
+      "Non-literal corrective norm in practice: most institutions and advocates invoking 'believe women' may be applying a rebuttable intake presumption ('investigate in good faith') rather than a literal decision rule of automatic infallibility, making observed errors ordinary fact-finding failures rather than structural identity bias."
+    ],
+    "falsifiers": [
+      "A systematic audit of published Ohio family-court decisions and domestic-violence dockets showing that ongoing post-emergency contact restrictions are routinely supported by written evidentiary findings rather than entered on untested allegations.",
+      "Empirical studies of jurisdictions that enacted penalties for knowingly false allegations showing either no measurable reduction in strategic filings or a significant chilling effect that deters genuine survivors from reporting.",
+      "Longitudinal survey or mock-jury evidence indicating that survivor-centered intake norms do not cause judges, juries, or the public to discount corroborated abuse claims as a class.",
+      "Case-file or experimental evidence demonstrating that family-court judges impose precautionary restrictions at comparable rates regardless of the accuser's sex when presented with identical fact patterns."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "For generations, people who reported sexual assault and domestic violence were routinely disbelieved, dismissed, or blamed, and police and institutions frequently failed to investigate.",
+      "status": "fact",
+      "status_note": "widely documented historical pattern; uncited in this draft",
+      "basis": "Historical background context for the origin of 'believe women' in Section I.",
+      "check": "Review historical and criminological literature on under-investigation and attrition rates in sexual assault and domestic violence cases.",
+      "section": "I. A Correction That Overshot",
+      "quote": "For generations, people who reported sexual assault and domestic violence were routinely disbelieved, dismissed, or blamed."
+    },
+    {
+      "id": "C2",
+      "claim": "Through repetition and moral momentum, the corrective norm 'take claims seriously' hardened in some settings into a literal rule of 'always believe' with no room for evidence, context, or counter-narrative.",
+      "status": "needs-source",
+      "status_note": "asserts contemporary institutional adoption without cited policies or cases",
+      "basis": "Asserted in Section I as the premise for why a corrective norm overshot.",
+      "check": "Cite specific institutional policies, training manuals, or adjudicated decisions adopting automatic credibility without evidentiary weighing.",
+      "section": "I. A Correction That Overshot",
+      "quote": "\"take claims seriously\" hardened in some settings into \"always believe\": no exceptions, no room for evidence, context, or counter-narrative."
+    },
+    {
+      "id": "C3",
+      "claim": "Automatic deference to one side in an accusation is not justice, but the abdication of it.",
+      "status": "interpretation",
+      "basis": "Conceptual argument characterizing deference without scrutiny as incompatible with adjudication.",
+      "check": "Evaluate whether procedural-justice frameworks regard unexamined deference to a claimant as legitimate adjudication.",
+      "section": "I. A Correction That Overshot",
+      "quote": "automatic deference is not justice. It is the abdication of it."
+    },
+    {
+      "id": "C4",
+      "claim": "A credibility rule tied to the speaker's sex is logically incompatible with a commitment to equal treatment in which sex never determines how a person is treated.",
+      "status": "derived",
+      "basis": "Direct logical contrast between sex-neutral equal treatment and sex-based credibility assignment.",
+      "check": "Check the logical consistency of holding both premises simultaneously when belief triggers differential institutional consequences.",
+      "section": "II. Two Commitments That Cannot Coexist",
+      "quote": "You cannot hold both that sex must never determine how someone is treated and that sex must determine how someone is believed."
+    },
+    {
+      "id": "C5",
+      "claim": "Belief in an accusation is not a mere courtesy, but the gateway to investigation, reputation, custody, employment, and sometimes incarceration.",
+      "status": "interpretation",
+      "basis": "Characterization of downstream legal, social, and economic consequences triggered by initial credibility judgments.",
+      "check": "Trace how initial credibility determinations in criminal, workplace, campus, and custody proceedings affect interim restrictions and outcomes.",
+      "section": "II. Two Commitments That Cannot Coexist",
+      "quote": "Belief is not a courtesy. It is the gateway to every later consequence: investigation, reputation, custody, employment, and sometimes incarceration."
+    },
+    {
+      "id": "C6",
+      "claim": "Granting automatic credibility to one class of speaker collapses testimony from a separating equilibrium—where evidentiary testing differentiates honest from fabricated accounts—into a pooling equilibrium where truthful and strategic accusers receive the same outcome.",
+      "status": "model",
+      "status_note": "signaling-economics analogy used as a structural lens",
+      "basis": "Application of Spence/Crawford-Sobel signaling theory to institutional testimony.",
+      "check": "Assess whether real-world accusation settings satisfy the payoff and verification assumptions of a separating-to-pooling signaling model.",
+      "section": "II. Two Commitments That Cannot Coexist",
+      "quote": "moving from a separating equilibrium, where honesty is rewarded and fabrication is filtered out, to a pooling equilibrium, where every claim is treated the same."
+    },
+    {
+      "id": "C7",
+      "claim": "Structural harm refers to rules that do not explicitly attack or dehumanize a group, but quietly redistribute credibility, presumption, and institutional trust below the threshold of hate-speech statutes.",
+      "status": "definition",
+      "basis": "Stipulated definition distinguishing indirect institutional asymmetry from explicit hostility.",
+      "check": "Verify internal consistency of how the term is used throughout Section III and the rest of the essay.",
+      "section": "III. Not Hate Speech, Still a Harm",
+      "quote": "rules that do not attack a group directly but quietly redistribute credibility, presumption, and institutional trust."
+    },
+    {
+      "id": "C8",
+      "claim": "Although 'always believe' is not hate speech, it functions as a structural thumb on the scale by making the accused's denials weigh less than the accusation in courtrooms and custody hearings.",
+      "status": "interpretation",
+      "basis": "Analytical reading of how an automatic-credibility norm affects evidentiary weighting in adversarial settings.",
+      "check": "Examine whether courts actually discount denials systematically under such norms relative to baseline credibility assessments.",
+      "section": "III. Not Hate Speech, Still a Harm",
+      "quote": "It says, functionally, that their denials weigh less than the accusation. That is not incitement. It is a thumb on the scale"
+    },
+    {
+      "id": "C9",
+      "claim": "Taken literally, an 'always believe' rule inverts the presumption of innocence, burden of proof, right to confront evidence, and requirement of findings before consequences.",
+      "status": "derived",
+      "basis": "Structural comparison between literal automatic credibility and standard due-process pillars.",
+      "check": "Compare each listed due-process safeguard against a decision rule that treats an uncontested accusation as dispositive.",
+      "section": "IV. The Collision With Due Process",
+      "quote": "\"Always believe,\" taken literally, inverts each of them: presumed guilt, a reversed burden, and deference in place of scrutiny."
+    },
+    {
+      "id": "C10",
+      "claim": "In family court, a parent who contests an allegation too forcefully risks being labeled 'high conflict,' turning vigorous defense into perceived evidence of guilt while restrictions are entered without findings.",
+      "status": "needs-source",
+      "status_note": "inline HTML comment in Section IV explicitly flags missing published decisions",
+      "basis": "Asserted in Section IV; source markdown contains an editorial placeholder requesting published decisions rather than anecdotes.",
+      "check": "Locate published Ohio family-court appellate decisions documenting restrictions entered without findings or 'high conflict' penalization of contested denials.",
+      "section": "IV. The Collision With Due Process",
+      "quote": "a parent who contests an allegation too forcefully risks being called \"high conflict.\""
+    },
+    {
+      "id": "C11",
+      "claim": "In the Emmett Till, Scottsboro Boys, and Central Park Five cases, automatic credibility ran toward the accuser and against Black defendants, producing catastrophic miscarriages of justice.",
+      "status": "fact",
+      "status_note": "well-documented historical cases; primary sources not cited in essay",
+      "basis": "Established American legal and historical record.",
+      "check": "Verify trial transcripts, appellate rulings, and subsequent exonerations/historical inquiries for all three cases.",
+      "section": "V. History Already Ran This Experiment",
+      "quote": "Emmett Till, the Scottsboro Boys, the Central Park Five. In each, automatic credibility ran toward the accuser and against Black defendants, with catastrophic results."
+    },
+    {
+      "id": "C12",
+      "claim": "A contemporary rule instructing institutions to 'always believe' an accuser reactivates the same structural mechanism of identity-based automatic credibility demonstrated in those historical miscarriages of justice.",
+      "status": "interpretation",
+      "basis": "Analogical comparison isolating automatic credibility as a shared mechanism across distinct historical contexts.",
+      "check": "Evaluate whether the analogy holds given differences in criminal jeopardy, racialized state violence, and modern civil procedure.",
+      "section": "V. History Already Ran This Experiment",
+      "quote": "A rule that tells institutions to \"always believe\" an accuser does not erase that history. It reactivates the mechanism."
+    },
+    {
+      "id": "C13",
+      "claim": "Family-court judges bear little visible cost when restricting parental contact on an allegation that turns out to be false, but risk public disaster if they decline to restrict contact on an allegation that turns out to be true.",
+      "status": "needs-source",
+      "status_note": "empirical claim about judicial incentives and career/public costs without cited studies",
+      "basis": "Institutional incentive reasoning in Section VI.",
+      "check": "Audit judicial disciplinary records, election coverage, appellate reversals, and empirical judicial-behavior studies on error-cost asymmetry in family court.",
+      "section": "VI. In Family Court",
+      "quote": "A judge who restricts contact on an allegation that turns out false bears little visible cost. A judge who declines to restrict contact on an allegation that turns out true may face public disaster."
+    },
+    {
+      "id": "C14",
+      "claim": "In family courts combining precautionary risk asymmetry with automatic-belief norms, allegations are treated as established before any hearing, contact is curtailed without findings, and some parties use allegations as leverage.",
+      "status": "needs-source",
+      "status_note": "empirical assertion about family-court outcomes lacking cited docket data or published cases",
+      "basis": "Asserted in Section VI as a predictable consequence of judicial risk asymmetry.",
+      "check": "Examine docket-level statistics on ex parte continuance durations, written-finding rates, and post-hearing outcomes across Ohio counties.",
+      "section": "VI. In Family Court",
+      "quote": "Allegations are treated as established well before any hearing. Contact is curtailed on precautionary logic rather than findings. Some parties learn that an allegation is leverage."
+    },
+    {
+      "id": "C15",
+      "claim": "Any adversarial process that grants automatic credibility to one side will be exploited by some participants because of what the system rewards, regardless of which group holds that tool.",
+      "status": "interpretation",
+      "basis": "General incentive-based claim about adversarial systems independent of speaker demographics.",
+      "check": "Compare rates of strategic filing across different legal contexts where asymmetric presumptions or unilateral leverage exist.",
+      "section": "VI. In Family Court",
+      "quote": "any adversarial process that grants automatic credibility to one side will be exploited by some of the people who pass through it. The reason is not who they are but what the system rewards."
+    },
+    {
+      "id": "C16",
+      "claim": "Wrongly accused parents and their children suffer concrete harm when allegations that were never tested result in prolonged loss of contact.",
+      "status": "interpretation",
+      "basis": "Assessment of familial and psychological harms from protracted, untested parenting-time restrictions.",
+      "check": "Review developmental and family-law research on the impact of prolonged separation from a non-abusive parent.",
+      "section": "VII. Who Is Harmed",
+      "quote": "The obvious victims are people wrongly accused, and their children, who may lose a parent for reasons that were never tested."
+    },
+    {
+      "id": "C17",
+      "claim": "When a system stops distinguishing corroborated claims from bare assertions, juries, judges, and the public learn to discount allegations as a class, harming genuine survivors.",
+      "status": "hypothesis",
+      "status_note": "testable spillover effect derived from signaling model; no empirical study cited",
+      "basis": "Derived from the pooling-equilibrium logic introduced in Section II.",
+      "check": "Conduct longitudinal surveys or mock-jury experiments comparing trust in corroborated claims under high-scrutiny vs. automatic-deference norms.",
+      "section": "VII. Who Is Harmed",
+      "quote": "Juries, judges, and the public learn to discount allegations as a class. Weaponizable systems do not only harm the falsely accused. They erode trust in the claims they were built to protect."
+    },
+    {
+      "id": "C18",
+      "claim": "For universities, employers, and agencies, adopting 'we believed the accuser' functions as an individually rational liability shield because error costs are externalized onto the accused and genuine victims.",
+      "status": "interpretation",
+      "basis": "Institutional blame-avoidance and liability analysis in Section VIII.",
+      "check": "Compare institutional legal exposure, Title IX/HR litigation outcomes, and reputational fallout across competing response strategies.",
+      "section": "VIII. Who Benefits",
+      "quote": "For a university, employer, or agency, \"we believed the accuser\" works as a liability shield. It is individually rational for each institution to adopt it"
+    },
+    {
+      "id": "C19",
+      "claim": "Intermediaries—including lawyers, media, and advocacy groups across the spectrum—benefit from the conflict, motion practice, and simplified moral narratives produced by automatic-credibility disputes.",
+      "status": "interpretation",
+      "basis": "Political-economy observation regarding fee-generating litigation and attention economies.",
+      "check": "Assess litigation-cost data and media-engagement metrics around contested allegation cases.",
+      "section": "VIII. Who Benefits",
+      "quote": "Lawyers benefit from more motions and hearings. Media benefit from instant villains and instant victims. Advocacy on every side benefits from simple, emotional narratives."
+    },
+    {
+      "id": "C20",
+      "claim": "No single institution has a strong incentive to unilaterally adopt an evidence-proportional standard, because doing so alone exposes it to the reputational risk of appearing to side with the accused.",
+      "status": "hypothesis",
+      "status_note": "collective-action claim about unilateral reform risk; empirically untested here",
+      "basis": "Game-theoretic framing of reputational risk in Section VIII.",
+      "check": "Study institutions that independently shifted toward stricter evidentiary procedures and measure subsequent reputational, legal, or regulatory backlash.",
+      "section": "VIII. Who Benefits",
+      "quote": "the one that adopts a slower, evidence-proportional standard alone takes the reputational risk of appearing to \"side with the accused.\""
+    },
+    {
+      "id": "C21",
+      "claim": "Even if false allegations are rare and under-reporting remains serious, a decision rule must be judged by how it handles every case it touches, including the minority of cases handled badly.",
+      "status": "normative",
+      "basis": "Principle of individual justice and error-correction in institutional design.",
+      "check": "Weigh competing ethical frameworks (deontological individual-rights protection vs. utilitarian base-rate error minimization).",
+      "section": "IX. The Strongest Objections",
+      "quote": "A standard that is right most of the time and unappealable the rest of the time is not a good standard."
+    },
+    {
+      "id": "C22",
+      "claim": "Ex parte and emergency civil protection orders under ORC § 3113.31 must remain fast and low-barrier, paired with a quick full hearing and findings before restrictions continue beyond the emergency period.",
+      "status": "normative",
+      "basis": "Policy carveout and reform proposal (priority 9) balancing immediate safety with procedural fairness.",
+      "check": "Verify statutory timelines in ORC § 3113.31 and assess whether expedited post-emergency hearings are operationally feasible across Ohio counties.",
+      "section": "IX. The Strongest Objections",
+      "quote": "Ex parte and emergency civil protection orders under ORC § 3113.31 must remain fast and low-barrier."
+    },
+    {
+      "id": "C23",
+      "claim": "The proper adjudicative standard is neither 'always believe' nor 'never believe,' but believing claims in proportion to the evidence—investigating promptly, preserving due process, and weighing corroboration, consistency, motive, and context over speaker identity.",
+      "status": "normative",
+      "basis": "Core prescriptive alternative articulated in Section X.",
+      "check": "Evaluate how evidence-proportional standards map onto existing rules of evidence and civil/criminal burdens of proof.",
+      "section": "X. What Should Replace It",
+      "quote": "believe claims in proportion to the evidence that supports them."
+    },
+    {
+      "id": "C24",
+      "claim": "Imposing consequences for knowingly false allegations protects genuine reporters by preserving the evidentiary value of a report.",
+      "status": "hypothesis",
+      "status_note": "deterrence and signal-preservation claim; debated empirically regarding chilling effects",
+      "basis": "Incentive-based corollary of the signaling model in Section X.",
+      "check": "Review empirical studies comparing reporting rates, false-report rates, and chilling effects in jurisdictions with and without perjury/false-report enforcement.",
+      "section": "X. What Should Replace It",
+      "quote": "imposing consequences for knowingly false allegations, which protects genuine reporters by protecting the value of a report."
+    },
+    {
+      "id": "C25",
+      "claim": "To overcome individual institutional risk aversion, evidence-proportional credibility should be codified into binding statewide rules across all 88 Ohio counties requiring expedited hearings on emergency restrictions and written findings before ongoing restrictions.",
+      "status": "normative",
+      "basis": "Statewide legislative and rulemaking prescription derived from the collective-action argument in Section VIII.",
+      "check": "Assess statutory and rule-making authority of the Ohio General Assembly and Supreme Court of Ohio to mandate uniform timelines and written findings.",
+      "section": "X. What Should Replace It",
+      "quote": "In Ohio, that means expedited hearings on emergency restrictions, written findings before restrictions continue, and consistent standards across all 88 counties."
+    },
+    {
+      "id": "C26",
+      "claim": "Building systems that take every claim seriously, test every claim fairly, and assign credibility to evidence rather than identity is the only foundation on which justice for both victims and the accused can be built.",
+      "status": "interpretation",
+      "basis": "Concluding synthesis combining the essay's normative and structural arguments.",
+      "check": "Consider whether alternative hybrid institutional designs (e.g., investigative inquisitorial models or restorative justice) also achieve fairness for both parties.",
+      "section": "Conclusion",
+      "quote": "It is the only foundation on which justice for victims, and for everyone else, can be built."
+    }
+  ],
+  "references": [],
+  "stats": {
+    "total_claims": 26,
+    "by_status": {
+      "fact": 2,
+      "needs-source": 4,
+      "interpretation": 9,
+      "derived": 2,
+      "model": 1,
+      "definition": 1,
+      "hypothesis": 3,
+      "normative": 4
+    },
+    "needs_source_count": 4,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

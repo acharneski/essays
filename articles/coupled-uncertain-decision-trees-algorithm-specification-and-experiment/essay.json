@@ -1,0 +1,420 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "coupled-uncertain-decision-trees-algorithm-specification-and-experiment",
+  "title": "Coupled Uncertain Decision Trees: Algorithm Specification and Experiment Plan",
+  "subtitle": null,
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2026-12-19",
+  "date_updated": "2026-12-19",
+  "classification": {
+    "type": "technical",
+    "mode": "formal",
+    "voice": "author",
+    "persona": null,
+    "audience": "Machine learning researchers and probabilistic-systems engineers",
+    "numbering": "decimal",
+    "ledger": "none",
+    "math": true,
+    "code_languages": [],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "This specification defines Coupled Uncertain Decision Trees (CUDT), an algorithm and staged 12-experiment evaluation plan for learning decision-tree theories from box-uncertain features and partial labels. Each observation is compiled against a master tree into a persistent subordinate point-tree whose leaves represent fragments with cached geometric prior masses, enabling fixed-topology inference without repeated re-splitting. A strict epistemic firewall separates hard anchor-based Clopper-Pearson support contraction (SUPPORT SOLVE) from leave-one-out variational free-energy optimization (SOLVE), repulsive exploration of near-equivalent latent Rashomon sets (CHALLENGE), and conditional fragment mass envelopes (BOUNDS), while reporting underdetermination as a first-class output.",
+  "one_line_summary": "A formal specification and staged experiment plan for decision trees over interval-uncertain data that compile observations into persistent point-trees, separate hard support contraction from soft inference, and map latent Rashomon sets.",
+  "central_question": "How can decision-tree learning jointly infer partitions, contract uncertain observation supports, and characterize competing latent explanations without manufacturing false certainty?",
+  "topics": [
+    "machine-learning",
+    "decision-trees",
+    "uncertainty-quantification",
+    "variational-inference",
+    "rashomon-sets"
+  ],
+  "tags": [
+    "point-tree",
+    "box-consistency",
+    "clopper-pearson",
+    "leave-one-out-em",
+    "latent-rashomon-set",
+    "epistemic-firewall",
+    "partial-labels",
+    "credal-coverage",
+    "underdetermination",
+    "measurement-recommendation"
+  ],
+  "thesis": {
+    "statement": "Compiling box-uncertain observations into persistent point-trees coupled with a strict epistemic firewall between hard anchor-based support contraction and soft leave-one-out variational inference enables joint partition learning, backward uncertainty tightening, and honest characterization of competing latent Rashomon theories without self-consumption or false certainty.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "First prototype scope is restricted to bounded numeric features, axis-aligned box uncertainty, categorical/partial labels, and fixed-topology core operations before structural learning.",
+      "Explicitly concedes that uncertain decision trees themselves are not novel; novelty claims are restricted to the persistent coupled point-tree, joint anchor contraction with partial-label disambiguation, the hard/soft firewall, and the latent Rashomon set.",
+      "Acknowledges that BOUNDS envelopes are inner or conditional approximations rather than certified global outer bounds for the non-convex coupled problem."
+    ],
+    "underlying_assumptions": [
+      "Independent axis-aligned box uncertainty is a useful first-approximation representation, though E5 tests its breakdown under correlated diagonal uncertainty.",
+      "Sufficient singleton-label anchors exist (10-20% anchor floor in experiments, or subtree anchors) for Clopper-Pearson exclusion tests to operate without becoming inert in high dimensions.",
+      "The free-energy objective F(θ) accurately captures the trade-off between label explanation and divergence from the geometric prior π."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Compiling each box observation against the master tree into a persistent, sparse point-tree factorizes geometric prior mass along dimensions without forming d-dimensional volumes and turns learning into mass redistribution over fixed topology.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": ["THESIS"],
+      "evidence_ids": [],
+      "section_ref": "3.3 Compiled observation (point-tree)",
+      "source_quote": "Splitting compiles uncertainty into topology once. After that, most learning is redistribution of mass over a fixed topology rather than repeated re-splitting."
+    },
+    {
+      "id": "P2",
+      "statement": "Six binding design principles—the epistemic firewall (P1), monotone box contraction (P2), no self-consumption via leave-one-out and marginalized partial labels (P3), reporting underdetermination (P4), separating topology from inference (P5), and rebuilding only from hard supports (P6)—prevent manufactured confidence.",
+      "role": "warrant",
+      "epistemic_status": "normative",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E3", "E4"],
+      "section_ref": "4. Design Principles",
+      "source_quote": "Weights never silently become support. A model assigning 99% of a point's mass to one cell has not measured that point."
+    },
+    {
+      "id": "P3",
+      "statement": "SUPPORT SOLVE uses family-wise corrected Clopper-Pearson binomial bounds over singleton anchors and synchronous face-erosion sweeps to contract supports monotonically and order-invariantly while flagging contradictions instead of producing empty supports.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": ["THESIS", "P2"],
+      "evidence_ids": ["E1"],
+      "section_ref": "5.3 SUPPORT SOLVE (monotone contraction)",
+      "source_quote": "Termination is guaranteed: supports only shrink, and only through a finite set of thresholds."
+    },
+    {
+      "id": "P4",
+      "statement": "SOLVE minimizes a leave-one-out free-energy functional with marginalized partial labels, CHALLENGE repels from the nearest prior theory within tolerance ε to map latent Rashomon sets, and BOUNDS computes ensemble and 1D-bisected local convex envelopes.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E2"],
+      "section_ref": "5.4 SOLVE (distribution solve within fixed support)",
+      "source_quote": "The most distinctive output is a latent Rashomon set: theories that agree closely on predictions but disagree on where the observations actually were."
+    },
+    {
+      "id": "P5",
+      "statement": "Epistemic classification (Observed, Excluded, Forced, Robust, Theory-dependent, Underdetermined) paired with an explicit log-likelihood evidence test prevents high-β prior-tethered narrow envelopes from being mislabeled as robust.",
+      "role": "warrant",
+      "epistemic_status": "definition",
+      "supports": ["P2", "THESIS"],
+      "evidence_ids": ["E3"],
+      "section_ref": "5.7 Epistemic classification of inferred facts",
+      "source_quote": "A narrow envelope is not evidence by itself... Otherwise the fragment is Underdetermined, however narrow its envelope."
+    },
+    {
+      "id": "P6",
+      "statement": "Structural learning (S1/S2/S3 split scoring, support-driven rebuild loop, and topology-union options) plus core measurement recommendation extend the fixed-tree solver while keeping hard knowledge strictly separated from fitted weights.",
+      "role": "sub_thesis",
+      "epistemic_status": "hypothesis",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E5"],
+      "section_ref": "5.9 Structural learning of the master tree",
+      "source_quote": "Per P6, fitted weights never enter the rebuild."
+    },
+    {
+      "id": "P7",
+      "statement": "A 6-gate experimental suite (E0-E11) with 12 mathematical verification properties, evaluation-cell metrics free of fragment-depth confounding, and 11 ablations is required to validate safety, honesty, and novelty before deployment.",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E1", "E2", "E3", "E4", "E5"],
+      "section_ref": "8. Experiment Plan",
+      "source_quote": "These properties must hold before any experiment is meaningful."
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "In high dimensions with wide intervals, very few observations fit inside a single leaf, rendering the hard anchor-based exclusion layer inert.",
+      "kind": "limit",
+      "targets": ["P3", "THESIS"],
+      "author_response": "Acknowledges the risk honestly and refuses to loosen statistical rigor; provides subtree anchors (A10, tagged as lifted), theory-conditional contraction (tagged separately), and prior-mass tree stopping, deferring effectiveness to E10.",
+      "resolution": "partially_conceded",
+      "section_ref": "9. Risks and Open Questions"
+    },
+    {
+      "id": "K2",
+      "statement": "Axis-aligned bounding boxes assign mass to impossible corners when true feature uncertainty is strongly correlated (e.g., thin diagonal bands).",
+      "kind": "limit",
+      "targets": ["P1", "THESIS"],
+      "author_response": "Designs Experiment E5 specifically to measure the gap between box representations and joint polytope/union-of-boxes representations to prioritize extensions.",
+      "resolution": "open",
+      "section_ref": "8.9 Experiment E5 — Correlated uncertainty (adversarial to box representation)"
+    },
+    {
+      "id": "K3",
+      "statement": "BOUNDS envelopes are inner or conditional approximations, not certified global outer bounds on the coupled non-convex problem.",
+      "kind": "limit",
+      "targets": ["P4"],
+      "author_response": "Requires explicit disclosure wherever envelopes are displayed and proposes interval-valued Φ relaxations as an open future direction.",
+      "resolution": "conceded",
+      "section_ref": "5.6 BOUNDS (fragment mass envelopes)"
+    },
+    {
+      "id": "K4",
+      "statement": "Greedy single-tree learning on redundant features hides competing explanations from fixed-topology CHALLENGE, creating false robustness.",
+      "kind": "undercutter",
+      "targets": ["P4", "P6"],
+      "author_response": "Adds top-k Refinement and Multiplexer topology-union options in §5.9 and tests them in E2(b) and E10, with Structural CHALLENGE slated as an extension.",
+      "resolution": "scoped",
+      "section_ref": "5.9 Structural learning of the master tree"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Experiment E1: Uncertain XOR",
+      "kind": "simulation",
+      "summary": "Sweeps interval width on c = (x > 0.5) ⊕ (y > 0.5) to test support tightening, latent information gain against B5/B6, and the phase transition from identifiable to underdetermined.",
+      "illustrates": ["P3", "P7"],
+      "limitations": "Synthetic 2D benchmark with an imposed 10-20% anchor floor.",
+      "section_ref": "8.5 Experiment E1 — Uncertain XOR (core functionality)"
+    },
+    {
+      "id": "E2",
+      "title": "Experiment E2: Redundant Equivalent Theories",
+      "kind": "simulation",
+      "summary": "Uses correlated features x and y with controlled off-diagonal occupancy to test whether CHALLENGE discovers distinct x-based and y-based latent reconstructions with flat diversity-fit curves.",
+      "illustrates": ["P4", "P7"],
+      "limitations": "Requires controlled off-diagonal anchor occupancy so competing leaves are not pure Dirichlet prior.",
+      "section_ref": "8.6 Experiment E2 — Redundant equivalent theories (CHALLENGE)"
+    },
+    {
+      "id": "E3",
+      "title": "Experiment E3: Deliberate Unidentifiability",
+      "kind": "simulation",
+      "summary": "Spans intervals across two symmetric modes (0.25 and 0.75) including collective same-mode initialization to test whether safeguards prevent false certainty and herd collapse.",
+      "illustrates": ["P2", "P5", "P7"],
+      "limitations": "Synthetic stress test targeting collective feedback.",
+      "section_ref": "8.7 Experiment E3 — Deliberate unidentifiability (refusing to solve the unsolvable)"
+    },
+    {
+      "id": "E4",
+      "title": "Experiment E6: Self-Reinforcement Stress Test",
+      "kind": "simulation",
+      "summary": "Compares safeguarded runs against ablations without leave-one-out, with alternating partial-label updates, and with weight-to-support leakage to detect manufactured confidence.",
+      "illustrates": ["P2", "P7"],
+      "limitations": "Evaluated on synthetic E1 and E3 setups.",
+      "section_ref": "8.10 Experiment E6 — Self-reinforcement stress test"
+    },
+    {
+      "id": "E5",
+      "title": "Experiment E10 & E11: Corrupted Benchmarks & Measurement Recommendation",
+      "kind": "empirical",
+      "summary": "Evaluates corrupted Iris (d=4), Breast Cancer Wisconsin (d=30), and Wine Quality datasets and tests whether BOUNDS-ranked feature measurements shrink envelopes faster than random or widest-interval selection.",
+      "illustrates": ["P6", "P7"],
+      "limitations": "Synthetically corrupted standard datasets; Wine Quality regression leaves deferred to extensions.",
+      "section_ref": "8.14 Experiment E10 — Corrupted standard datasets"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Any divergence from standard CART on degenerate intervals and singleton labels under S1 in Experiment E0.",
+      "targets": ["P1", "THESIS"],
+      "outcome_status": "untested",
+      "section_ref": "8.4 Experiment E0 — Sanity and reduction"
+    },
+    {
+      "criterion": "Non-zero false exclusion rate under clean labels, negative latent information gain, or confident mass (>0.9) on wrong quadrants in E1/E3.",
+      "targets": ["P2", "P3"],
+      "outcome_status": "untested",
+      "section_ref": "8.5 Experiment E1 — Uncertain XOR (core functionality)"
+    },
+    {
+      "criterion": "CHALLENGE failing to recover mirror-image theories under collective initialization in E3 or failing to find distinct x/y theories in redundant E2.",
+      "targets": ["P4"],
+      "outcome_status": "untested",
+      "section_ref": "8.7 Experiment E3 — Deliberate unidentifiability (refusing to solve the unsolvable)"
+    },
+    {
+      "criterion": "Level 0 box contraction underperforming relaxed contraction levels (1, 2, free) substantially on calibration, latent recovery, and false certainty in E7.",
+      "targets": ["P2", "THESIS"],
+      "outcome_status": "untested",
+      "section_ref": "8.11 Experiment E7 — Crispness versus flexibility (contraction levels)"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Compiled Observation (Point-Tree)",
+      "definition": "The sparse subtree T_i = C_T(S_i) of the master tree whose leaves are fragments R_{iℓ} = S_i ∩ R_ℓ partitioning observation i's support with cached geometric prior masses π_{in}.",
+      "section_ref": "3.3 Compiled observation (point-tree)"
+    },
+    {
+      "term": "Anchor",
+      "definition": "An observation whose entire surviving support lies inside a single master leaf R_ℓ (or internal node R_n for subtree anchors), providing hard evidence without inference.",
+      "section_ref": "5.2 Leaf evidence and anchors"
+    },
+    {
+      "term": "Latent Rashomon Set",
+      "definition": "Near-optimal theories within free-energy tolerance ε of θ_0 that agree closely on predictions while disagreeing substantially on where uncertain observations actually lay.",
+      "section_ref": "1. Purpose"
+    },
+    {
+      "term": "Epistemic Firewall (P1)",
+      "definition": "Strict separation between hard support contraction (what evidence rules out) and soft fitted weights/priors (what a theory prefers), forbidding weights from entering hard rules.",
+      "section_ref": "4. Design Principles"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Incremental factorized length-ratio computation of geometric prior mass π_{in} along tree edges avoids forming d-dimensional volumes and prevents floating-point underflow at moderate dimension (e.g., d=30).",
+      "status": "derived",
+      "basis": "Product of per-dimension 1D interval length ratios is mathematically identical to box volume ratio while keeping factors bounded in (0, 1].",
+      "check": "Verify numerical stability on 30-dimensional Breast Cancer Wisconsin boxes.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "SUPPORT SOLVE is guaranteed to terminate and is invariant to observation order because supports only shrink through finitely many thresholds under synchronous sweeps with frozen exclusions.",
+      "status": "derived",
+      "basis": "Finite discrete candidate cut set with monotone contraction and frozen per-sweep exclusions.",
+      "check": "Test order invariance on randomized permutations in §7 verification suite.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "With leaf semantics Φ fixed, per-observation free energy J_i(w_i) is convex and separable, yielding a closed-form exponential-tilt BOUNDS solution via 1D bisection.",
+      "status": "derived",
+      "basis": "KL divergence plus linear terms is strictly convex; Lagrange multiplier ν gives exponential tilt monotone in ν.",
+      "check": "Verify optimality conditions and monotonicity of ν in bisection.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Uncertain decision trees with probabilistic routing are established machinery; novelty is limited to persistent coupled point-trees, joint anchor contraction with partial-label disambiguation, the hard/soft firewall, and latent Rashomon sets.",
+      "status": "needs-source",
+      "status_note": "Literature review of uncertain/credal/Rashomon trees is listed as future verification in §9 without formal citations.",
+      "basis": "Author's novelty scoping against standard ML categories in §9.",
+      "check": "Complete the literature audit across the 8 related-work areas listed in §9.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Level 0 box-preserving contraction matches or beats relaxed multi-component contraction levels on false exclusion, false certainty, and calibration.",
+      "status": "hypothesis",
+      "basis": "Central architectural bet tested in Experiment E7.",
+      "check": "Execute Experiment E7 across contraction levels 0, 1, 2, and free.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "P5", "to": "P2", "relation": "supports" },
+    { "from": "P6", "to": "THESIS", "relation": "supports" },
+    { "from": "P7", "to": "THESIS", "relation": "supports" },
+    { "from": "E1", "to": "P3", "relation": "illustrates" },
+    { "from": "E2", "to": "P4", "relation": "illustrates" },
+    { "from": "E3", "to": "P2", "relation": "illustrates" },
+    { "from": "E4", "to": "P2", "relation": "illustrates" },
+    { "from": "E5", "to": "P6", "relation": "illustrates" },
+    { "from": "K1", "to": "P3", "relation": "qualifies" },
+    { "from": "K2", "to": "P1", "relation": "attacks" },
+    { "from": "K3", "to": "P4", "relation": "qualifies" },
+    { "from": "K4", "to": "P4", "relation": "undercuts" }
+  ],
+  "formal_results": [
+    {
+      "id": "F1",
+      "kind": "algorithm",
+      "title": "SUPPORT SOLVE (Synchronous Box-Consistency Contraction)",
+      "statement": "Computes family-wise corrected Clopper-Pearson binomial exclusions over singleton anchors and erodes observation faces inward in synchronous sweeps until convergence.",
+      "proof_or_complexity": "Guaranteed termination over finite master thresholds; invariant to observation order.",
+      "section_ref": "5.3 SUPPORT SOLVE (monotone contraction)",
+      "claim_ids": ["C2"]
+    },
+    {
+      "id": "F2",
+      "kind": "algorithm",
+      "title": "SOLVE (Leave-One-Out Variational Free-Energy Minimization)",
+      "statement": "Minimizes J_i(w_i) = Σ_ℓ w_{iℓ}(-log g_{iℓ}) + β KL(w_i || π_i) with marginalized partial labels via damped closed-form updates w_{iℓ} ∝ π_{iℓ} g_{iℓ}^{1/β}.",
+      "proof_or_complexity": "Closed-form per-observation update; O(1) leave-one-out adjustment via cached leaf totals.",
+      "section_ref": "5.4 SOLVE (distribution solve within fixed support)",
+      "claim_ids": []
+    },
+    {
+      "id": "F3",
+      "kind": "algorithm",
+      "title": "CHALLENGE (Nearest-Theory Repulsion)",
+      "statement": "Maximizes minimum total-variation latent distance D(θ, {θ_{k'}}) within F(θ) ≤ F(θ_0) + ε by sweeping repulsion weight λ against the nearest accepted theory.",
+      "proof_or_complexity": "Explores fixed-topology latent Rashomon set until saturation thresholds δ_D or δ_env.",
+      "section_ref": "5.5 CHALLENGE (near-equivalent alternative theories)",
+      "claim_ids": []
+    },
+    {
+      "id": "F4",
+      "kind": "proposition",
+      "title": "Local Convex Envelope via 1D Bisection",
+      "statement": "With leaf semantics Φ fixed, maximizing or minimizing w_{iℓ*} subject to J_i(w_i) ≤ J_i(ŵ_i) + ε̄ has an exponential-tilt solution monotone in multiplier ν, solvable by 1D bisection.",
+      "proof_or_complexity": "Exact 1D bisection without general convex solvers; yields inner/conditional bound.",
+      "section_ref": "5.6 BOUNDS (fragment mass envelopes)",
+      "claim_ids": ["C3"]
+    }
+  ],
+  "symbols": [
+    { "symbol": "T_i = C_T(S_i)", "meaning": "Compiled point-tree of observation i against master tree T", "section_ref": "3.3 Compiled observation (point-tree)" },
+    { "symbol": "π_{in}", "meaning": "Geometric prior mass vol(R_n ∩ S_i) / vol(S_i)", "section_ref": "3.3 Compiled observation (point-tree)" },
+    { "symbol": "θ = (S, W, Q, Φ)", "meaning": "A theory comprising supports, fragment masses, label distributions, and leaf class distributions", "section_ref": "3.5 Theory" },
+    { "symbol": "F(θ)", "meaning": "Total variational free energy defining feasible theory space T_ε", "section_ref": "5.4 SOLVE (distribution solve within fixed support)" },
+    { "symbol": "[w̲_{iℓ}, w̄_{iℓ}]", "meaning": "Fragment mass envelope produced by BOUNDS", "section_ref": "5.6 BOUNDS (fragment mass envelopes)" }
+  ],
+  "tables": [
+    { "title": "Uncertain Observation Representations", "columns": ["Case", "Representation"], "summary": "Unifies exact, noisy, missing, censored, supervised, partial, and unlabeled data.", "row_count": 7, "section_ref": "3.1 Uncertain observation" },
+    { "title": "Epistemic Classification of Inferred Facts", "columns": ["Status", "Criterion", "Meaning"], "summary": "Defines Observed, Excluded, Forced, Robust, Theory-dependent, and Underdetermined.", "row_count": 6, "section_ref": "5.7 Epistemic classification of inferred facts" },
+    { "title": "Contraction Levels", "columns": ["Level", "Allowed support change"], "summary": "Defines levels 0, 1, 2, k, and Free for E7.", "row_count": 5, "section_ref": "5.8 Contraction levels (experimental relaxation axis)" },
+    { "title": "Module-to-Literature Mapping", "columns": ["Module", "Established term"], "summary": "Maps SUPPORT SOLVE, SOLVE, CHALLENGE, and BOUNDS to established ML concepts.", "row_count": 4, "section_ref": "9. Risks and Open Questions" }
+  ],
+  "open_problems": [
+    { "id": "O1", "statement": "Whether a tractable certified outer bound exists for the coupled non-convex BOUNDS problem.", "status": "open", "section_ref": "9. Risks and Open Questions" },
+    { "id": "O2", "statement": "Whether correlated polytope/band support representations are required in practice over axis-aligned boxes (tested in E5).", "status": "open", "section_ref": "9. Risks and Open Questions" },
+    { "id": "O3", "statement": "Whether subtree anchors and theory-conditional variants suffice when high-dimensional intervals make leaf anchors scarce (tested in E10).", "status": "open", "section_ref": "9. Risks and Open Questions" }
+  ],
+  "sections": [
+    { "index": 1, "heading": "1. Purpose", "level": 2, "summary": "Introduces CUDT's three capabilities, compiled point-trees, and four novel elements.", "point_ids": ["THESIS"] },
+    { "index": 2, "heading": "2. Scope of the First Prototype", "level": 2, "summary": "Bounds prototype to numeric features, box uncertainty, categorical/partial labels, and fixed-tree core ops.", "point_ids": ["THESIS"] },
+    { "index": 3, "heading": "3. Data Model", "level": 2, "summary": "Defines uncertain observations, master tree, point-tree statistics, observation state, and feasible theory space T_ε.", "point_ids": ["P1"] },
+    { "index": 4, "heading": "4. Design Principles", "level": 2, "summary": "Establishes binding principles P1-P6 including the epistemic firewall and no self-consumption.", "point_ids": ["P2"] },
+    { "index": 5, "heading": "5. Algorithm", "level": 2, "summary": "Specifies Compilation, Anchors, SUPPORT SOLVE, SOLVE, CHALLENGE, BOUNDS, epistemic statuses, contraction levels, structural learning, prediction, and measurement recommendation.", "point_ids": ["P3", "P4", "P5", "P6"] },
+    { "index": 6, "heading": "6. Outputs of a Run", "level": 2, "summary": "Lists run artifacts, feature-level credible intervals, and strict/balanced/exploratory presets.", "point_ids": ["P4"] },
+    { "index": 7, "heading": "7. Verification Properties", "level": 2, "summary": "Specifies 12 mandatory randomized unit/property checks required before experiments.", "point_ids": ["P7"] },
+    { "index": 8, "heading": "8. Experiment Plan", "level": 2, "summary": "Details common corruption protocol, metrics M1-M10, baselines B1-B7, ablations A1-A11, experiments E0-E11, and 6 stage gates.", "point_ids": ["P7"] },
+    { "index": 9, "heading": "9. Risks and Open Questions", "level": 2, "summary": "Examines prior meaning, envelope guarantees, multiple testing, anchor scarcity, fragment blowup, correlated boxes, and novelty verification.", "point_ids": ["THESIS"] }
+  ],
+  "citations": [],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [],
+    "mentions_missing_works": [
+      { "slug": null, "label": "Prior literature on uncertain/credal decision trees, partial-label learning, and Rashomon sets (listed in §9 for verification)", "relation": "pending_literature_review", "section_ref": "9. Risks and Open Questions", "linked_ids": ["C4"] }
+    ]
+  },
+  "source": {
+    "original_path": "input/cudt.md",
+    "format": "markdown",
+    "sha256": "cb427492f6ed1379250b0bb57140c7d381d2f6665caaac1d53aaf6e11014a31a",
+    "ingested_at": "2026-12-19T00:27:41.062Z",
+    "word_count": 9108,
+    "auto_name_source": "detected-title",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "clean",
+    "notes": "The v1.1.0 formal/technical extensions (formal_results, symbols, tables, open_problems) captured this algorithm specification and experiment plan cleanly.",
+    "deficiencies": [],
+    "unmapped_elements": []
+  }
+}

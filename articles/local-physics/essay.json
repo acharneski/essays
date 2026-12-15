@@ -1,0 +1,1585 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "local-physics",
+  "title": "Spacetime as Precipitate",
+  "subtitle": "Constraint accretion, partial determination, and the refinement picture of physical reality",
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2025-01-01",
+  "date_updated": "2025-01-01",
+  "classification": {
+    "type": "technical",
+    "mode": "exploratory",
+    "voice": "author",
+    "persona": null,
+    "numbering": "decimal",
+    "ledger": "required",
+    "math": true,
+    "code_languages": [
+      "pseudocode"
+    ],
+    "lifecycle": "draft",
+    "content_flags": []
+  },
+  "abstract": "This speculative technical paper proposes replacing the Newtonian State-Rule-State template—and its lingering assumption of maximal instantiation—with a refinement picture in which the primitive object of physics is a network of local constraints. Formalized via a sheaf-like presheaf of admissible configurations, a local determination density R, a min-cut rigidity measure rho, order-invariant constraint insertion, and a commutative semiring generalization (Boolean, nonnegative real, complex, and tropical), the framework recasts measurement as local mesh refinement, decoherence as rigidification, history as inference over surviving records, and spacetime geometry as a macroscopic precipitate. A sequential local conditioning Ising/XORSAT toy model illustrates precipitation and retrodiction, while the closing sections catalog six open problems, four empirical handles, objections, and major theoretical gaps.",
+  "one_line_summary": "Proposes a constraint-network ontology where physical reality is partially determined and spacetime, history, and decoherence precipitate from order-invariant local refinement.",
+  "central_question": "What happens to foundational physics if we abandon maximal instantiation and the State-Rule-State template, treating a network of local constraints and accumulating partial determination as primitive?",
+  "topics": [
+    "foundations-of-physics",
+    "constraint-networks",
+    "emergent-spacetime",
+    "quantum-foundations",
+    "sheaf-theory",
+    "distributed-systems"
+  ],
+  "tags": [
+    "precipitation-picture",
+    "partial-determination",
+    "determination-density",
+    "rigidity",
+    "semiring",
+    "tropicalization",
+    "maslov-dequantization",
+    "mesh-refinement",
+    "quantum-darwinism",
+    "calm-theorem",
+    "crdt",
+    "ising-model",
+    "xorsat",
+    "lieb-robinson-bound",
+    "causal-sets",
+    "tensor-networks"
+  ],
+  "thesis": {
+    "statement": "The primitive object of physics may be a network of local constraints rather than a maximally instantiated state evolving on a pre-existing spacetime manifold; under this refinement picture, determination is a local accumulating quantity, observation is mesh refinement, decoherence is rigidification, and spacetime geometry and history precipitate as macroscopic order parameters.",
+    "epistemic_status": "conjecture",
+    "qualifiers": [
+      "The elementary propositions in §4 follow nearly trivially from commutativity; the physically substantive claims (deriving quantum amplitudes/Born rule, non-monotone coordination-freedom, and Lorentzian 3+1 signature) remain open conjectures.",
+      "The Ising sequential-conditioning toy model in §7 is classical and has not yet been numerically simulated for this paper.",
+      "If determination density R proves unobservable even in principle, the framework reduces to an interpretation rather than a distinct physical theory."
+    ],
+    "underlying_assumptions": [
+      "The historical trend in physics from Newton to relativity, QFT, and gauge theory reflects a genuine reduction in global synchronization structure.",
+      "Mathematical tools from inference, sheaves, factor graphs, and distributed consistency (CRDTs/CALM) can serve as ontology rather than mere epistemic bookkeeping."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Modern physics has progressively decommissioned Newton's global master clock, yet working formulations still retain the State-Rule-State template and its hidden commitments to maximal instantiation, foliability, and generation over inference.",
+      "role": "premise",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E1",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "section_ref": "The Newtonian Template and Its Residue",
+      "source_quote": "The direction is strikingly one-way: less global structure, more local structure. Each revolution has cut the synchronization budget we allow reality."
+    },
+    {
+      "id": "P2",
+      "statement": "Inverting the explanatory order from Global Spacetime -> Local Phenomena to Local Constraints -> Mesoscale Regularities -> Large-Scale Geometry recasts history as maximal self-consistent inference rather than a generated ledger.",
+      "role": "sub_thesis",
+      "epistemic_status": "conjecture",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E1",
+        "C4",
+        "C5"
+      ],
+      "section_ref": "The Precipitation Picture",
+      "source_quote": "Spacetime geometry, causal order and history are large-scale precipitates of constraint accretion. They are sediment, not substrate."
+    },
+    {
+      "id": "P3",
+      "statement": "Locally admissible configurations form a presheaf F_C(U) whose gap from globally realizable sections F-bar_C(U) captures frustration, quantum nonlocality, and contextuality as gluing obstructions.",
+      "role": "definition",
+      "epistemic_status": "fact",
+      "supports": [
+        "THESIS",
+        "P4"
+      ],
+      "evidence_ids": [
+        "C6"
+      ],
+      "section_ref": "4.2 Admissible Configurations and Their Sheaf Structure",
+      "source_quote": "The gap between F_C(U) and \\bar F_C(U) is the formal home of frustration."
+    },
+    {
+      "id": "P4",
+      "statement": "Degree of determination R_C(U) (fraction of log configuration-space size eliminated by constraints) makes partial instantiation a physical quantity rather than epistemic bookkeeping.",
+      "role": "definition",
+      "epistemic_status": "conjecture",
+      "supports": [
+        "THESIS",
+        "P8"
+      ],
+      "evidence_ids": [
+        "C7",
+        "C8"
+      ],
+      "section_ref": "4.3 Determination Density",
+      "source_quote": "Here indeterminacy is primitive and determination is emergent."
+    },
+    {
+      "id": "P5",
+      "statement": "Constraint insertion acts by commutative, associative intersection, yielding monotonicity (Prop. 1), order-independent precipitation invariance (Prop. 2), and coordination-free convergence without a global clock (Prop. 3, mirroring CRDTs and CALM).",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C9",
+        "C10",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "section_ref": "4.4 Refinement as the Primitive Operation",
+      "source_quote": "An update needs an order. A refinement does not. A Newtonian universe is an execution trace. A refinement universe is a continuously sharpened solution."
+    },
+    {
+      "id": "P6",
+      "statement": "Bounded-speed local propagation (generalized arc consistency) generates emergent refinement cones analogous to Lieb-Robinson bounds, while a no-signaling selection principle restricts physical constraints from altering distant marginals outside their cone.",
+      "role": "mechanism",
+      "epistemic_status": "conjecture",
+      "supports": [
+        "THESIS",
+        "P9"
+      ],
+      "evidence_ids": [
+        "C14",
+        "C15",
+        "C16"
+      ],
+      "section_ref": "4.5 Propagation and the Emergence of Cones",
+      "source_quote": "The cone is not put in by hand. It is the shape of refinement propagation through a relation of mutual relevance."
+    },
+    {
+      "id": "P7",
+      "statement": "Generalizing constraints to commutative semiring factors unifies pure consistency (Boolean), statistical mechanics (R>=0), quantum amplitudes/tensor networks (C), and classical least-action (tropical via Maslov dequantization), pinpointing quantum interference as non-monotone refinement.",
+      "role": "sub_thesis",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E3",
+        "C20",
+        "C21",
+        "C22",
+        "C23"
+      ],
+      "section_ref": "4.7 The Semiring Generalization",
+      "source_quote": "Interference is non-monotone refinement. This locates the strangeness of quantum theory precisely."
+    },
+    {
+      "id": "P8",
+      "statement": "Observation is ordinary local mesh refinement rather than privileged branch selection; decoherence is rigidification (growth of min-cut redundancy rho, formalizing Quantum Darwinism); and the arrow of time is the local gradient of increasing rigidity.",
+      "role": "sub_thesis",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E2",
+        "E4",
+        "E7",
+        "C17",
+        "C18",
+        "C19",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29"
+      ],
+      "section_ref": "Observation as Mesh Refinement",
+      "source_quote": "The fundamental operation is not to choose a branch. It is to add a constraint, recompute consistency, and increase local resolution."
+    },
+    {
+      "id": "P9",
+      "statement": "Distance emerges as propagation depth, dimension as ball/spectral growth rate, smooth manifolds as high-R order parameters, and Lorentzian signature potentially from the directional asymmetry of rigidification.",
+      "role": "sub_thesis",
+      "epistemic_status": "conjecture",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C30",
+        "C31",
+        "C32",
+        "C33"
+      ],
+      "section_ref": "Geometry as Precipitate",
+      "source_quote": "In this sense geometry is the equation of state of the precipitate."
+    },
+    {
+      "id": "P10",
+      "statement": "Sequential local conditioning on a ferromagnetic Ising Gibbs measure (and a random k-XORSAT Boolean variant) provides a concrete, order-invariant toy model in which fluid, nucleated, critical, and frozen-backbone regimes can be tested numerically.",
+      "role": "mechanism",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS",
+        "P8",
+        "P9"
+      ],
+      "evidence_ids": [
+        "E5",
+        "E6",
+        "C34",
+        "C35",
+        "C36",
+        "C37",
+        "C38",
+        "C39",
+        "C40",
+        "C41"
+      ],
+      "section_ref": "A Toy Model: Sequential Local Conditioning",
+      "source_quote": "A universe built by refinement cannot contradict itself, because every new constraint is drawn from the space of consistent completions."
+    },
+    {
+      "id": "P11",
+      "statement": "The precipitation picture synthesizes ten existing research threads (Wheeler, RQM, consistent histories, sheaf contextuality, causal sets, tensor networks, Quantum Darwinism, all-at-once physics, Wolfram hypergraphs, CRDTs/CALM) by relinquishing dynamics-first, geometry-first, and states-first simultaneously.",
+      "role": "inference",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C42"
+      ],
+      "section_ref": "Relation to Existing Work",
+      "source_quote": "Constraint first. Refinement second. Geometry and history as precipitates."
+    },
+    {
+      "id": "P12",
+      "statement": "The framework offers four candidate empirical/theoretical handles—scale-dependent dimension, min-cut re-coherence cost scaling, incompatibility with preferred-frame collapse models, and determination bounds in cosmic voids—with re-coherence scaling and void bounds being the most distinctive.",
+      "role": "inference",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C45",
+        "C46",
+        "C47",
+        "C48"
+      ],
+      "section_ref": "Empirical Handles",
+      "source_quote": "Where they differ (records that are numerous but highly correlated, versus few but independent), the framework makes a distinct qualitative prediction about which records are harder to erase."
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "This is just epistemology dressed as ontology: partial determination merely reflects human ignorance of a fully determined underlying reality.",
+      "kind": "rebuttal",
+      "targets": [
+        "P4",
+        "THESIS"
+      ],
+      "author_response": "Rebutted via Bell-type theorems: fully determined local hidden-variable completions are already ruled out unless extra assumptions like measurement independence are abandoned; the framework treats inference-shaped structure as ontological.",
+      "resolution": "rebutted",
+      "section_ref": "Objections and Replies"
+    },
+    {
+      "id": "K2",
+      "statement": "Refinement happens 'over time,' smuggling a global temporal ordering back into the theory.",
+      "kind": "undercutter",
+      "targets": [
+        "P5",
+        "P8"
+      ],
+      "author_response": "Rebutted: refinement has only a partial dependency order, not a total order; precipitation invariance guarantees the final admissible set does not depend on total ordering, and time is the coarse-grained shadow of rigidity gradients.",
+      "resolution": "rebutted",
+      "section_ref": "Objections and Replies"
+    },
+    {
+      "id": "K3",
+      "statement": "Treating observation as refinement makes physical reality solipsistic or observer-dependent.",
+      "kind": "rebuttal",
+      "targets": [
+        "P8"
+      ],
+      "author_response": "Rebutted: observers have no privileged status; any physical interaction (such as a photon scattering off a dust grain) inserts constraints.",
+      "resolution": "rebutted",
+      "section_ref": "Objections and Replies"
+    },
+    {
+      "id": "K4",
+      "statement": "There is no proof that smooth 3+1 Lorentzian geometry must precipitate from a constraint network.",
+      "kind": "limit",
+      "targets": [
+        "P9",
+        "C5",
+        "C31"
+      ],
+      "author_response": "Conceded as Open Problem P4: the paper does not derive Lorentzian signature, but argues that asking what microscopic constraints precipitate a 4-manifold is more explanatory than taking the manifold as given.",
+      "resolution": "open",
+      "section_ref": "Objections and Replies"
+    },
+    {
+      "id": "K5",
+      "statement": "The framework fails to derive complex amplitudes or the Born rule, and loses the CALM coordination-freedom guarantee in the non-monotone complex semiring.",
+      "kind": "limit",
+      "targets": [
+        "P7",
+        "C23",
+        "C43"
+      ],
+      "author_response": "Conceded explicitly as Open Problems P1 and P2 in Limits: everything beyond the elementary commutativity propositions remains conjectural.",
+      "resolution": "open",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K6",
+      "statement": "The global admissible set Omega is itself a timeless global mathematical object whose consistency updates are instantaneous, suggesting global structure was retained while no-signaling is imposed by hand.",
+      "kind": "undercutter",
+      "targets": [
+        "P5",
+        "P6",
+        "C16"
+      ],
+      "author_response": "Conceded as an unresolved conceptual tension: replying that Omega is a constraint rather than a clock has not yet been shown to be more than a verbal distinction.",
+      "resolution": "open",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K7",
+      "statement": "The Ising toy model has not been numerically run, so all phenomenological claims in §7.3 (fluid, nucleated, critical, retrodiction, rigidity) are untested expectations.",
+      "kind": "limit",
+      "targets": [
+        "P10",
+        "C35",
+        "C36",
+        "C37",
+        "C38",
+        "C39"
+      ],
+      "author_response": "Conceded explicitly in §7.3 and Limits.",
+      "resolution": "conceded",
+      "section_ref": "Limits"
+    },
+    {
+      "id": "K8",
+      "statement": "Rival interpretations of quantum mechanics (foliated QM, Everett, pilot-wave, objective collapse) and quantum gravity programs (causal sets, tensor networks, hypergraph rewriting) explain the same phenomena without determination density R; if R is unobservable, the program collapses into mere reinterpretation.",
+      "kind": "rival_account",
+      "targets": [
+        "THESIS",
+        "P4",
+        "P12"
+      ],
+      "author_response": "Conceded in Limits: empirical handles are currently few and weak, and observability of R is Open Problem P5.",
+      "resolution": "open",
+      "section_ref": "Limits"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Distributed Database Architectures (Table 1)",
+      "kind": "analogy",
+      "summary": "Compares Newtonian physics (single authoritative database with a global clock), relativistic physics (sharded database with causal ordering), and precipitory physics (local fragments establishing consistency with the global schema emerging afterward).",
+      "illustrates": [
+        "P1",
+        "P2",
+        "C3"
+      ],
+      "limitations": "Analogy only; Table 1's check asks whether conclusions survive without it.",
+      "section_ref": "The Precipitation Picture"
+    },
+    {
+      "id": "E2",
+      "title": "Falling Glass as Over-Constrained Macroscopic Record",
+      "kind": "thought_experiment",
+      "summary": "A glass falling off a table generates independent constraints across sound waves, photons, floor damage, heat, cameras, and memories, making its past appear uniquely determined through high min-cut rigidity rho.",
+      "illustrates": [
+        "P8",
+        "C17",
+        "C19"
+      ],
+      "limitations": null,
+      "section_ref": "4.6 Rigidity and Records"
+    },
+    {
+      "id": "E3",
+      "title": "Four Commutative Semirings and Maslov Dequantization (Table 2)",
+      "kind": "formal_derivation",
+      "summary": "Maps Boolean {0,1} (constraint satisfaction), R>=0 (statistical mechanics/Bayesian networks), C (tensor networks/path integrals), and Tropical R U {infinity} (classical least-action via hbar -> 0 Maslov dequantization) into one factor-graph formalism.",
+      "illustrates": [
+        "P7",
+        "C20",
+        "C21",
+        "C22"
+      ],
+      "limitations": "Monotonicity and CALM coordination-freedom break down in the complex semiring C.",
+      "section_ref": "4.7 The Semiring Generalization"
+    },
+    {
+      "id": "E4",
+      "title": "Adaptive Mesh Refinement in Numerical Simulation",
+      "kind": "analogy",
+      "summary": "Compares quantum observation to adaptive mesh refinement, where computational resolution is spent locally where steep gradients or constraints demand it rather than maintained uniformly everywhere.",
+      "illustrates": [
+        "P8",
+        "C27"
+      ],
+      "limitations": "Metaphor for local resolution growth; does not itself derive quantum measurement statistics.",
+      "section_ref": "Observation as Mesh Refinement"
+    },
+    {
+      "id": "E5",
+      "title": "Sequential Local Conditioning of a Ferromagnetic Ising Lattice",
+      "kind": "formal_derivation",
+      "summary": "Samples local spin configurations from current Gibbs marginals in a Poisson process and conditions on them, yielding order-invariant stochastic refinement with fluid, nucleated, critical, retrodictive, and high-rigidity regimes.",
+      "illustrates": [
+        "P10",
+        "C34",
+        "C35",
+        "C36",
+        "C37",
+        "C38",
+        "C39"
+      ],
+      "limitations": "Classical (R>=0 semiring), fixed lattice graph, and not yet numerically simulated; omits interference and emergent geometry.",
+      "section_ref": "A Toy Model: Sequential Local Conditioning"
+    },
+    {
+      "id": "E6",
+      "title": "Random k-XORSAT Clustering and Frozen Backbone",
+      "kind": "empirical",
+      "summary": "Cites Mezard et al. (2003) transitions for random 3-XORSAT (clustering/frozen backbone near alpha ~ 0.818, unsatisfiability near 0.918) to model rigid 'past' backbones while showing sequential conditioning avoids unsatisfiability by construction.",
+      "illustrates": [
+        "P10",
+        "C40",
+        "C41"
+      ],
+      "limitations": "Thresholds for spatially local XOR constraints on low-dimensional lattices differ from random hypergraph values and remain unmapped.",
+      "section_ref": "7.4 A Boolean Variant and the Frozen Phase"
+    },
+    {
+      "id": "E7",
+      "title": "Wheeler's Delayed-Choice Experiment",
+      "kind": "thought_experiment",
+      "summary": "Reframes delayed-choice measurements without retrocausal signaling: the present measurement choice inserts a constraint that narrows the admissible set of the shared past region.",
+      "illustrates": [
+        "P8",
+        "C25",
+        "C26"
+      ],
+      "limitations": "Qualitative reinterpretation; not yet worked out quantitatively in a complex-semiring network.",
+      "section_ref": "4.8 History as Inference"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Experimental confirmation of objective collapse or other physical phenomena requiring a preferred global simultaneity foliation.",
+      "targets": [
+        "P5",
+        "P12",
+        "C47"
+      ],
+      "section_ref": "Empirical Handles"
+    },
+    {
+      "criterion": "Quantum eraser or mesoscopic re-coherence experiments showing erasure cost scales purely with number of environmental degrees of freedom rather than min-cut record rigidity rho when the two diverge.",
+      "targets": [
+        "P8",
+        "P12",
+        "C28",
+        "C46"
+      ],
+      "section_ref": "Empirical Handles"
+    },
+    {
+      "criterion": "Proof that locality, precipitation invariance, and no-signaling on semiring constraint networks cannot recover complex amplitudes or the Born rule (Open Problem P1).",
+      "targets": [
+        "THESIS",
+        "P7",
+        "C16"
+      ],
+      "section_ref": "Open Problems"
+    },
+    {
+      "criterion": "Proof that determination density R is unobservable even in principle across all physical coarse-grainings (Open Problem P5), collapsing the framework into an unfalsifiable interpretation.",
+      "targets": [
+        "THESIS",
+        "P4",
+        "C8"
+      ],
+      "section_ref": "Limits"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "constraint network",
+      "definition": "A triple G = (V, E, C) of sites V with local value sets A_v, finite-scope constraints c = (S_c, K_c), and induced mutual-relevance dependency relation E.",
+      "section_ref": "4.1 Constraint Networks"
+    },
+    {
+      "term": "determination (R_C(U))",
+      "definition": "The fraction of the logarithmic size of a region's configuration space eliminated by constraints: R_C(U) = 1 - log|F-bar_C(U)| / log|Sigma_U| in [0,1] (or using marginal entropy H(mu_U) in weighted cases).",
+      "section_ref": "4.3 Determination Density"
+    },
+    {
+      "term": "rigidity (rho_C(U))",
+      "definition": "The minimum number of constraints whose removal loosens the realizable configuration set of region U; a min-cut measure of record redundancy.",
+      "section_ref": "4.6 Rigidity and Records"
+    },
+    {
+      "term": "precipitation invariance",
+      "definition": "The property that the global admissible set (or total semiring weight) produced by a collection of constraint insertions does not depend on the order in which they occur.",
+      "section_ref": "4.4 Refinement as the Primitive Operation"
+    },
+    {
+      "term": "history available to O (H(O))",
+      "definition": "The set F-bar_C(P(O)) of all configurations on the backward refinement cone P(O) compatible with every constraint, including those inside O.",
+      "section_ref": "4.8 History as Inference"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Physics has moved steadily toward less global structure and more local structure",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Reading of relativity, QFT, entanglement and gauge theory",
+      "check": "Look for foundational advances that added global structure",
+      "referenced_inline": true
+    },
+    {
+      "id": "C2",
+      "claim": "The Newtonian template carries three hidden commitments: maximal instantiation, foliability, and generation over inference",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Reading of standard formulations",
+      "check": "Test against formulations that deny each commitment",
+      "referenced_inline": true
+    },
+    {
+      "id": "C3",
+      "claim": "Distributed-database architectures are a useful analogy for the Newtonian, relativistic and precipitory pictures",
+      "status": "model",
+      "status_note": null,
+      "basis": "Analogy",
+      "check": "Check whether the conclusions survive without the analogy",
+      "referenced_inline": true
+    },
+    {
+      "id": "C4",
+      "claim": "Smooth spacetime is a stable macroscopic order parameter left after local indeterminacy averages out",
+      "status": "conjecture",
+      "status_note": null,
+      "basis": "Phase-transition analogy",
+      "check": "Exhibit a constraint model with smooth emergent geometry",
+      "referenced_inline": true
+    },
+    {
+      "id": "C5",
+      "claim": "Spacetime is the large-scale appearance of constraint-network stabilization, not a container for it",
+      "status": "conjecture",
+      "status_note": null,
+      "basis": "Central claim of the program",
+      "check": "Derive emergent Lorentzian geometry (P4)",
+      "referenced_inline": true
+    },
+    {
+      "id": "C6",
+      "claim": "Quantum nonlocality and contextuality are obstructions to gluing locally compatible sections into a global section",
+      "status": "fact",
+      "status_note": null,
+      "basis": "[@abramsky2011]",
+      "check": "Read the cited paper",
+      "referenced_inline": true
+    },
+    {
+      "id": "C7",
+      "claim": "Determination is the fraction of the log-size of a region's configuration space eliminated by constraints",
+      "status": "definition",
+      "status_note": null,
+      "basis": "Stipulated in §4.3",
+      "check": "None; definitional",
+      "referenced_inline": true
+    },
+    {
+      "id": "C8",
+      "claim": "Indeterminacy is primitive and determination is emergent",
+      "status": "conjecture",
+      "status_note": null,
+      "basis": "Core postulate",
+      "check": "No current test; see §10 for candidate handles",
+      "referenced_inline": true
+    },
+    {
+      "id": "C9",
+      "claim": "Adding constraints can only shrink realizable sets and raise determination",
+      "status": "derived",
+      "status_note": null,
+      "basis": "Appendix B",
+      "check": "Check the proof",
+      "referenced_inline": true
+    },
+    {
+      "id": "C10",
+      "claim": "The admissible set does not depend on the order of constraint insertion",
+      "status": "derived",
+      "status_note": "idempotence only in Boolean and tropical cases",
+      "basis": "Appendix B",
+      "check": "Check the proof",
+      "referenced_inline": true
+    },
+    {
+      "id": "C11",
+      "claim": "Agents that have received the same Boolean constraints agree on the admissible set, regardless of delay or duplication",
+      "status": "derived",
+      "status_note": null,
+      "basis": "Appendix B",
+      "check": "Check the proof",
+      "referenced_inline": true
+    },
+    {
+      "id": "C12",
+      "claim": "Monotone programs are exactly those computable consistently without coordination",
+      "status": "fact",
+      "status_note": null,
+      "basis": "[@hellerstein2020]",
+      "check": "Read the cited paper",
+      "referenced_inline": true
+    },
+    {
+      "id": "C13",
+      "claim": "Reality is progressively refined rather than progressively updated",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Propositions 2 and 3",
+      "check": "Test whether an ordered-update formulation is needed for any physical prediction",
+      "referenced_inline": true
+    },
+    {
+      "id": "C14",
+      "claim": "A constraint inserted at a site can change a distant local estimate only after as many propagation steps as the graph distance",
+      "status": "derived",
+      "status_note": null,
+      "basis": "Appendix B",
+      "check": "Check the proof",
+      "referenced_inline": true
+    },
+    {
+      "id": "C15",
+      "claim": "The refinement cone is analogous to a Lieb-Robinson bound",
+      "status": "model",
+      "status_note": null,
+      "basis": "[@lieb1972]",
+      "check": "Compare cone shapes in a concrete lattice model",
+      "referenced_inline": true
+    },
+    {
+      "id": "C16",
+      "claim": "The constraints the world is built from do not change realizable marginals outside their propagation cone",
+      "status": "conjecture",
+      "status_note": null,
+      "basis": "Selection principle",
+      "check": "Test whether it, with locality, yields quantum theory (P1)",
+      "referenced_inline": true
+    },
+    {
+      "id": "C17",
+      "claim": "The apparent uniqueness of a record's past is an emergent property of constraint density",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Glass example",
+      "check": "Measure rigidity against apparent uniqueness in the toy model",
+      "referenced_inline": true
+    },
+    {
+      "id": "C18",
+      "claim": "Quantum Darwinism explains classical objectivity as redundant imprinting of pointer states on environmental fragments",
+      "status": "fact",
+      "status_note": null,
+      "basis": "[@zurek2009]",
+      "check": "Read the cited paper",
+      "referenced_inline": true
+    },
+    {
+      "id": "C19",
+      "claim": "Rigidity is the constraint-network formulation of the redundancy in quantum Darwinism",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Min-cut analogy",
+      "check": "Compare rigidity with redundancy measures in a concrete model",
+      "referenced_inline": true
+    },
+    {
+      "id": "C20",
+      "claim": "The semiclassical limit of the complex semiring connects to the tropical semiring through Maslov dequantization",
+      "status": "fact",
+      "status_note": null,
+      "basis": "[@litvinov2007]",
+      "check": "Read the cited survey",
+      "referenced_inline": true
+    },
+    {
+      "id": "C21",
+      "claim": "In this framework the classical limit is a change of semiring",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Dequantization analogy",
+      "check": "Carry out the limit in a lattice example",
+      "referenced_inline": true
+    },
+    {
+      "id": "C22",
+      "claim": "Interference is non-monotone refinement",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Cancellation of completions in the complex semiring",
+      "check": "Exhibit the non-monotone case in a small tensor network",
+      "referenced_inline": true
+    },
+    {
+      "id": "C23",
+      "claim": "The CALM correspondence is not guaranteed to extend from monotone programs to the complex-weighted case",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Loss of monotonicity",
+      "check": "Resolve P2",
+      "referenced_inline": true
+    },
+    {
+      "id": "C24",
+      "claim": "Inserting a constraint can only shrink the history available to a region",
+      "status": "derived",
+      "status_note": null,
+      "basis": "Proposition 1",
+      "check": "Check the proof of Proposition 1",
+      "referenced_inline": true
+    },
+    {
+      "id": "C25",
+      "claim": "Present constraints contribute to settling a partially determined past, rather than revealing a settled one",
+      "status": "conjecture",
+      "status_note": null,
+      "basis": "Reading of partial determination",
+      "check": "No current test",
+      "referenced_inline": true
+    },
+    {
+      "id": "C26",
+      "claim": "Delayed-choice experiments are natural in the precipitation picture",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Choice as constraint on a shared region",
+      "check": "Work out a delayed-choice case in a small network",
+      "referenced_inline": true
+    },
+    {
+      "id": "C27",
+      "claim": "An observation is one more constraint insertion",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Mesh refinement analogy",
+      "check": "Check against measurement models that single out observers",
+      "referenced_inline": true
+    },
+    {
+      "id": "C28",
+      "claim": "Decoherence is the creation of an extremely rigid, high-resolution region of the network",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Redundant records remove alternative completions",
+      "check": "See C46",
+      "referenced_inline": true
+    },
+    {
+      "id": "C29",
+      "claim": "The arrow of time is the direction of increasing rigidity",
+      "status": "conjecture",
+      "status_note": null,
+      "basis": "Monotone refinement in the Boolean shadow",
+      "check": "Relate rigidity growth to thermodynamic entropy (P6)",
+      "referenced_inline": true
+    },
+    {
+      "id": "C30",
+      "claim": "Smooth geometry is the equation of state of a high-determination phase",
+      "status": "model",
+      "status_note": null,
+      "basis": "Order-parameter analogy",
+      "check": "Exhibit such a phase in a constraint model",
+      "referenced_inline": true
+    },
+    {
+      "id": "C31",
+      "claim": "The asymmetry of rigidification can distinguish timelike from spacelike relations",
+      "status": "conjecture",
+      "status_note": null,
+      "basis": "Proposed candidate",
+      "check": "Derive a partial order from rigidity gradients (P4)",
+      "referenced_inline": true
+    },
+    {
+      "id": "C32",
+      "claim": "In causal set theory a partial order plus a counting measure recovers Lorentzian geometry",
+      "status": "secondhand",
+      "status_note": "not rederived here",
+      "basis": "[@bombelli1987]",
+      "check": "Read the cited paper and follow-up work",
+      "referenced_inline": true
+    },
+    {
+      "id": "C33",
+      "claim": "Several quantum gravity approaches find a spectral dimension near 2 at short distances",
+      "status": "fact",
+      "status_note": null,
+      "basis": "[@carlip2017]",
+      "check": "Read the cited review",
+      "referenced_inline": true
+    },
+    {
+      "id": "C34",
+      "claim": "Sequential conditioning gives a joint law independent of the order of insertion",
+      "status": "derived",
+      "status_note": null,
+      "basis": "Chain rule of probability",
+      "check": "Verify on exact small-lattice computations",
+      "referenced_inline": true
+    },
+    {
+      "id": "C35",
+      "claim": "At weak coupling, determination grows as isolated refined patches",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Known Ising correlation decay",
+      "check": "Simulate §7.2",
+      "referenced_inline": true
+    },
+    {
+      "id": "C36",
+      "claim": "At strong coupling, a single refinement can cascade determination far beyond its site",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Ordered-phase structure of the Ising prior",
+      "check": "Simulate §7.2",
+      "referenced_inline": true
+    },
+    {
+      "id": "C37",
+      "claim": "Near criticality, refinement cascades have power-law size distributions",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Critical-point scaling",
+      "check": "Simulate §7.2",
+      "referenced_inline": true
+    },
+    {
+      "id": "C38",
+      "claim": "Retrodictive refinement of a past region is largest at strong coupling",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Distant constraints are more informative at strong coupling",
+      "check": "Simulate §7.3 retrodiction protocol",
+      "referenced_inline": true
+    },
+    {
+      "id": "C39",
+      "claim": "Sites inside large refined domains have high rigidity",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Max-flow reading of rigidity",
+      "check": "Simulate and compute max-flow",
+      "referenced_inline": true
+    },
+    {
+      "id": "C40",
+      "claim": "Random k-XORSAT shows sharp clustering and satisfiability transitions as constraint density grows",
+      "status": "fact",
+      "status_note": null,
+      "basis": "[@mezard2003]",
+      "check": "Read the cited paper",
+      "referenced_inline": true
+    },
+    {
+      "id": "C41",
+      "claim": "Sequential conditioning never reaches the over-constraint catastrophe",
+      "status": "derived",
+      "status_note": null,
+      "basis": "Constraints are drawn from the admissible set",
+      "check": "Check by construction in small examples",
+      "referenced_inline": true
+    },
+    {
+      "id": "C42",
+      "claim": "The precipitation picture mainly reorganizes existing research threads",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Survey in §8",
+      "check": "Compare against each cited program",
+      "referenced_inline": true
+    },
+    {
+      "id": "C43",
+      "claim": "No-signaling is the weaker consistency notion that gives coordination-free agreement for complex-weighted refinement",
+      "status": "conjecture",
+      "status_note": null,
+      "basis": "Open problem P2",
+      "check": "Prove or refute",
+      "referenced_inline": true
+    },
+    {
+      "id": "C44",
+      "claim": "Constraints are generated by the existing network",
+      "status": "guess",
+      "status_note": null,
+      "basis": "Economy of explanation",
+      "check": "Propose and test a concrete mechanism",
+      "referenced_inline": true
+    },
+    {
+      "id": "C45",
+      "claim": "Effective dimension varies with scale and local determination density",
+      "status": "hypothesis",
+      "status_note": "shared with other approaches",
+      "basis": "Precipitate cannot look smooth at constraint scale",
+      "check": "Compare dispersion-relation predictions across approaches",
+      "referenced_inline": true
+    },
+    {
+      "id": "C46",
+      "claim": "Re-coherence cost scales with min-cut rigidity, not environment size",
+      "status": "hypothesis",
+      "status_note": "needs careful formulation",
+      "basis": "Decoherence as rigidification",
+      "check": "Compare erasure cost for numerous-but-correlated versus few-but-independent records",
+      "referenced_inline": true
+    },
+    {
+      "id": "C47",
+      "claim": "Physics requiring a preferred global simultaneity is incompatible with the framework",
+      "status": "interpretation",
+      "status_note": null,
+      "basis": "Precipitation invariance",
+      "check": "Check against specific objective collapse models",
+      "referenced_inline": true
+    },
+    {
+      "id": "C48",
+      "claim": "Regions with very few interactions are less instantiated in a definite sense",
+      "status": "conjecture",
+      "status_note": null,
+      "basis": "Finite constraint capacity",
+      "check": "Look for signatures in primordial fluctuation statistics",
+      "referenced_inline": true
+    },
+    {
+      "id": "C49",
+      "claim": "Bell-type theorems rule out fully determined local hidden-variable completions unless extra assumptions are dropped",
+      "status": "fact",
+      "status_note": null,
+      "basis": "[@bell1964]",
+      "check": "Read the cited paper",
+      "referenced_inline": true
+    },
+    {
+      "id": "C50",
+      "claim": "If the program succeeds, the world was never a synchronized cluster but local fragments negotiating consistency",
+      "status": "guess",
+      "status_note": null,
+      "basis": "Summary of the proposal",
+      "check": "Depends on resolving P1, P2 and P4",
+      "referenced_inline": true
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "P2",
+      "relation": "supports",
+      "warrant": "Extrapolating the shrinking synchronization budget motivates dropping maximal instantiation."
+    },
+    {
+      "from": "P2",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": null
+    },
+    {
+      "from": "P3",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Sheaf gluing obstructions provide the formal home for quantum nonlocality."
+    },
+    {
+      "from": "P4",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": null
+    },
+    {
+      "from": "P5",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Order-invariant intersection removes the need for a global clock."
+    },
+    {
+      "from": "P6",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Local propagation yields emergent cones without background spacetime."
+    },
+    {
+      "from": "P7",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Semiring generalization brings quantum interference and classical limits inside one formalism."
+    },
+    {
+      "from": "P8",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": null
+    },
+    {
+      "from": "P9",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": null
+    },
+    {
+      "from": "P10",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Toy model demonstrates precipitation, rigidity, and retrodiction concretely."
+    },
+    {
+      "from": "K1",
+      "to": "P4",
+      "relation": "attacks",
+      "warrant": "Claims partial determination is merely epistemic."
+    },
+    {
+      "from": "C49",
+      "to": "K1",
+      "relation": "attacks",
+      "warrant": "Bell theorems rule out fully determined local hidden variables."
+    },
+    {
+      "from": "K2",
+      "to": "P5",
+      "relation": "undercuts",
+      "warrant": "Alleges refinement smuggles global time back in."
+    },
+    {
+      "from": "K4",
+      "to": "P9",
+      "relation": "qualifies",
+      "warrant": "Lorentzian 3+1 signature remains unproven."
+    },
+    {
+      "from": "K5",
+      "to": "P7",
+      "relation": "qualifies",
+      "warrant": "Complex semiring breaks monotonicity and CALM."
+    },
+    {
+      "from": "K6",
+      "to": "P6",
+      "relation": "undercuts",
+      "warrant": "Global admissible set Omega updates instantaneously, requiring a hand-imposed no-signaling principle."
+    },
+    {
+      "from": "K7",
+      "to": "P10",
+      "relation": "qualifies",
+      "warrant": "Toy model has not been numerically executed."
+    },
+    {
+      "from": "K8",
+      "to": "THESIS",
+      "relation": "qualifies",
+      "warrant": "Rival interpretations and unobservability of R could reduce the program to reinterpretation."
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "Abstract",
+      "level": 2,
+      "summary": "Summarizes the precipitation picture, its five formal ingredients, reinterpretation of observation/decoherence/time, toy model, and open problems.",
+      "point_ids": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "index": 2,
+      "heading": "The Shrinking Synchronization Budget",
+      "level": 2,
+      "summary": "Traces physics from Newton through relativity, QFT, entanglement, and gauge theory as a steady reduction of global synchronization, targeting maximal instantiation as the last remaining global assumption.",
+      "point_ids": [
+        "P1"
+      ]
+    },
+    {
+      "index": 3,
+      "heading": "The Newtonian Template and Its Residue",
+      "level": 2,
+      "summary": "Identifies the State-Rule-State grammar and its three hidden commitments: maximal instantiation, foliability, and generation over inference.",
+      "point_ids": [
+        "P1"
+      ]
+    },
+    {
+      "index": 4,
+      "heading": "The Precipitation Picture",
+      "level": 2,
+      "summary": "Inverts the explanatory order from spacetime-first to constraint-first, contrasting ledger vs. precipitate history and comparing Newtonian, relativistic, and precipitory database architectures.",
+      "point_ids": [
+        "P2"
+      ]
+    },
+    {
+      "index": 5,
+      "heading": "Formal Framework",
+      "level": 2,
+      "summary": "Defines constraint networks, sheaf/presheaf admissible sections, determination density R, refinement (Propositions 1-3), propagation cones (Prop. 4) and no-signaling, rigidity rho, the semiring generalization, and history as inference.",
+      "point_ids": [
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7"
+      ]
+    },
+    {
+      "index": 6,
+      "heading": "Observation as Mesh Refinement",
+      "level": 2,
+      "summary": "Recasts measurement as local adaptive mesh refinement, decoherence as rigidification, and the arrow of time as the local gradient of hardening.",
+      "point_ids": [
+        "P8"
+      ]
+    },
+    {
+      "index": 7,
+      "heading": "Geometry as Precipitate",
+      "level": 2,
+      "summary": "Proposes propagation depth as distance, ball/spectral growth as dimension, high-R averaging as smoothness, and rigidification asymmetry as a speculative route to Lorentzian signature.",
+      "point_ids": [
+        "P9"
+      ]
+    },
+    {
+      "index": 8,
+      "heading": "A Toy Model: Sequential Local Conditioning",
+      "level": 2,
+      "summary": "Specifies a ferromagnetic Ising sequential-conditioning algorithm and a random k-XORSAT Boolean variant to study fluid, nucleated, critical, retrodictive, and frozen-backbone regimes.",
+      "point_ids": [
+        "P10"
+      ]
+    },
+    {
+      "index": 9,
+      "heading": "Relation to Existing Work",
+      "level": 2,
+      "summary": "Positions the precipitation picture relative to ten existing programs, from Wheeler and RQM to sheaf contextuality, causal sets, tensor networks, Quantum Darwinism, Wolfram hypergraphs, and CRDTs/CALM.",
+      "point_ids": [
+        "P11"
+      ]
+    },
+    {
+      "index": 10,
+      "heading": "Open Problems",
+      "level": 2,
+      "summary": "Lists six central open problems (P1-P6): quantum reconstruction, non-monotone coordination-freedom, constraint generation, Lorentzian signature, observability of R, and thermodynamic consistency.",
+      "point_ids": []
+    },
+    {
+      "index": 11,
+      "heading": "Empirical Handles",
+      "level": 2,
+      "summary": "Evaluates four potential empirical/theoretical handles: scale-dependent dimension, min-cut re-coherence scaling, no preferred foliation, and determination bounds in cosmic voids.",
+      "point_ids": [
+        "P12"
+      ]
+    },
+    {
+      "index": 12,
+      "heading": "Objections and Replies",
+      "level": 2,
+      "summary": "Addresses four anticipated objections: epistemology-as-ontology, smuggling time back in, observer-dependence/solipsism, and why smooth geometry should precipitate.",
+      "point_ids": []
+    },
+    {
+      "index": 13,
+      "heading": "Conclusion",
+      "level": 2,
+      "summary": "Recapitulates the constraint-first ontology and its synthesis of existing mathematical tools into a single refinement picture.",
+      "point_ids": [
+        "P2",
+        "P11"
+      ]
+    },
+    {
+      "index": 14,
+      "heading": "Limits",
+      "level": 2,
+      "summary": "Candidly catalogs theoretical gaps (P1, P2, P4), unexecuted toy-model simulations, the conceptual tension of timeless global Omega, and rival interpretations.",
+      "point_ids": []
+    },
+    {
+      "index": 15,
+      "heading": "Claim Ledger",
+      "level": 2,
+      "summary": "Fifty-entry epistemic ledger indexing claims C1 through C50.",
+      "point_ids": []
+    },
+    {
+      "index": 16,
+      "heading": "Appendix A: Symbol Table",
+      "level": 2,
+      "summary": "Defines 24 mathematical symbols used throughout the paper.",
+      "point_ids": []
+    },
+    {
+      "index": 17,
+      "heading": "Appendix B: Proofs of the Elementary Propositions",
+      "level": 2,
+      "summary": "Provides short formal proofs of Propositions 1 through 4.",
+      "point_ids": [
+        "P5",
+        "P6"
+      ]
+    },
+    {
+      "index": 18,
+      "heading": "Appendix C: Glossary of Correspondences",
+      "level": 2,
+      "summary": "Maps 14 standard physics concepts to their precipitation-picture counterparts.",
+      "point_ids": []
+    },
+    {
+      "index": 19,
+      "heading": "References",
+      "level": 2,
+      "summary": "Seventeen cited references spanning quantum foundations, sheaf theory, quantum gravity, statistical physics, and distributed systems.",
+      "point_ids": []
+    },
+    {
+      "index": 20,
+      "heading": "Changelog",
+      "level": 2,
+      "summary": "Records initial site-format publication date (2025-01-01).",
+      "point_ids": []
+    }
+  ],
+  "citations": [
+    {
+      "key": "@abramsky2011",
+      "title": "The Sheaf-Theoretic Structure of Non-Locality and Contextuality",
+      "authors": [
+        "Samson Abramsky",
+        "Adam Brandenburger"
+      ],
+      "year": 2011,
+      "publisher": "New Journal of Physics 13, 113036",
+      "url": null,
+      "accessed": null,
+      "raw": "[@abramsky2011] Abramsky, Samson, and Adam Brandenburger. \"The Sheaf-Theoretic Structure of Non-Locality and Contextuality.\" New Journal of Physics 13, 113036, 2011."
+    },
+    {
+      "key": "@abramsky2012",
+      "title": "The Cohomology of Non-Locality and Contextuality",
+      "authors": [
+        "Samson Abramsky",
+        "Shane Mansfield",
+        "Rui Soares Barbosa"
+      ],
+      "year": 2012,
+      "publisher": "Electronic Proceedings in Theoretical Computer Science 95",
+      "url": null,
+      "accessed": null,
+      "raw": "[@abramsky2012] Abramsky, Samson, Shane Mansfield, and Rui Soares Barbosa. \"The Cohomology of Non-Locality and Contextuality.\" Electronic Proceedings in Theoretical Computer Science 95, 2012."
+    },
+    {
+      "key": "@bell1964",
+      "title": "On the Einstein Podolsky Rosen Paradox",
+      "authors": [
+        "John S. Bell"
+      ],
+      "year": 1964,
+      "publisher": "Physics Physique Fizika 1, 195-200",
+      "url": null,
+      "accessed": null,
+      "raw": "[@bell1964] Bell, John S. \"On the Einstein Podolsky Rosen Paradox.\" Physics Physique Fizika 1, 195-200, 1964."
+    },
+    {
+      "key": "@bombelli1987",
+      "title": "Space-Time as a Causal Set",
+      "authors": [
+        "Luca Bombelli",
+        "Joohan Lee",
+        "David Meyer",
+        "Rafael D. Sorkin"
+      ],
+      "year": 1987,
+      "publisher": "Physical Review Letters 59, 521",
+      "url": null,
+      "accessed": null,
+      "raw": "[@bombelli1987] Bombelli, Luca, Joohan Lee, David Meyer, and Rafael D. Sorkin. \"Space-Time as a Causal Set.\" Physical Review Letters 59, 521, 1987."
+    },
+    {
+      "key": "@carlip2017",
+      "title": "Dimension and Dimensional Reduction in Quantum Gravity",
+      "authors": [
+        "Steven Carlip"
+      ],
+      "year": 2017,
+      "publisher": "Classical and Quantum Gravity 34, 193001",
+      "url": null,
+      "accessed": null,
+      "raw": "[@carlip2017] Carlip, Steven. \"Dimension and Dimensional Reduction in Quantum Gravity.\" Classical and Quantum Gravity 34, 193001, 2017."
+    },
+    {
+      "key": "@chiribella2011",
+      "title": "Informational Derivation of Quantum Theory",
+      "authors": [
+        "Giulio Chiribella",
+        "Giacomo Mauro D'Ariano",
+        "Paolo Perinotti"
+      ],
+      "year": 2011,
+      "publisher": "Physical Review A 84, 012311",
+      "url": null,
+      "accessed": null,
+      "raw": "[@chiribella2011] Chiribella, Giulio, Giacomo Mauro D'Ariano, and Paolo Perinotti. \"Informational Derivation of Quantum Theory.\" Physical Review A 84, 012311, 2011."
+    },
+    {
+      "key": "@hardy2001",
+      "title": "Quantum Theory from Five Reasonable Axioms",
+      "authors": [
+        "Lucien Hardy"
+      ],
+      "year": 2001,
+      "publisher": "arXiv:quant-ph/0101012",
+      "url": null,
+      "accessed": null,
+      "raw": "[@hardy2001] Hardy, Lucien. \"Quantum Theory from Five Reasonable Axioms.\" arXiv:quant-ph/0101012, 2001."
+    },
+    {
+      "key": "@hellerstein2020",
+      "title": "Keeping CALM: When Distributed Consistency Is Easy",
+      "authors": [
+        "Joseph M. Hellerstein",
+        "Peter Alvaro"
+      ],
+      "year": 2020,
+      "publisher": "Communications of the ACM 63(9)",
+      "url": null,
+      "accessed": null,
+      "raw": "[@hellerstein2020] Hellerstein, Joseph M., and Peter Alvaro. \"Keeping CALM: When Distributed Consistency Is Easy.\" Communications of the ACM 63(9), 2020."
+    },
+    {
+      "key": "@lieb1972",
+      "title": "The Finite Group Velocity of Quantum Spin Systems",
+      "authors": [
+        "Elliott H. Lieb",
+        "Derek W. Robinson"
+      ],
+      "year": 1972,
+      "publisher": "Communications in Mathematical Physics 28, 251-257",
+      "url": null,
+      "accessed": null,
+      "raw": "[@lieb1972] Lieb, Elliott H., and Derek W. Robinson. \"The Finite Group Velocity of Quantum Spin Systems.\" Communications in Mathematical Physics 28, 251-257, 1972."
+    },
+    {
+      "key": "@litvinov2007",
+      "title": "The Maslov Dequantization, Idempotent and Tropical Mathematics: A Brief Introduction",
+      "authors": [
+        "Grigori L. Litvinov"
+      ],
+      "year": 2007,
+      "publisher": "Journal of Mathematical Sciences 140, 426-444",
+      "url": null,
+      "accessed": null,
+      "raw": "[@litvinov2007] Litvinov, Grigori L. \"The Maslov Dequantization, Idempotent and Tropical Mathematics: A Brief Introduction.\" Journal of Mathematical Sciences 140, 426-444, 2007."
+    },
+    {
+      "key": "@mezard2003",
+      "title": "Two Solutions to Diluted p-Spin Models and XORSAT Problems",
+      "authors": [
+        "Marc Mézard",
+        "Federico Ricci-Tersenghi",
+        "Riccardo Zecchina"
+      ],
+      "year": 2003,
+      "publisher": "Journal of Statistical Physics 111, 505-533",
+      "url": null,
+      "accessed": null,
+      "raw": "[@mezard2003] Mézard, Marc, Federico Ricci-Tersenghi, and Riccardo Zecchina. \"Two Solutions to Diluted p-Spin Models and XORSAT Problems.\" Journal of Statistical Physics 111, 505-533, 2003."
+    },
+    {
+      "key": "@rovelli1996",
+      "title": "Relational Quantum Mechanics",
+      "authors": [
+        "Carlo Rovelli"
+      ],
+      "year": 1996,
+      "publisher": "International Journal of Theoretical Physics 35, 1637-1678",
+      "url": null,
+      "accessed": null,
+      "raw": "[@rovelli1996] Rovelli, Carlo. \"Relational Quantum Mechanics.\" International Journal of Theoretical Physics 35, 1637-1678, 1996."
+    },
+    {
+      "key": "@shapiro2011",
+      "title": "Conflict-Free Replicated Data Types",
+      "authors": [
+        "Marc Shapiro",
+        "Nuno Preguiça",
+        "Carlos Baquero",
+        "Marek Zawirski"
+      ],
+      "year": 2011,
+      "publisher": "Stabilization, Safety, and Security of Distributed Systems",
+      "url": null,
+      "accessed": null,
+      "raw": "[@shapiro2011] Shapiro, Marc, Nuno Preguiça, Carlos Baquero, and Marek Zawirski. \"Conflict-Free Replicated Data Types.\" Stabilization, Safety, and Security of Distributed Systems, 2011."
+    },
+    {
+      "key": "@swingle2012",
+      "title": "Entanglement Renormalization and Holography",
+      "authors": [
+        "Brian Swingle"
+      ],
+      "year": 2012,
+      "publisher": "Physical Review D 86, 065007",
+      "url": null,
+      "accessed": null,
+      "raw": "[@swingle2012] Swingle, Brian. \"Entanglement Renormalization and Holography.\" Physical Review D 86, 065007, 2012."
+    },
+    {
+      "key": "@vanraamsdonk2010",
+      "title": "Building up Spacetime with Quantum Entanglement",
+      "authors": [
+        "Mark Van Raamsdonk"
+      ],
+      "year": 2010,
+      "publisher": "General Relativity and Gravitation 42, 2323-2329",
+      "url": null,
+      "accessed": null,
+      "raw": "[@vanraamsdonk2010] Van Raamsdonk, Mark. \"Building up Spacetime with Quantum Entanglement.\" General Relativity and Gravitation 42, 2323-2329, 2010."
+    },
+    {
+      "key": "@wheeler1990",
+      "title": "Information, Physics, Quantum: The Search for Links",
+      "authors": [
+        "John Archibald Wheeler"
+      ],
+      "year": 1990,
+      "publisher": "In Complexity, Entropy, and the Physics of Information, Addison-Wesley",
+      "url": null,
+      "accessed": null,
+      "raw": "[@wheeler1990] Wheeler, John Archibald. \"Information, Physics, Quantum: The Search for Links.\" In Complexity, Entropy, and the Physics of Information. Addison-Wesley, 1990."
+    },
+    {
+      "key": "@wolfram2020",
+      "title": "A Class of Models with the Potential to Represent Fundamental Physics",
+      "authors": [
+        "Stephen Wolfram"
+      ],
+      "year": 2020,
+      "publisher": "Complex Systems 29(2)",
+      "url": null,
+      "accessed": null,
+      "raw": "[@wolfram2020] Wolfram, Stephen. \"A Class of Models with the Potential to Represent Fundamental Physics.\" Complex Systems 29(2), 2020."
+    }
+  ],
+  "cross_references": {
+    "responds_to": [
+      "Standard State-Rule-State formulations of Newtonian, Hamiltonian, quantum, and ADM general-relativistic physics"
+    ],
+    "see_also": [
+      "embedding-and-physics"
+    ],
+    "mentions_missing_works": [
+      "Zurek (2009) Quantum Darwinism [@zurek2009] — cited inline in §4.6, §8, and C18, but omitted from the References section",
+      "Griffiths / Gell-Mann & Hartle consistent and decoherent histories (mentioned in §8 without bibliographic entry)",
+      "Isham & Doring topos approaches to quantum theory (mentioned in §8 without bibliographic entry)",
+      "Wharton / Price / Hartle all-at-once and spacetime quantum mechanics (mentioned in §8 without bibliographic entry)"
+    ]
+  },
+  "source": {
+    "original_path": "markdown/local-physics.md",
+    "format": "markdown",
+    "sha256": "feb99102046f091c724b49724833e7bb812bce00a6203646e2d936766781d19f",
+    "ingested_at": "2026-12-15T12:30:00.648Z",
+    "word_count": 9732,
+    "auto_name_source": "frontmatter-slug",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "significant_gaps",
+    "notes": "While the Claim Ledger, Objections, and Limits map smoothly, this technical/formal paper contains major mathematical and research-program structures—propositions with proofs, symbol tables, correspondence tables, numbered open problems (P1-P6), calibrated empirical handles, and pseudocode—that lack dedicated schema fields.",
+    "deficiencies": [
+      {
+        "category": "missing_field",
+        "field_path": "$",
+        "description": "Formal technical papers contain numbered Propositions/Theorems paired with explicit Proofs (Propositions 1-4 in §4 and Appendix B). Flattening them into points[] loses the formal statement/proof/assumption structure.",
+        "evidence_in_text": "Lines 182-186, 201, and Appendix B (lines 600-613).",
+        "proposed_change": "Add an optional top-level 'formal_results' array of { id, kind ('proposition'|'theorem'|'lemma'|'corollary'), title, statement, proof_summary, section_ref, claim_ids }.",
+        "severity": "high"
+      },
+      {
+        "category": "missing_field",
+        "field_path": "$.definitions[]",
+        "description": "The paper includes a 24-entry mathematical Symbol Table (Appendix A) and a 14-entry Glossary of Correspondences (Appendix C), plus two analytical comparison tables (Tables 1 and 2). definitions[] only supports prose term/definition pairs.",
+        "evidence_in_text": "Appendix A (lines 572-599), Appendix C (lines 615-630), Table 1 (lines 92-95), Table 2 (lines 255-259).",
+        "proposed_change": "Add optional 'symbols' ([{ symbol, meaning, section_ref }]) and 'tables' or 'correspondences' fields for technical papers.",
+        "severity": "medium"
+      },
+      {
+        "category": "missing_field",
+        "field_path": "$",
+        "description": "The paper defines a formal research agenda via six numbered Open Problems (P1-P6) and four Empirical Handles with explicit strength assessments ('weak', 'moderate', 'structural', 'speculative'). Furthermore, the paper's own P1-P6 labels collide conceptually with schema points[] IDs.",
+        "evidence_in_text": "Open Problems (lines 452-465) and Empirical Handles (lines 466-475).",
+        "proposed_change": "Add an optional 'open_problems' array ({ id, title, description, linked_claims }) and an optional 'empirical_handles' array ({ title, prediction, strength, section_ref }).",
+        "severity": "medium"
+      },
+      {
+        "category": "missing_field",
+        "field_path": "$",
+        "description": "No field exists to capture embedded pseudocode/algorithmic toy models (§7.2) or document changelogs (line 650).",
+        "evidence_in_text": "Lines 381-389 (pseudocode loop) and lines 650-651 (Changelog).",
+        "proposed_change": "Add optional 'algorithms' (or 'toy_models') and 'changelog' arrays.",
+        "severity": "low"
+      }
+    ],
+    "unmapped_elements": [
+      {
+        "kind": "formal_propositions_and_proofs",
+        "summary": "Propositions 1-4 (Monotonicity, Precipitation invariance, No global clock required, Refinement cone) and their proofs in Appendix B.",
+        "reason": "No dedicated theorem/proposition/proof schema structure."
+      },
+      {
+        "kind": "symbol_table_and_correspondence_glossary",
+        "summary": "Appendix A (24 mathematical symbols) and Appendix C (14 standard-physics to precipitation-picture correspondences).",
+        "reason": "definitions[] lacks notation/mapping structure."
+      },
+      {
+        "kind": "open_problems_and_empirical_handles",
+        "summary": "Six numbered Open Problems (P1-P6) and four strength-rated Empirical Handles.",
+        "reason": "No research-program / open-problem / empirical-handle schema fields."
+      }
+    ]
+  }
+}

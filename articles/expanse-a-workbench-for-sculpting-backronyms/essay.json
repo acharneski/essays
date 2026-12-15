@@ -1,0 +1,348 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "expanse-a-workbench-for-sculpting-backronyms",
+  "title": "Expanse: A Workbench for Sculpting Backronyms",
+  "subtitle": "Design document — product, interaction, data, algorithms, and system shape",
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2026-12-19",
+  "date_updated": "2026-12-19",
+  "classification": {
+    "type": "technical",
+    "mode": "expository",
+    "voice": "author",
+    "persona": null,
+    "audience": "Product engineers, NLP/search systems architects, and HCI designers",
+    "numbering": "decimal",
+    "ledger": "none",
+    "math": true,
+    "code_languages": [],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "Expanse is a design document for an offline-capable progressive web application that reframes backronym creation from black-box LLM slot-machine generation into interactive semantic search over an exhaustive orthographic lexicon. Every acronym letter position exposes a complete, sharded candidate vocabulary ranked—never filtered—by positive and negative semantic guide embeddings, lexical priors, and Rocchio relevance feedback. Through fast keyboard-driven Lightroom-style culling, a human collapses an intractable Cartesian space into a bounded shortlist before a left-to-right finite-state beam/A* solver (and an optional, validated LLM) searches combinations with transparent scoring explanations.",
+  "one_line_summary": "A local-first PWA architecture for backronym design where exhaustive lexicons define membership, embeddings define rank order, humans cull the shortlist, and a combinatorial solver searches combinations.",
+  "central_question": "How can an interactive tool combine exhaustive lexical recall, semantic embedding guidance, human taste curation, and combinatorial search offline without black-box mode collapse?",
+  "topics": [
+    "human-computer-interaction",
+    "information-retrieval",
+    "combinatorial-search",
+    "word-embeddings",
+    "software-architecture"
+  ],
+  "tags": [
+    "backronyms",
+    "pwa",
+    "fasttext",
+    "beam-search",
+    "a-star",
+    "maximal-marginal-relevance",
+    "rocchio-feedback",
+    "all-but-the-top",
+    "offline-first",
+    "webassembly",
+    "explainable-ai"
+  ],
+  "thesis": {
+    "statement": "Backronym generation is better architected as human-in-the-loop semantic culling over an exhaustive, offline-first lexical state space followed by deterministic combinatorial search—using an optional LLM strictly as a validated compositional guest—than as opaque end-to-end LLM prompting.",
+    "epistemic_status": "normative",
+    "qualifiers": [
+      "Targets a modern offline-capable web PWA with no implementation code specified yet.",
+      "Explicitly concedes that the core bet—that full-column culling outperforms ranked suggestion lists—is untested and requires empirical A/B studies.",
+      "Concedes that in a 50,000-word column where users inspect 300-500 items, ranking acts as de facto membership despite formal exhaustiveness."
+    ],
+    "underlying_assumptions": [
+      "LLMs excel at compositional search over bounded shortlists but suffer from mode collapse and poor lexical recall over rare/constrained words.",
+      "128-d int8 quantized letter-sharded embeddings plus compact global guide and bigram-PMI artifacts fit within a ~20 MB per-project PWA budget.",
+      "Users naming confidential or high-stakes projects value offline privacy, zero-latency re-ranking (<20 ms), and transparent score provenance."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Semantic similarity must change candidate ordering, never membership, so that recall is guaranteed, re-ranking is a pure permutation over static shards, and no automated filter silently hides words.",
+      "role": "warrant",
+      "epistemic_status": "normative",
+      "supports": ["THESIS"],
+      "evidence_ids": [],
+      "section_ref": "2. Landscape and Positioning",
+      "source_quote": "Semantic similarity changes ordering, never membership."
+    },
+    {
+      "id": "P2",
+      "statement": "A ~20 MB client working set (per-letter 128-d int8 FastText shards with All-but-the-Top post-processing and stripped in-vocabulary subwords, plus a 6 MB global guide index and 4.5 MB bigram-PMI artifact) enables sub-20 ms local re-ranking.",
+      "role": "mechanism",
+      "epistemic_status": "estimate",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E1"],
+      "section_ref": "4.4 Size Budget and Storage for a PWA",
+      "source_quote": "A full MAYHEM working set is therefore about 20 MB: letter shards, the global guide index, and the adjacency artifact."
+    },
+    {
+      "id": "P3",
+      "statement": "Composite per-slot ranking combines z-normalized soft-max positive / hard-max negative guide similarity, sense-projection steering, lexical priors, and Rocchio culling feedback while keeping the visible list frozen during a pass.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E1"],
+      "section_ref": "5. Ranking Mathematics",
+      "source_quote": "The visible order is frozen during a culling pass."
+    },
+    {
+      "id": "P4",
+      "statement": "A few hundred fast keyboard culling decisions collapse an uncurated 10^19 space by ~13 orders of magnitude into a tractable Cartesian space, tracked by a live search-space meter.",
+      "role": "premise",
+      "epistemic_status": "estimate",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E1"],
+      "section_ref": "5.7 The Search Space Meter",
+      "source_quote": "Culling has collapsed it by roughly 13 orders of magnitude."
+    },
+    {
+      "id": "P5",
+      "statement": "Strictly left-to-right beam search and backward-DP-bounded A* search over POS-template automata optimize phrase score Φ(x) (word quality, bigram PMI, whole-phrase fit, coherence, torture index, rhythm) and diversify results with MMR.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": ["THESIS"],
+      "evidence_ids": [],
+      "section_ref": "6. Combinatorial Search Over the Curated Space",
+      "source_quote": "The model proposes neighborhoods; the solver owns the search."
+    },
+    {
+      "id": "P6",
+      "statement": "The LLM is an optional, stateless assistant restricted to human-starred shortlists, with template-aware validation segregating off-list words into a Proposals lane and reporting frequency/order bias.",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "supports": ["THESIS"],
+      "evidence_ids": [],
+      "section_ref": "7. The LLM's Role",
+      "source_quote": "The LLM is a search assistant operating over human-inspectable state, never the source of truth."
+    },
+    {
+      "id": "P7",
+      "statement": "Two-tier safety flags (slur/hate vs. sensitive/contextual), a bigram blocklist, WCAG-compliant mobile thumb-bar controls, and transparent word/phrase explanations prevent silent filtering and Scunthorpe false positives.",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "supports": ["P1", "THESIS"],
+      "evidence_ids": [],
+      "section_ref": "4.1 Lexicon Construction",
+      "source_quote": "The explanation layer is arguably the product. It shows that the result is a constructed structure, not a lucky output."
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "In a 50,000-word column where users realistically inspect the top 300-500 ranks, ranking is de facto membership and embeddings still bias what gets starred.",
+      "kind": "limit",
+      "targets": ["P1"],
+      "author_response": "Acknowledges the caveat and adds a serendipity row, pass markers, reversible top-N view windows, and All-but-the-Top debiasing while ensuring no automated process removes candidates.",
+      "resolution": "partially_conceded",
+      "section_ref": "2. Landscape and Positioning"
+    },
+    {
+      "id": "K2",
+      "statement": "Using the public Datamuse API as a Phase 0 shortcut would be faster to build than compiling local binary shards.",
+      "kind": "rival_account",
+      "targets": ["P2"],
+      "author_response": "Rejects Datamuse for Phase 0 because it caps results at ~1,000 words (violating exhaustiveness), adds 100-300 ms latency, forbids offline caching, and leaks confidential project codenames.",
+      "resolution": "rebutted",
+      "section_ref": "11. MVP and Phasing"
+    },
+    {
+      "id": "K3",
+      "statement": "Expanding the most-constrained slot first in search is a standard heuristic that might seem faster than left-to-right search.",
+      "kind": "rival_account",
+      "targets": ["P5"],
+      "author_response": "Shows that most-constrained-first is incompatible with bigram-PMI adjacency and POS-automaton transitions, which require left neighbors to exist.",
+      "resolution": "rebutted",
+      "section_ref": "6.4 Search Algorithms"
+    },
+    {
+      "id": "K4",
+      "statement": "Users may prefer picking from a ranked suggestion list rather than culling full columns, and an LLM may consistently beat Φ(x) on whole-phrase coherence.",
+      "kind": "falsifier",
+      "targets": ["THESIS", "P5"],
+      "author_response": "Commits to empirical A/B studies (Attention and Workflow) and blind solver-vs-LLM-vs-human preference tests, promising to demote the Board or solver if they tie or lose.",
+      "resolution": "open",
+      "section_ref": "13. Summary"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "MAYHEM Running Example",
+      "kind": "case_study",
+      "summary": "A 6-letter acronym ('Mail Analysis Yield Heuristic for Email Management') demonstrates slot guides (+result -agriculture -finance), a locked H-slot, ~110 user stars collapsing 6.4×10^19 combinations to 4.64M, and word/phrase explanation breakdowns.",
+      "illustrates": ["P2", "P3", "P4"],
+      "limitations": "Illustrative design-doc scenario rather than measured user-study telemetry.",
+      "section_ref": "5.7 The Search Space Meter"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Blind next-day satisfaction study (Workflow) showing that a ranked suggestion list ties or beats full-column culling over the same solver output.",
+      "targets": ["THESIS", "P4"],
+      "outcome_status": "untested",
+      "section_ref": "13. Summary"
+    },
+    {
+      "criterion": "Attention study showing deep-ranked words spliced into the visible window are starred at a meaningful fraction of the top-word acceptance rate.",
+      "targets": ["P1", "P3"],
+      "outcome_status": "untested",
+      "section_ref": "13. Summary"
+    },
+    {
+      "criterion": "Blind preference comparison showing an LLM consistently beats Φ(x)'s top 10 expansions on whole-phrase coherence from the same shortlist.",
+      "targets": ["P5"],
+      "outcome_status": "untested",
+      "section_ref": "13. Summary"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Torture Index",
+      "definition": "A penalty term in phrase scoring Φ(x) that increases with obscure words, forced function-word stacking, excessive word length, filler words, and repeated derivational roots (e.g., Mail/Email).",
+      "section_ref": "6.3 Phrase Score"
+    },
+    {
+      "term": "Spanning Collocation",
+      "definition": "A multiword atom covering two or more adjacent acronym letters (e.g., 'Electronic Mail' for E+M) indexed by initialism signature.",
+      "section_ref": "6.6 Special Modes"
+    },
+    {
+      "term": "Active Pool",
+      "definition": "The product of each slot's current top-N view window minus hidden words, measuring the tractable working region without destructive bulk hiding.",
+      "section_ref": "5.7 The Search Space Meter"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "250,000 300-d float32 vectors require ~300 MB, whereas 128-d int8 vectors after PCA and quantization require ~32 MB total (5-9 MB per 6-letter project), with ~6 MB for the global guide index and ~4.5 MB for the bigram-PMI artifact.",
+      "status": "estimate",
+      "evidence_kind": "projected",
+      "basis": "Arithmetic memory-budget calculation for 250k × 128 int8 entries plus compressed global lookup tables.",
+      "check": "Build Phase 0 shards and measure exact compressed and uncompressed byte sizes.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "Scoring a 50k-entry slot against guides via int8 SIMD dot products in a WebAssembly worker with Welford z-normalization takes ~5 ms (under the 20 ms budget).",
+      "status": "estimate",
+      "evidence_kind": "projected",
+      "basis": "Operation-count estimate (~50k × 128 × |G| multiply-adds) for WASM SIMD.",
+      "check": "Benchmark the Phase 0 WebAssembly ranking worker on target desktop and mid-tier mobile devices.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "SUBTLEX and COCA-derived frequency lists are non-commercial or proprietary and cannot be redistributed in a public client-side PWA bundle, whereas FastText and Kaikki Wiktionary extracts are CC-BY-SA.",
+      "status": "needs-source",
+      "status_note": "License assertions stated without links or license-text citations.",
+      "basis": "Summary of dataset redistribution terms.",
+      "check": "Verify current license terms for SUBTLEX, COCA, FastText, Kaikki, Dolma, and FineWeb before Phase 1 bundling.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Inside a single-letter column, character n-gram subwords create orthographic contamination (e.g., lifting yawl and yawp for +yawn), so in-vocabulary lexicon vectors must strip or heavily down-weight subwords.",
+      "status": "hypothesis",
+      "basis": "Structural deduction from FastText subword composition when all candidates share prefix characters.",
+      "check": "Compare within-slot precision/recall with and without prefix subwords in FastText vectors.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Relying solely on Tinder-style swipe gestures for mobile culling fails WCAG 2.1 SC 2.5.1 (Pointer Gestures) and causes thumb strain over hundreds of items.",
+      "status": "fact",
+      "basis": "WCAG 2.1 Success Criterion 2.5.1 requires single-pointer alternatives to path-based gestures.",
+      "check": "Verify W3C WCAG 2.1 SC 2.5.1 specification.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C6",
+      "claim": "Culling full columns outperforms picking from a ranked suggestion list on blind next-day satisfaction with the final backronym.",
+      "status": "hypothesis",
+      "basis": "Core untested product thesis of the Expanse design document.",
+      "check": "Run the three-arm Workflow A/B study specified in Section 13.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "P5", "to": "THESIS", "relation": "supports" },
+    { "from": "P6", "to": "THESIS", "relation": "supports" },
+    { "from": "P7", "to": "P1", "relation": "supports" },
+    { "from": "E1", "to": "P2", "relation": "illustrates" },
+    { "from": "E1", "to": "P4", "relation": "illustrates" },
+    { "from": "K1", "to": "P1", "relation": "qualifies" },
+    { "from": "K2", "to": "P2", "relation": "attacks" },
+    { "from": "K3", "to": "P5", "relation": "attacks" },
+    { "from": "K4", "to": "THESIS", "relation": "falsifies" }
+  ],
+  "symbols": [
+    { "symbol": "R_i(w)", "meaning": "Composite rank score of candidate word w in slot i", "section_ref": "5.1 Composite Rank" },
+    { "symbol": "S^+(w), S^-(w)", "meaning": "Soft-max positive and hard-max negative guide similarity scores", "section_ref": "5.2 Guide Similarity With Positive and Negative Poles" },
+    { "symbol": "|Ω_★|", "meaning": "Cartesian search space size across starred candidates per slot", "section_ref": "5.7 The Search Space Meter" },
+    { "symbol": "Φ(x)", "meaning": "Full phrase score combining word quality, bigram PMI, global fit, coherence, torture penalty, and rhythm", "section_ref": "6.3 Phrase Score" },
+    { "symbol": "MMR(x)", "meaning": "Maximal Marginal Relevance diversification score", "section_ref": "6.5 Diversity" }
+  ],
+  "artifacts": [
+    { "kind": "diagram", "title": "Desktop Board ASCII Wireframe", "summary": "Shows the 6-column MAYHEM board with global guides, search-space meter, slot guides, and virtualized word lists.", "section_ref": "9.2 Layout: The Board (Desktop)" },
+    { "kind": "diagram", "title": "Offline PWA Client Architecture", "summary": "Shows UI layer, event-sourced project store, ranking/search Web Workers, optional LLM connector, and binary shards.", "section_ref": "10.1 Shape" }
+  ],
+  "tables": [
+    { "title": "Landscape and Positioning", "columns": ["Capability", "Who has it"], "summary": "Compares OneLook, Datamuse, MiniWebtool, and AI acronym tools.", "row_count": 5, "section_ref": "2. Landscape and Positioning" },
+    { "title": "Annotations Per Entry", "columns": ["Field", "Use"], "summary": "Lists 9 per-entry lexical annotations from POS tags to glosses.", "row_count": 9, "section_ref": "4.2 Annotations Per Entry" },
+    { "title": "Cull Mode Keybindings", "columns": ["Key", "Action"], "summary": "Maps 12 keyboard shortcuts for high-throughput culling.", "row_count": 12, "section_ref": "9.3 Cull Mode (Lightroom-Style Focus)" },
+    { "title": "Performance Targets", "columns": ["Operation", "Target"], "summary": "Specifies latency budgets for shell load, shard load, re-ranking, culling, and search.", "row_count": 6, "section_ref": "10.3 Performance Targets" }
+  ],
+  "sections": [
+    { "index": 1, "heading": "1. The Idea in One Sentence", "level": 2, "summary": "States the core pipeline: exhaustive lexicon, embedding ordering, human culling, and solver/LLM search.", "point_ids": ["THESIS"] },
+    { "index": 2, "heading": "2. Landscape and Positioning", "level": 2, "summary": "Compares existing tools and establishes the ordering-not-membership invariant and its de facto membership caveat.", "point_ids": ["P1"] },
+    { "index": 3, "heading": "3. Domain Model", "level": 2, "summary": "Defines Project, Slot, Lexical Entry, Candidate State, Banish List, Guide, Expansion, Event Log, and state boundaries.", "point_ids": ["P1"] },
+    { "index": 4, "heading": "4. Data", "level": 2, "summary": "Details lexicon construction, two-tier safety flags, licensing, FastText debiasing, and the ~20 MB PWA storage budget.", "point_ids": ["P2", "P7"] },
+    { "index": 5, "heading": "5. Ranking Mathematics", "level": 2, "summary": "Formulates composite rank, soft-max/hard-max poles, sense steering, z-normalization, Rocchio feedback, frozen sort, and the space meter.", "point_ids": ["P3", "P4"] },
+    { "index": 6, "heading": "6. Combinatorial Search Over the Curated Space", "level": 2, "summary": "Specifies POS-automaton templates, Φ(x) phrase scoring, beam/A* search, MMR diversity, and spanning collocations.", "point_ids": ["P5"] },
+    { "index": 7, "heading": "7. The LLM's Role", "level": 2, "summary": "Defines the stateless shortlist contract, template validation, Proposals lane, bias reporting, and optional judge/explain duties.", "point_ids": ["P6"] },
+    { "index": 8, "heading": "8. Explanations", "level": 2, "summary": "Shows reproducible word-level and expansion-level explanation breakdowns.", "point_ids": ["P7"] },
+    { "index": 9, "heading": "9. User Experience", "level": 2, "summary": "Designs the Board, keyboard Cull mode, Guide editing, Composer, Results, WCAG-compliant mobile thumb-bar, and accessibility.", "point_ids": ["P7"] },
+    { "index": 10, "heading": "10. High-Level Architecture", "level": 2, "summary": "Presents the offline-first PWA worker architecture, event-sourced privacy exports, and latency targets.", "point_ids": ["P2"] },
+    { "index": 11, "heading": "11. MVP and Phasing", "level": 2, "summary": "Rejects Datamuse for Phase 0 and lays out Phases 0-3 with surface-string lexicon upgrades.", "point_ids": ["P2"] },
+    { "index": 12, "heading": "12. Risks and Open Questions", "level": 2, "summary": "Catalogs risks in lexicon quality, cross-letter artifacts, polysemy, orthographic contamination, bias, licensing, and cognitive load.", "point_ids": ["P2"] },
+    { "index": 13, "heading": "13. Summary", "level": 2, "summary": "Specifies empirical falsification studies (Attention, Workflow, blind coherence comparison) and summarizes the architecture.", "point_ids": ["THESIS"] }
+  ],
+  "citations": [],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [],
+    "mentions_missing_works": [
+      { "slug": null, "label": "All-but-the-Top embedding post-processing (Mu & Viswanath)", "relation": "referenced_without_citation", "section_ref": "4.3 Embedding Index", "linked_ids": [] },
+      { "slug": null, "label": "W3C WCAG 2.1 SC 2.5.1 (Pointer Gestures)", "relation": "cited_standard", "section_ref": "9.7 Mobile and Touch (PWA)", "linked_ids": ["C5"] }
+    ]
+  },
+  "source": {
+    "original_path": "input/expanse_image.md",
+    "format": "markdown",
+    "sha256": "1c3f5f0c2d8457fd3595816c48645cb6b759e4cabcecd2fe242cb57cd30cd5b7",
+    "ingested_at": "2026-12-19T00:27:41.356Z",
+    "word_count": 9566,
+    "auto_name_source": "detected-title",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "clean",
+    "notes": "v1.1.0 technical extensions (symbols, artifacts, tables, evidence_kind) fit this design document well. Note that lines 55-56 and 639-644 of the source essay contain minor duplicated/fragmented paragraphs from drafting, which were left untouched per instructions.",
+    "deficiencies": [],
+    "unmapped_elements": []
+  }
+}

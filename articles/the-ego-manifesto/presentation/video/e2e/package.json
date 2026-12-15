@@ -1,0 +1,16 @@
+{
+  "name": "the-ego-manifesto-presentation-video-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "record": "DEMO_VIDEO=1 playwright test --config ./playwright.config.ts presentation.spec.ts",
+    "record:fast": "DEMO_VIDEO=0 playwright test --config ./playwright.config.ts presentation.spec.ts",
+    "render": "node ../render.mjs",
+    "all": "npm run record && npm run render"
+  },
+  "devDependencies": {
+    "@cognotik/e2e-demo-kit": "file:../../../../../../Games/packages/e2e-demo-kit",
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^22.10.2"
+  }
+}

@@ -1,0 +1,663 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "the-aggregated-b-tree-implementing-native-prefix-aggregate-indexes-in",
+  "title": "The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL",
+  "subtitle": null,
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2026-12-15",
+  "date_updated": "2026-12-15",
+  "classification": {
+    "type": "technical",
+    "mode": "formal",
+    "voice": "author",
+    "persona": null,
+    "numbering": "decimal",
+    "ledger": "optional",
+    "math": true,
+    "code_languages": [
+      "c",
+      "sql"
+    ],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "This systems-architecture design document proposes the Aggregated B-Tree (abtree), a PostgreSQL Index Access Method that embeds monoidal partial aggregates into internal B-tree downlinks and intra-page headers to evaluate running totals and range aggregates in O(log N) time. It specifies the required monoid/Abelian-group algebra, Lehman-Yao conservation and split invariants, 8 KB disk page and tuple layouts with intra-page Fenwick trees, a Visibility Map–guarded Dual-Layer MVCC architecture, asynchronous decoupled delta propagation, custom WAL recovery, and planner hook integration. Under heavy MVCC churn, the design degrades gracefully to standard O(K) Index-Only Scan behavior while promising orders-of-magnitude analytical speedups on stable ranges at an estimated 8–12% write overhead.",
+  "one_line_summary": "A PostgreSQL Index Access Method design (abtree) that embeds monoidal subtree aggregates into Lehman-Yao B-trees for O(log N) range and prefix aggregation with MVCC safety and WAL recovery.",
+  "central_question": "How can PostgreSQL natively compute range aggregates and running totals in O(log N) time inside a B-tree index without sacrificing MVCC transaction isolation, crash recovery, or concurrent write scalability?",
+  "topics": [
+    "databases",
+    "postgresql",
+    "data-structures",
+    "systems-engineering",
+    "algorithms",
+    "concurrency",
+    "query-optimization"
+  ],
+  "tags": [
+    "aggregated-b-tree",
+    "abtree",
+    "prefix-aggregates",
+    "monoids",
+    "lehman-yao",
+    "mvcc",
+    "visibility-map",
+    "fenwick-tree",
+    "wal-recovery",
+    "index-access-method",
+    "planner-hooks",
+    "range-queries"
+  ],
+  "thesis": {
+    "statement": "The traditional database partition between index lookup and aggregate computation is historical rather than algorithmic: by embedding associative monoidal partial aggregates into Lehman-Yao B-tree nodes—guarded by PostgreSQL's Visibility Map for MVCC correctness and decoupled via asynchronous delta propagation—PostgreSQL can natively execute range and prefix aggregates in O(log N) time.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Applies only to aggregation functions that form a Monoid (S, ⊕, e), with point-subtraction prefix shortcuts restricted to invertible Abelian Groups without catastrophic cancellation",
+      "O(log N) subtree short-circuiting requires all heap pages referenced by a subtree to be marked HEAP_ALL_VISIBLE / HEAP_ALL_FROZEN in the Visibility Map with no unpruned LP_DEAD index items",
+      "Presented as an architectural design specification with illustrative cost models and projected performance bounds rather than empirical benchmark measurements"
+    ],
+    "underlying_assumptions": [
+      "Target analytical workloads contain significant proportions of all-visible/frozen ranges (such as append-heavy financial ledgers or time-series tables)",
+      "PostgreSQL's custom IndexAmRoutine, RegisterCustomRmgr, and create_upper_paths_hook extension interfaces suffice to integrate abtree without breaking core transactional guarantees"
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Standard relational databases force range aggregates and running totals to either scan O(K) leaf/heap tuples, use coarse-grained BRIN summaries that degrade under churn, or maintain operationally costly materialized views.",
+      "role": "premise",
+      "epistemic_status": "fact",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C1"
+      ],
+      "section_ref": "Introduction",
+      "source_quote": "Relational database engines have long operated under a foundational partition: indexes are locator mechanisms, while execution engines are computation mechanisms."
+    },
+    {
+      "id": "P2",
+      "statement": "Any aggregation function forming a Monoid (closure, associativity, identity)—such as COUNT, SUM, MIN, MAX, BIT_AND, and BIT_OR—can be decomposed across B-tree subtrees in O(log N) time via Abelian-group prefix subtraction (when invertible) or canonical segment-tree decomposition (when non-invertible).",
+      "role": "warrant",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E1",
+        "C2"
+      ],
+      "section_ref": "1.1 Monoidal Properties and Aggregation Algebra",
+      "source_quote": "For non-invertible monoids (such as MIN and MAX, or floating-point addition subject to catastrophic cancellation), range queries are evaluated via a canonical segment tree decomposition over the B-tree nodes in O(log N) time."
+    },
+    {
+      "id": "P3",
+      "statement": "Extending PostgreSQL's Lehman-Yao B-tree with a Conservation Invariant (each internal downlink equals the monoidal sum of its child page) and a Split Invariant (parent aggregate change during a split sums to zero) preserves concurrent traversal correctness.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E2"
+      ],
+      "section_ref": "1.2 Tree Invariants and Lehman-Yao Modifications",
+      "source_quote": "This preserves parent invariants without requiring full-tree locks during splits."
+    },
+    {
+      "id": "P4",
+      "statement": "Storing page-level aggregates in ABTreePageOpaqueData, subtree aggregates and counts in internal downlinks, and optional intra-page Prefix Aggregate Vectors or SIMD-accelerated Fenwick arrays reduces both inter-page and intra-page prefix summation to logarithmic time.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E3"
+      ],
+      "section_ref": "2.1 Disk Page Layout and Custom Tuples",
+      "source_quote": "This guarantees O(log K) page-internal prefix summation with SIMD-vectorized summation instructions (_mm256_add_pd / _mm512_add_pd) over contiguous line items."
+    },
+    {
+      "id": "P5",
+      "statement": "A Dual-Layer Visibility Architecture resolves MVCC isolation by short-circuiting internal subtree aggregates in O(1) only when all referenced heap pages are ALL_VISIBLE/ALL_FROZEN with no LP_DEAD entries, falling back to leaf-level HeapTupleSatisfiesVisibility() scanning otherwise and reconciling dead tuples during VACUUM/pruning.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E4",
+        "C3"
+      ],
+      "section_ref": "Transaction Isolation, MVCC, and Visibility",
+      "source_quote": "To resolve this without sacrificing transactional correctness or write performance, abtree employs a Dual-Layer Visibility Architecture."
+    },
+    {
+      "id": "P6",
+      "statement": "Decoupled Bottom-Up Delta Propagation avoids root-page lock contention by updating the leaf page locally, releasing the lock, and bubbling deltas upward via a per-backend Propagation Ring Buffer and background Deferred Aggregation Queue (DAQ).",
+      "role": "mechanism",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C5"
+      ],
+      "section_ref": "4.1 Ascending Delta Propagation Algorithm",
+      "source_quote": "By offloading delta propagation to a lock-free per-backend ring buffer and leveraging background workers, write overhead is kept under 8–12% relative to standard nbtree."
+    },
+    {
+      "id": "P7",
+      "statement": "Registering a custom WAL Resource Manager (RegisterCustomRmgr) with LSN-guarded idempotent redo records (XLOG_ABTREE_INSERT_LEAF, UPDATE_INTERNAL, SPLIT_PAGE, VACUUM_PRUNE) guarantees ACID crash recovery without full-page writes for minor delta updates.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C4"
+      ],
+      "section_ref": "5.1 Custom WAL Resource Manager (Rmgr)",
+      "source_quote": "WAL redo operations in abtree follow strict idempotency."
+    },
+    {
+      "id": "P8",
+      "statement": "Intercepting UPPERSTAGE_AGG and UPPERSTAGE_WINDOW via PostgreSQL's create_upper_paths_hook enables the optimizer to replace O(K) sequential/index scans with an O(log N) CustomScan plan node whenever an abtree matches the query's monoid aggregate.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E5",
+        "C6"
+      ],
+      "section_ref": "7.1 Hook Interception: create_upper_paths_hook",
+      "source_quote": "An access method cannot accelerate aggregates unless the optimizer recognizes that the aggregation can be pushed into the index scan."
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Synchronous propagation of aggregate deltas up to the root on every insert creates severe lock contention and cache-line bouncing, reducing write throughput by roughly 30–50%.",
+      "kind": "limit",
+      "targets": [
+        "THESIS",
+        "P6"
+      ],
+      "author_response": "Mitigated by decoupled asynchronous bubbling via a per-backend Propagation Ring Buffer and background Deferred Aggregation Queue, aiming to keep write overhead under 8–12%.",
+      "resolution": "scoped",
+      "section_ref": "9.1 Write Amplification vs. Analytical Acceleration"
+    },
+    {
+      "id": "K2",
+      "statement": "Heavy UPDATE or DELETE workloads on hot ranges clear Visibility Map bits, disabling the O(1) internal-node fast-path.",
+      "kind": "limit",
+      "targets": [
+        "THESIS",
+        "P5"
+      ],
+      "author_response": "Under 0% all-visible pages, abtree falls back automatically to leaf-level visibility scanning, degrading gracefully to standard O(K) Index-Only Scan performance rather than breaking correctness.",
+      "resolution": "conceded",
+      "section_ref": "9.2 MVCC Visibility Churn"
+    },
+    {
+      "id": "K3",
+      "statement": "Floating-point addition is vulnerable to catastrophic cancellation under prefix subtraction, and aggregates like MIN/MAX lack an inverse operator.",
+      "kind": "limit",
+      "targets": [
+        "P2"
+      ],
+      "author_response": "For non-invertible monoids or cancellation-prone floating-point sums, abtree avoids subtraction and evaluates ranges via canonical segment-tree decomposition over at most 2*(h-1)*(B-1) sub-aggregates.",
+      "resolution": "scoped",
+      "section_ref": "1.1 Monoidal Properties and Aggregation Algebra"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Standard Relational Aggregates as Monoids",
+      "kind": "formal_derivation",
+      "summary": "Maps COUNT to (N_0, +, 0), SUM to (R, +, 0) or (Z, +, 0), MIN/MAX to (R U {±∞}, min/max, ±∞), and BIT_AND/BIT_OR to bitwise monoids.",
+      "illustrates": [
+        "P2"
+      ],
+      "limitations": "Non-monoidal aggregates (such as MEDIAN, COUNT(DISTINCT), or arbitrary non-associative user functions) are not supported directly.",
+      "section_ref": "1.1 Monoidal Properties and Aggregation Algebra"
+    },
+    {
+      "id": "E2",
+      "title": "Zero-Net-Delta Page Split Equation",
+      "kind": "formal_derivation",
+      "summary": "Shows that inserting right-sibling downlink Agg(R) while subtracting Agg(R) from left-sibling Agg(L) yields a net parent delta of zero, preserving parent invariants without full-tree locks.",
+      "illustrates": [
+        "P3"
+      ],
+      "limitations": "Assumes an invertible subtraction step on the parent downlink or recomputation for non-invertible monoids.",
+      "section_ref": "4.2 Handling Concurrent Page Splits"
+    },
+    {
+      "id": "E3",
+      "title": "8 KB Page Layout and C Tuple Structs",
+      "kind": "formal_derivation",
+      "summary": "Specifies the exact byte-level PostgreSQL page layout (PageHeaderData, ABTreePageOpaqueData, ItemIdData, ABTreeLeafTupleData, ABTreeInternalTupleData, ABTreePagePrefixArray).",
+      "illustrates": [
+        "P4"
+      ],
+      "limitations": "Adds storage and RAM footprint for subtree_agg, subtree_count, and prefix arrays compared with standard nbtree.",
+      "section_ref": "2.1 Disk Page Layout and Custom Tuples"
+    },
+    {
+      "id": "E4",
+      "title": "Mixed-Visibility Subtree Diagram (Blocks 101 & 102)",
+      "kind": "thought_experiment",
+      "summary": "Illustrates an internal node (Sum=1450) above an all-visible leaf block 101 (Sum=800, VM=1, answered in O(1)) and a mixed MVCC leaf block 102 (400 committed + 250 uncommitted, requiring leaf-level heap visibility checks).",
+      "illustrates": [
+        "P5",
+        "K2"
+      ],
+      "limitations": "Simplified two-leaf illustration; real visibility checks must also account for deferred deltas in the DAQ.",
+      "section_ref": "Transaction Isolation, MVCC, and Visibility"
+    },
+    {
+      "id": "E5",
+      "title": "Financial Ledger Running-Total Query and EXPLAIN ANALYZE Plan",
+      "kind": "case_study",
+      "summary": "Demonstrates CREATE EXTENSION pg_abtree, CREATE INDEX idx_ledger_balance USING abtree (account_id, entry_time) INCLUDE (amount), and a SELECT SUM(amount) query bypassing 3,296,000 rows via 412 internal blocks in 0.812 ms.",
+      "illustrates": [
+        "P8",
+        "THESIS"
+      ],
+      "limitations": "Illustrative design-doc query plan rather than output from an externally reproduced benchmark suite.",
+      "section_ref": "DDL and User-Facing Interface"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "An implementation of decoupled ring-buffer delta propagation exhibits significantly higher than 8–12% write throughput overhead or causes stale/inconsistent reads when readers traverse before deferred deltas flush.",
+      "targets": [
+        "P6",
+        "C5",
+        "THESIS"
+      ],
+      "section_ref": "9.1 Write Amplification vs. Analytical Acceleration"
+    },
+    {
+      "criterion": "Under 100% MVCC churn, abtree fallback latency performs materially worse than standard nbtree Index-Only Scans due to larger tuple size and reduced fan-out.",
+      "targets": [
+        "K2",
+        "C7"
+      ],
+      "section_ref": "9.2 MVCC Visibility Churn"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Aggregated B-Tree (abtree)",
+      "definition": "A PostgreSQL Index Access Method that augments Lehman-Yao B-tree internal downlinks and page headers with monoidal partial aggregates to evaluate prefix and range aggregates in O(log N) time.",
+      "section_ref": "Introduction"
+    },
+    {
+      "term": "Monoid (S, ⊕, e)",
+      "definition": "An algebraic structure consisting of a set S, an associative binary operation ⊕ with closure, and an identity element e.",
+      "section_ref": "1.1 Monoidal Properties and Aggregation Algebra"
+    },
+    {
+      "term": "Conservation Invariant",
+      "definition": "The requirement that every internal downlink tuple's stored aggregate equals the monoidal combination of all tuple aggregates in its child page.",
+      "section_ref": "1.2 Tree Invariants and Lehman-Yao Modifications"
+    },
+    {
+      "term": "Split Invariant",
+      "definition": "The requirement that when a page C splits into C_left and C_right, Agg(C) = Agg(C_left) ⊕ Agg(C_right).",
+      "section_ref": "1.2 Tree Invariants and Lehman-Yao Modifications"
+    },
+    {
+      "term": "Dual-Layer Visibility Architecture",
+      "definition": "An MVCC strategy combining Visibility Map–guarded O(1) subtree fast-paths (Layer 1) with leaf-level snapshot visibility filtering (Layer 2) and asynchronous VACUUM dead-tuple reconciliation (Layer 3).",
+      "section_ref": "Transaction Isolation, MVCC, and Visibility"
+    },
+    {
+      "term": "Deferred Aggregation Queue (DAQ)",
+      "definition": "A background queue receiving parent-node aggregate deltas when an internal page experiences lock contention during ascending delta propagation.",
+      "section_ref": "4.1 Ascending Delta Propagation Algorithm"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "PostgreSQL standard B-trees (nbtree) implement the Lehman-Yao algorithm with high keys and right-link pointers, and index tuples do not store transaction IDs (xmin/xmax).",
+      "status": "fact",
+      "status_note": null,
+      "basis": "PostgreSQL storage engine internals (src/backend/access/nbtree)",
+      "check": "Verify against PostgreSQL nbtree README and Index-Only Scan documentation",
+      "referenced_inline": false
+    },
+    {
+      "id": "C2",
+      "claim": "Non-invertible monoid range queries over an augmented B-tree of height h and fan-out B evaluate in O(log N) time, visiting at most 2*(h-1)*(B-1) sub-aggregates.",
+      "status": "derived",
+      "status_note": null,
+      "basis": "Canonical segment-tree decomposition over a B-tree of height h = O(log_B N)",
+      "check": "Verify worst-case boundary node count along two root-to-leaf descent paths",
+      "referenced_inline": false
+    },
+    {
+      "id": "C3",
+      "claim": "A subtree qualifies for Direct Index Aggregation if and only if every referenced heap page is marked HEAP_ALL_VISIBLE and HEAP_ALL_FROZEN in the Visibility Map and the subtree contains no unpruned LP_DEAD items.",
+      "status": "derived",
+      "status_note": "Assumes all pending deferred deltas for that subtree have also been reconciled",
+      "basis": "PostgreSQL MVCC visibility semantics",
+      "check": "Audit interaction between asynchronous DAQ deltas and ALL_VISIBLE subtree fast-path reads",
+      "referenced_inline": false
+    },
+    {
+      "id": "C4",
+      "claim": "PostgreSQL allows extensions to register custom WAL resource managers via RegisterCustomRmgr() and intercept aggregation/window planning via create_upper_paths_hook.",
+      "status": "fact",
+      "status_note": "RegisterCustomRmgr() was introduced in PostgreSQL 15",
+      "basis": "PostgreSQL extension C API",
+      "check": "Verify RegisterCustomRmgr and create_upper_paths_hook signatures in PostgreSQL source headers",
+      "referenced_inline": false
+    },
+    {
+      "id": "C5",
+      "claim": "Synchronous ancestor bubbling reduces write throughput by 30–50%, whereas decoupled ring-buffer/DAQ bubbling keeps write overhead under 8–12% relative to standard nbtree.",
+      "status": "estimate",
+      "status_note": "Unbenchmarked design-doc projection; no experimental methodology or hardware specification is reported",
+      "basis": "Author's architectural performance estimate in Section 9.1",
+      "check": "Benchmark prototype pg_abtree against standard nbtree under concurrent OLTP insert workloads",
+      "referenced_inline": false
+    },
+    {
+      "id": "C6",
+      "claim": "Running-total queries over 10^7 rows drop from ~1.2s (standard B-tree + GroupAggregate) to <1ms (abtree), yielding a 100x to 5,000x speedup.",
+      "status": "estimate",
+      "status_note": "Projected order-of-magnitude comparison rather than measured benchmark output",
+      "basis": "Cost model comparison in Section 7.2 and illustrative EXPLAIN ANALYZE in Section 8",
+      "check": "Run reproducible EXPLAIN ANALYZE benchmarks on a 10^7-row ledger table",
+      "referenced_inline": false
+    },
+    {
+      "id": "C7",
+      "claim": "Under maximum MVCC churn (0% all-visible pages), abtree gracefully reverts to conventional Index-Only Scan O(K) performance and never performs worse than standard nbtree.",
+      "status": "hypothesis",
+      "status_note": "Slightly overstated—larger abtree tuples reduce fan-out and increase page count vs. nbtree",
+      "basis": "Worst-case fallback analysis in Section 9.2",
+      "check": "Measure abtree vs. nbtree scan latency under 0% all-visible churn accounting for reduced page fan-out",
+      "referenced_inline": false
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Existing O(K) scans, BRIN, and materialized views leave a gap for native O(log N) transactional aggregation."
+    },
+    {
+      "from": "P2",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Monoidal associativity mathematically guarantees subtree decomposability."
+    },
+    {
+      "from": "P3",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Conservation and Split invariants keep Lehman-Yao concurrent traversal sound."
+    },
+    {
+      "from": "P4",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Concrete 8 KB page and Fenwick layouts make logarithmic aggregation implementable in PostgreSQL storage."
+    },
+    {
+      "from": "P5",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Visibility Map guarding preserves exact MVCC snapshot isolation."
+    },
+    {
+      "from": "P6",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Asynchronous delta propagation prevents root lock contention from destroying write throughput."
+    },
+    {
+      "from": "P7",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Custom WAL Rmgr idempotent replay ensures ACID crash recovery."
+    },
+    {
+      "from": "P8",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Planner hooks allow SQL queries to invoke abtree automatically."
+    },
+    {
+      "from": "K1",
+      "to": "P6",
+      "relation": "qualifies",
+      "warrant": "Write amplification bounds the trade-off and necessitates asynchronous bubbling."
+    },
+    {
+      "from": "K2",
+      "to": "P5",
+      "relation": "qualifies",
+      "warrant": "High MVCC churn disables the O(1) subtree fast-path and triggers O(K) fallback."
+    },
+    {
+      "from": "K3",
+      "to": "P2",
+      "relation": "qualifies",
+      "warrant": "Non-invertible monoids and floating-point cancellation require segment-tree decomposition instead of prefix subtraction."
+    },
+    {
+      "from": "E5",
+      "to": "P8",
+      "relation": "illustrates",
+      "warrant": "The ledger DDL and EXPLAIN ANALYZE plan demonstrate end-to-end SQL integration."
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "Introduction",
+      "level": 2,
+      "summary": "Frames the historical separation between index location and query execution computation, introducing the Aggregated B-Tree (abtree) as an O(log N) PostgreSQL Index Access Method.",
+      "point_ids": [
+        "P1"
+      ]
+    },
+    {
+      "index": 2,
+      "heading": "1.1 Monoidal Properties and Aggregation Algebra",
+      "level": 3,
+      "summary": "Defines monoid and Abelian-group requirements for COUNT, SUM, MIN/MAX, and bitwise aggregates, plus segment-tree range decomposition for non-invertible monoids.",
+      "point_ids": [
+        "P2"
+      ]
+    },
+    {
+      "index": 3,
+      "heading": "1.2 Tree Invariants and Lehman-Yao Modifications",
+      "level": 3,
+      "summary": "Formulates the Conservation Invariant and Split Invariant for abtree under Lehman-Yao high-key and right-link concurrency.",
+      "point_ids": [
+        "P3"
+      ]
+    },
+    {
+      "index": 4,
+      "heading": "2.1 Disk Page Layout and Custom Tuples",
+      "level": 3,
+      "summary": "Specifies the 8 KB page layout diagram and C structs for ABTreePageOpaqueData, ABTreeLeafTupleData, and ABTreeInternalTupleData.",
+      "point_ids": [
+        "P4"
+      ]
+    },
+    {
+      "index": 5,
+      "heading": "2.2 Intra-Page Fast Fenwick Trees",
+      "level": 3,
+      "summary": "Describes frozen Prefix Aggregate Vectors and dynamic SIMD-accelerated intra-page Fenwick arrays for O(log K) leaf-page prefix sums.",
+      "point_ids": [
+        "P4"
+      ]
+    },
+    {
+      "index": 6,
+      "heading": "Transaction Isolation, MVCC, and Visibility (3.1–3.3)",
+      "level": 2,
+      "summary": "Presents the Dual-Layer Visibility Architecture: Visibility Map–guarded O(1) subtree fast-path, leaf-level snapshot filtering fallback, and VACUUM/pruning dead-tuple reconciliation.",
+      "point_ids": [
+        "P5"
+      ]
+    },
+    {
+      "index": 7,
+      "heading": "Concurrency Control and Write Propagation (4.1–4.2)",
+      "level": 2,
+      "summary": "Details Ascending Delta Propagation via a per-backend Propagation Ring Buffer and Deferred Aggregation Queue, plus zero-net-delta concurrent page splits.",
+      "point_ids": [
+        "P3",
+        "P6"
+      ]
+    },
+    {
+      "index": 8,
+      "heading": "Write-Ahead Logging (WAL) and Crash Recovery (5.1–5.2)",
+      "level": 2,
+      "summary": "Defines custom WAL resource manager RM_ABTREE_ID, record types, xl_abtree_update_internal struct, and LSN-checked idempotent redo logic.",
+      "point_ids": [
+        "P7"
+      ]
+    },
+    {
+      "index": 9,
+      "heading": "Access Method Interface Implementation (6.1)",
+      "level": 2,
+      "summary": "Provides C implementations of abtree_handler (IndexAmRoutine) and abtree_eval_range_aggregate for O(1) subtree short-circuiting and boundary descent.",
+      "point_ids": [
+        "P4",
+        "P5"
+      ]
+    },
+    {
+      "index": 10,
+      "heading": "PostgreSQL Query Planner and Optimizer Integration (7.1–7.2)",
+      "level": 2,
+      "summary": "Shows create_upper_paths_hook interception for Aggref/WindowFunc nodes, the O(log N) optimizer cost equation, and a comparative matrix against standard B-tree and columnar rollups.",
+      "point_ids": [
+        "P8"
+      ]
+    },
+    {
+      "index": 11,
+      "heading": "DDL and User-Facing Interface",
+      "level": 2,
+      "summary": "Illustrates SQL extension creation, CREATE INDEX ... USING abtree syntax, and an example EXPLAIN ANALYZE Custom Scan plan.",
+      "point_ids": [
+        "P8"
+      ]
+    },
+    {
+      "index": 12,
+      "heading": "Comprehensive Trade-off Analysis and Failure Modes (9.1–9.2)",
+      "level": 2,
+      "summary": "Analyzes write amplification (30–50% synchronous vs. 8–12% async overhead) and graceful O(K) degradation under heavy MVCC visibility churn.",
+      "point_ids": [
+        "P6"
+      ]
+    },
+    {
+      "index": 13,
+      "heading": "Summary",
+      "level": 2,
+      "summary": "Synthesizes how abtree unifies Lehman-Yao B-trees with monoidal Fenwick/Segment tree computation natively inside PostgreSQL.",
+      "point_ids": []
+    }
+  ],
+  "citations": [],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [],
+    "mentions_missing_works": [
+      "Lehman-Yao concurrent B-tree algorithm (referenced by name without formal bibliographic citation)"
+    ]
+  },
+  "source": {
+    "original_path": "markdown/Aggregated-B-Tree-PostgreSQL.md",
+    "format": "markdown",
+    "sha256": "30aa7502b6711ebd04ec3358fb764f42c81a63fb00481d95dbb8509f96a847d7",
+    "ingested_at": "2026-12-15T12:30:00.964Z",
+    "word_count": 3366,
+    "auto_name_source": "detected-title",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "significant_gaps",
+    "notes": "While the design rationale, trade-offs, and high-level claims map into thesis/points/counterpoints, the core payload of this systems-engineering specification—formal mathematical invariants, C data structures, PostgreSQL hook code, ASCII architecture diagrams, SQL DDL, and comparative complexity matrices—has no native schema representation.",
+    "deficiencies": [
+      {
+        "category": "missing_field",
+        "field_path": "$",
+        "description": "No structured field exists for formal specifications, mathematical invariants, complexity bounds, or algorithms (e.g., Monoid axioms, Conservation/Split invariants, cost-model equations, Ascending Delta Propagation steps).",
+        "evidence_in_text": "Sections 1.1, 1.2, 4.1, 4.2, and 7.2 define LaTeX equations for monoidal closure/associativity, Conservation/Split invariants, and optimizer cost models.",
+        "proposed_change": "Add an optional top-level 'formal_specs' or 'invariants' array of { name, notation_or_formula, complexity, section_ref } for type='technical' pieces.",
+        "severity": "high"
+      },
+      {
+        "category": "missing_field",
+        "field_path": "$",
+        "description": "No field captures software architecture artifacts such as data-structure definitions (C structs), API hook listings, SQL DDL, or embedded ASCII/architecture diagrams.",
+        "evidence_in_text": "Contains 4 C structs, 3 PostgreSQL C function implementations, SQL DDL + EXPLAIN ANALYZE output, and 4 ASCII architecture/page-layout diagrams.",
+        "proposed_change": "Add an optional 'artifacts' (or 'code_artifacts' / 'diagrams') array capturing { kind, language, symbol_name, summary, section_ref }.",
+        "severity": "high"
+      },
+      {
+        "category": "missing_field",
+        "field_path": "$",
+        "description": "No structured field exists for comparative evaluation or trade-off matrices (tables comparing alternative architectures across multiple metrics).",
+        "evidence_in_text": "Section 7.2 includes a 5-metric comparison table across Standard B-Tree + GroupAggregate, Columnar Chunk Rollup, and Aggregated B-Tree.",
+        "proposed_change": "Add an optional 'comparison_tables' array for technical and analytical essays.",
+        "severity": "medium"
+      },
+      {
+        "category": "ambiguity",
+        "field_path": "$.claims[].status",
+        "description": "Technical design documents frequently include illustrative or projected quantitative figures (e.g., '8–12% write overhead', '< 1ms', '0.812 ms' sample EXPLAIN plan) alongside real benchmarks. The epistemicStatus enum ('estimate' vs. 'hypothesis' vs. 'fact') does not cleanly distinguish measured empirical benchmarks from unimplemented design-doc projections.",
+        "evidence_in_text": "Write overhead is kept under 8–12% ... 100x to 5,000x speedup ... Execution Time: 0.812 ms (illustrative plan with no benchmark harness cited).",
+        "proposed_change": "Add guidance or an optional 'evidence_type' qualifier ('measured', 'projected', 'analytical') on claims[] to separate empirical benchmarks from design estimates.",
+        "severity": "medium"
+      }
+    ],
+    "unmapped_elements": [
+      {
+        "kind": "c_structs_and_api_code",
+        "summary": "C struct definitions (ABTreePageOpaqueData, ABTreeLeafTupleData, ABTreeInternalTupleData, xl_abtree_update_internal) and PostgreSQL extension functions (abtree_handler, abtree_eval_range_aggregate, abtree_upper_paths_hook).",
+        "reason": "Schema only records code_languages: ['c', 'sql'] without indexing concrete APIs, structs, or algorithms."
+      },
+      {
+        "kind": "ascii_architecture_diagrams",
+        "summary": "Four ASCII diagrams: 8 KB page layout, Dual-Layer MVCC subtree visibility diagram, Ascending Delta Propagation tree, and Planner Hook AST-to-CustomScan flowchart.",
+        "reason": "No diagram or visual-artifact array exists in the schema."
+      },
+      {
+        "kind": "sql_ddl_and_explain_plan",
+        "summary": "Idiomatic SQL CREATE EXTENSION / CREATE INDEX USING abtree DDL and an illustrative EXPLAIN ANALYZE Custom Scan execution plan.",
+        "reason": "No dedicated field for user-facing interface specifications or query-plan illustrations."
+      },
+      {
+        "kind": "comparative_tradeoff_matrix",
+        "summary": "Five-row comparison table evaluating Standard B-Tree + GroupAggregate, Columnar Chunk Rollup, and Aggregated B-Tree on Running Total, Point Prefix, Write Latency, MVCC Isolation, and RAM Footprint.",
+        "reason": "No structured table or benchmark-comparison schema field."
+      }
+    ]
+  }
+}

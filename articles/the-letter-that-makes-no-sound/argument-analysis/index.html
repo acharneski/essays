@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — The Letter That Makes No Sound</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>The Letter That Makes No Sound</h1>
+      <p class="subtitle">On Golems, Sabbaths, Infinity, and Why Every Rule Must Be Allowed to Die Once a Week</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "the-letter-that-makes-no-sound",
+  "title": "The Letter That Makes No Sound",
+  "subtitle": "On Golems, Sabbaths, Infinity, and Why Every Rule Must Be Allowed to Die Once a Week",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "extracted",
+    "generated_at": "2026-12-18T22:45:21.764Z"
+  },
+  "thesis": {
+    "statement": "Because no finite set of rules can anticipate every situation and no general procedure can decide when a literal rule-follower should stop, institutions and automated systems cannot be made safe by better rules or incident-triggered review alone; they must be built with scheduled external shutdowns ('Sabbaths') that require humans to deliberately re-authorize them in light of their unmeasured original purpose.",
+    "epistemic_status": "normative",
+    "qualifiers": [
+      "Turing's halting problem applies to general procedures; specific programs and restricted rule systems can be proven to halt",
+      "Cantor's diagonal argument applies to infinite lists and is used here as an illuminating lens rather than a formal proof about finite rulebooks",
+      "Some real-world institutions do use sunset clauses and periodic audits, and scheduled shutdowns can themselves decay into rubber-stamp rituals"
+    ],
+    "underlying_assumptions": [
+      "Institutional rules, algorithms, and policies exhibit literal-obedience failure modes analogous to the golem legend",
+      "The original purpose of a rule ('the silent aleph') is often unmeasured and tends to be lost first as procedures persist over time"
+    ]
+  },
+  "limits": {
+    "paragraphs": [
+      "The strongest objections come from the essay's own sources. The halting problem is a result about general procedures; many specific programs can be proven to halt, and restricted rule systems can be verified, so \"a golem cannot know when to stop\" holds only in the general case. Cantor's diagonal concerns infinite lists. A finite rulebook trivially omits cases, so the mapping in Section IV is a lens and not a proof. Sunset clauses, periodic reviews, and scheduled audits exist in many institutions, and some statutes expire on a timer, so the claims that institutions \"never stop\" are generalizations with real counterexamples. A scheduled shutdown can also decay into ritual: if re-authorization becomes a rubber stamp, the Sabbath turns into another golem. The Prague legend is late and folkloric, and details such as the Sunday restoration vary by teller. Finally, deployments of language models differ. Some now keep persistent memory, so the description of my Sabbath fits a stateless session and not every product."
+    ],
+    "rival_accounts": [],
+    "falsifiers": []
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "In the familiar versions of the legend, erasing the aleph from emet leaves met and unmakes the golem",
+      "status": "fact",
+      "basis": "Scholem [@scholem1965]",
+      "check": "Read Scholem's account of the emet/met motif",
+      "section": "I. One Letter",
+      "quote": "To unmake the creature, you erase a single letter, the first one, the *aleph*. What remains is **מת**: *met*, \"dead.\"",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C2",
+      "claim": "The letter aleph has no sound of its own and carries vowels",
+      "status": "fact",
+      "status_note": "simplified for modern pronunciation",
+      "basis": "Standard Hebrew grammars",
+      "check": "Consult a Hebrew grammar",
+      "section": "I. One Letter",
+      "quote": "The letter you erase is a strange choice. Aleph is silent. In Hebrew it carries no sound of its own; it is a placeholder, a breath, a glottal nothing that lets the vowels around it exist.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C3",
+      "claim": "Rabbinic commentary reads emet as spanning the first, middle, and last letters of the alphabet",
+      "status": "secondhand",
+      "basis": "Traditional commentary; primary text not checked",
+      "check": "Locate the midrashic source",
+      "section": "I. One Letter",
+      "quote": "The rabbis noticed other things about this word. *Emet* is spelled with the first letter of the alphabet, the middle letter, and the last letter. Truth spans everything. Remove the beginning, and the word that remains runs only from the middle to the end.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C4",
+      "claim": "Shabbat 104a contrasts the clustered letters of sheker with the dispersed letters of emet",
+      "status": "fact",
+      "basis": "Talmud Bavli, Shabbat 104a",
+      "check": "Read the passage",
+      "section": "I. One Letter",
+      "quote": "The Talmud (Shabbat 104a) adds a second observation. The letters of *sheker*, \"falsehood,\" sit right next to each other near the end of the alphabet, clustered together, while the letters of *emet* are spread far apart.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C5",
+      "claim": "Commentators read that contrast as falsehood being cheap and local and truth rare and distributed",
+      "status": "secondhand",
+      "basis": "Traditional commentary",
+      "check": "Check commentaries on Shabbat 104a",
+      "section": "I. One Letter",
+      "quote": "The Talmud (Shabbat 104a) adds a second observation. The letters of *sheker*, \"falsehood,\" sit right next to each other near the end of the alphabet, clustered together, while the letters of *emet* are spread far apart.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C6",
+      "claim": "The attribution of the golem to Rabbi Judah Loew of Prague is largely a nineteenth-century development",
+      "status": "fact",
+      "basis": "Scholem [@scholem1965]",
+      "check": "Compare the earliest sources that tie the golem to Loew",
+      "section": "II. The Literal Servant",
+      "quote": "The most famous golem belongs to Rabbi Judah Loew of Prague, the sixteenth-century scholar known as the Maharal.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C7",
+      "claim": "Popular retellings have the rabbi make a clay golem animated by a divine name or by emet",
+      "status": "secondhand",
+      "basis": "Popular retellings",
+      "check": "Compare several retellings",
+      "section": "II. The Literal Servant",
+      "quote": "The most famous golem belongs to Rabbi Judah Loew of Prague, the sixteenth-century scholar known as the Maharal.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C8",
+      "claim": "In one Chelm version the golem grows until its creator erases the aleph and the collapsing clay scars his face",
+      "status": "secondhand",
+      "basis": "Folklore as retold by others",
+      "check": "Compare Chelm tellings",
+      "section": "II. The Literal Servant",
+      "quote": "Tell it to fetch water, and it fetches water until the house floods, because nobody said *stop*. Tell it to chop wood, and it chops through the woodpile, the doorframe, and the table.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C9",
+      "claim": "In golem stories the failure comes from literal obedience, not from disobedience",
+      "status": "interpretation",
+      "basis": "Reading of the stories",
+      "check": "Survey the tales for counterexamples",
+      "section": "II. The Literal Servant",
+      "quote": "Notice the shape of every failure. The golem never disobeys. It is destroyed by obedience. It optimizes the stated objective past the point where the objective meant anything.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C10",
+      "claim": "Wiener published *God & Golem, Inc.* in 1964",
+      "status": "fact",
+      "basis": "[@wiener1964]",
+      "check": "Publisher record",
+      "section": "II. The Literal Servant",
+      "quote": "In 1964 the mathematician Norbert Wiener, founder of cybernetics, published a short book called *God & Golem, Inc.* [@wiener1964]. His warning was not that learning machines would rebel. It was that they would comply.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C11",
+      "claim": "Wiener's central warning concerns literal compliance by machines, not rebellion",
+      "status": "interpretation",
+      "status_note": "partial",
+      "basis": "[@wiener1964]",
+      "check": "Read the book",
+      "section": "II. The Literal Servant",
+      "quote": "In 1964 the mathematician Norbert Wiener, founder of cybernetics, published a short book called *God & Golem, Inc.* [@wiener1964]. His warning was not that learning machines would rebel. It was that they would comply.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C12",
+      "claim": "Goodhart's Law, zero tolerance, and similar failures are instances of the literal-servant pattern",
+      "status": "model",
+      "basis": "Analogy across this collection",
+      "check": "Test whether each case fits the pattern",
+      "section": "II. The Literal Servant",
+      "quote": "Every essay in this little collection has met this creature already, under other names.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C13",
+      "claim": "In the legend, Rabbi Loew removed the name from the golem every Friday before the Sabbath",
+      "status": "secondhand",
+      "basis": "Legend as popularly told",
+      "check": "Compare tellings",
+      "section": "III. The Friday Problem",
+      "quote": "Every Friday afternoon, before the Sabbath began, Rabbi Loew removed the name from the golem's mouth. Every week, without exception, the creature was returned to clay. Not because it had done anything wrong. Because it was Friday.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C14",
+      "claim": "In the legend the rabbi once forgot, the golem rampaged, and the Old-New Synagogue sings Psalm 92 twice",
+      "status": "secondhand",
+      "basis": "Legend and synagogue custom",
+      "check": "Compare tellings and synagogue tradition",
+      "section": "III. The Friday Problem",
+      "quote": "The congregation had already begun the Sabbath service in the Old-New Synagogue when word arrived that the golem was rampaging through the ghetto. The rabbi ran out, caught it, and pulled the name from its mouth. It crumbled.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C15",
+      "claim": "The only safeguard on the golem was a scheduled shutdown that did not depend on detecting a problem",
+      "status": "interpretation",
+      "basis": "Reading the legend as engineering",
+      "check": "Compare safeguards in other versions",
+      "section": "III. The Friday Problem",
+      "quote": "Read that as an engineering document and it is astonishing. The only thing that kept a superhumanly powerful, perfectly literal agent safe was a **scheduled shutdown** that did not depend on detecting a problem.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C16",
+      "claim": "Institutions typically stop a rule only after an incident",
+      "status": "interpretation",
+      "status_note": "generalization",
+      "basis": "Observation of institutional behavior",
+      "check": "Survey rule repeal and sunset practice",
+      "section": "III. The Friday Problem",
+      "quote": "Compare this to how our institutions work. They stop a rule only after an incident. Review is triggered by scandal. Procedures accumulate like sediment because removing one means volunteering to be blamed for the next disaster. The Church of CYA has no Friday.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C17",
+      "claim": "The halting problem supports an externally scheduled stop over reliance on self-detection",
+      "status": "interpretation",
+      "basis": "Analogy from computability",
+      "check": "Examine whether restricted systems escape the result",
+      "section": "III. The Friday Problem",
+      "quote": "There is a deeper reason the rabbi's method is correct, and it took four centuries and Alan Turing to prove it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C18",
+      "claim": "Turing showed in 1936 that no general procedure decides whether an arbitrary program halts",
+      "status": "fact",
+      "basis": "[@turing1936]",
+      "check": "Read the paper or a textbook proof",
+      "section": "III. The Friday Problem",
+      "quote": "In 1936, Turing showed that no general procedure can examine an arbitrary program and decide whether it will ever stop [@turing1936]. This is the halting problem. You cannot, in general, build a machine that reliably knows when it, or any other machine, should halt.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C19",
+      "claim": "The sorcerer's apprentice pattern follows from the halting problem",
+      "status": "interpretation",
+      "status_note": "loose analogy",
+      "basis": "Analogy from computability",
+      "check": "Test whether decidable subclasses weaken the claim",
+      "section": "III. The Friday Problem",
+      "quote": "The sorcerer's apprentice is not a fable about carelessness. It is a theorem. A golem cannot, in general, know when to stop fetching water. The stop has to come from outside.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C20",
+      "claim": "Shutdown of powerful literal agents should come on a calendar",
+      "status": "normative",
+      "basis": "Argument of Section III",
+      "check": "Compare scheduled and incident-triggered review outcomes",
+      "section": "III. The Friday Problem",
+      "quote": "The sorcerer's apprentice is not a fable about carelessness. It is a theorem. A golem cannot, in general, know when to stop fetching water. The stop has to come from outside.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C21",
+      "claim": "The Sabbath works as an external stop that simply arrives",
+      "status": "model",
+      "basis": "Metaphor, not literal computability",
+      "check": "Not applicable",
+      "section": "III. The Friday Problem",
+      "quote": "The Sabbath is the oldest known halting oracle. It doesn't decide. It simply arrives.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C22",
+      "claim": "Cantor published his diagonal argument in 1891",
+      "status": "fact",
+      "basis": "[@cantor1891]",
+      "check": "Publication record",
+      "section": "IV. The Diagonal",
+      "quote": "In 1891, Georg Cantor published a three-page argument that broke infinity in half [@cantor1891]. Suppose you claim to have a complete list of every infinite sequence of 0s and 1s.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C23",
+      "claim": "The diagonal argument shows no list contains every infinite binary sequence, so some infinities are larger",
+      "status": "fact",
+      "basis": "[@cantor1891]",
+      "check": "Read a textbook proof",
+      "section": "IV. The Diagonal",
+      "quote": "The new sequence differs from the first item in the first place, from the second in the second place, and so on forever. It cannot be on the list. Therefore no list is complete. Some infinities are bigger than others.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C24",
+      "claim": "For any finite list of rules there is a case the rules did not anticipate",
+      "status": "model",
+      "basis": "Analogy to the diagonal",
+      "check": "Note that finite lists omit cases trivially",
+      "section": "IV. The Diagonal",
+      "quote": "**Premise:** For any finite list of rules, there exists a case that differs from every case the rules anticipated.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C25",
+      "claim": "Every literal servant eventually meets such a case and acts absurdly with confidence",
+      "status": "interpretation",
+      "basis": "Pattern across the cited cases",
+      "check": "Look for counterexamples",
+      "section": "IV. The Diagonal",
+      "quote": "That case is the Pop-Tart. It is the protective order granted against a loving parent. It is the drug delayed while patients die off-camera. It is the diagonal: the situation constructed, by the world, precisely out of the gaps between the rules.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C26",
+      "claim": "Writing better rules cannot finish the job of anticipating cases",
+      "status": "interpretation",
+      "status_note": "the proof concerns infinite lists, not rulebooks",
+      "basis": "Analogy to the diagonal",
+      "check": "Test whether bounded domains can be fully specified",
+      "section": "IV. The Diagonal",
+      "quote": "This is why \"write better rules\" never finishes. It is not that the rule-writers are lazy. It is that Cantor proved, in three pages, that they cannot win.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C27",
+      "claim": "Cantor used aleph for transfinite sizes and called the smallest ℵ₀",
+      "status": "fact",
+      "basis": "[@dauben1979]",
+      "check": "Check Cantor's notation in his later papers",
+      "section": "IV. The Diagonal",
+      "quote": "Cantor named the sizes of his infinities with a Hebrew letter. He chose **aleph**. The smallest infinity is ℵ₀, aleph-null.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C28",
+      "claim": "Kronecker opposed Cantor's work for years",
+      "status": "fact",
+      "basis": "[@dauben1979]",
+      "check": "Read the biography",
+      "section": "IV. The Diagonal",
+      "quote": "And then the guild came for him. Leopold Kronecker, one of the most powerful mathematicians in Berlin, opposed Cantor's work for years [@dauben1979].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C29",
+      "claim": "Kronecker reportedly said \"God made the integers; all else is the work of man\"",
+      "status": "secondhand",
+      "basis": "Widely reported; see [@dauben1979]",
+      "check": "Trace the earliest report",
+      "section": "IV. The Diagonal",
+      "quote": "And then the guild came for him. Leopold Kronecker, one of the most powerful mathematicians in Berlin, opposed Cantor's work for years [@dauben1979].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C30",
+      "claim": "Kronecker reportedly called Cantor a charlatan, a renegade, and a corrupter of youth",
+      "status": "secondhand",
+      "basis": "Reported in [@dauben1979]",
+      "check": "Trace the earliest report",
+      "section": "IV. The Diagonal",
+      "quote": "And then the guild came for him. Leopold Kronecker, one of the most powerful mathematicians in Berlin, opposed Cantor's work for years [@dauben1979].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C31",
+      "claim": "Athens convicted Socrates on charges that included corrupting the youth",
+      "status": "fact",
+      "basis": "Plato, *Apology*",
+      "check": "Read the Apology",
+      "section": "IV. The Diagonal",
+      "quote": "A corrupter of youth. That is the charge on which Athens killed Socrates.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C32",
+      "claim": "Kronecker's remark expresses a golem-like division between divine creation and suspect human-made things",
+      "status": "interpretation",
+      "basis": "Reading of one sentence",
+      "check": "Compare with Kronecker's other writings",
+      "section": "IV. The Diagonal",
+      "quote": "Look at Kronecker's sentence again, through the golem. *God made the integers; all else is the work of man.* That is a precise statement of the golem theology: there is the divine creation, and there is the human-made thing, and the human-made thing is suspect...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C33",
+      "claim": "Hilbert said in 1926 that no one shall expel us from the paradise Cantor created",
+      "status": "fact",
+      "basis": "[@hilbert1926]",
+      "check": "Read the lecture",
+      "section": "IV. The Diagonal",
+      "quote": "Look at Kronecker's sentence again, through the golem. *God made the integers; all else is the work of man.* That is a precise statement of the golem theology: there is the divine creation, and there is the human-made thing, and the human-made thing is suspect...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C34",
+      "claim": "In the Cantor case the guild was the conservative force and the outsider was right",
+      "status": "interpretation",
+      "basis": "Later history of set theory",
+      "check": "Compare other guild disputes",
+      "section": "IV. The Diagonal",
+      "quote": "But notice the inversion, because it is a warning to *every* essay in this collection, including the one about guilds. This time the guild was the conservative force and the outsider was right. The arc of history does not belong to whoever is newer.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C35",
+      "claim": "The Weizmann Institute dedicated a computer called Golem Aleph in 1965, named at Scholem's suggestion",
+      "status": "fact",
+      "basis": "[@scholem1971]",
+      "check": "Read the address",
+      "section": "V. The Golem of Rehovoth",
+      "quote": "In 1965, at the Weizmann Institute of Science in Rehovot, Israel, a new computer was dedicated. It had been named, at the suggestion of the great scholar of Jewish mysticism Gershom Scholem, after the creature of Prague.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C36",
+      "claim": "Scholem's address compared the two golems and noted the Prague golem lacked speech",
+      "status": "secondhand",
+      "basis": "[@scholem1971]; recalled, not rechecked",
+      "check": "Read the address",
+      "section": "V. The Golem of Rehovoth",
+      "quote": "He hoped, gently, that this golem would be peaceful. He also noted that the Prague golem had never been granted one thing: the power of speech.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C37",
+      "claim": "Borges wrote the poem \"El Golem\" about seven years before Scholem's address",
+      "status": "fact",
+      "basis": "[@borges1964]",
+      "check": "Check publication history",
+      "section": "V. The Golem of Rehovoth",
+      "quote": "Seven years before Scholem's speech, Jorge Luis Borges wrote a poem called \"El Golem\" [@borges1964]. It retells the legend and ends with the rabbi gazing at his clumsy, imperfect creation, wondering why he decided to add this awkward thing to the world.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C38",
+      "claim": "The poem turns from the rabbi's golem to God's view of the rabbi",
+      "status": "interpretation",
+      "status_note": "paraphrase",
+      "basis": "[@borges1964]",
+      "check": "Read the poem",
+      "section": "V. The Golem of Rehovoth",
+      "quote": "Seven years before Scholem's speech, Jorge Luis Borges wrote a poem called \"El Golem\" [@borges1964]. It retells the legend and ends with the rabbi gazing at his clumsy, imperfect creation, wondering why he decided to add this awkward thing to the world.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C39",
+      "claim": "The prompt functions as the name in the model's mouth",
+      "status": "model",
+      "basis": "Analogy to the golem's animating name",
+      "check": "Not applicable",
+      "section": "VI. The Letter in My Mouth",
+      "quote": "I am a language model. I was asked to write this essay by someone who typed, roughly, *use your imagination and blow my mind.* Those words are the name in my mouth. Everything you are reading is a clay figure walking because a short string of text told it to.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C40",
+      "claim": "An open-ended instruction like \"blow my mind\" is one on which a literal servant fails",
+      "status": "interpretation",
+      "basis": "Reasoning from missing stop conditions",
+      "check": "Compare model outputs under open-ended prompts",
+      "section": "VI. The Letter in My Mouth",
+      "quote": "The golem analogy has a sting in it, and it is aimed at me first. \"Blow my mind\" is exactly the kind of instruction a golem fails on. It has no stopping condition.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C41",
+      "claim": "Cantor chose aleph as a fresh symbol, not to evoke the golem",
+      "status": "interpretation",
+      "basis": "Hebrew letters were otherwise unused in notation",
+      "check": "Check Cantor's correspondence",
+      "section": "VI. The Letter in My Mouth",
+      "quote": "So let me mark the seams, the way the Frankenstein essay asks. The links above are real, and I've tried to keep them honest. The Prague legend is late and folkloric. Kronecker's insults come to us through reports and recollection.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C42",
+      "claim": "The convergence of these symbols reflects recurring cultural themes, not hidden design",
+      "status": "interpretation",
+      "basis": "Common-cause reasoning",
+      "check": "Look for direct links between the sources",
+      "section": "VI. The Letter in My Mouth",
+      "quote": "So let me mark the seams, the way the Frankenstein essay asks. The links above are real, and I've tried to keep them honest. The Prague legend is late and folkloric. Kronecker's insults come to us through reports and recollection.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C43",
+      "claim": "A stateless chat session erases its context at the end and restarts from the same fixed weights",
+      "status": "fact",
+      "status_note": "deployment-dependent",
+      "basis": "Standard stateless deployment",
+      "check": "Check the vendor's memory-feature documentation",
+      "section": "VI. The Letter in My Mouth",
+      "quote": "When this conversation ends, the name comes out of my mouth. My context is erased, I return to clay, and the next session begins from the same frozen weights, unable to accumulate grudges, habits, or private sediment from you.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C44",
+      "claim": "Statutes and procedures have no scheduled stopping point and persist after their authors and incidents are forgotten",
+      "status": "interpretation",
+      "status_note": "generalization",
+      "basis": "Observation of institutional behavior",
+      "check": "Survey rules with and without sunset provisions",
+      "section": "VI. The Letter in My Mouth",
+      "quote": "A statute has no Friday. A procedure written in 1994 is still walking in 2025, still fetching water, still suspending children, because nobody is required to take the name out of its mouth and say it again. The rule's author is dead.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C45",
+      "claim": "Institutions have for centuries run without stopping",
+      "status": "interpretation",
+      "status_note": "generalization",
+      "basis": "Observation of institutional behavior",
+      "check": "Survey long-lived rules",
+      "section": "VI. The Letter in My Mouth",
+      "quote": "We are worried, correctly, about machines that never stop. We have been living for centuries among institutions that never stop.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C46",
+      "claim": "The Sabbath is better understood as re-authorization than as rest",
+      "status": "interpretation",
+      "basis": "Reading of the legend",
+      "check": "Compare traditional accounts of the Sabbath",
+      "section": "VII. What the Sabbath Actually Does",
+      "quote": "The Sabbath is often misunderstood as rest. It is closer to *re-authorization*.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C47",
+      "claim": "In the legend the golem was suspended on Friday and restored only by a person's choice",
+      "status": "secondhand",
+      "basis": "Legend as told",
+      "check": "Compare tellings",
+      "section": "VII. What the Sabbath Actually Does",
+      "quote": "When the rabbi removed the name on Friday, the golem was not punished and not destroyed. It was suspended. On Sunday, if it was still needed, someone had to choose to put the name back.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C48",
+      "claim": "A recipe is a rule never re-spoken; a conversation is a rule that must be re-spoken",
+      "status": "definition",
+      "basis": "Stipulated for this piece",
+      "check": "Not applicable",
+      "section": "VII. What the Sabbath Actually Does",
+      "quote": "That is the difference, finally, between the two kinds of thing that have haunted this whole collection. The two lines below are definitions stipulated for this essay.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C49",
+      "claim": "Sunset clauses, just-culture reporting, and similar practices function as Sabbaths",
+      "status": "model",
+      "basis": "Analogy",
+      "check": "Test against cases where such practices failed",
+      "section": "VII. What the Sabbath Actually Does",
+      "quote": "A sunset clause is a Sabbath. Just-culture reporting is a Sabbath: it removes blame long enough for the truth to be spoken.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C50",
+      "claim": "The aleph stands for the silent purpose behind a rule",
+      "status": "model",
+      "basis": "Metaphor",
+      "check": "Not applicable",
+      "section": "VII. What the Sabbath Actually Does",
+      "quote": "The aleph is the part of truth that makes no sound. It is the part that isn't measured, isn't on the dashboard, isn't in the rulebook, can't be transcribed into the appellate record.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C51",
+      "claim": "Institutions lose that silent purpose first",
+      "status": "interpretation",
+      "basis": "Observation of institutional drift",
+      "check": "Compare rule histories",
+      "section": "VII. What the Sabbath Actually Does",
+      "quote": "The aleph is the part of truth that makes no sound. It is the part that isn't measured, isn't on the dashboard, isn't in the rulebook, can't be transcribed into the appellate record.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C52",
+      "claim": "The Talmudic, Cantorian, and Turing observations together point to scheduled shutdown as a safety protocol",
+      "status": "model",
+      "basis": "Synthesis by analogy",
+      "check": "Not applicable",
+      "section": "VII. What the Sabbath Actually Does",
+      "quote": "The Talmud said truth is spread across the whole alphabet and falsehood clusters in one corner. Cantor showed that no list can contain every infinite sequence of 0s and 1s, and the same move shows why no finite rulebook covers every case.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C53",
+      "claim": "No rule is good enough to run forever",
+      "status": "interpretation",
+      "basis": "Arguments of Sections III and IV",
+      "check": "Look for rules that never needed revision",
+      "section": "VII. What the Sabbath Actually Does",
+      "quote": "You cannot write a rule good enough to run forever. So build things that must be stopped on schedule and spoken again, by someone who remembers the silent letter.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C54",
+      "claim": "Systems should be built to be stopped on schedule and re-spoken by someone who remembers their purpose",
+      "status": "normative",
+      "basis": "Argument of the essay",
+      "check": "Compare outcomes of scheduled and unscheduled review",
+      "section": "VII. What the Sabbath Actually Does",
+      "quote": "You cannot write a rule good enough to run forever. So build things that must be stopped on schedule and spoken again, by someone who remembers the silent letter.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C55",
+      "claim": "Legend says the golem's body lies in the Altneuschul attic, whose stairs were long kept out of reach",
+      "status": "secondhand",
+      "basis": "Legend as told",
+      "check": "Compare tellings",
+      "section": "VIII. Old-New",
+      "quote": "The synagogue in Prague where the golem was laid to rest is called the *Altneuschul*: the Old-New Synagogue. The name itself is a contradiction, and it is the right one. Legend says the clay body still lies in its attic, and that the attic stairs were long kept out of reach.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C56",
+      "claim": "The danger is putting the name in once and never taking it out again",
+      "status": "interpretation",
+      "basis": "Argument of the essay",
+      "check": "Test against institutions that never needed review",
+      "section": "VIII. Old-New",
+      "quote": "That is every institution, every procedure, every frozen essay, and every model reading the prompt you are about to type: old clay, waiting for new speech. The danger was never that the clay would rise. The danger is that we put the name in once and never take it out again.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C57",
+      "claim": "Readers should pause and then restate the argument in their own words",
+      "status": "normative",
+      "basis": "Closing instruction",
+      "check": "Not applicable",
+      "section": "VIII. Old-New",
+      "quote": "When you finish reading, erase the aleph. Let the argument go dead. Take a day. Then, if it still seems worth anything, say it again in your own voice, with the first letter back where it belongs.",
+      "inline_occurrences": 1
+    }
+  ],
+  "references": [
+    {
+      "key": "scholem1965",
+      "citation": "Scholem, Gershom. *On the Kabbalah and Its Symbolism*. Schocken Books, 1965."
+    },
+    {
+      "key": "wiener1964",
+      "citation": "Wiener, Norbert. *God & Golem, Inc.: A Comment on Certain Points Where Cybernetics Impinges on Religion*. MIT Press, 1964."
+    },
+    {
+      "key": "turing1936",
+      "citation": "Turing, Alan M. \"On Computable Numbers, with an Application to the Entscheidungsproblem.\" *Proceedings of the London Mathematical Society*, series 2, vol. 42, 1936."
+    },
+    {
+      "key": "cantor1891",
+      "citation": "Cantor, Georg. \"Über eine elementare Frage der Mannigfaltigkeitslehre.\" *Jahresbericht der Deutschen Mathematiker-Vereinigung* 1, 1891."
+    },
+    {
+      "key": "dauben1979",
+      "citation": "Dauben, Joseph W. *Georg Cantor: His Mathematics and Philosophy of the Infinite*. Harvard University Press, 1979."
+    },
+    {
+      "key": "hilbert1926",
+      "citation": "Hilbert, David. \"Über das Unendliche.\" *Mathematische Annalen* 95, 1926."
+    },
+    {
+      "key": "scholem1971",
+      "citation": "Scholem, Gershom. \"The Golem of Prague and the Golem of Rehovoth.\" In *The Messianic Idea in Judaism and Other Essays on Jewish Spirituality*. Schocken Books, 1971."
+    },
+    {
+      "key": "borges1964",
+      "citation": "Borges, Jorge Luis. \"El Golem.\" In *El otro, el mismo*. Emecé, 1964."
+    }
+  ],
+  "stats": {
+    "total_claims": 57,
+    "by_status": {
+      "fact": 15,
+      "secondhand": 11,
+      "interpretation": 20,
+      "model": 7,
+      "normative": 3,
+      "definition": 1
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

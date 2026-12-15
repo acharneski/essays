@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="product-design, cognitive-offloading, adhd-ux, local-first-software, household-coordination, prospective-memory, zero-entry-ui, adaptive-chains, non-guilting-reminders, pwa, indexeddb, event-sourcing, puppy-care, scope-discipline, minimum-viable-cognition" />
+    <meta name="description" content="A design specification for a zero-entry, non-guilting puppy-care PWA built around shared prospective memory rather than pet observability." />
+    <title>Designing a Puppy App for Humans Who Forget — Cognotik Essays</title>
+    <link rel="canonical" href="https://essays.cognotik.com/articles/designing-a-puppy-app-for-humans-who-forget/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="Designing a Puppy App for Humans Who Forget — Cognotik Essays" />
+    <meta property="og:description" content="A design specification for a zero-entry, non-guilting puppy-care PWA built around shared prospective memory rather than pet observability." />
+    <meta property="og:url" content="https://essays.cognotik.com/articles/designing-a-puppy-app-for-humans-who-forget/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Designing a Puppy App for Humans Who Forget — Cognotik Essays" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2026-12-19" />
+    <meta property="article:modified_time" content="2026-12-19" />
+    <meta property="article:section" content="Minds, Agents &amp; Learning" />
+    <meta property="article:tag" content="product-design" />
+    <meta property="article:tag" content="cognitive-offloading" />
+    <meta property="article:tag" content="adhd-ux" />
+    <meta property="article:tag" content="local-first-software" />
+    <meta property="article:tag" content="household-coordination" />
+    <meta property="article:tag" content="prospective-memory" />
+    <meta property="article:tag" content="zero-entry-ui" />
+    <meta property="article:tag" content="adaptive-chains" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Designing a Puppy App for Humans Who Forget — Cognotik Essays" />
+    <meta name="twitter:description" content="A design specification for a zero-entry, non-guilting puppy-care PWA built around shared prospective memory rather than pet observability." />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Designing a Puppy App for Humans Who Forget — Cognotik Essays" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/essay-page.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://essays.cognotik.com/articles/designing-a-puppy-app-for-humans-who-forget/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://essays.cognotik.com/articles/designing-a-puppy-app-for-humans-who-forget/"},"url":"https://essays.cognotik.com/articles/designing-a-puppy-app-for-humans-who-forget/","headline":"Designing a Puppy App for Humans Who Forget","alternativeHeadline":"Minimum viable cognition for a household with a new dog","description":"A design specification for a zero-entry, non-guilting puppy-care PWA built around shared prospective memory rather than pet observability.","abstract":"Designing a puppy-care app as an observability dashboard fails because humans learn routines within a week while data-entry friction causes immediate abandonment. This essay reframes the product as shared prospective memory: external executive function answering what to do now, whether someone else already did it, and what is being forgotten. It specifies a zero-entry one-tap interface, anchor-driven adaptive routine chains, non-guilting reminders, and a local-first PWA architecture whose success metric is decreasing user interaction over time.","inLanguage":"en","datePublished":"2026-12-19","dateModified":"2026-12-19","wordCount":3416,"timeRequired":"PT15M","articleSection":"Minds, Agents & Learning","keywords":"product-design, cognitive-offloading, adhd-ux, local-first-software, household-coordination, prospective-memory, zero-entry-ui, adaptive-chains, non-guilting-reminders, pwa, indexeddb, event-sourcing, puppy-care, scope-discipline, minimum-viable-cognition","image":["https://essays.cognotik.com/og-image.png"],"author":[{"@type":"Organization","name":"SimiaCryptus","url":"https://essays.cognotik.com/"}],"publisher":{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"}},"isPartOf":{"@id":"https://essays.cognotik.com/#website"}},{"@type":"BreadcrumbList","@id":"https://essays.cognotik.com/articles/designing-a-puppy-app-for-humans-who-forget/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Essays","item":"https://essays.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Essays","item":"https://essays.cognotik.com/articles/"},{"@type":"ListItem","position":3,"name":"Designing a Puppy App for Humans Who Forget","item":"https://essays.cognotik.com/articles/designing-a-puppy-app-for-humans-who-forget/"}]}]}</script>
+  </head>
+  <body style="--entry-accent: #38bdf8">
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a class="reader-brand" href="../../?essay=designing-a-puppy-app-for-humans-who-forget">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="../">All Essays</a>
+        <span class="reader-meta-pill">15 min read · 3,416 words</span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+      <div class="reader-bar-actions">
+        
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="typo-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="typo-popout-menu" title="Typography &amp; layout settings">Aa ▾</button>
+          <div class="reader-popout-panel" id="typo-popout-menu" role="dialog" aria-label="Typography settings" hidden>
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="theme-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-popout-menu" title="Colour theme">Theme ▾</button>
+          <div class="reader-popout-panel" id="theme-popout-menu" role="dialog" aria-label="Colour theme" hidden>
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">⇪ Share</button>
+        <a class="reader-nav-link" href="essay.md" download="designing-a-puppy-app-for-humans-who-forget.md">.md ↓</a>
+        <a class="reader-nav-link" href="essay.json" target="_blank" rel="noopener">essay.json ↗</a>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Cognotik Essays</a></li>
+        <li><a href="../">Archive</a></li>
+        <li><a href="../#minds-and-ai">Minds, Agents &amp; Learning</a></li>
+        <li aria-current="page">Designing a Puppy App for Humans Who Forget</li>
+      </ol>
+    </nav>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header class="essay-header">
+            <div class="essay-eyebrow">
+              <a class="domain-badge" href="../#minds-and-ai">Minds, Agents &amp; Learning</a>
+              <span class="meta-chip">15 min read</span>
+              <span class="meta-chip">3,416 words</span>
+              <span class="meta-chip">16 tracked claims</span>
+              <time class="meta-chip" datetime="2026-12-19">2026-12-19</time>
+            </div>
+            <h1 class="essay-title">Designing a Puppy App for Humans Who Forget</h1>
+            <p class="essay-subtitle">Minimum viable cognition for a household with a new dog</p>
+            <div class="essay-abstract-box">
+              <span class="essay-abstract-label">Summary</span>
+              Designing a puppy-care app as an observability dashboard fails because humans learn routines within a week while data-entry friction causes immediate abandonment. This essay reframes the product as shared prospective memory: external executive function answering what to do now, whether someone else already did it, and what is being forgotten. It specifies a zero-entry one-tap interface, anchor-driven adaptive routine chains, non-guilting reminders, and a local-first PWA architecture whose success metric is decreasing user interaction over time.
+            </div>
+            <div class="essay-tags" aria-label="Topics and tags"><span class="essay-tag">product-design</span><span class="essay-tag">cognitive-offloading</span><span class="essay-tag">adhd-ux</span><span class="essay-tag">local-first-software</span><span class="essay-tag">household-coordination</span><span class="essay-tag">prospective-memory</span><span class="essay-tag">zero-entry-ui</span><span class="essay-tag">adaptive-chains</span><span class="essay-tag">non-guilting-reminders</span><span class="essay-tag">pwa</span></div>
+          </header>
+
+          
+          <details class="essay-toc">
+        <summary>Table of Contents (12 sections)</summary>
+        <nav aria-label="Table of contents">
+          <ol>
+            <li><a href="#minimum-viable-cognition-for-a-household-with-a-new-dog">Minimum viable cognition for a household with a new dog</a></li>
+          <li><a href="#1-what-the-app-is-actually-for">1. What the app is actually for</a></li>
+          <li><a href="#2-the-zero-entry-home-screen">2. The zero-entry home screen</a></li>
+          <li><a href="#3-under-the-hood-just-enough-data">3. Under the hood: just enough data</a></li>
+          <li><a href="#4-routines-as-adaptive-chains">4. Routines as adaptive chains</a></li>
+          <li><a href="#5-gentle-non-guilting-reminders">5. Gentle, non-guilting reminders</a></li>
+          <li><a href="#6-training-kept-light">6. Training, kept light</a></li>
+          <li><a href="#7-history-tucked-away">7. History, tucked away</a></li>
+          <li><a href="#8-implementation-notes-for-the-pwa">8. Implementation notes for the PWA</a></li>
+          <li><a href="#9-what-were-deliberately-not-building">9. What we&#39;re deliberately not building</a></li>
+          <li><a href="#10-build-order">10. Build order</a></li>
+          <li><a href="#closing">Closing</a></li>
+          </ol>
+        </nav>
+      </details>
+
+          <div id="essay-body" class="essay-body md2-surface" data-md-src="essay.md">
+            <h2 id="minimum-viable-cognition-for-a-household-with-a-new-dog">Minimum viable cognition for a household with a new dog</h2>
+<p>We got a new puppy. Within a few days, the household was running on a fragile protocol of shouted questions:</p>
+<blockquote><p>&quot;Did you feed her?&quot; &quot;I thought you did.&quot; &quot;No, I asked if <em>you</em> did.&quot; &quot;Oh.&quot;</p></blockquote>
+<p>This looks like a perfect job for a small app: a phone, tablet, and desktop tool that organizes feeding, potty training, walks, and training. It is also a perfect trap for someone who builds software. My first instinct was a grand design: an append-only event stream, typed records for every bodily function, behavioral prediction from distributions over event deltas, a 24-hour raster view of potty rhythms across weeks. In short, Puppy Datadog.</p>
+<p>The correction came quickly and it was right. <strong>The humans learn the routines within a week, and data entry sucks.</strong> An ADHD household doesn&#39;t need an observability platform for its dog. It needs a convenient tool that takes over the part of the brain that keeps forgetting.</p>
+<p>This document describes that tool. The governing requirement is:</p>
+<blockquote><p>Help a distractible human take good care of the puppy without making that human the puppy&#39;s database administrator.</p></blockquote>
+<hr />
+<h2 id="1-what-the-app-is-actually-for">1. What the app is actually for</h2>
+<p>Strip away the feature list and the app has to answer three questions:</p>
+<ol>
+<li><strong>What should I do now?</strong></li>
+<li><strong>Did somebody already do it?</strong></li>
+<li><strong>What am I forgetting?</strong></li>
+</ol>
+<p>Everything else is secondary. These aren&#39;t questions about the dog. They&#39;re questions about the <em>humans&#39; shared memory of intentions</em>. Psychologists call this prospective memory: remembering to do something in the future. ADHD hits it hard, and a household of several people makes it worse, because each person assumes someone else is holding the thread.</p>
+<p>So this is not really a pet tracker. It is <strong>shared prospective memory, with a puppy as the subject.</strong> That framing produces a much cleaner product than &quot;pet management app,&quot; and it rules out a lot of features that would otherwise feel obligatory.</p>
+<h3 id="the-design-principles">The design principles</h3>
+<p>Every decision below follows from five rules:</p>
+<ul>
+<li><strong>Logging must take less effort than wondering.</strong> If tapping &quot;Fed&quot; is harder than yelling up the stairs, people will yell up the stairs.</li>
+<li><strong>Never punish failure to use the app.</strong> Ignoring the app for six hours should cost nothing. It recomputes reality; it never accumulates guilt.</li>
+<li><strong>The app infers; the human confirms.</strong> Time, person, and context are captured silently. The human supplies at most one tap.</li>
+<li><strong>Detail is optional, always.</strong> Pee vs. poop, cups of kibble, which skill was practiced: available, never required.</li>
+<li>*<em>The success metric is </em>less<em> interaction.</em>* The app&#39;s KPI is the opposite of engagement: how little the user needs to touch it while the dog is still reliably cared for.</li>
+</ul>
+<hr />
+<h2 id="2-the-zero-entry-home-screen">2. The zero-entry home screen</h2>
+<p>The home screen is not a dashboard. It is external executive function: a glanceable answer to &quot;is the puppy okay, and is anything mine to do?&quot;</p>
+<h3 id="layout">Layout</h3>
+<pre><code>┌─────────────────────────────────────┐
+│  🐶 Mochi                    ● synced│
+│                                     │
+│  You&#39;re good. Dinner&#39;s next.        │
+│                                     │
+│  🟢 Potty     Out 40 min ago        │
+│  🟡 Food      Dinner around 5:30    │
+│  🟢 Walk      Done · Sarah, 2:10    │
+│  🔵 Training  Maybe 5 minutes?      │
+│                                     │
+│ ┌────────┐ ┌────────┐ ┌────────┐    │
+│ │   🚽   │ │   🍲   │ │   🦮   │    │
+│ │ Potty  │ │  Fed   │ │ Walked │    │
+│ └────────┘ └────────┘ └────────┘    │
+│ ┌────────┐ ┌────────┐               │
+│ │   🎓   │ │   ⋯    │               │
+│ │Trained │ │  More  │               │
+│ └────────┘ └────────┘               │
+└─────────────────────────────────────┘</code></pre>
+<p>There are three zones.</p>
+<p><strong>The headline.</strong> One sentence in plain language summarizing the whole state: <em>&quot;You&#39;re good.&quot;</em> <em>&quot;Probably time for potty.&quot;</em> <em>&quot;Medicine is due.&quot;</em> If you read nothing else, this line is enough. It&#39;s written the way a calm housemate would say it.</p>
+<p><strong>The status rows.</strong> One row per care domain, each with a color and a short human phrase. The color answers &quot;do I need to act?&quot;; the phrase answers &quot;why?&quot;</p>
+<div class="table-wrap"><table><thead><tr><th>Color</th><th>Meaning</th><th>Example phrasing</th></tr></thead><tbody><tr><td>🟢 Green</td><td>Handled, nothing to do</td><td>&quot;Out 40 min ago&quot;</td></tr>
+<tr><td>🟡 Yellow</td><td>Becoming relevant soon</td><td>&quot;Dinner around 5:30&quot;</td></tr>
+<tr><td>🔴 Red</td><td>Do this now</td><td>&quot;Take Mochi out&quot;</td></tr>
+<tr><td>🔵 Blue</td><td>Optional, nice to do</td><td>&quot;Maybe 5 minutes of training?&quot;</td></tr></tbody></table></div>
+<p>Red is rare by design. If several rows go red at once, the app has misjudged the thresholds; it is not a sign the humans have failed.</p>
+<p><strong>The action buttons.</strong> Huge tap targets, reachable with one thumb, usable with a leash in the other hand and a wriggling puppy under one arm. Each records the obvious default immediately.</p>
+<h3 id="what-zero-entry-means">What &quot;zero-entry&quot; means</h3>
+<p>Tapping <strong>Fed</strong> does exactly one visible thing: the button turns into <strong>✓ Fed just now</strong> and the Food row goes green. There&#39;s no form, no confirmation dialog, no quantity picker. Behind the scenes the app records:</p>
+<ul>
+<li>the timestamp,</li>
+<li>who tapped it (from the device&#39;s signed-in household member),</li>
+<li>which routine step this satisfies, if any.</li>
+</ul>
+<p>Nobody has to record that the dog urinated at 3:07 PM in the southeast quadrant of the backyard under partly cloudy conditions.</p>
+<h3 id="optional-detail-one-level-deep">Optional detail, one level deep</h3>
+<p>For a few seconds after an action, the confirmed button shows small chips:</p>
+<pre><code>✓ Potty done        [Pee] [Poop] [Both] [Accident]   Undo</code></pre>
+<p>Ignoring the chips is the normal case and is fine. Tapping one adds detail to the event that was just recorded. If you want to add detail later, tap the event in today&#39;s list. <strong>Undo</strong> is always offered, because a mistaken tap must cost less than a mistaken hesitation. If undo is scary, people stop tapping.</p>
+<h3 id="accident-is-not-a-failure-state">&quot;Accident&quot; is not a failure state</h3>
+<p>Accidents happen constantly in potty training. Logging one takes the same single tap, uses neutral language (&quot;Accident logged · cleanup happens&quot;), and quietly resets the potty timer just as a successful trip does. The app records accidents only because they help it tune when to suggest the next trip, not to keep score.</p>
+<h3 id="the-handoff-built-in">The handoff, built in</h3>
+<p>Coordination is the feature that pays for the whole app, so the attribution is right on the status rows: <strong>&quot;Done · Sarah, 2:10.&quot;</strong> Anyone in the household can glance at the screen and know what&#39;s been done and by whom, without asking.</p>
+<p>The home screen also guards against the most expensive coordination failure. If you tap <strong>Fed</strong> shortly after someone else did:</p>
+<pre><code>Sarah fed Mochi 3 minutes ago.
+[Oops, never mind]   [Log a second meal]</code></pre>
+<p>The puppy is a shared mutable resource with a strong incentive to exploit replica lag. Two breakfasts is the canonical race condition, and it&#39;s the one place where the app adds a moment of friction on purpose.</p>
+<h3 id="coming-back-after-ignoring-it">Coming back after ignoring it</h3>
+<p>Open the app after six hours away and you will never see this:</p>
+<pre><code>🚨 7 OVERDUE TASKS</code></pre>
+<p>You&#39;ll see this instead:</p>
+<pre><code>Welcome back.
+Probably time for potty. Dinner is next.</code></pre>
+<p>The app doesn&#39;t keep a backlog. A missed midday potty check isn&#39;t an obligation that persists until someone acknowledges it; it&#39;s irrelevant now, because the only question that matters is what the puppy needs <em>right now</em>. Status is always computed fresh from the last known events plus the current time. Nothing goes stale into an accusation.</p>
+<hr />
+<h2 id="3-under-the-hood-just-enough-data">3. Under the hood: just enough data</h2>
+<p>The original event-stream idea survives, but it moves out of sight. The user never sees a data model; the app needs only enough structure to compute the home screen.</p>
+<pre><code>Event
+  id            uuid (generated on device)
+  at            timestamp
+  kind          potty | food | walk | training | meds | sleep | note
+  detail?       e.g. pee | poop | both | accident; or a skill name
+  by            household member
+  routineStep?  link to the chain step this satisfied</code></pre>
+<p>That&#39;s it. Optional quantity and duration fields can exist for people who want them, but nothing in the core experience reads them.</p>
+<p>Three concepts are kept strictly separate, even though the user sees them blended into a single status line:</p>
+<ul>
+<li><strong>Events:</strong> things that happened (&quot;fed at 7:42&quot;).</li>
+<li><strong>Plans:</strong> things the household intends (&quot;breakfast after wake-up,&quot; &quot;meds with dinner&quot;).</li>
+<li><strong>Expectations:</strong> things the app thinks will become relevant (&quot;probably needs out around 4:30&quot;).</li>
+</ul>
+<p>Mixing these up is how pet apps become nagging task managers. &quot;Walk at 3:00&quot; is a plan. &quot;Probably needs to pee soon&quot; is an expectation. They deserve different colors, different language, and different notification behavior.</p>
+<h3 id="deriving-status-without-machine-learning">Deriving status without machine learning</h3>
+<p>Each status row is a small function of (last relevant event, routine position, current time, puppy&#39;s age). For potty:</p>
+<ul>
+<li>Start with a base interval from age. A commonly cited rule of thumb is roughly one hour of holding capacity per month of age, plus one, capped at a reasonable daytime maximum. The household can adjust this.</li>
+<li>Shorten the interval after triggers that predictably cause potty needs: eating, drinking a lot, waking up, and play.</li>
+<li>Over time, nudge the interval toward what actually happens in this household, using simple statistics such as the median gap between successful trips and the typical delay before accidents.</li>
+</ul>
+<p>No model training, no &quot;AI Puppy Insights™.&quot; The app quietly gets better at timing because good structured data piles up as a by-product of one-tap logging. If the household never taps the detail chips, the app still works; it just stays closer to the defaults.</p>
+<hr />
+<h2 id="4-routines-as-adaptive-chains">4. Routines as adaptive chains</h2>
+<p>Households don&#39;t run on forty recurring calendar tasks. They run on sequences: <em>wake up → puppy out → breakfast → puppy out → humans get on with the day.</em> The app should encode those sequences directly.</p>
+<h3 id="a-chain-is-an-ordered-list-with-a-cursor">A chain is an ordered list with a cursor</h3>
+<pre><code>Morning
+  ▸ Outside           ← you are here
+    Breakfast
+    Outside (after meal)
+    Medicine
+    Short training</code></pre>
+<p>The app&#39;s only job is to remember <strong>where the household is in the chain</strong> and surface the next step. The home screen headline usually just reads the cursor: <em>&quot;Breakfast is next.&quot;</em></p>
+<p>The starter chains cover most of puppy life:</p>
+<ul>
+<li><strong>Morning:</strong> outside → breakfast → outside → meds (if any) → a few minutes of training</li>
+<li><strong>After a meal:</strong> outside within a short window</li>
+<li><strong>After a nap:</strong> outside right away</li>
+<li><strong>Evening:</strong> dinner → outside → play → outside</li>
+<li><strong>Bedtime:</strong> water up → last outside → crate</li>
+</ul>
+<h3 id="chains-start-from-anchors-not-clock-times">Chains start from anchors, not clock times</h3>
+<p>A chain starts when its <strong>anchor</strong> happens, not at a fixed hour. The first Potty tap of the day anchors Morning. A Fed tap anchors After-a-meal. This is the core of the &quot;routines, not schedules&quot; idea: puppy life is not a calendar, and a routine that started 40 minutes late is still the same routine, just shifted.</p>
+<p>Clock times show up only as soft hints (&quot;dinner around 5:30&quot;) learned from when the household actually tends to do things.</p>
+<h3 id="deviation-is-normal">Deviation is normal</h3>
+<p>Every chain step can be:</p>
+<ul>
+<li><strong>Done:</strong> tap the matching action button; the step completes on its own.</li>
+<li><strong>Skipped:</strong> swipe or tap Skip. No reason required, no record of guilt.</li>
+<li><strong>Done out of order:</strong> if you feed before going outside, the Breakfast step completes and the cursor still points at Outside. Steps are matched by kind, not position.</li>
+<li><strong>Abandoned:</strong> if a chain&#39;s window passes (morning chain at 2 PM), it closes silently. The next chain picks up.</li>
+</ul>
+<p>Real life overrides the plan every time, and the chain just follows along.</p>
+<h3 id="how-chains-adapt">How chains adapt</h3>
+<p>&quot;Adaptive&quot; means the chain reshapes itself from what the household does, with the humans approving any structural change:</p>
+<ul>
+<li><strong>Timing drift.</strong> If breakfast reliably happens 20 minutes after wake-up rather than right away, the hint moves on its own. No prompt needed: hints are expectations, not plans.</li>
+<li><strong>Steps that are always skipped.</strong> If &quot;short training&quot; in the morning is skipped ten days in a row, the app offers once: <em>&quot;Morning training keeps getting skipped. Move it to the evening, or drop it?&quot;</em> One offer, then silence.</li>
+<li><strong>Steps that are always done unprompted.</strong> If the household always takes Mochi out after meals without the app asking, the step stays but its reminder goes quiet. The app shouldn&#39;t nag people about habits they&#39;ve already formed.</li>
+<li><strong>Growing up.</strong> As the puppy ages, potty intervals stretch and the after-nap and after-meal chains matter less. The app suggests loosening them at sensible milestones: <em>&quot;Mochi&#39;s been going longer between trips. Stretch daytime potty checks to every 3 hours?&quot;</em></li>
+<li><strong>Graduating.</strong> Eventually, a chain may no longer need the app at all. A chain the household completes reliably for weeks can be &quot;graduated&quot;: it stays in history, but stops producing reminders. That&#39;s the app succeeding by getting out of the way.</li>
+</ul>
+<h3 id="editing-chains">Editing chains</h3>
+<p>Editing is a plain list: drag to reorder, tap to rename, swipe to delete, and a short menu to choose an anchor. No recurrence rules, no cron syntax, no &quot;every 2nd Tuesday.&quot; If a household needs that much structure for something, it belongs in a real calendar, and the app can link out for it.</p>
+<hr />
+<h2 id="5-gentle-non-guilting-reminders">5. Gentle, non-guilting reminders</h2>
+<p>Notifications are where most care apps go wrong. They create a constant low hum of alarms until the user turns them all off, and then the one important alert gets missed too. This app is deliberately stingy.</p>
+<h3 id="three-levels">Three levels</h3>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>When</th><th>Delivery</th><th>Example</th></tr></thead><tbody><tr><td><strong>FYI</strong></td><td>Something is becoming relevant</td><td>In-app only (headline/row color). No push.</td><td>&quot;Dinner around 5:30&quot;</td></tr>
+<tr><td><strong>Nudge</strong></td><td>Probably ought to happen now</td><td>One quiet push, no sound by default</td><td>&quot;Mochi probably needs out&quot;</td></tr>
+<tr><td><strong>Hey Andrew</strong></td><td>Actually important and time-sensitive</td><td>Push with sound; one gentle follow-up</td><td>&quot;Mochi&#39;s medicine is due&quot;</td></tr></tbody></table></div>
+<p>Almost everything lives at FYI. Potty checks during housetraining and meal times may reach Nudge. Only things with real consequences, like medication, a vet appointment, or a puppy left in the crate far too long, can be <strong>Hey</strong>, and the household chooses which items get that level.</p>
+<h3 id="rules-for-reminders">Rules for reminders</h3>
+<ul>
+<li><strong>Doing the thing dismisses it.</strong> Tapping the action button clears the notification on every device in the household. No one has to swipe away a reminder for something that has already been handled.</li>
+<li><strong>Someone else doing it dismisses it for you.</strong> If Sarah takes Mochi out, Andrew&#39;s pending nudge disappears. This is shared memory working as intended.</li>
+<li><strong>No counts, no badges, no red numbers.</strong> The app icon never shows &quot;7.&quot; Numbers turn care into a debt.</li>
+<li><strong>No stacking.</strong> If several nudges would fire close together, they combine into a single message: &quot;Potty and dinner coming up.&quot;</li>
+<li><strong>No repeating for non-critical items.</strong> A nudge fires once. If ignored, the home screen still shows it, but the phone doesn&#39;t ask again. Only Hey-level items get a single follow-up.</li>
+<li><strong>Quiet hours.</strong> Overnight, nothing below Hey gets through, and even Hey respects a per-person schedule.</li>
+<li><strong>Claiming.</strong> Long-pressing a notification offers &quot;I&#39;ve got it,&quot; which silences it for everyone else for a few minutes. That one gesture replaces &quot;is anyone dealing with the dog?&quot;</li>
+</ul>
+<h3 id="language">Language</h3>
+<p>Reminder copy is written as a calm housemate talking, not a compliance system. The test is whether the sentence would feel fine said aloud in the kitchen.</p>
+<div class="table-wrap"><table><thead><tr><th>Don&#39;t</th><th>Do</th></tr></thead><tbody><tr><td>&quot;OVERDUE: Potty break (2h 14m late)&quot;</td><td>&quot;Mochi probably needs out.&quot;</td></tr>
+<tr><td>&quot;You missed lunch feeding!&quot;</td><td>&quot;Lunch is next whenever you&#39;re ready.&quot;</td></tr>
+<tr><td>&quot;Training streak lost 💔&quot;</td><td>&quot;Maybe 5 minutes of training?&quot;</td></tr>
+<tr><td>&quot;3 tasks incomplete&quot;</td><td>&quot;Welcome back. Potty first, then dinner.&quot;</td></tr></tbody></table></div>
+<p>The app never mentions how long ago something <em>should</em> have happened. It talks only about what&#39;s useful next.</p>
+<hr />
+<h2 id="6-training-kept-light">6. Training, kept light</h2>
+<p>Training is the domain where the temptation to over-model is strongest: skills, proficiency stages, distraction levels, generalization. All of that is real, and almost none of it belongs in the default flow.</p>
+<ul>
+<li>The <strong>Trained</strong> button logs a session with one tap.</li>
+<li>The follow-up chips show the household&#39;s current skills: <em>Sit · Name · Come · Down · Leave it</em>. Tapping any of them tags the session. Skills are added once, in settings, as plain words.</li>
+<li>The Training row is always blue (optional) unless the household opts into a goal like &quot;once a day.&quot; It suggests and never scolds.</li>
+<li>An optional skill view, tucked under &quot;More,&quot; shows a simple per-skill history for people who enjoy it: practiced 12 times this week, last practiced yesterday.</li>
+</ul>
+<p>Training progress lives in the dog, not the database. The app&#39;s role is to make &quot;we should practice&quot; occur to someone at a convenient moment.</p>
+<hr />
+<h2 id="7-history-tucked-away">7. History, tucked away</h2>
+<p>There&#39;s a history screen, but it&#39;s one tap deeper, never the landing view. It shows today as a simple horizontal timeline:</p>
+<pre><code>7am     8       9       10      11      noon
+ 🚽     🍲 🚽          😴      🚽      🦮</code></pre>
+<p>Over longer stretches, a compact day-per-row view makes rhythms obvious at a glance: when accidents cluster, how the gaps between trips lengthen as the puppy grows. It&#39;s handy for vet visits (&quot;how often is she going?&quot;) and for the occasional curious household member. It&#39;s never required, never pushed, and never turned into a score.</p>
+<hr />
+<h2 id="8-implementation-notes-for-the-pwa">8. Implementation notes for the PWA</h2>
+<p>This is a strong fit for a progressive web app: one codebase across phone, tablet, and the laptop on the kitchen counter, installable to the home screen, and no app-store friction for adding a partner or dog-sitter.</p>
+<p><strong>Local-first storage.</strong> Every tap writes to IndexedDB on the device immediately and updates the UI right away. Logging must work in the backyard with bad reception, so the network is never in the critical path.</p>
+<p><strong>Sync as a merged log.</strong> Events are immutable and identified by device-generated UUIDs, so syncing is mostly set union: each device sends the events the server doesn&#39;t have and pulls the ones it lacks. Undo is itself an event (a tombstone), which keeps merges trivial. Routine cursors and status are <em>derived</em> from the merged log on each device, never synced as mutable state, so there&#39;s no shared state to conflict over. The only real conflict, two people logging the same meal, is handled in the UI by the duplicate warning described earlier.</p>
+<p><strong>Visible sync state.</strong> A small indicator (&quot;● synced&quot;, &quot;◐ syncing&quot;, &quot;○ offline, will sync&quot;) sits in the corner. Trust in &quot;Fed 2 min ago by Sarah&quot; depends on knowing the data is current.</p>
+<p><strong>Push notifications.</strong> Web Push covers Android and desktop browsers. On iPhone and iPad, web push works only for PWAs that have been added to the home screen (iOS 16.4 and later), so onboarding should guide iOS users through installing early. Notification scheduling is done on the server, since a closed PWA can&#39;t reliably wake itself, and that reinforces the server&#39;s role as the sync hub.</p>
+<p><strong>Household joining.</strong> One person creates the household; everyone else joins via a share link or QR code. Each device remembers its person, so attribution never requires a login prompt at tap time. A temporary &quot;guest&quot; link with an expiry fits dog-sitters and grandparents.</p>
+<p><strong>Ergonomics.</strong> Large targets, high contrast, one-handed reach, and readable at a glance in the dark at 6 AM. A dark theme is the default after sunset. The home screen should fully render from local data in well under a second, because opening the app should feel faster than shouting a question across the house.</p>
+<hr />
+<h2 id="9-what-were-deliberately-not-building">9. What we&#39;re deliberately not building</h2>
+<p>Scope discipline is a feature here. The app will not have:</p>
+<ul>
+<li><strong>Streaks, points, or badges.</strong> Gamification turns missed days into losses, which is exactly the guilt loop this design avoids.</li>
+<li><strong>A dashboard landing page.</strong> Charts are for curiosity, not daily operation.</li>
+<li><strong>Mandatory fields of any kind.</strong></li>
+<li><strong>AI insights on the home screen.</strong> Any intelligence shows up only as better timing and calmer suggestions.</li>
+<li><strong>Social feeds, sharing, or engagement hooks.</strong></li>
+<li><strong>A task backlog.</strong> The past never turns into a to-do list.</li>
+</ul>
+<hr />
+<h2 id="10-build-order">10. Build order</h2>
+<p><strong>Version 0, the household fix.</strong> Home screen with five action buttons, attribution, sync, duplicate-feeding guard, undo. Status rows computed from simple time-since rules. This alone solves the &quot;did you feed her?&quot; problem.</p>
+<p><strong>Version 1, routines.</strong> Starter chains with anchors, cursor-driven headline, skip and out-of-order handling, editable chain list.</p>
+<p><strong>Version 2, gentle reminders.</strong> Three notification levels, cross-device dismissal, claiming, quiet hours, combined nudges.</p>
+<p><strong>Version 3, quiet adaptation.</strong> Learned timing hints, age-based potty interval adjustments, one-time suggestions for skipped steps, chain graduation.</p>
+<p><strong>Later, only if wanted.</strong> Training skill history, the history timeline and raster view, multiple dogs, vet export.</p>
+<hr />
+<h2 id="closing">Closing</h2>
+<p>The puppy will be housetrained in a few months. The household will learn its routines in a few weeks. A good version of this app gradually makes itself less necessary: the chains graduate, the nudges go quiet, and the home screen mostly says <em>&quot;You&#39;re good.&quot;</em></p>
+<p>That&#39;s the measure of success. Not daily active usage, not events logged, but a well-cared-for dog and a household that has stopped asking each other whether anyone fed her. Minimum viable cognition: the least thinking the humans need to do for the puppy to be reliably okay.</p>
+          </div>
+
+          <section class="essay-dossier-section" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Structured Essay Dossier</h2>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+          <h3>Central Question</h3>
+          <p>How should a household puppy-care app be designed so distractible humans reliably care for a new dog without becoming its database administrators?</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Thesis <span class="meta-chip">[normative]</span></h3>
+          <p>A household puppy-care app succeeds by acting as shared prospective memory—using one-tap zero-entry logging, anchor-triggered adaptive routine chains, and non-guilting state-recomputed reminders—so that humans coordinate care reliably with decreasing app interaction over time.</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Key Arguments (7)</h3>
+          <ul>
+            <li>A household puppy app is fundamentally shared prospective memory—answering what to do now, whether someone else did it, and what is being forgotten—rather than a pet observability platform.</li>
+            <li>Logging must take less effort than yelling a question across the house, which requires one-tap zero-entry defaults with optional post-hoc detail chips and instant undo.</li>
+            <li>Recomputing current status fresh from recent events rather than accumulating overdue task backlogs prevents guilt-driven abandonment after hours away from the app.</li>
+            <li>Strictly separating Events (what happened), Plans (what is intended), and Expectations (what the app predicts) prevents pet care apps from turning into nagging task managers.</li>
+            <li>Modeling routines as ordered chains triggered by anchor events rather than fixed clock schedules matches real household life and supports silent skipping, out-of-order completion, and graduation.</li>
+            <li>Three-tier notifications (FYI, Nudge, Hey) with cross-device dismissal, claiming, and calm housemate phrasing avoid alarm fatigue while protecting time-critical care like medication.</li>
+            <li>A local-first PWA using IndexedDB and an append-only UUID event log with tombstone undo eliminates network latency and merge conflicts except for duplicate-meal race conditions.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>Counterpoints &amp; Limits (3)</h3>
+          <ul>
+            <li>Strict zero-entry friction conflicts with preventing the expensive coordination failure of two household members feeding the puppy twice.</li>
+            <li>If a household never taps optional detail chips (such as pee vs. poop or accident), adaptive timing heuristics lose precision.</li>
+            <li>Fixed calendar commitments (such as vet appointments or recurring Tuesday classes) do not fit anchor-triggered routine chains.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>What Would Falsify This (2)</h3>
+          <ul>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+        </article>
+
+        
+        <nav class="reading-pager" aria-label="Reading order navigation">
+        <a class="pager-link" href="../datacalculator-design/">
+          <span class="pager-dir">← Previous Essay</span>
+          <span class="pager-title">DataCalculator: Design</span>
+        </a>
+        <a class="pager-link pager-link-next" href="../ending-family-law/">
+          <span class="pager-dir">Next Essay →</span>
+          <span class="pager-title">Ending Family Law</span>
+        </a>
+      </nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+          <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Previous: Cognotik Tools">← Tools</a>
+          <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+          <span class="cognotik-ring-footer-nodes">
+            <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+            <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+            <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+            <a class="cognotik-ring-footer-link is-current" href="https://essays.cognotik.com/" aria-current="page"><span aria-hidden="true">§</span> Essays</a>
+          </span>
+          <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Next: Cognotik Games">Games →</a>
+        </nav>
+        <div>
+          <strong>Cognotik Essays</strong> · Systems, Incentives, and the Things We Build
+        </div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="../../">3D Library</a>
+          <a href="../../articles/">All Essays</a>
+          <a href="../../feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/themes.js"></script>
+    <script type="module">
+      import { enhanceStaticEssayPage } from '../../js/md2-reader.js';
+      enhanceStaticEssayPage();
+    </script>
+  </body>
+</html>

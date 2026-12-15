@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "the-executable-theory-laboratory",
+  "title": "The Executable Theory Laboratory",
+  "subtitle": "A Project Plan for a Geopolitical Scenario Mapper Built on Competing, Calibrated, Agent-Authored Models",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T00:45:00Z"
+  },
+  "thesis": {
+    "statement": "Geopolitical and strategic simulation should shift LLMs from runtime role-players to offline model compilers and critics that produce inspectable, differentiable probabilistic programs executed by an unintelligent engine, enabling empirical calibration, structural competition, and robust counterfactual mapping.",
+    "epistemic_status": "normative",
+    "qualifiers": [
+      "Presented as a project plan and architectural specification; no empirical implementation or benchmark results yet exist.",
+      "Explicitly acknowledges the small-data, high-parameter overfitting hazard in rare historical crises, requiring hierarchical priors, explicit measurement models, and synthetic ground-truth recovery before historical claims.",
+      "Leaves ten architectural and methodological questions open, including ontology stopping rules, smoothness vs. discrete-decision fidelity, and residual hindsight leakage through recognizable trajectory shapes."
+    ],
+    "underlying_assumptions": [
+      "Strategic dynamics can be usefully approximated as a partially observed, differentiable dynamical system over an evolving entity-component world state.",
+      "Smooth differentiable relaxations (sigmoids, softmax) preserve the essential qualitative behavior of discrete geopolitical decisions like mobilization or war.",
+      "Separating world physics, sensing, belief filtering, goals, and policies is tractable enough to be compiled and cross-validated across historical crises."
+    ]
+  },
+  "limits": {
+    "summary": "This is an unbuilt architectural blueprint whose central promises—reliable LLM-authored probabilistic programs, gradient calibration on sparse historical crises, and hindsight-free anonymization—are untested hypotheses.",
+    "paragraphs": [
+      "The document is a design proposal rather than an empirical report, so every claim about calibration accuracy, computational throughput (10^8 rollout steps), and automated ontology discovery is a projection rather than a measured result. In particular, compiling rich historiographical theories into a restricted, smooth, differentiable DSL (sigmoids and softmaxes) may strip away discontinuous regime shifts—such as alliances snapping or declarations of war—where threshold non-linearities are the essence of the event.",
+      "Second, the 'small-data, high-parameter trap' identified in Section 6.2 is far more severe than the proposed mitigations may resolve. Even with hierarchical priors and explicit measurement models, historical crises are heterogeneous and sparse; fitting nested theory-of-mind parameters (M_ij), noisy sensing functions (S_i), and transition physics (F) across a handful of episodes risks producing vast flat posterior ridges where almost any theory can be made to fit.",
+      "Third, both the symbolic anonymization firewall and the defensive-only solver guardrails face structural limits. Stripping entity names and dates cannot disguise iconic trajectory shapes (like the 1914 mobilization cascade or the 1962 quarantine), allowing frontier LLMs to leak memorized outcomes. Meanwhile, the line between 'defensive vulnerability analysis' and 'offensive deception optimization' over sensing functions is mathematically thin and difficult to enforce purely at the solver level."
+    ],
+    "rival_accounts": [
+      "Qualitative-historical irreducibility: Geopolitical crises turn on unique, path-dependent, non-ergodic institutional details and linguistic/cultural meanings that cannot be usefully compressed into a low-dimensional differentiable state vector W_t.",
+      "Hybrid or bounded LLM-in-the-loop simulation: Purely mechanical differentiable DSLs may be too brittle to represent novel strategic actions, whereas structured LLM role-play constrained by formal game-state rules could capture semantic nuance that smooth DSLs miss.",
+      "Classical econometrics and game theory without LLM model-synthesis: Domain experts hand-authoring parsimonious formal models avoid LLM hindsight leakage and opaque residual-fitting, even if they explore fewer structural hypotheses."
+    ],
+    "falsifiers": [
+      "In the Minimal Demonstration (Section 11), authoring agents fail to recover planted transition structures, parameters, and latent variables from synthetic ground-truth trajectories.",
+      "Authoring agents achieve significantly higher predictive accuracy on anonymized historical episodes than on shape-matched synthetic episodes, showing hindsight leakage defeats the firewall.",
+      "Differentiable relaxations of discrete strategic choices fail to reproduce known threshold escalations, or held-out historical cross-validation shows no improvement over simple baseline models."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "In conventional LLM role-play simulations (such as WarAgent), the model acts as both actor and world physics, leaving no separable causal model to inspect or falsify against history.",
+      "status": "interpretation",
+      "basis": "Structural critique of LLM-as-agent geopolitical simulations [@waragent].",
+      "check": "Inspect WarAgent and similar LLM-agent simulation architectures to verify whether transition physics and actor decisions are separable.",
+      "section": "2.1 The problem with \"LLM pretends to be a country\"",
+      "quote": "The model is the physics. An LLM may decide what a country does and also, implicitly or explicitly, what happens as a result. Then there is no separable causal model to inspect."
+    },
+    {
+      "id": "C2",
+      "claim": "Running thousands of stochastic counterfactual rollouts via runtime LLM calls is economically prohibitive compared to compiling theories ahead of time into a mechanical runtime.",
+      "status": "derived",
+      "basis": "Cost scaling of O(rollouts × steps × actors) LLM API calls vs. vectorized array arithmetic.",
+      "check": "Compare token inference cost of 10,000 multi-step multi-actor LLM rollouts against JAX/XLA execution cost.",
+      "section": "2.1 The problem with \"LLM pretends to be a country\"",
+      "quote": "If every actor decision in every step of every rollout is a language-model call, a single phase diagram costs as much as a research grant... Compiling theories ahead of time into a mechanical runtime means ten thousand Monte Carlo rollouts cost arithmetic, not token inference."
+    },
+    {
+      "id": "C3",
+      "claim": "Representing objective world state W_t as a typed entity-component store allows new latent variables to be proposed without breaking existing actor models that do not reference them.",
+      "status": "derived",
+      "basis": "Software-architecture property of entity-component schemas with declared defaults.",
+      "check": "Verify schema compilation behavior when adding new components to an entity-component store.",
+      "section": "3.2 The objective world state",
+      "quote": "When a new latent variable is proposed, existing actor models that never reference it keep compiling unchanged. Ontology growth then becomes a local edit, not a brittle rewrite across the whole repository."
+    },
+    {
+      "id": "C4",
+      "claim": "Separating world truth (W_t), noisy observation (O_{i,t}), and standardized belief filtering (B_{i,t}) allows secrecy, propaganda, espionage, and deception to be modeled as information-topology effects without scripted intrigue.",
+      "status": "model",
+      "basis": "POMDP / state-space formulation of partial observability and sensing functions.",
+      "check": "Test whether espionage and deception scenarios can be expressed purely via sensing-function perturbations.",
+      "section": "3.3 Observation: actors do not see the world",
+      "quote": "Espionage needs no special mechanic. An intercepted document is simply an observation that becomes available to another actor. Deception is an action that changes another actor's sensing function."
+    },
+    {
+      "id": "C5",
+      "claim": "Decomposing each actor into goals (G_i), predictive world model (M_i), and policy (P_i) allows rational-relative-to-a-bad-map behavior without ad-hoc irrationality.",
+      "status": "model",
+      "basis": "Decision-theoretic decomposition separating preferences, beliefs/transition model, and choice rule.",
+      "check": "Check whether historical miscalculations can be cleanly represented by varying M_i while holding G_i and P_i fixed.",
+      "section": "3.4 Actors: goals, model, policy",
+      "quote": "An actor can therefore be perfectly rational relative to a catastrophically wrong model. The simulator never has to 'act irrational.' It only has to give the actor a bad map."
+    },
+    {
+      "id": "C6",
+      "claim": "Bounding recursive theory-of-mind depth at k <= 2 avoids rapid parameter proliferation while capturing first- and second-order strategic misperception.",
+      "status": "guess",
+      "basis": "Heuristic cap chosen because historical evidence rarely constrains k > 2, explicitly flagged for experimental testing.",
+      "check": "Compare held-out historical fit and parameter identifiability for k = 1, 2, 3.",
+      "section": "3.5 Theory of mind as an explicit, bounded recursion",
+      "quote": "The default cap is depth k ≤ 2. Deeper recursion multiplies parameters rapidly while adding little that historical evidence can constrain."
+    },
+    {
+      "id": "C7",
+      "claim": "Compiling authored artifacts into a restricted, typed, differentiable probabilistic programming language (e.g., JAX/NumPyro or Stan) enables HMC/VI calibration, ~10^8 vectorized rollout steps per phase diagram, and prevents sandbox escape or reward hacking.",
+      "status": "estimate",
+      "basis": "Projected throughput and security properties of closed, XLA-compiled differentiable DSLs.",
+      "check": "Benchmark a prototype JAX/NumPyro geopolitical model on commodity accelerators for step throughput and HMC convergence.",
+      "section": "4.3 The compilation target: a restricted, differentiable modeling language",
+      "quote": "The unintelligent referee can then run very large ensembles of rollouts in parallel on commodity accelerators, on the order of 10^8 rollout steps for a single phase diagram."
+    },
+    {
+      "id": "C8",
+      "claim": "A symbolic anonymization firewall (stripping entity names, dates, and identifying details) sharply reduces hindsight leakage, though distinctive trajectory shapes can still leak clues.",
+      "status": "hypothesis",
+      "basis": "Proposed anti-memorization safeguard whose residual leakage rate is explicitly untested.",
+      "check": "Execute Section 11's test comparing agent performance on disguised historical episodes vs. shape-matched synthetic episodes.",
+      "section": "4.4 The authoring firewall",
+      "quote": "The firewall cannot remove every clue; distinctive shapes of trajectories can still be recognized. It does sharply reduce the easiest path to leakage, and its effectiveness is itself tested"
+    },
+    {
+      "id": "C9",
+      "claim": "Pre-compiling actor learning as Bayesian regime switching over a bank of candidate internal models preserves differentiability, batchability, and counterfactual manipulability.",
+      "status": "derived",
+      "basis": "Mixture-model reweighting via Bayes factors avoids mid-run code mutation that breaks autodiff and vectorization.",
+      "check": "Verify exact differentiability and reproducibility of regime-switching mixture policies in JAX/NumPyro.",
+      "section": "4.7 Actors that learn during the simulation",
+      "quote": "Instead, learning is pre-compiled as Bayesian regime switching... Learning itself becomes historically observable and counterfactually manipulable."
+    },
+    {
+      "id": "C10",
+      "claim": "Making parameter provenance (TrackedParam[T]) a mandatory compile-time type and logging discarded models in an append-only manifest makes 'policy-based evidence making' detectable.",
+      "status": "normative",
+      "basis": "Architectural accountability mechanism against cherry-picking and ungrounded equation authority.",
+      "check": "Audit whether compile-time TrackedParam[T] and append-only manifests prevent selective reporting in practice.",
+      "section": "5.2 Provenance all the way down",
+      "quote": "A parameter is a tracked value (a TrackedParam[T], not a bare number), and a model whose parameters lack provenance does not compile... The audit log turns 'policy-based evidence making' from an invisible temptation into a detectable act."
+    },
+    {
+      "id": "C11",
+      "claim": "Geopolitical calibration faces a severe small-data, high-parameter trap that requires linking latent variables to hard empirical proxies via explicit measurement models and using hierarchical priors.",
+      "status": "interpretation",
+      "basis": "Standard Bayesian hierarchical modeling diagnosis applied to sparse historical crises.",
+      "check": "Test posterior identifiability and out-of-sample predictive accuracy across multi-crisis datasets.",
+      "section": "6.2 Inner loop: parameter calibration",
+      "quote": "The central hazard is a small-data, high-parameter trap... Two disciplines keep this tractable: Explicit measurement models... Hierarchical structure."
+    },
+    {
+      "id": "C12",
+      "claim": "Enforcing a 'fix two, infer one' discipline over (G_i, F_hat_i, P_i) prevents inverse inference from dissolving silently into non-identifiable equivalence classes.",
+      "status": "interpretation",
+      "basis": "Identification strategy for inverse decision-making under revealed-preference ambiguity.",
+      "check": "Test whether rotating which of G_i, F_hat_i, P_i is inferred cleanly surfaces competing historical interpretations.",
+      "section": "6.3 Actor calibration: inverse inference on goals and beliefs",
+      "quote": "To keep inverse inference from dissolving into that equivalence class, the system enforces a 'fix two, infer one' discipline."
+    },
+    {
+      "id": "C13",
+      "claim": "An adversarially pluralistic scientist panel (pairing realist, institutional, ecological, and subaltern priors) widens the hypothesis space judged by held-out cross-validation.",
+      "status": "hypothesis",
+      "basis": "Proposed multi-agent diversity mechanism to counter single-tradition LLM bias.",
+      "check": "Compare held-out residual reduction from an adversarial multi-tradition panel vs. a single scientist agent.",
+      "section": "6.4 Outer loop: ontology discovery",
+      "quote": "The panel is configured adversarially across epistemological traditions... Evidence still decides. The panel only widens the space of hypotheses that evidence gets to judge."
+    },
+    {
+      "id": "C14",
+      "claim": "Decomposing counterfactual uncertainty into aleatoric, parameter, and structural uncertainty—and computing Sobol sensitivity indices with adjoint gradients—reveals which assumptions drive divergent outcomes.",
+      "status": "derived",
+      "basis": "Standard variance-based global sensitivity analysis and ensemble Bayesian model averaging.",
+      "check": "Verify Sobol index and adjoint gradient computation on a differentiable prototype.",
+      "section": "6.9 Robustness and phase diagrams",
+      "quote": "The system decomposes the variance of each outcome across its uncertain inputs using Sobol sensitivity indices. It also uses exact adjoint gradients with respect to θ"
+    },
+    {
+      "id": "C15",
+      "claim": "The platform should validate itself on synthetic ground-truth recovery benchmarks before making any claims about historical episodes.",
+      "status": "normative",
+      "basis": "Methodological validation discipline because real history has no known ground-truth generator.",
+      "check": "Enforce synthetic recovery benchmark gates prior to historical deployment.",
+      "section": "11. The Minimal Demonstration",
+      "quote": "Only after the system reliably recovers planted structure, parameters, and latent variables should it make claims about historical episodes."
+    },
+    {
+      "id": "C16",
+      "claim": "Automated search and gradient-based optimization aimed at crafting deceptive inputs or coercion traps against contemporary actor profiles should be blocked at the solver level.",
+      "status": "normative",
+      "basis": "Dual-use weaponization safeguard embedded in solver architecture rather than usage policies.",
+      "check": "Evaluate whether solver-level blocks can reliably separate defensive sensing sweeps from offensive deception synthesis.",
+      "section": "12.8 Dual-use weaponization",
+      "quote": "Automated search and gradient-based optimization aimed at crafting deceptive inputs or coercion traps against contemporary actor profiles are blocked at the solver level."
+    },
+    {
+      "id": "C17",
+      "claim": "Independent reviews from technical, scientific, ethical, commercial, and educational perspectives converged on this design with a consensus level around 0.91.",
+      "status": "needs-source",
+      "basis": "Reported internal review consensus figure without linked review artifacts or scoring rubric in the document.",
+      "check": "Provide or inspect the underlying five-perspective review logs and consensus calculation.",
+      "section": "14. Summary",
+      "quote": "Independent reviews from technical, scientific, ethical, commercial, and educational perspectives converged strongly on this design, with a consensus level around 0.91."
+    }
+  ],
+  "references": [
+    {
+      "key": "waragent",
+      "citation": "WarAgent (cited in Section 2.1 as a formalization of LLM role-play geopolitical simulation)."
+    }
+  ],
+  "stats": {
+    "total_claims": 17,
+    "by_status": {
+      "interpretation": 3,
+      "derived": 4,
+      "model": 2,
+      "guess": 1,
+      "estimate": 1,
+      "hypothesis": 2,
+      "normative": 3,
+      "needs-source": 1
+    },
+    "needs_source_count": 1,
+    "unnumbered_tag_count": 0
+  }
+}

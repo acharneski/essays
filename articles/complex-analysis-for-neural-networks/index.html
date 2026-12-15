@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="markdown2-permissions" content="allow-origins self; log-level warn" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="neural-networks, abstract-algebra, functional-analysis, spiking-neural-networks, machine-learning-theory, ore-extension, rkhs, grobner-basis, hypercomplex-networks, neural-operators, memristor-analogy, adjunction, surrogate-gradients, carleman-linearisation, fueter-obstruction, clifford-analysis, rough-paths, state-space-models" />
+    <meta name="description" content="A pre-registered research proposal to derive the minimal generating algebra of neural signal transformations via Ore extensions, graded Hilbert-space…" />
+    <title>Complex Analysis for Neural Networks — Cognotik Essays</title>
+    <link rel="canonical" href="https://essays.cognotik.com/articles/complex-analysis-for-neural-networks/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="Complex Analysis for Neural Networks — Cognotik Essays" />
+    <meta property="og:description" content="A pre-registered research proposal to derive the minimal generating algebra of neural signal transformations via Ore extensions, graded Hilbert-space…" />
+    <meta property="og:url" content="https://essays.cognotik.com/articles/complex-analysis-for-neural-networks/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Complex Analysis for Neural Networks — Cognotik Essays" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2026-12-19" />
+    <meta property="article:modified_time" content="2026-12-19" />
+    <meta property="article:section" content="Physics &amp; Computation" />
+    <meta property="article:tag" content="neural-networks" />
+    <meta property="article:tag" content="abstract-algebra" />
+    <meta property="article:tag" content="functional-analysis" />
+    <meta property="article:tag" content="spiking-neural-networks" />
+    <meta property="article:tag" content="machine-learning-theory" />
+    <meta property="article:tag" content="ore-extension" />
+    <meta property="article:tag" content="rkhs" />
+    <meta property="article:tag" content="grobner-basis" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Complex Analysis for Neural Networks — Cognotik Essays" />
+    <meta name="twitter:description" content="A pre-registered research proposal to derive the minimal generating algebra of neural signal transformations via Ore extensions, graded Hilbert-space…" />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Complex Analysis for Neural Networks — Cognotik Essays" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://md2.cognotik.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+          root.dataset.md2Theme = root.dataset.themeScheme;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/essay-page.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(window.renderMathInElement){renderMathInElement(document.getElementById('essay-body'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","@id":"https://essays.cognotik.com/articles/complex-analysis-for-neural-networks/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://essays.cognotik.com/articles/complex-analysis-for-neural-networks/"},"url":"https://essays.cognotik.com/articles/complex-analysis-for-neural-networks/","headline":"Complex Analysis for Neural Networks","alternativeHeadline":"A Closure-Based Derivation of the Generating Algebra of Neural Signal Transformations","description":"A pre-registered research proposal to derive the minimal generating algebra of neural signal transformations via Ore extensions, graded Hilbert-space…","abstract":"This research proposal argues that neural networks should move beyond hand-picked scalar or finite hypercomplex number systems to derive the minimal generating algebra of neural signal transformations directly from operational closure. It pairs recursively function-valued coefficients drawn from a graded projective limit of reproducing-kernel Hilbert spaces with operator generators forming an Ore-type skew extension, reduced by order-invariant noncommutative Gröbner-basis completion inside a degree-truncated filtration. The programme tests whether closure demands an undiscovered neural primitive (analogous to Chua's memristor template, though judged strictly by algebraic necessity) and treats spiking as a stateful projection–lift adjunction expected to derive surrogate gradients formally.","inLanguage":"en","datePublished":"2026-12-19","dateModified":"2026-12-19","wordCount":9851,"timeRequired":"PT43M","articleSection":"Physics & Computation","keywords":"neural-networks, abstract-algebra, functional-analysis, spiking-neural-networks, machine-learning-theory, ore-extension, rkhs, grobner-basis, hypercomplex-networks, neural-operators, memristor-analogy, adjunction, surrogate-gradients, carleman-linearisation, fueter-obstruction, clifford-analysis, rough-paths, state-space-models","image":["https://essays.cognotik.com/og-image.png"],"author":[{"@type":"Organization","name":"SimiaCryptus","url":"https://essays.cognotik.com/"}],"publisher":{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"}},"isPartOf":{"@id":"https://essays.cognotik.com/#website"}},{"@type":"BreadcrumbList","@id":"https://essays.cognotik.com/articles/complex-analysis-for-neural-networks/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Essays","item":"https://essays.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Essays","item":"https://essays.cognotik.com/articles/"},{"@type":"ListItem","position":3,"name":"Complex Analysis for Neural Networks","item":"https://essays.cognotik.com/articles/complex-analysis-for-neural-networks/"}]}]}</script>
+  </head>
+  <body style="--entry-accent: #a78bfa">
+    <a class="skip-link" href="#essay-body">Skip to essay</a>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <header class="reader-bar">
+      <div class="reader-nav-left">
+        <a class="reader-brand" href="../../?essay=complex-analysis-for-neural-networks">
+          <span class="reader-brand-glyph" aria-hidden="true">§</span>
+          <span>3D Library</span>
+        </a>
+        <a class="reader-nav-link" href="../">All Essays</a>
+        <span class="reader-meta-pill">43 min read · 9,851 words</span>
+        <span class="reader-badge-md2" id="md2-status-pill" hidden>Markdown2</span>
+      </div>
+      <div class="reader-bar-actions">
+        
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="typo-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="typo-popout-menu" title="Typography &amp; layout settings">Aa ▾</button>
+          <div class="reader-popout-panel" id="typo-popout-menu" role="dialog" aria-label="Typography settings" hidden>
+            <div class="popout-group">
+              <p class="popout-label">Markdown2 Preset</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-typo-preset="editorial" aria-pressed="true">Editorial</button>
+                <button type="button" class="seg-btn" data-typo-preset="academic" aria-pressed="false">Academic</button>
+              </div>
+              <div class="segmented-row" style="margin-top: 5px">
+                <button type="button" class="seg-btn" data-typo-preset="technical" aria-pressed="false">Technical</button>
+                <button type="button" class="seg-btn" data-typo-preset="compact" aria-pressed="false">Compact</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Font Size</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="seg-btn" data-reader-size="md" aria-pressed="true">M</button>
+                <button type="button" class="seg-btn" data-reader-size="lg" aria-pressed="false">L</button>
+                <button type="button" class="seg-btn" data-reader-size="xl" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="popout-group">
+              <p class="popout-label">Column Width</p>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn" data-reader-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="seg-btn" data-reader-width="standard" aria-pressed="true">Standard</button>
+                <button type="button" class="seg-btn" data-reader-width="wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reader-popout">
+          <button type="button" class="reader-btn" id="theme-toggle" data-popout-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-popout-menu" title="Colour theme">Theme ▾</button>
+          <div class="reader-popout-panel" id="theme-popout-menu" role="dialog" aria-label="Colour theme" hidden>
+            <div class="theme-menu-inline" id="theme-menu" role="menu" aria-label="Colour theme"></div>
+          </div>
+        </div>
+        <button type="button" class="reader-btn" id="reader-share-btn" title="Share essay link">⇪ Share</button>
+        <a class="reader-nav-link" href="essay.md" download="complex-analysis-for-neural-networks.md">.md ↓</a>
+        <a class="reader-nav-link" href="essay.json" target="_blank" rel="noopener">essay.json ↗</a>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Cognotik Essays</a></li>
+        <li><a href="../">Archive</a></li>
+        <li><a href="../#physics-and-cs">Physics &amp; Computation</a></li>
+        <li aria-current="page">Complex Analysis for Neural Networks</li>
+      </ol>
+    </nav>
+
+    <div class="reader-layout">
+      <main class="essay-shell">
+        <article>
+          <header class="essay-header">
+            <div class="essay-eyebrow">
+              <a class="domain-badge" href="../#physics-and-cs">Physics &amp; Computation</a>
+              <span class="meta-chip">43 min read</span>
+              <span class="meta-chip">9,851 words</span>
+              <span class="meta-chip">12 tracked claims</span>
+              <time class="meta-chip" datetime="2026-12-19">2026-12-19</time>
+            </div>
+            <h1 class="essay-title">Complex Analysis for Neural Networks</h1>
+            <p class="essay-subtitle">A Closure-Based Derivation of the Generating Algebra of Neural Signal Transformations</p>
+            <div class="essay-abstract-box">
+              <span class="essay-abstract-label">Summary</span>
+              This research proposal argues that neural networks should move beyond hand-picked scalar or finite hypercomplex number systems to derive the minimal generating algebra of neural signal transformations directly from operational closure. It pairs recursively function-valued coefficients drawn from a graded projective limit of reproducing-kernel Hilbert spaces with operator generators forming an Ore-type skew extension, reduced by order-invariant noncommutative Gröbner-basis completion inside a degree-truncated filtration. The programme tests whether closure demands an undiscovered neural primitive (analogous to Chua&#39;s memristor template, though judged strictly by algebraic necessity) and treats spiking as a stateful projection–lift adjunction expected to derive surrogate gradients formally.
+            </div>
+            <div class="essay-tags" aria-label="Topics and tags"><span class="essay-tag">neural-networks</span><span class="essay-tag">abstract-algebra</span><span class="essay-tag">functional-analysis</span><span class="essay-tag">spiking-neural-networks</span><span class="essay-tag">machine-learning-theory</span><span class="essay-tag">ore-extension</span><span class="essay-tag">rkhs</span><span class="essay-tag">grobner-basis</span><span class="essay-tag">hypercomplex-networks</span><span class="essay-tag">neural-operators</span></div>
+          </header>
+
+          
+          <details class="essay-toc">
+        <summary>Table of Contents (13 sections)</summary>
+        <nav aria-label="Table of contents">
+          <ol>
+            <li><a href="#a-closure-based-derivation-of-the-generating-algebra-of-neural-signal-transformations">A Closure-Based Derivation of the Generating Algebra of Neural Signal Transformations</a></li>
+          <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#1-motivation">1. Motivation</a></li>
+          <li><a href="#2-background-and-related-work">2. Background and Related Work</a></li>
+          <li><a href="#3-research-questions-and-hypotheses">3. Research Questions and Hypotheses</a></li>
+          <li><a href="#4-formal-framework">4. Formal Framework</a></li>
+          <li><a href="#5-methodology">5. Methodology</a></li>
+          <li><a href="#6-evaluation">6. Evaluation</a></li>
+          <li><a href="#7-risks-and-mitigations">7. Risks and Mitigations</a></li>
+          <li><a href="#8-expected-contributions">8. Expected Contributions</a></li>
+          <li><a href="#9-work-plan">9. Work Plan</a></li>
+          <li><a href="#10-conclusion">10. Conclusion</a></li>
+          <li><a href="#references">References</a></li>
+          </ol>
+        </nav>
+      </details>
+
+          <div id="essay-body" class="essay-body md2-surface" data-md-src="essay.md">
+            <h2 id="a-closure-based-derivation-of-the-generating-algebra-of-neural-signal-transformations">A Closure-Based Derivation of the Generating Algebra of Neural Signal Transformations</h2>
+<p><em>Research Proposal — Draft</em></p>
+<hr />
+<h2 id="abstract">Abstract</h2>
+<p>Neural networks are almost always built over the real numbers. Signals are scalars, weights are scalars, and the network&#39;s expressive power comes from composing a small set of operations: scaling, summation, and pointwise nonlinearity. Complex-valued and, more broadly, hypercomplex-valued networks show that changing the number system carried by a network changes more than its parameter count. It changes the calculus, the admissible activation functions, and the coupling structure between components.</p>
+<p>This proposal argues that the right next step is not to try further hand-picked number systems. It is to <em>derive</em> the number system from the operations neural computation actually performs. We propose a signal type with two ingredients:</p>
+<ul>
+<li><strong>Coefficients</strong> drawn from a recursively function-valued continuum. Concretely, this is a graded limit of reproducing-kernel Hilbert spaces, so it supports both finite truncation and differentiation.</li>
+<li><strong>Generators</strong> that correspond to algebraically independent primitive transformations of neural computation.</li>
+</ul>
+<p>The generators are operators that act on their own coefficients. The resulting object is therefore not an ordinary algebra over scalars but a skew (Ore-type) extension. Its multiplication table would not be chosen for convenience. It would be obtained by systematic closure analysis inside a graded filtration that keeps the table finite. That analysis is carried out by automated rewriting, so no researcher chooses the order in which reductions are applied.</p>
+<p>The method is borrowed from a precedent in passive electronics. There, tabulating the constitutive relations among circuit variables exposed an empty cell. That cell predicted a missing element, the memristor, before any physical device was identified. We use this precedent as a methodological template, not as evidence. Circuit variables are bound by conservation laws and dimensional analysis; neural signal variables are not. An empty cell in our table therefore counts as a prediction only if it is a generator that is <em>strictly required</em> to close the graded algebra.</p>
+<p>We will build the table for neural signal transformations: deliberately overcomplete at first, then reduced by derivability and equivalence under rules frozen in advance. Only generators that survive reduction under every one of many independently sampled reduction orders count as primitive. We will then ask whether closure <em>demands</em> an operation with no current architectural counterpart. If it does, that operation is a concrete, falsifiable prediction. If it does not, that hypothesis has failed, and we will report it as failed. Even then, the programme yields a principled taxonomy that places analog networks, spiking networks, neural operators, and hypercomplex networks as projections of a single algebraic object.</p>
+<p>The most immediately actionable element is a treatment of spiking as an adjoint pair. It joins a stateful event projection with reset to a lift back into continuous structure. We expect this pair to explain surrogate gradients as a derived object rather than a training heuristic.</p>
+<hr />
+<h2 id="1-motivation">1. Motivation</h2>
+<h3 id="11-the-complex-analysis-analogy">1.1 The complex-analysis analogy</h3>
+<p>Complex analysis does not begin by treating <span class="math-inline">$z = a + bi$</span> as two unrelated real features. It begins with one new generator, <span class="math-inline">$i$</span>, and one relation, <span class="math-inline">$i^2 = -1$</span>. That relation alone turns the pair <span class="math-inline">$(a, b)$</span> into an algebra. In it, multiplication couples components in a fixed way: a product of complex numbers performs a rotation and a scaling that no pair of independent real multiplications can express.</p>
+<p>The payoff of complex analysis is not the numbers themselves. It is the class of functions that respect the algebra. Holomorphic functions, defined by the Cauchy–Riemann conditions, are extremely rigid. Local behaviour determines global behaviour, integrals are path-independent, and singularities carry structural information. The algebra induces a calculus, and the calculus induces strong regularity.</p>
+<p>We propose to treat neural networks the same way. The question is not &quot;which activation function should we use?&quot; or &quot;which neuron model is most biologically faithful?&quot; The question is:</p>
+<blockquote><p><strong>What is the minimal generating algebra of neural signal transformations, and what calculus does it induce?</strong></p></blockquote>
+<p>Concretely, we seek a signal type of the form</p>
+<p class="math-block">$$
+s = a_0 + a_1 e_1 + a_2 e_2 + \cdots, \qquad e_i e_j = \sum_k C_{ij}^{\,k}\, e_k ,
+$$</p>
+<p>Its parts are:</p>
+<ul>
+<li>The coefficients <span class="math-inline">$a_i$</span> are not real numbers but elements of a recursively function-valued continuum <span class="math-inline">$\mathcal{C}$</span>.</li>
+<li>The generators <span class="math-inline">$e_i$</span> correspond to qualitatively distinct neural operations.</li>
+<li>The structure constants <span class="math-inline">$C_{ij}^{\,k}$</span> encode how those operations combine.</li>
+</ul>
+<p>Section 4.2 explains why this schematic form must be refined. Because the <span class="math-inline">$e_i$</span> are operations, they do not commute with their coefficients, and the honest object is a skew extension rather than a plain algebra over a field.</p>
+<h3 id="12-the-closure-finding-method-and-the-memristor-precedent">1.2 The closure-finding method and the memristor precedent</h3>
+<p>The methodological core of this proposal comes from a specific pattern of discovery. Its best-known instance is Chua&#39;s 1971 prediction of the memristor.</p>
+<p>Passive two-terminal circuit theory involves four basic variables: voltage <span class="math-inline">$v$</span>, current <span class="math-inline">$i$</span>, charge <span class="math-inline">$q$</span>, and flux linkage <span class="math-inline">$\varphi$</span>. Taken pairwise, they admit six relations:</p>
+<ul>
+<li>Two are definitional: <span class="math-inline">$dq = i\,dt$</span> and <span class="math-inline">$d\varphi = v\,dt$</span>.</li>
+<li>Three are realised by familiar elements: the resistor relates <span class="math-inline">$v$</span> and <span class="math-inline">$i$</span>, the capacitor relates <span class="math-inline">$q$</span> and <span class="math-inline">$v$</span>, and the inductor relates <span class="math-inline">$\varphi$</span> and <span class="math-inline">$i$</span>.</li>
+<li>One cell is empty: the relation between <span class="math-inline">$\varphi$</span> and <span class="math-inline">$q$</span>.</li>
+</ul>
+<p>The prediction followed from the structure of the table, not from any device physics. If the formal space of constitutive relations is to be complete, something must occupy that cell. The physical realisation came decades later.</p>
+<p>The authors&#39; prior work on the completeness structure of passive electronics followed the same pattern. The procedure can be stated abstractly:</p>
+<ol>
+<li>Stop cataloguing implementations.</li>
+<li>Identify the primitive transformations available in the domain.</li>
+<li>Determine what those transformations generate under composition.</li>
+<li>Find a small closed, complete basis.</li>
+<li>Notice any primitive implied by symmetry or closure that is missing from the known catalogue.</li>
+<li>Only then ask what mechanism, physical or computational, realises it.</li>
+</ol>
+<p>This proposal applies that procedure to neural computation. The candidate &quot;components&quot; are neuron types, layer types, and architectural motifs. The candidate &quot;constitutive relations&quot; are the transformations they perform on signals. The hope is that the right formal space will make a missing primitive conspicuous, as the <span class="math-inline">$\varphi$</span>–<span class="math-inline">$q$</span> cell was.</p>
+<p><strong>Limits of the analogy.</strong> We state the analogy&#39;s limits at the outset, because the analogy carries no evidential weight of its own.</p>
+<p>Chua&#39;s table was a complete graph on four physical variables. Those variables are tied together by conservation laws and constrained by dimensional analysis, and that is what made the empty cell a necessity rather than an accident of bookkeeping. The neural &quot;variables&quot; we will tabulate in Phase 4 are amplitude, event, phase, state, and transport. They are not physically orthogonal and are not bounded by any conservation law. A blank in a table built from them could easily be a linguistic artefact of our own taxonomy.</p>
+<p>We therefore use the relation table only as a <em>heuristic guide</em> to where to look. The criterion for a prediction is algebraic, not tabular:</p>
+<blockquote><p>An empty cell is a generator, such as a commutator <span class="math-inline">$[e_i, e_j]$</span> or an adjoint of an existing generator, that is required to close the graded operator algebra and is not in the span of the catalogue.</p></blockquote>
+<p>A blank that closure does not demand is not a prediction.</p>
+<h3 id="13-why-now">1.3 Why now</h3>
+<p>Two independent lines of research have each reached half of this programme:</p>
+<ul>
+<li><strong>Algebra-valued networks</strong> have generalised from complex to quaternion, dual, double, Clifford, and arbitrary finite-dimensional algebras. Multiplication is expressed through a structure tensor.</li>
+<li><strong>Neural operators and function-valued models</strong> have generalised from vectors of scalars to maps between function spaces, and in some cases to function-valued random processes.</li>
+</ul>
+<p>A third line supplies tools both halves will need:</p>
+<ul>
+<li><strong>Continuous-time sequence models.</strong> These include rough-path and signature methods, neural controlled differential equations, and structured state-space models. They handle noncommutative temporal composition and compress histories into finite orthogonal-polynomial bases.</li>
+</ul>
+<p>As far as our survey has found, no work combines these. In particular, none:</p>
+<ul>
+<li>(a) uses function-valued, recursively structured coefficients;</li>
+<li>(b) interprets the basis elements as generators of neural operations rather than as arbitrary coordinates; and</li>
+<li>(c) derives the multiplication table from closure rather than choosing it.</li>
+</ul>
+<p>That intersection is the target of this proposal.</p>
+<hr />
+<h2 id="2-background-and-related-work">2. Background and Related Work</h2>
+<h3 id="21-complex-valued-neural-networks">2.1 Complex-valued neural networks</h3>
+<p>Complex-valued networks replace real-valued activations and weights with complex values. This forces the calculus to change:</p>
+<ul>
+<li>Most useful loss functions are real-valued functions of complex arguments, so they are not holomorphic. Backpropagation is therefore done with Wirtinger (CR) calculus, which treats <span class="math-inline">$z$</span> and <span class="math-inline">$\bar z$</span> as formally independent.</li>
+<li>Liouville&#39;s theorem says every bounded entire function is constant, so no activation can be both bounded and holomorphic everywhere.</li>
+</ul>
+<p>The literature has developed split activations, phase–amplitude activations, and complex-specific initialisation and normalisation to cope with this.</p>
+<p><strong>Lesson for this programme:</strong> an algebra imposes real constraints on admissible nonlinearities. Those constraints are both a cost and a source of structure. Any derived neural algebra must be checked for an analogue of the Liouville obstruction. Over noncommutative algebras it must also be checked for the stronger obstruction identified by Fueter, discussed in Phase 5.</p>
+<h3 id="22-hypercomplex-and-algebra-valued-neural-networks">2.2 Hypercomplex and algebra-valued neural networks</h3>
+<p>Several algebras beyond the complex numbers have been used:</p>
+<ul>
+<li><strong>Quaternion networks</strong> exploit the Hamilton product to share parameters across four coupled components. They have been applied to colour images, 3D rotations, and speech.</li>
+<li><strong>Dual numbers</strong> (<span class="math-inline">$\varepsilon^2 = 0$</span>) and <strong>double, or split-complex, numbers</strong> (<span class="math-inline">$j^2 = +1$</span>) have been studied as alternative second-order hypercomplex systems.</li>
+<li><strong>Clifford (geometric) algebra layers</strong> have been used for physical simulation, where the algebra encodes geometric structure such as scalars, vectors, and bivectors.</li>
+</ul>
+<p>Two developments are especially close to this proposal.</p>
+<ul>
+<li><strong>Learned multiplication.</strong> Parameterised hypercomplex multiplication (PHM) layers learn the multiplication rule from data instead of fixing it to a known algebra. This shows that the structure tensor can be a free object. However, it is learned for performance, not derived from operational closure. The result is generally not interpretable as an algebra of operations.</li>
+<li><strong>Fully general finite algebras.</strong> Recent work on a fully tensorial approach to hypercomplex-valued networks builds dense and convolutional layers over arbitrary finite-dimensional algebras. It represents multiplication as a rank-3 structure tensor and proves a universal-approximation result under stated conditions. This establishes the general pattern <span class="math-display">$$ x = \sum_i x_i e_i, \qquad e_i e_j = \sum_k C_{ij}^{\,k} e_k , $$</span> with <span class="math-inline">$C$</span> determining the network&#39;s coupling structure. It is, however, explicitly restricted to finite-dimensional algebras with scalar coefficients.</li>
+</ul>
+<h3 id="23-neural-operators-and-function-valued-objects">2.3 Neural operators and function-valued objects</h3>
+<p>Neural operators learn maps between infinite-dimensional function spaces. They include DeepONet, the Fourier Neural Operator, and the broader neural-operator framework. Their inputs and outputs are functions, typically discretised flexibly.</p>
+<p>A related line interprets linearised neural operators probabilistically, as producing function-valued Gaussian processes. It draws an explicit connection to currying in functional programming (LUNO).</p>
+<p>These works show that function-valued signals can be handled in practice. They do not equip those signals with an algebra of neural operations.</p>
+<h3 id="24-spiking-neural-networks-and-the-eventcontinuum-interface">2.4 Spiking neural networks and the event–continuum interface</h3>
+<p>Spiking networks carry information in discrete events placed in continuous time. They have their own primitives: integration, leak, threshold, reset, and refractoriness. They require their own training techniques. Examples include surrogate gradients, eligibility-trace methods such as e-prop, and event-time methods.</p>
+<p>The relationship between spiking and analog networks is usually framed as emulation: rate coding approximates analog values, or analog networks approximate spike statistics. This framing treats one paradigm as the reference and the other as an approximation. A central question for this proposal is whether that asymmetry is real or an artefact of the missing algebra.</p>
+<p>Two lines have already treated the spike–continuum interface formally, and both bear directly on our event projection–lift pair (Section 4.3).</p>
+<ul>
+<li><strong>Time-encoding machines</strong> (Lazar and collaborators) show that a bandlimited signal can be perfectly recovered from its spike times if spike density exceeds a Nyquist-type bound. In our terms, this is a concrete case where a lift composed with a projection acts as the identity on a well-characterised subspace.</li>
+<li><strong>RKHS frameworks for spike trains</strong> (Paiva, Park, and Príncipe) embed spike trains into reproducing-kernel Hilbert spaces. They thereby provide a principled candidate for the lift itself.</li>
+</ul>
+<p>Neither line places the interface inside an algebra of operations, or asks what the lost residual generates under composition.</p>
+<h3 id="25-noncommutative-temporal-structure-rough-paths-and-state-space-models">2.5 Noncommutative temporal structure: rough paths and state-space models</h3>
+<p>Two lines on sequence models already handle the temporal side of this programme.</p>
+<ul>
+<li><strong>Rough-path theory and signatures.</strong> These represent a path by its signature: the sequence of iterated integrals, living in a tensor algebra. That algebra is noncommutative by construction, because the order of increments matters. Neural controlled and rough differential equations (Neural CDEs and RDEs) build learning systems on this foundation.</li>
+<li><strong>Structured state-space models</strong> (HiPPO, S4, Mamba). These compress continuous histories into finite coefficient vectors in orthogonal-polynomial bases and evolve them by structured linear dynamics, with input-dependent selection in Mamba.</li>
+</ul>
+<p>The lesson for this programme is twofold:</p>
+<ul>
+<li>Noncommutativity of temporal composition is not news. Any hypothesis that merely asserts it is too weak to be worth testing (Section 3).</li>
+<li>HiPPO-style projections are a ready-made truncation scheme for function-valued coefficients (Section 4.1). Signature algebras are a natural point of comparison for whatever graded structure our closure analysis produces.</li>
+</ul>
+<h3 id="26-vector-symbolic-architectures">2.6 Vector symbolic architectures</h3>
+<p>Vector symbolic architectures (VSAs) equip high-dimensional vectors with an explicit algebra of operations. They include holographic reduced representations and hyperdimensional computing. Binding, bundling, and permutation have stated algebraic laws, and composite structures are built by combining them.</p>
+<p>VSAs are the closest existing precedent for an &quot;algebra of operations&quot; in neural computing. They differ from this proposal in two respects:</p>
+<ul>
+<li>Their operations are chosen for symbolic composition, not derived from the operations neurons perform.</li>
+<li>Their coefficients are scalars, not function-valued objects.</li>
+</ul>
+<p>If our derived algebra contains a binding-like product, the comparison with VSAs will be direct.</p>
+<h3 id="27-the-gap">2.7 The gap</h3>
+<p>The existing landscape can be summarised as two chains that do not meet:</p>
+<p class="math-block">$$
+\text{complex NN} \subset \text{hypercomplex NN} \subset \text{finite algebra-valued NN}
+$$</p>
+<p class="math-block">$$
+\text{ordinary NN} \to \text{neural operator} \to \text{function-valued objects}
+$$</p>
+<p>Spiking networks, signature methods, and VSAs sit beside these chains rather than on them. The proposed object lies at their intersection:</p>
+<p class="math-block">$$
+\boxed{\text{recursively function-valued coefficients} \;+\; \text{neural operational generators} \;+\; \text{closure-derived multiplication}}
+$$</p>
+<hr />
+<h2 id="3-research-questions-and-hypotheses">3. Research Questions and Hypotheses</h2>
+<p><strong>RQ1 — Well-definedness.</strong> Is there a mathematically consistent recursive continuum <span class="math-inline">$\mathcal{C} \cong F(X, \mathcal{C})$</span> rich enough to serve as a coefficient domain for neural signals? It must also support Fréchet differentiation and memory-efficient finite truncation.</p>
+<p><strong>RQ2 — Generators.</strong> Starting from an overcomplete catalogue of the transformations neural systems perform, what is the minimal set of algebraically independent generators under pre-registered closure rules?</p>
+<p><strong>RQ3 — Structure.</strong> What commutation and multiplication rules do those generators satisfy? Specifically:</p>
+<ul>
+<li>How do they act on coefficients, through the twisting maps <span class="math-inline">$\alpha_i$</span> and derivations <span class="math-inline">$\delta_i$</span> of an Ore extension?</li>
+<li>How do they compose with one another?</li>
+<li>Is the resulting structure associative, graded, or nilpotent in places?</li>
+<li>Is its graded associative quotient isomorphic to a known class, such as Clifford, operator, signature, or path algebras?</li>
+</ul>
+<p><strong>RQ4 — Closure.</strong> Within a graded filtration that separates algebraic from topological closure, does closure require an operation not present in the initial catalogue? If so, what are its formal properties, and does it have a natural realisation?</p>
+<p><strong>RQ5 — Calculus.</strong> What is the analogue of holomorphy for maps over this structure? Does it induce a restricted, rigid class of nonlinearities? Are there Liouville- or Fueter-type obstructions? Do surrogate gradients for spiking emerge from the structure rather than being imposed on it?</p>
+<p><strong>RQ6 — Utility.</strong> Do networks built over the derived algebra show measurable advantages at matched compute over strong baselines? Candidate advantages are expressivity, efficiency, generalisation, or interpretability. The baselines are real, complex, quaternion, learned-algebra, spiking, neural-operator, state-space, and neural-CDE models.</p>
+<p>Three working hypotheses guide the programme.</p>
+<ul>
+<li><strong>H1 — Spiking as an adjunction.</strong> Spiking is not a separate computational paradigm. It is the image of a stateful projection from continuous structure to events, <span class="math-inline">$(\Pi, \mathcal{R}) : \mathcal{C} \to \mathcal{E} \times \mathcal{C}$</span>, paired with a lift <span class="math-inline">$\Lambda : \mathcal{E} \to \mathcal{C}$</span>. Together these form an adjunction, or Galois connection. Ordinary analog, spiking, and operator networks correspond to different choices of representation and projection on one underlying structure.</li>
+<li><strong>H2 — The memory–event commutator generates refractory and plasticity dynamics.</strong> That the structure is noncommutative is not in doubt and is not what we test. Filtering then thresholding differs from thresholding then filtering. Signature algebras are noncommutative by construction. The hypothesis is instead specific: the commutator of eventization with memory, <span class="math-inline">$[\Pi, M]$</span>, is nonzero <em>and</em> is not an arbitrary new element. It reproduces refractory and adaptation dynamics. In its two-neuron form, it reproduces the timing asymmetry characteristic of spike-timing-dependent plasticity (STDP). H2 fails if the commutator is zero, is in the span of generators unrelated to refractoriness and adaptation, or yields a timing kernel with the wrong symmetry.</li>
+<li><strong>H3 — Closure requires a new generator.</strong> Within the graded filtration fixed in Phase 0, closure requires at least one generator that is outside the span of the catalogue and has no current named architectural counterpart. This is the &quot;empty cell&quot; in the strict sense of Section 1.2. This hypothesis is the one most at risk, and it is the one we treat as the primary falsifiable claim.</li>
+</ul>
+<p><strong>What a negative result on H3 means.</strong> Two considerations pull in opposite directions, and we take both seriously.</p>
+<ul>
+<li>A programme in which every outcome counts as success has no real stakes. Calling a failure to find an empty cell a &quot;closure proof&quot; and celebrating it would soften the central claim until it could not fail.</li>
+<li>A programme that can only publish if it finds a missing primitive gives its researchers a perverse incentive to manufacture one.</li>
+</ul>
+<p>Our position is this. If closure introduces no new generator, <strong>H3 has failed</strong>, and we will report it as a failure of the hypothesis, not as a confirmation in disguise. The closure proof remains a deliverable because it is a genuine mathematical result about the neural catalogue, and because having it removes any reason to force a prediction. It is a consolation, not a vindication.</p>
+<hr />
+<h2 id="4-formal-framework">4. Formal Framework</h2>
+<h3 id="41-the-recursive-continuum">4.1 The recursive continuum</h3>
+<p>We want coefficients that are themselves function-valued, with values that may again be function-valued, without a fixed depth. Informally:</p>
+<p class="math-block">$$
+\mathcal{C} \cong F(X, \mathcal{C}).
+$$</p>
+<p>Taken naively, with <span class="math-inline">$F(X, \mathcal{C})$</span> the set of <em>all</em> functions <span class="math-inline">$X \to \mathcal{C}$</span>, this equation has no non-trivial set-theoretic solution. Whenever <span class="math-inline">$X$</span> has at least two elements, Cantor&#39;s theorem makes <span class="math-inline">$\mathcal{C}^X$</span> strictly larger than <span class="math-inline">$\mathcal{C}$</span>. The first technical task is therefore to choose a setting in which the equation is solvable and still useful.</p>
+<p>Three classical routes exist:</p>
+<ul>
+<li><strong>Domain-theoretic.</strong> Restrict to Scott-continuous functions and solve by inverse limits, in the tradition of Scott and of Smyth–Plotkin.</li>
+<li><strong>Coinductive.</strong> Take <span class="math-inline">$\mathcal{C}$</span> as a final coalgebra.</li>
+<li><strong>Analytic.</strong> Restrict to contractive, Sobolev, or reproducing-kernel Hilbert spaces with suitable decay.</li>
+</ul>
+<p>The first two are the natural homes of recursive equations, but they are the wrong working setting here:</p>
+<ul>
+<li>Scott domains are ordered by information content and carry <span class="math-inline">$T_0$</span> topologies. They have no subtraction and no notion of Fréchet or Gateaux derivative.</li>
+<li>A coefficient domain on which gradient-based training cannot even be stated would defeat Phase 5 before it began.</li>
+</ul>
+<p>We therefore adopt the analytic route from the outset. We keep domain theory only as background semantics for what the recursion means.</p>
+<p>Concretely, we define <span class="math-inline">$\mathcal{C}$</span> as the projective limit of a graded family of Hilbert spaces,</p>
+<p class="math-block">$$
+\mathcal{C} = \varprojlim_d \, \mathcal{C}_d, \qquad \mathcal{C}_0 = \mathbb{R}, \qquad \mathcal{C}_{d+1} = \mathcal{H}(X;\, \mathcal{C}_d),
+$$</p>
+<p>with the following ingredients:</p>
+<ul>
+<li><span class="math-inline">$\mathcal{H}(X; \mathcal{C}_d)$</span> is a vector-valued RKHS, or Sobolev space, of <span class="math-inline">$\mathcal{C}_d$</span>-valued functions on <span class="math-inline">$X$</span>.</li>
+<li>The compatible projections <span class="math-inline">$\pi_d : \mathcal{C}_{d+1} \to \mathcal{C}_d$</span> are orthogonal projections onto the subspace that is constant in the innermost argument.</li>
+<li>Weights decay across depth so that the limit is again a Hilbert space.</li>
+</ul>
+<p>In this space, <span class="math-inline">$\mathcal{C} \cong \mathcal{H}(X; \mathcal{C})$</span> should hold as an isometric isomorphism. Proving this for a usable family of kernels is the first theorem of Phase 0.</p>
+<p>The construction has three properties we need:</p>
+<ul>
+<li>Each <span class="math-inline">$\mathcal{C}_d$</span> is a Hilbert space, so Fréchet derivatives exist.</li>
+<li>Every element is the limit of its truncations, so <strong>graceful truncation</strong> is built in.</li>
+<li>Finite-depth networks appear as restrictions to <span class="math-inline">$\mathcal{C}_d$</span>.</li>
+</ul>
+<p>The construction also has a cost that must be handled from the start. A naive grid discretisation of <span class="math-inline">$\mathcal{C}_d$</span> with <span class="math-inline">$M$</span> points per level needs <span class="math-inline">$O(M^d)$</span> storage, which is a curse of dimensionality in the depth of the recursion. We therefore represent each <span class="math-inline">$\mathcal{C}_d$</span> in low-rank spectral or polynomial bases, such as Tensor-Train decompositions, truncated Fourier expansions, or HiPPO-style orthogonal-polynomial projections. Storage then grows with rank and depth rather than exponentially with depth.</p>
+<h3 id="42-the-signal-type-signals-versus-operators">4.2 The signal type: signals versus operators</h3>
+<p>Given <span class="math-inline">$\mathcal{C}$</span> and a generator set <span class="math-inline">$\{e_i\}$</span>, the schematic signal type is</p>
+<p class="math-block">$$
+\mathcal{S} = \Big\{ \textstyle\sum_i f_i\, e_i \;\Big|\; f_i \in \mathcal{C} \Big\}.
+$$</p>
+<p>Written this way, the notation conflates two kinds of object. The <span class="math-inline">$f_i$</span> are <em>signals</em>. The <span class="math-inline">$e_i$</span> are meant to be <em>operations</em>: differentiate, delay, eventize, rectify. Taking that distinction seriously changes the mathematics in two ways.</p>
+<p><strong>Commutation.</strong> An operation acts on whatever it multiplies, so generators do not commute with coefficients. In general <span class="math-inline">$e_i f \neq f e_i$</span>. Two examples:</p>
+<ul>
+<li>Differentiation obeys the Leibniz rule, <span class="math-inline">$\partial \, f = f&#39; + f\, \partial$</span>.</li>
+<li>Delay obeys <span class="math-inline">$\tau_s f = f(\cdot - s)\, \tau_s$</span>.</li>
+</ul>
+<p><span class="math-inline">$\mathcal{S}$</span> is therefore not a bilinear algebra over a commutative ring. The right linear framework is a skew polynomial ring, or <strong>Ore extension</strong>,</p>
+<p class="math-block">$$
+\mathcal{C}[e_1, \dots, e_G;\, \alpha, \delta], \qquad e_i f = \alpha_i(f)\, e_i + \delta_i(f),
+$$</p>
+<p>where each <span class="math-inline">$\alpha_i$</span> is an endomorphism of <span class="math-inline">$\mathcal{C}$</span> and each <span class="math-inline">$\delta_i$</span> is an <span class="math-inline">$\alpha_i$</span>-derivation. The pair <span class="math-inline">$(\alpha_i, \delta_i)$</span> is precisely the record of how the <span class="math-inline">$i$</span>-th neural operation transforms coefficient functions:</p>
+<ul>
+<li>Differentiation has <span class="math-inline">$\alpha = \mathrm{id}$</span> and <span class="math-inline">$\delta = d/dt$</span>.</li>
+<li>Delay has <span class="math-inline">$\alpha = \tau_s$</span> and <span class="math-inline">$\delta = 0$</span>.</li>
+</ul>
+<p>Products of generators retain operator-valued structure constants,</p>
+<p class="math-block">$$
+e_i e_j = \sum_k \mathcal{K}_{ij}^{\,k}\, e_k, \qquad \mathcal{K}_{ij}^{\,k} : \mathcal{C} \to \mathcal{C},
+$$</p>
+<p>which is a genuine generalisation beyond finite-dimensional algebras. The finite-dimensional hypercomplex case is recovered when <span class="math-inline">$\mathcal{C} = \mathbb{R}$</span>, <span class="math-inline">$\alpha_i = \mathrm{id}$</span>, <span class="math-inline">$\delta_i = 0$</span>, and each <span class="math-inline">$\mathcal{K}$</span> is a scalar. Crossed-product algebras offer an alternative formalism where group actions dominate. We will use them if the delay and transport generators turn out to form a group.</p>
+<p><strong>Nonlinearity.</strong> Rectification, saturation, and eventization do not distribute over addition: <span class="math-inline">$e_i(f + g) \neq e_i(f) + e_i(g)$</span>. No bilinear product with linear structure operators can represent them faithfully. There are three standard ways out:</p>
+<ol>
+<li><strong>Koopman lift.</strong> Lift to a linear operator space, where a nonlinear map acts linearly on a space of observables.</li>
+<li><strong>Local expansion.</strong> Restrict to local Taylor, jet, or Volterra expansions, which are polynomial and hence algebraic. Carleman linearisation makes this concrete. A polynomially truncated nonlinearity acts <em>linearly</em> on the vector of monomials of its input up to degree <span class="math-inline">$k$</span>. It therefore becomes an element of the graded tensor algebra over the coefficient ring. This is the route by which nonlinear primitives enter the reduction pipeline of Phase 2.</li>
+<li><strong>Near-rings or operads.</strong> Accept that composition of nonlinear maps is right-distributive only and forms a composition near-ring. In typed form, it forms a coloured operad.</li>
+</ol>
+<p>These options sit on a tension between exactness and tractability:</p>
+<ul>
+<li>The exact structure of nonlinear composition is near-ring- or operad-like. Phases 1–2 will characterise it as such, drawing where useful on convenient vector spaces (Kriegl–Michor) and differential categories for higher-order calculus.</li>
+<li>PyTorch, JAX, and GPU tensor cores rely on multilinear tensor contractions. Building layers over bare operads or near-rings would collapse the schedule of Phases 5 and 6.</li>
+</ul>
+<p>We therefore commit to a projection step. By Gate 2 (Month 9), the exact structure is linearised into a <strong>graded associative quotient algebra</strong>, using Carleman, jet, or Volterra expansion or a skew-linear approximation. Phases 5 and 6 work with this quotient.</p>
+<p>The projection error is quantified and reported. The acceptable error is pre-registered at Gate 1 as a maximum spectral-norm error at truncation depths <span class="math-inline">$k = 2, 3, 4$</span>. Only generators that persist across all three depths are reported as structure.</p>
+<p>Sharp nonlinearities are a known weak point. Truncated expansions of a threshold oscillate with <span class="math-inline">$k$</span> rather than converge, a Gibbs-type effect. The eventization primitive therefore enters the expansion through its relaxation <span class="math-inline">$\Pi_\tau$</span> at a pre-registered temperature. The exact operator <span class="math-inline">$(\Pi, \mathcal{R})$</span> is handled through the adjoint pair of Section 4.3, never through a raw expansion of a step function.</p>
+<h3 id="43-the-event-projection-reset-and-lift">4.3 The event projection, reset, and lift</h3>
+<p>Spiking motivates a structural feature we expect to be fundamental. Let <span class="math-inline">$\mathcal{E}$</span> be a space of event structures, such as marked point processes in continuous time. The simplest model of eventization is a projection</p>
+<p class="math-block">$$
+\Pi : \mathcal{C} \to \mathcal{E}.
+$$</p>
+<p>That model is too simple. In a biological neuron, spike emission is not a memoryless readout of a continuous quantity. It is a state-altering bifurcation, followed by active reset and a refractory period. We therefore take the eventization primitive to be a <strong>coupled state-reset operator</strong></p>
+<p class="math-block">$$
+(\Pi, \mathcal{R}) : \mathcal{C} \to \mathcal{E} \times \mathcal{C},
+$$</p>
+<p>which emits events and returns the post-event state. Formally this is a Mealy machine, or a coalgebra for the functor <span class="math-inline">$\mathcal{E} \times (-)$</span>. It lets leaky integrate-and-fire (LIF) dynamics be recovered as leaky integration composed with <span class="math-inline">$(\Pi, \mathcal{R})$</span> in feedback. That recovery is a test in Phase 6.</p>
+<p>There should be a complementary lift that turns discrete events into continuous formal structure:</p>
+<p class="math-block">$$
+\Lambda : \mathcal{E} \to \mathcal{C}.
+$$</p>
+<p>Examples include kernel smoothing, synaptic response, generating-function encodings, and RKHS embeddings of spike trains. This gives a candidate fundamental pair:</p>
+<p class="math-block">$$
+\mathcal{C} \;\underset{\Lambda}{\overset{\Pi}{\rightleftarrows}}\; \mathcal{E}.
+$$</p>
+<p>The pair is not expected to be mutually inverse:</p>
+<ul>
+<li>Under reasonable choices, <span class="math-inline">$\Pi \circ \Lambda$</span> may be close to the identity on representable event trains.</li>
+<li><span class="math-inline">$\Lambda \circ \Pi$</span> is a lossy idempotent on <span class="math-inline">$\mathcal{C}$</span>.</li>
+</ul>
+<p>If the pair can be ordered so that it forms a Galois connection or an adjunction, then <span class="math-inline">$\Lambda \circ \Pi$</span> is a closure operator. The fixed points of <span class="math-inline">$\Lambda \circ \Pi$</span> then form a distinguished sub-continuum: the signals that survive eventization. Time-encoding machines already exhibit such a sub-continuum, namely bandlimited signals above a critical spike density.</p>
+<p>This immediately yields candidate primitives that no current taxonomy names explicitly:</p>
+<ul>
+<li><strong>The closure</strong> <span class="math-inline">$\Lambda \circ \Pi$</span> itself.</li>
+<li><strong>The residual</strong> <span class="math-inline">$\mathrm{id} - \Lambda \circ \Pi$</span>. This is the part of a continuous signal that events cannot carry: the subthreshold continuous information lost to spiking.</li>
+</ul>
+<p>Whether these turn out to be generators, products, or trivial is exactly the kind of question the closure analysis is designed to settle. We regard this adjunction as the most mathematically natural and most immediately actionable part of the programme. Its value does not depend on whether H3 succeeds.</p>
+<p><strong>Differentiability.</strong> The threshold in <span class="math-inline">$\Pi$</span> is discontinuous. Its derivative is zero almost everywhere and undefined at threshold, which breaks Fréchet differentiability.</p>
+<ul>
+<li>For training, we use a temperature-controlled relaxation <span class="math-inline">$\Pi_\tau : \mathcal{C} \to \mathcal{C}$</span>. It stays closed and differentiable within <span class="math-inline">$\mathcal{C}$</span> and converges to <span class="math-inline">$\Pi$</span> as <span class="math-inline">$\tau \to 0$</span>.</li>
+<li>The theoretical object remains <span class="math-inline">$(\Pi, \mathcal{R})$</span>. <span class="math-inline">$\Pi_\tau$</span> is a training device, not a replacement.</li>
+<li>The link between the two is a conjecture we place at the centre of Phase 5: surrogate gradients and eligibility traces arise as the formal adjoint of the smoothed system <span class="math-inline">$(\Pi_\tau, \Lambda)$</span>. On this view, the surrogate gradient is the smoothed adjoint lift of the non-differentiable projection. If true, this turns a widely used heuristic into a derived object.</li>
+</ul>
+<h3 id="44-what-orthogonal-means-here-and-which-closure-counts">4.4 What &quot;orthogonal&quot; means here, and which closure counts</h3>
+<p>Throughout, &quot;orthogonal&quot; does not mean statistically decorrelated features. It means <strong>algebraically independent primitive directions in the space of signal transformations</strong>. A generator is orthogonal to a set of others if it cannot be obtained from them by the permitted operations.</p>
+<p>This notion is relative to the chosen closure operations, and that choice is not innocent. Two failure modes bracket it:</p>
+<ul>
+<li><strong>Universal-approximation collapse.</strong> Suppose topological limits are admitted alongside linear combination and a single nonlinearity. Then the universal approximation theorem implies that the catalogue collapses to <span class="math-inline">$\{+, \text{scaling}, \sigma\}$</span>: every primitive is a limit of ordinary networks. No empty cell can appear, and the analysis says nothing.</li>
+<li><strong>Free-algebra explosion.</strong> Suppose only exact algebraic composition is admitted. Then composing nonlinearities with delays and derivatives generates an infinite-dimensional free monoid. Every new word is formally an &quot;empty cell&quot;, and the analysis says nothing for the opposite reason.</li>
+</ul>
+<p>We avoid both by separating algebraic closure from topological closure:</p>
+<ul>
+<li>Generation is computed <em>algebraically</em> within a <strong>graded filtration</strong> <span class="math-inline">$F_0 \subset F_1 \subset F_2 \subset \cdots$</span>. The degree counts, for example, the number of nonlinear compositions or the order of a jet, analogous to jet bundles or truncated Volterra and Lie series.</li>
+<li>We quotient by the ideal of operations above degree <span class="math-inline">$k$</span>.</li>
+<li>Topology is used only to construct <span class="math-inline">$\mathcal{C}$</span> and to take limits <em>within</em> a fixed degree.</li>
+</ul>
+<p>This guarantees a finite, closed multiplication table at each truncation level <span class="math-inline">$k$</span>. We will report results as a function of <span class="math-inline">$k$</span>. Only structure that is stable across <span class="math-inline">$k$</span> counts as a finding. <strong>Representation versus procedure.</strong> The graded, Carleman-truncated Ore extension is the <em>representation</em> in which closure is posed. It fixes what counts as degree, which words exist, and where the quotient is taken. The representation does not say how closure is computed. Nor does it guarantee that the answer is free of human choices. Computing closure inside the representation is itself a noncommutative Gröbner-basis problem. The representation and the procedure of Phase 2 are therefore not alternatives: the order-invariant reduction pipeline is the execution engine for the filtration defined here.</p>
+<hr />
+<h2 id="5-methodology">5. Methodology</h2>
+<p>The work proceeds in seven phases, Phases 0–6. Phases 1–4 form the core of the closure analysis and mirror the procedure in Section 1.2. Three hard freeze gates separate the theory track, and a parallel systems track begins in Month 4 (Section 9). It is worth being explicit about which parts of the plan <em>derive</em> the algebra and which only <em>govern</em> it.</p>
+<ul>
+<li><strong>Derivation.</strong> The derivation is carried by the order-invariant reduction pipeline of Phase 2, operating over the graded filtration of Section 4.4. Its sharpest instance is the set of commutator computations in Phase 4.</li>
+<li><strong>Governance.</strong> The freeze gates, the parallel systems track, the four-way ablation, and the sham-primitive controls are scheduling and validation machinery. They dictate when results are locked and how the algebra is tested once it has been derived.</li>
+</ul>
+<p>None of the governance machinery can add a generator to the algebra or remove one from it. Keeping this division clean means that neither an empirical result nor schedule pressure can quietly stand in for a closure argument.</p>
+<h3 id="phase-0-foundations">Phase 0 — Foundations</h3>
+<ul>
+<li>Construct <span class="math-inline">$\mathcal{C}$</span> as the graded projective limit of Section 4.1. Prove existence and the isometric fixed-point property for a stated kernel family.</li>
+<li>Characterise the truncations <span class="math-inline">$\mathcal{C}_d$</span> and their low-rank representations.</li>
+<li>Define evaluation, composition, and restriction.</li>
+<li>Define the space of admissible transformations on <span class="math-inline">$\mathcal{C}$</span> and on <span class="math-inline">$\mathcal{S}$</span>, including the topology in which limits are taken.</li>
+<li>Specify formally the closure operations under which &quot;generated by&quot; is computed. These are composition and linear combination within the graded filtration, with limits only within fixed degree and the truncation degree <span class="math-inline">$k$</span> stated.</li>
+</ul>
+<p><em>Deliverable:</em> a foundations note establishing a consistent, differentiable, and implementable setting. Together with the Phase 1 definitions, it is published as a timestamped pre-registered protocol at <strong>Gate 1 (Month 3)</strong>.</p>
+<h3 id="phase-1-overcomplete-enumeration-of-primitives">Phase 1 — Overcomplete enumeration of primitives</h3>
+<p>We will compile a deliberately overcomplete catalogue of transformations performed by artificial and biological neural systems, without trying to make it minimal. The initial catalogue includes:</p>
+<div class="table-wrap"><table><thead><tr><th>Family</th><th>Candidate primitives</th></tr></thead><tbody><tr><td>Linear</td><td>scaling, superposition, weighting</td></tr>
+<tr><td>Pointwise</td><td>nonlinearity, saturation, rectification</td></tr>
+<tr><td>Structural</td><td>evaluate, compose, restrict/project</td></tr>
+<tr><td>Analytic</td><td>differentiate, integrate, leaky integration</td></tr>
+<tr><td>Temporal</td><td>delay, transport, phase shift</td></tr>
+<tr><td>Event</td><td>threshold/eventize with reset (<span class="math-inline">$\Pi, \mathcal{R}$</span>), lift (<span class="math-inline">$\Lambda$</span>), refractoriness</td></tr>
+<tr><td>State</td><td>memory, history dependence, adaptation</td></tr>
+<tr><td>Multiplicative</td><td>gating, modulation, attention-style bilinear interaction, binding</td></tr>
+<tr><td>Normalising</td><td>divisive normalisation, lateral inhibition</td></tr>
+<tr><td>Representational</td><td>amplitude, phase, rate, timing</td></tr></tbody></table></div>
+<p>Each primitive will be given a precise operational definition on <span class="math-inline">$\mathcal{C}$</span> or <span class="math-inline">$\mathcal{S}$</span>:</p>
+<ul>
+<li>For linear primitives, this includes its commutation data <span class="math-inline">$(\alpha_i, \delta_i)$</span>.</li>
+<li>For nonlinear primitives, this includes its place in the near-ring or operadic structure.</li>
+</ul>
+<p>Primitives that cannot be defined precisely will be flagged rather than discarded, since a failure to define something is itself informative. <strong>Admission is operational, not analytic.</strong> A primitive needs a precise definition, not good regularity. We do not require candidates to be smooth, monogenic, or otherwise compatible with the calculus of Phase 5. Imposing Dirac/monogenic regularity at Month 3 would rule out rectification and thresholding, among others, because they fail conditions that belong to a later question. The algebra would then be shaped in advance by the calculus we hope it will induce. Regularity is studied in Phase 5, over whatever closure produces.</p>
+<p><strong>Pre-registration.</strong> The catalogue, the formal definitions, and the Phase 0 closure rules are frozen and published as a timestamped protocol at Gate 1. This is before any reduction is run. It is our principal safeguard against reverse-engineering, that is, tuning definitions or topologies until pre-selected primitives emerge.</p>
+<h3 id="phase-2-reduction">Phase 2 — Reduction</h3>
+<p>For each pair, and then each small tuple, of primitives, determine:</p>
+<ul>
+<li><strong>Derivability.</strong> Can primitive <span class="math-inline">$p$</span> be expressed as a composition, within the graded filtration, of others? For example, delay may be derivable from transport, and leaky integration from integration combined with feedback.</li>
+<li><strong>Equivalence.</strong> Are two primitives the same up to a change of representation? For example, rate and smoothed event trains may be related through <span class="math-inline">$\Lambda$</span>.</li>
+<li><strong>Dependence on representation.</strong> Does a primitive become derivable only once a particular <span class="math-inline">$\Pi$</span> or <span class="math-inline">$\Lambda$</span> is fixed?</li>
+</ul>
+<p>Quotienting the catalogue by derivability and equivalence gives a candidate generating set. Done by hand, this quotient would be path-dependent in two ways:</p>
+<ul>
+<li>The result may depend on the order in which reductions are applied.</li>
+<li>The person applying them chooses that order, which is exactly where confirmation bias enters.</li>
+</ul>
+<p>We therefore mechanise the reduction.</p>
+<p><strong>The reduction pipeline.</strong> At Gate 1, the catalogue is frozen as a finite presentation of the degree-<span class="math-inline">$k$</span> graded quotient. The presentation has two parts:</p>
+<ul>
+<li>one generator for each catalogue primitive, with nonlinear primitives entering through their Carleman-truncated lifts (Section 4.2);</li>
+<li>one rewriting rule for each derivability and equivalence relation stated in the protocol.</li>
+</ul>
+<p>Reduction is then automated noncommutative Gröbner-basis completion, in the sense of Bergman&#39;s Diamond Lemma and Knuth–Bendix completion. A completed basis gives a unique normal form for every word of degree at most <span class="math-inline">$k$</span>. The question &quot;is <span class="math-inline">$p$</span> derivable from the others?&quot; becomes a mechanical one: does <span class="math-inline">$p$</span> reduce to an expression that does not involve <span class="math-inline">$p$</span>?</p>
+<p><strong>Order invariance.</strong> Completion depends on the chosen monomial ordering, so a single run would merely move the path-dependence into the software. We will therefore run completion under at least 100 randomised admissible monomial orderings, sampled from a distribution and seed fixed in the Gate 1 protocol.</p>
+<p>The minimal generating set is defined strictly as an intersection: the generators that are irreducible under <em>every</em> ordering. Generators that are irreducible under some orderings but not others form an order-dependent fringe. The fringe is reported separately and never counted as part of the core.</p>
+<p><strong>The heuristic table has no vote.</strong> The Phase 4 variable table plays no role in the reduction. An unpopulated cell is ignored unless completion fails to close at degree <span class="math-inline">$k$</span> without adjoining a new generator corresponding to that cell. A cell can become a prediction only through that failure, never through its visual salience on the page.</p>
+<p><strong>Termination.</strong> In general, noncommutative completion need not terminate, and where it does terminate its cost can grow doubly exponentially. Degree-<span class="math-inline">$k$</span> truncation is what makes the pipeline feasible. The truncated quotient is finite-dimensional, so completion terminates at every fixed <span class="math-inline">$k$</span>. Even so, the cost at a fixed <span class="math-inline">$k$</span> may be large.</p>
+<p>The protocol therefore also fixes a compute budget per ordering. Orderings that exhaust the budget are counted, reported, and excluded from the intersection. If more than a pre-registered fraction of orderings exhaust it, the core at that <span class="math-inline">$k$</span> is reported as undetermined rather than computed from a convenient subset.</p>
+<p>Results from later phases do not feed back into the reduction. If Phase 3 or Phase 5 exposes a defect in the frozen definitions, we will:</p>
+<ol>
+<li>publish an amended protocol;</li>
+<li>rerun the <em>entire</em> reduction; and</li>
+<li>report both the original and amended outcomes.</li>
+</ol>
+<p>We will not adjust it piecemeal.</p>
+<p>The completion runs will use established noncommutative Gröbner-basis engines, such as the letterplace implementation in Singular, which is accessible from SageMath. Each resulting independence claim will be exported as an executable notebook in SageMath or SymPy. Where a statement is small enough, it will also be certified in Lean 4. Everything will be released openly, including the ordering seeds, so that every independence claim can be re-run by others.</p>
+<p><em>Deliverable:</em> an order-invariant minimal generating set at each truncation degree, with the order-dependent fringe reported separately and machine-checkable proofs of independence.</p>
+<h3 id="phase-3-the-multiplication-table">Phase 3 — The multiplication table</h3>
+<p>With generators <span class="math-inline">$\{e_i\}$</span> in hand, construct both the commutation rules <span class="math-inline">$e_i f = \alpha_i(f) e_i + \delta_i(f)$</span> and the table <span class="math-inline">$e_i e_j$</span>. Record the following properties.</p>
+<ul>
+<li><strong>Commutativity.</strong> Noncommutativity is expected generically and is not itself informative. The informative objects are the <em>commutators</em>, for example <span class="math-inline">$[e_M, e_S]$</span> for memory and event generators, or <span class="math-inline">$[e_A, e_S]$</span> for amplitude-controlling-events against events-generating-continuous-response. Their content is what H2 tests.</li>
+<li><strong>Associativity.</strong> Associativity may fail when history dependence or nonlinear composition is involved. If it does, we record the exact non-associative or operadic structure, and then compute its closest graded associative quotient for use downstream.</li>
+<li><strong>Inverses.</strong> Which generators are invertible? Eventization is plainly lossy.</li>
+<li><strong>Idempotence and nilpotence.</strong> <span class="math-inline">$\Lambda \circ \Pi$</span> may be idempotent. Some generators may square to zero, as the dual unit <span class="math-inline">$\varepsilon$</span> does. Such a generator would be a natural carrier of derivative-like information.</li>
+<li><strong>Grading.</strong> We check that the product respects the filtration degree of Section 4.4, and whether finer gradings exist, such as depth in <span class="math-inline">$\mathcal{C}$</span> or number of eventizations.</li>
+</ul>
+<p>We will then compare the graded associative quotient to known algebra classes. These include Clifford algebras, quaternion-like division structures, operator algebras, signature (tensor) algebras from rough-path theory, path algebras of quivers, and VSA binding algebras.</p>
+<p><strong>On retreating to weaker structures.</strong> We do not treat a retreat to a category or semigroupoid as a result in its own right. Almost any collection of functions forms a category under composition. Concluding that &quot;the right object is a category&quot; would therefore carry no mathematical risk, and it would abandon the analytic premise that Phase 5 depends on. The commitment is instead:</p>
+<ol>
+<li>Record the exact structure, whatever it is.</li>
+<li>Project it onto the closest graded associative quotient by Gate 2, with a pre-registered tolerance on projection error.</li>
+<li>If no associative quotient approximates the exact structure within that tolerance, count this as evidence <em>against</em> the programme&#39;s central thesis, not as a reframed success.</li>
+</ol>
+<p><em>Deliverable:</em> the commutation rules and table, their classification, the projection error of the associative quotient, and the relationship to known algebras. These are frozen at <strong>Gate 2 (Month 9)</strong>.</p>
+<h3 id="phase-4-closure-analysis-and-the-empty-cell">Phase 4 — Closure analysis and the empty cell</h3>
+<p>This is the decisive phase. We compute the closure of the generating set within the graded filtration fixed in Phase 0. Then we ask:</p>
+<ol>
+<li>Does every product and commutator land in the span of existing generators, up to degree <span class="math-inline">$k$</span>? Operationally, does its normal form against the completed basis lie in that span under every ordering?</li>
+<li>Where it does not, what new element is required?</li>
+<li>Is the requirement stable as <span class="math-inline">$k$</span> increases?</li>
+</ol>
+<p>As a heuristic guide, we will also set up a relation table between signal &quot;variables&quot;: amplitude, event, phase, state, and transport. We will mark which pairwise relations are definitional, which are realised by known neural primitives, and which are empty. Following Section 1.2, the table only tells us where to look. A blank counts as a <strong>prediction</strong> only if closure of the graded algebra strictly requires a generator to fill it, such as a commutator or an adjoint. A blank that closure does not require is reported as a feature of the taxonomy, not of the algebra.</p>
+<p><strong>Test of H2.</strong> In the same phase, we compute the graded commutator <span class="math-inline">$[\Pi, M]$</span> explicitly up to degree <span class="math-inline">$k$</span>. We do this not only for memory but for every continuous mixing operator <span class="math-inline">$M$</span> in the frozen generating set. Each commutator is reduced to normal form against the completed basis under every ordering.</p>
+<ul>
+<li>If the residual reduces to zero, or into the span of existing generators within the Gate 2 tolerance, the commutator is accounted for.</li>
+<li>If it does not, we call the result a <em>commutator deficit</em>. Its normal form is the exact algebraic expression of a missing cross-regime primitive.</li>
+</ul>
+<p>This makes the event–continuum interface the most likely place for an H3 prediction to appear.</p>
+<p>For memory specifically, we then test whether the residual reproduces refractory and adaptation dynamics. In its two-neuron form, we test whether it reproduces an STDP-like timing asymmetry. The criteria are pre-registered in the Gate 1 protocol.</p>
+<p>We will characterise any predicted primitive formally: its domain, codomain, invariances, behaviour under <span class="math-inline">$\Pi$</span> and <span class="math-inline">$\Lambda$</span>, and place in the table. Only after that will we look for realisations.</p>
+<p><em>Deliverable:</em> either a predicted primitive with formal properties, or a proof that the derived algebra is closed with respect to the known catalogue. The latter means H3 has failed, and it is reported as such (Section 3).</p>
+<h3 id="phase-5-the-induced-calculus">Phase 5 — The induced calculus</h3>
+<p>An algebra becomes useful when it constrains the maps defined over it. We will:</p>
+<ul>
+<li><strong>Define <span class="math-inline">$\mathcal{S}$</span>-differentiability:</strong> maps whose derivative respects the algebra&#39;s multiplication, the analogue of the Cauchy–Riemann conditions.</li>
+<li>We anticipate <strong>Fueter&#39;s obstruction</strong>. Over noncommutative algebras such as the quaternions, the naive definition of holomorphy forces functions to be affine.</li>
+<li>Following generalised Clifford analysis, we will therefore define regularity through Dirac-type operators and monogenic functions, not through a naive difference quotient.</li>
+<li><strong>Establish a training-ready gradient calculus</strong> for real-valued losses of <span class="math-inline">$\mathcal{S}$</span>-valued parameters. This combines a CR/Wirtinger-style split with reverse-mode differentiation in Hilbert and Banach spaces, via vector–Jacobian products, so that training is possible even when losses are not <span class="math-inline">$\mathcal{S}$</span>-differentiable.</li>
+<li><strong>Derive surrogate gradients.</strong> This is the centrepiece milestone of the phase. We aim to prove that surrogate gradients and eligibility traces for spiking networks arise as the smoothed adjoint lift <span class="math-inline">$(\Pi_\tau, \Lambda)$</span> of the non-differentiable state-reset projection <span class="math-inline">$(\Pi, \mathcal{R})$</span>, recovering standard surrogate forms as special cases.</li>
+<li><strong>Investigate rigidity results:</strong> identity theorems, path-independence, and Liouville- or Fueter-type obstructions. Each of these has direct consequences for activation design.</li>
+<li><strong>Study universal approximation over <span class="math-inline">$\mathcal{S}$</span>.</strong> We begin from finite truncations, where existing algebra-valued results apply, and extend to the recursive setting.</li>
+</ul>
+<p><em>Deliverable:</em> a calculus sufficient to train <span class="math-inline">$\mathcal{S}$</span>-valued networks, together with structural theorems on admissible nonlinearities. The backward-pass rules are frozen at <strong>Gate 3 (Month 14)</strong>.</p>
+<h3 id="phase-6-realisation-and-experiments">Phase 6 — Realisation and experiments</h3>
+<ul>
+<li><strong>Implementation.</strong> We will build a JAX/PyTorch library of <span class="math-inline">$\mathcal{S}$</span>-valued layers using truncated, low-rank <span class="math-inline">$\mathcal{C}_d$</span>.</li>
+<li>Operator-valued structure constants are implemented as small learned or fixed operators.</li>
+<li>The structure tensors <span class="math-inline">$\mathcal{K}_{ij}^{\,k}$</span> are kept sparse and low-rank by construction, to avoid the <span class="math-inline">$O(G^3)$</span> cost of dense contractions over <span class="math-inline">$G$</span> generators.</li>
+<li>The architecture exposes <span class="math-inline">$(\Pi, \mathcal{R})$</span>, <span class="math-inline">$\Pi_\tau$</span>, and <span class="math-inline">$\Lambda$</span> as first-class layers.</li>
+<li>Development begins in Month 4 on a parallel systems track, not after the theory is complete. Early versions run on provisional structure and are updated at each gate.</li>
+<li><strong>Recovery tests.</strong> Verify that the following are recovered as restrictions or projections, as H1 predicts. These tests start in Month 4 and serve as continuous regression checks on the theory.</li>
+<li>standard analog networks;</li>
+<li>spiking networks, including LIF via <span class="math-inline">$(\Pi, \mathcal{R})$</span> and graded-spike models;</li>
+<li>complex and quaternion networks;</li>
+<li>neural operators such as FNOs.</li>
+<li><strong>Predicted-primitive tests.</strong> If Phase 4 yields a new primitive, implement it and test whether it improves performance on tasks where the table suggests it should matter.</li>
+<li><strong>Physical realisation.</strong> Where a predicted primitive has a plausible analog, neuromorphic, or device-level implementation, document it as a target for follow-up work. This mirrors the gap between the memristor&#39;s prediction and its physical identification.</li>
+</ul>
+<hr />
+<h2 id="6-evaluation">6. Evaluation</h2>
+<h3 id="61-theoretical-criteria">6.1 Theoretical criteria</h3>
+<ul>
+<li>Existence of <span class="math-inline">$\mathcal{C}$</span> in the graded Hilbert setting, with Fréchet differentiability and low-rank truncations.</li>
+<li>Classification of the derived structure and the projection error of its graded associative quotient.</li>
+<li>A clear answer to RQ4: a characterised predicted primitive, or a closure proof recorded as a failure of H3.</li>
+<li>A clear answer to H2&#39;s specific commutator claim.</li>
+<li>A trainable calculus with stated regularity results, including the surrogate-gradient derivation.</li>
+</ul>
+<h3 id="62-empirical-criteria">6.2 Empirical criteria</h3>
+<p>Four domains would stretch a 24-month programme too thin to benchmark fairly. We therefore concentrate on <strong>two high-leverage domains</strong> that jointly stress continuous operators and discrete events:</p>
+<ul>
+<li><strong>Neuromorphic event-based spatio-temporal perception</strong>, such as event-camera vision and spiking audio datasets. This stresses <span class="math-inline">$(\Pi, \mathcal{R})$</span>, <span class="math-inline">$\Lambda$</span>, timing, and memory.</li>
+<li><strong>1D/2D PDE operator learning with discontinuities or event-triggered control.</strong> This stresses function-valued coefficients, evaluation and composition, and the interaction between continuous fields and discrete events.</li>
+</ul>
+<p>Multivariate time-series forecasting and geometric simulation against Clifford-layer baselines are deferred to follow-up work.</p>
+<p><strong>Baselines.</strong> Baselines will include:</p>
+<ul>
+<li>real-valued networks;</li>
+<li>complex and quaternion networks;</li>
+<li>PHM (learned-algebra) networks;</li>
+<li>finite-algebra tensorial networks;</li>
+<li>spiking networks with surrogate-gradient training;</li>
+<li>neural operators;</li>
+<li>structured state-space models (S4, Mamba);</li>
+<li>neural CDEs.</li>
+</ul>
+<p>The last two are the strongest existing models of continuous-time, noncommutative temporal composition.</p>
+<p><strong>Metrics.</strong> Results will be reported as <strong>iso-FLOP and iso-latency Pareto frontiers</strong>, not just parameter counts. On neuromorphic tasks we will add synaptic operations (SynOps) and event counts. We will also measure accuracy, sample efficiency, and robustness under distribution shift.</p>
+<p><strong>Structural ablation.</strong> To test whether the algebraic structure, rather than added capacity, drives any effect, every headline result will be accompanied by a four-way ablation at matched width and compute:</p>
+<ol>
+<li><strong>Derived</strong> <span class="math-inline">$\mathcal{K}_{ij}^{\,k}$</span>, the full model.</li>
+<li><strong>Unconstrained learned</strong> <span class="math-inline">$\mathcal{K}_{ij}^{\,k}$</span>, a generalised PHM. This tests whether derivation beats learning.</li>
+<li><strong>Randomly permuted or commutativity-constrained</strong> <span class="math-inline">$\mathcal{K}_{ij}^{\,k}$</span>. This tests whether the specific structure, and in particular the commutators of H2, matters.</li>
+<li><strong>Sham-primitive replacement.</strong> The H3-predicted generator <span class="math-inline">$e_{\text{new}}$</span> is replaced with a redundant existing generator at identical width and compute. This tests whether the predicted primitive contributes anything beyond its slot.</li>
+</ol>
+<p>The sham is chosen to fill a visually conspicuous blank in the heuristic variable table, yet it is proven redundant by the Phase 2 completion. It is therefore exactly the kind of artefact the closure criterion is meant to exclude. Experimenters running the empirical track are blinded to which of the two generators is closure-required and which is the sham.</p>
+<h3 id="63-falsifiability">6.3 Falsifiability</h3>
+<p>The programme makes claims that can fail:</p>
+<ul>
+<li>If the reduction in Phase 2 collapses the catalogue to the generators of an existing finite algebra with scalar coefficients, the &quot;new algebra&quot; hypothesis fails.</li>
+<li>If no graded associative quotient approximates the exact structure within the pre-registered tolerance, the claim that neural computation has a tractable generating <em>algebra</em> fails.</li>
+<li>If spiking networks, including LIF with reset, cannot be recovered as a projection of the derived structure, H1 fails.</li>
+<li>H2 fails if any of the following holds:</li>
+<li>the commutator <span class="math-inline">$[\Pi, M]$</span> vanishes;</li>
+<li>it lies in the span of generators unrelated to refractoriness and adaptation;</li>
+<li>it yields a timing kernel without the STDP-like asymmetry.</li>
+<li>If closure within the graded filtration introduces no new generator, H3 fails.</li>
+<li>If a predicted primitive produces no measurable effect over its sham replacement on tasks where the table says it should matter, its practical relevance is refuted, even if its formal status stands.</li>
+</ul>
+<hr />
+<h2 id="7-risks-and-mitigations">7. Risks and Mitigations</h2>
+<p>An internal multi-perspective review of an earlier draft covered mathematics, feasibility, methodology, neuroscience, novelty, empirical design, and project management. The reviewers converged, with high agreement, on the same structural bottlenecks:</p>
+<ul>
+<li>the conflict between Scott domains and differential calculus;</li>
+<li>the conflation of signals with operators;</li>
+<li>the disanalogy with the memristor;</li>
+<li>the twin threats of universal-approximation collapse and free-algebra explosion;</li>
+<li>the weakness of the original H2;</li>
+<li>the strength of the <span class="math-inline">$\Pi \dashv \Lambda$</span> adjunction;</li>
+<li>an over-compressed timeline.</li>
+</ul>
+<p>The framework and plan above respond to each. The residual risks are:</p>
+<div class="table-wrap"><table><thead><tr><th>Risk</th><th>Mitigation</th></tr></thead><tbody><tr><td>The recursive continuum is ill-defined, non-differentiable, or impractical.</td><td>Work in a graded RKHS/Sobolev projective limit from the outset; keep domain theory as background semantics only. Use low-rank spectral, Tensor-Train, or HiPPO bases to avoid <span class="math-inline">$O(M^d)$</span> storage.</td></tr>
+<tr><td>Generators do not commute with coefficients, and nonlinear primitives break bilinearity.</td><td>Use Ore extensions for linear generators. Characterise the exact near-ring or operadic structure, then project to a graded associative quotient by Gate 2 with quantified error.</td></tr>
+<tr><td>Closure collapses under universal approximation, or explodes into a free algebra.</td><td>Separate algebraic from topological closure; impose a graded filtration and quotient above degree <span class="math-inline">$k$</span>; report only structure stable across <span class="math-inline">$k$</span>.</td></tr>
+<tr><td>The generating set depends on the arbitrary initial catalogue or on the order of reduction.</td><td>Start overcomplete. Reduce by automated Gröbner/Knuth–Bendix completion under 100+ randomised monomial orderings, and report the intersection as the invariant core, separate from the order-dependent fringe. Invite external review of the catalogue before the Gate 1 freeze.</td></tr>
+<tr><td>Confirmation bias: definitions tuned until expected primitives appear.</td><td>Pre-register the closure rules, rewriting rules, primitive definitions, and ordering seed at Month 3. Mechanise reduction so that no human chooses the order of reductions. No piecemeal feedback from later phases; any amendment triggers a full, reported rerun. Release symbolic proof notebooks.</td></tr>
+<tr><td>Symbolic completion is intractable, through non-termination or doubly exponential growth.</td><td>Truncate at degree <span class="math-inline">$k$</span>, which guarantees termination at fixed <span class="math-inline">$k$</span>. Pre-register a compute budget per ordering. Report orderings that exhaust it, and declare the core undetermined at that <span class="math-inline">$k$</span> if too many do.</td></tr>
+<tr><td>Truncated expansions oscillate for sharp spiking nonlinearities.</td><td>Expand the relaxation <span class="math-inline">$\Pi_\tau$</span> at a pre-registered temperature, and handle the exact <span class="math-inline">$(\Pi, \mathcal{R})$</span> through the adjoint pair. Count only generators that persist across <span class="math-inline">$k = 2, 3, 4$</span>.</td></tr>
+<tr><td>The structure is not an algebra (non-associative, partial, or categorical).</td><td>Record the exact structure, but do not count retreat to a category as success. Project to the closest associative quotient for engineering. Failure to find one within tolerance counts against the thesis.</td></tr>
+<tr><td>The &quot;empty cell&quot; is an artefact of the variable table.</td><td>Treat the table as heuristic only; it has no role in the reduction. A cell counts only if completion fails to close at degree <span class="math-inline">$k$</span> without adjoining a generator for it. Test any prediction against blinded sham primitives that fill table blanks but are provably redundant.</td></tr>
+<tr><td>No empty cell appears.</td><td>Report H3 as failed. The closure proof, unified taxonomy, <span class="math-inline">$\Pi \dashv \Lambda$</span> results, and calculus remain publishable deliverables, which also removes any incentive to manufacture a primitive.</td></tr>
+<tr><td>Discontinuous <span class="math-inline">$\Pi$</span> blocks gradient-based training.</td><td>Train with the relaxation <span class="math-inline">$\Pi_\tau$</span>. Derive surrogate gradients formally as the smoothed adjoint lift rather than adopting them ad hoc.</td></tr>
+<tr><td>Liouville- or Fueter-type obstructions rule out useful nonlinearities.</td><td>Use Dirac/monogenic regularity rather than naive holomorphy, but never as an admissibility condition on the catalogue. Follow the complex-valued precedent of split or phase–amplitude activations and Wirtinger-style training, and quantify the cost.</td></tr>
+<tr><td>Computational overhead outweighs benefits.</td><td>Enforce sparse, low-rank structure tensors to avoid <span class="math-inline">$O(G^3)$</span> contractions. Benchmark on iso-FLOP and iso-latency Pareto frontiers.</td></tr>
+<tr><td>Schedule overrun from late implementation.</td><td>Run a parallel systems track from Month 4 with continuous recovery tests. Enforce three freeze gates. Halve the empirical scope to two domains.</td></tr>
+<tr><td>Over-reliance on the memristor analogy.</td><td>Treat the analogy as a methodological template, not as evidence. Every prediction must stand on its own formal and empirical footing.</td></tr></tbody></table></div>
+<hr />
+<h2 id="8-expected-contributions">8. Expected Contributions</h2>
+<ol>
+<li><strong>A foundational construction</strong> of a recursively function-valued, differentiable coefficient domain with memory-efficient truncations, suitable for neural computation.</li>
+<li><strong>A minimal generating set</strong> for neural signal transformations. It is invariant across randomised reduction orders and comes with machine-checked independence proofs. This is the first principled answer to &quot;what are the <span class="math-inline">$1, i, j, k$</span> of neural computation?&quot;</li>
+<li><strong>A derived commutation and multiplication structure</strong>, formalised as an Ore-type extension with a graded associative quotient, together with its classification. This includes a formal treatment of the stateful event projection–lift pair <span class="math-inline">$(\Pi, \mathcal{R}) \dashv \Lambda$</span> and of the residual it leaves behind.</li>
+<li><strong>A closure result</strong>: either a predicted neural primitive with formal characterisation, or a proof that the known catalogue is closed, which falsifies H3.</li>
+<li><strong>A test of a specific structural hypothesis</strong> linking the memory–event commutator to refractory, adaptation, and plasticity dynamics.</li>
+<li><strong>An induced calculus</strong>: a Dirac/monogenic holomorphy analogue, a training-ready gradient calculus, structural theorems for activation design, and a derivation of spiking surrogate gradients from the adjunction.</li>
+<li><strong>A unified taxonomy</strong> in which analog networks, spiking networks, neural operators, and hypercomplex networks appear as restrictions or projections of one object. It is positioned against signature algebras, state-space models, and VSAs.</li>
+<li><strong>An open-source release</strong>: the pre-registered protocol, symbolic proof notebooks, a JAX/PyTorch library, and a benchmark suite with full ablations.</li>
+</ol>
+<hr />
+<h2 id="9-work-plan">9. Work Plan</h2>
+<p>The plan runs a theory track and a systems track in parallel, separated by three hard go/no-go freeze gates. Results do not flow backwards across a gate. Any amendment after a gate is published, and the affected analysis is rerun in full.</p>
+<div class="table-wrap"><table><thead><tr><th>Period</th><th>Track</th><th>Phase</th><th>Milestones</th></tr></thead><tbody><tr><td>Months 1–3</td><td>Theory</td><td>Phases 0–1</td><td>Construction of <span class="math-inline">$\mathcal{C}$</span> and truncations <span class="math-inline">$\mathcal{C}_d$</span>; closure rules and graded filtration; overcomplete catalogue with formal definitions.</td></tr>
+<tr><td><strong>Month 3</strong></td><td>—</td><td><strong>Gate 1</strong></td><td><strong>Freeze <span class="math-inline">$\mathcal{C}_d$</span>, closure rules, rewriting rules, and primitive catalogue. Publish timestamped pre-registered protocol, including the ordering-sampling seed, per-ordering compute budget, projection tolerances at <span class="math-inline">$k = 2, 3, 4$</span>, and H2 and H3 criteria.</strong></td></tr>
+<tr><td>Months 4–9</td><td>Theory</td><td>Phases 2–3</td><td>Automated Gröbner/Knuth–Bendix completion under 100+ randomised orderings; invariant generating core and order-dependent fringe; commutation rules and multiplication table; exact structure; graded associative quotient.</td></tr>
+<tr><td><strong>Month 9</strong></td><td>—</td><td><strong>Gate 2</strong></td><td><strong>Freeze generating set <span class="math-inline">$\{e_i\}$</span>, table, and associative quotient (with projection error). Non-associative or categorical structure is projected for the engineering track; no layers are built over bare semigroupoids.</strong></td></tr>
+<tr><td>Months 9–14</td><td>Theory</td><td>Phases 4–5</td><td>Closure analysis and empty-cell determination; <span class="math-inline">$[\Pi, M]$</span> test; induced calculus; surrogate-gradient derivation; rigidity and approximation results.</td></tr>
+<tr><td><strong>Month 14</strong></td><td>—</td><td><strong>Gate 3</strong></td><td><strong>Freeze backward-pass calculus rules.</strong></td></tr>
+<tr><td>Months 4–24</td><td>Systems</td><td>Phase 6</td><td>From Month 4: testbed and low-rank <span class="math-inline">$\mathcal{C}_d$</span> layers; sparse <span class="math-inline">$\mathcal{K}_{ij}^{\,k}$</span> kernels; continuous recovery tests (SNN/LIF, FNO, graded-spike). Updated at each gate.</td></tr>
+<tr><td>Months 14–24</td><td>Systems</td><td>Phase 6</td><td>Benchmarks in two domains; iso-FLOP/iso-latency Pareto evaluation; four-way structural ablation; predicted-primitive tests; realisation notes; public release.</td></tr></tbody></table></div>
+<hr />
+<h2 id="10-conclusion">10. Conclusion</h2>
+<p>The history of complex analysis suggests that the most consequential move in a mathematical domain can be to change the number system and let the new algebra dictate the calculus. The history of the memristor suggests that a well-constructed table of primitive relations can point to a missing component before anyone builds it. We take that history as a template, not as evidence. This proposal joins the two ideas and applies them to neural computation, with the safeguards that a less constrained domain demands.</p>
+<p>We do not begin by designing a neuron. We begin by asking which transformations are genuinely primitive, how they act on the signals they carry, how they compose, and whether their composition closes. The answer will show:</p>
+<ul>
+<li>whether spiking is a fundamental generator, a projection, or a product of more primitive operations;</li>
+<li>whether the commutators of the natural algebra of neural signals encode the dynamics we already observe, such as refractoriness, adaptation, and plasticity;</li>
+<li>whether an operation is missing from the catalogue we currently build from.</li>
+</ul>
+<p>An ordinary architectural taxonomy cannot settle these questions. A closure analysis can, provided its rules are fixed before its results are known.</p>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li>Bellec, G., Scherr, F., Subramoney, A., Hajek, E., Salaj, D., Legenstein, R., &amp; Maass, W. (2020). A solution to the learning dilemma for recurrent networks of spiking neurons. <em>Nature Communications</em>, 11, 3625.</li>
+<li>Blute, R. F., Cockett, J. R. B., &amp; Seely, R. A. G. (2006). Differential categories. <em>Mathematical Structures in Computer Science</em>, 16(6), 1049–1083.</li>
+<li>Brackx, F., Delanghe, R., &amp; Sommen, F. (1982). <em>Clifford Analysis</em>. Pitman.</li>
+<li>Brandstetter, J., van den Berg, R., Welling, M., &amp; Gupta, J. K. (2023). Clifford neural layers for PDE modeling. <em>ICLR</em>.</li>
+<li>Chua, L. O. (1971). Memristor — The missing circuit element. <em>IEEE Transactions on Circuit Theory</em>, 18(5), 507–519.</li>
+<li>Fueter, R. (1934). Die Funktionentheorie der Differentialgleichungen Δu = 0 und ΔΔu = 0 mit vier reellen Variablen. <em>Commentarii Mathematici Helvetici</em>, 7, 307–330.</li>
+<li>Gu, A., Dao, T., Ermon, S., Rudra, A., &amp; Ré, C. (2020). HiPPO: Recurrent memory with optimal polynomial projections. <em>NeurIPS</em>.</li>
+<li>Gu, A., Goel, K., &amp; Ré, C. (2022). Efficiently modeling long sequences with structured state spaces. <em>ICLR</em>.</li>
+<li>Gu, A., &amp; Dao, T. (2023). Mamba: Linear-time sequence modeling with selective state spaces. arXiv:2312.00752.</li>
+<li>Hirose, A. (Ed.). <em>Complex-Valued Neural Networks</em>. Springer.</li>
+<li>Kanerva, P. (2009). Hyperdimensional computing: An introduction to computing in distributed representation with high-dimensional random vectors. <em>Cognitive Computation</em>, 1(2), 139–159.</li>
+<li>Kidger, P., Morrill, J., Foster, J., &amp; Lyons, T. (2020). Neural controlled differential equations for irregular time series. <em>NeurIPS</em>.</li>
+<li>Koopman, B. O. (1931). Hamiltonian systems and transformation in Hilbert space. <em>Proceedings of the National Academy of Sciences</em>, 17(5), 315–318.</li>
+<li>Kovachki, N., et al. (2023). Neural operator: Learning maps between function spaces. <em>JMLR</em>, 24.</li>
+<li>Kreutz-Delgado, K. (2009). The complex gradient operator and the CR-calculus. arXiv:0906.4835.</li>
+<li>Kriegl, A., &amp; Michor, P. W. (1997). <em>The Convenient Setting of Global Analysis</em>. American Mathematical Society.</li>
+<li>Lazar, A. A., &amp; Tóth, L. T. (2004). Perfect recovery and sensitivity analysis of time encoded bandlimited signals. <em>IEEE Transactions on Circuits and Systems I</em>, 51(10), 2060–2073.</li>
+<li>Li, Z., et al. (2021). Fourier neural operator for parametric partial differential equations. <em>ICLR</em>.</li>
+<li>Lu, L., Jin, P., Pang, G., Zhang, Z., &amp; Karniadakis, G. E. (2021). Learning nonlinear operators via DeepONet. <em>Nature Machine Intelligence</em>, 3, 218–229.</li>
+<li>Lyons, T. (1998). Differential equations driven by rough signals. <em>Revista Matemática Iberoamericana</em>, 14(2), 215–310.</li>
+<li>Maass, W. (1997). Networks of spiking neurons: The third generation of neural network models. <em>Neural Networks</em>, 10(9), 1659–1671.</li>
+<li>Magnani, E., Pförtner, M., Weber, T., &amp; Hennig, P. (2024). Linearization turns neural operators into function-valued Gaussian processes (LUNO). arXiv preprint.</li>
+<li>Neftci, E. O., Mostafa, H., &amp; Zenke, F. (2019). Surrogate gradient learning in spiking neural networks. <em>IEEE Signal Processing Magazine</em>, 36(6), 51–63.</li>
+<li>Ore, O. (1933). Theory of non-commutative polynomials. <em>Annals of Mathematics</em>, 34(3), 480–508.</li>
+<li>Paiva, A. R. C., Park, I., &amp; Príncipe, J. C. (2009). A reproducing kernel Hilbert space framework for spike train signal processing. <em>Neural Computation</em>, 21(2), 424–449.</li>
+<li>Parcollet, T., et al. (2019). Quaternion recurrent neural networks. <em>ICLR</em>.</li>
+<li>Plate, T. A. (1995). Holographic reduced representations. <em>IEEE Transactions on Neural Networks</em>, 6(3), 623–641.</li>
+<li>Scott, D. (1976). Data types as lattices. <em>SIAM Journal on Computing</em>, 5(3), 522–587.</li>
+<li>Smyth, M. B., &amp; Plotkin, G. D. (1982). The category-theoretic solution of recursive domain equations. <em>SIAM Journal on Computing</em>, 11(4), 761–783.</li>
+<li>Strukov, D. B., Snider, G. S., Stewart, D. R., &amp; Williams, R. S. (2008). The missing memristor found. <em>Nature</em>, 453, 80–83.</li>
+<li>Trabelsi, C., et al. (2018). Deep complex networks. <em>ICLR</em>.</li>
+<li>Zhang, A., et al. (2021). Beyond fully-connected layers with quaternions: Parameterization of hypercomplex multiplications with 1/n parameters. <em>ICLR</em>.</li>
+<li><em>Fully tensorial approach to hypercomplex-valued neural networks</em> (2026). arXiv. [Full author list and arXiv identifier to be confirmed before submission.]</li>
+<li><em>Generalization of neural networks on second-order hypercomplex numbers</em>. MDPI. [Authors, journal, volume, year, and DOI to be confirmed before submission.]</li>
+<li>Regularity is a property we study <em>over</em> the derived algebra, not a filter on what enters it (Phase 1). If useful nonlinear generators turn out not to be monogenic, that is a finding about the calculus. It is recorded as an obstruction with its cost quantified, not used as a reason to revisit the generating set.</li>
+<li>Machine-checked independence of the generating set relative to the pre-registered closure operations, invariant across all completed reduction orderings.</li>
+</ul>
+          </div>
+
+          <section class="essay-dossier-section" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Structured Essay Dossier</h2>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+          <h3>Central Question</h3>
+          <p>What is the minimal generating algebra of neural signal transformations over recursively function-valued coefficients, and what calculus and missing primitives does its closure induce?</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Thesis <span class="meta-chip">[hypothesis]</span></h3>
+          <p>Deriving the minimal generating algebra of neural signal transformations from operational closure over a recursively function-valued Hilbert continuum—using Ore extensions, degree-truncated noncommutative completion, and an event projection–lift adjunction—will unify analog, spiking, operator, and hypercomplex networks and test whether algebraic closure requires an undiscovered computational primitive.</p>
+        </div>
+          <div class="dossier-card">
+          <h3>Key Arguments (9)</h3>
+          <ul>
+            <li>Changing a network&#39;s number system changes its calculus, admissible nonlinearities, and component coupling, as shown by Wirtinger calculus and Liouville&#39;s theorem in complex networks.</li>
+            <li>Existing hypercomplex/finite-algebra networks and neural operators form two disconnected chains that can be unified by combining recursively function-valued coefficients with closure-derived operational generators.</li>
+            <li>An analytic projective limit of graded Hilbert spaces C = lim C_d avoids the non-differentiability of Scott domains while supporting Fréchet derivatives and low-rank graceful truncation.</li>
+            <li>Because neural generators are operators that act on coefficient functions (e.g., differentiation via Leibniz rule, delay via shift), the signal space is an Ore-type skew extension rather than a commutative-coefficient algebra.</li>
+            <li>Nonlinear primitives form a composition near-ring or coloured operad exactly, and must be projected to a graded associative quotient via Carleman/Volterra truncation with pre-registered spectral-norm error bounds for GPU tractability.</li>
+            <li>Spiking is an adjoint pair (or Galois connection) between a stateful event-reset projection (Pi, R) and a continuous lift Lambda, yielding the closure Lambda o Pi and subthreshold residual id - Lambda o Pi.</li>
+            <li>Surrogate gradients and eligibility traces for spiking networks arise formally as the smoothed adjoint of the temperature-relaxed projection-lift system (Pi_tau, Lambda).</li>
+            <li>Separating algebraic closure inside a degree-k filtration from topological closure avoids both universal-approximation collapse and free-algebra explosion.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>Counterpoints &amp; Limits (6)</h3>
+          <ul>
+            <li>The memristor analogy is structurally disanalogous: circuit variables are bound by conservation laws and dimensional analysis, whereas neural variables (amplitude, event, phase, state, transport) are not.</li>
+            <li>Scott domains solve recursive domain equations C ~ F(X, C) naturally, whereas set-theoretic function spaces fail by Cantor&#39;s theorem.</li>
+            <li>Sharp spiking thresholds cause Gibbs-like oscillations under truncated polynomial/Carleman expansions rather than converging.</li>
+            <li>Universal approximation collapses any topologically closed catalogue to {+, scaling, sigma}, while exact algebraic composition explodes into an infinite free monoid.</li>
+            <li>Noncommutative Gröbner-basis completion can fail to terminate or grow doubly exponentially, and any single monomial ordering introduces path-dependent bias.</li>
+            <li>Over noncommutative algebras like quaternions, Fueter&#39;s obstruction forces naively holomorphic functions to be affine, potentially ruling out useful nonlinearities.</li>
+          </ul>
+        </div>
+          <div class="dossier-card">
+          <h3>What Would Falsify This (5)</h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+        </article>
+
+        
+        <nav class="reading-pager" aria-label="Reading order navigation">
+        <a class="pager-link" href="../compiling-the-discontinuities-coordination-depth-toolkit-maturation-and/">
+          <span class="pager-dir">← Previous Essay</span>
+          <span class="pager-title">Compiling the Discontinuities: Coordination Depth, Toolkit Maturation, and the Declining Rate of Evolutionary Primitives</span>
+        </a>
+        <a class="pager-link pager-link-next" href="../compression-collapse-and-the-moral-geometry-of-detail/">
+          <span class="pager-dir">Next Essay →</span>
+          <span class="pager-title">Compression, Collapse, and the Moral Geometry of Detail</span>
+        </a>
+      </nav>
+      </main>
+
+      <aside class="live-toc-sidebar" id="live-toc-sidebar" aria-label="On this page" hidden>
+        <p class="live-toc-title">On This Page</p>
+        <nav>
+          <ol class="live-toc-list" id="live-toc-list"></ol>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+          <a class="cognotik-ring-footer-nav" href="https://tools.cognotik.com/" title="Previous: Cognotik Tools">← Tools</a>
+          <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+          <span class="cognotik-ring-footer-nodes">
+            <a class="cognotik-ring-footer-link" href="https://games.cognotik.com/"><span aria-hidden="true">⚄</span> Games</a>
+            <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+            <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+            <a class="cognotik-ring-footer-link is-current" href="https://essays.cognotik.com/" aria-current="page"><span aria-hidden="true">§</span> Essays</a>
+          </span>
+          <a class="cognotik-ring-footer-nav" href="https://games.cognotik.com/" title="Next: Cognotik Games">Games →</a>
+        </nav>
+        <div>
+          <strong>Cognotik Essays</strong> · Systems, Incentives, and the Things We Build
+        </div>
+        <nav class="site-footer-links" aria-label="Site and sister sites">
+          <a href="../../">3D Library</a>
+          <a href="../../articles/">All Essays</a>
+          <a href="../../feed.xml">RSS Feed</a>
+          <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
+          <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+          <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+          <a href="https://github.com/acharneski/essays" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/themes.js"></script>
+    <script type="module">
+      import { enhanceStaticEssayPage } from '../../js/md2-reader.js';
+      enhanceStaticEssayPage();
+    </script>
+  </body>
+</html>

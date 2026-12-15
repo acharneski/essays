@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "not-my-circus-not-my-monkeys",
+  "title": "Not My Circus, Not My Monkeys",
+  "subtitle": "An Essay on Monkeys, and on the Security Architecture of Not Caring What They Do",
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2026-12-19",
+  "date_updated": "2026-12-19",
+  "classification": {
+    "type": "essay",
+    "mode": "argumentative",
+    "voice": "author",
+    "persona": null,
+    "numbering": "decimal",
+    "ledger": "required",
+    "math": true,
+    "code_languages": [],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "Reframes the Polish proverb 'not my circus, not my monkeys' as the foundational principle of computer security architecture: structural independence from untrusted subsystems rather than behavioral monitoring. The essay contrasts deterrence with encapsulation, replaces attack-surface counting with causal aperture and epistemic burden K(U | I), and shows how trans-problem encapsulation—air gaps, type-level unrepresentability, object capabilities, cryptography, and Dual-LLM control/data separation—eliminates premises from the security proof. It pairs this with an explicit boundary between accidental channels (to be collapsed to zero) and essential authority-bearing channels (to be bounded, audited, and governed by deterrence).",
+  "one_line_summary": "Good security architecture is premise elimination: structuring systems so invariants hold regardless of what untrusted subsystems do.",
+  "central_question": "How should security architectures minimize dependence on the behavior, intentions, and semantics of untrusted components, especially autonomous AI agents?",
+  "topics": [
+    "computer-security",
+    "systems-architecture",
+    "ai-safety",
+    "formal-methods",
+    "capability-security"
+  ],
+  "tags": [
+    "air-gap",
+    "causal-aperture",
+    "epistemic-burden",
+    "premise-elimination",
+    "trans-problem-encapsulation",
+    "object-capabilities",
+    "dual-llm",
+    "prompt-injection",
+    "assume-guarantee",
+    "attack-surface",
+    "deterrence-vs-encapsulation"
+  ],
+  "thesis": {
+    "statement": "Robust security architecture achieves safety by eliminating premises about untrusted subsystems from the security proof—collapsing accidental causal aperture to zero and structurally bounding essential channels—rather than trying to monitor, classify, or deter adversarial behavior.",
+    "epistemic_status": "normative",
+    "qualifiers": [
+      "Recognizes the utility-aperture paradox: essential authority-bearing channels cannot be collapsed to zero without destroying utility and must instead be bounded and governed by deterrence.",
+      "Warns against turning structural blindness outward as a corporate alibi for third-party harm."
+    ],
+    "underlying_assumptions": [
+      "Every premise about an untrusted component's behavior, disposition, or semantic interpretation is a potential failure point.",
+      "Semantic guardrails and LLM-as-a-Judge chains are fragile because natural-language semantics is easily subverted by adversarial inputs.",
+      "Upfront engineering CapEx for structural encapsulation can systematically replace ongoing monitoring OpEx."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "role": "sub_thesis",
+      "epistemic_status": "derived",
+      "statement": "Conventional security mechanisms (firewalls, IDS, authentication, anomaly detection) make safety conditional on untrusted behavior, whereas structural encapsulation seeks invariants that hold universally over all possible monkey behaviors.",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E1"],
+      "section_ref": "1. The Monkey Problem"
+    },
+    {
+      "id": "P2",
+      "role": "warrant",
+      "epistemic_status": "interpretation",
+      "statement": "Deterrence merely makes bad transitions improbable given rational incentives, whereas encapsulation makes invariant-violating states unreachable regardless of the actor's psychology.",
+      "supports": ["THESIS"],
+      "evidence_ids": [],
+      "section_ref": "3. Consequences Prove Vulnerability"
+    },
+    {
+      "id": "P3",
+      "role": "definition",
+      "epistemic_status": "model",
+      "statement": "Attack surface measures interface count rather than causal aperture; systems must distinguish accidental aperture (to collapse to zero) from essential authority-bearing aperture (to bound in rate and blast radius).",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E2"],
+      "section_ref": "4. Attack Surface Measures the Wrong Thing"
+    },
+    {
+      "id": "P4",
+      "role": "mechanism",
+      "epistemic_status": "interpretation",
+      "statement": "Trans-problem encapsulation transforms the problem so dangerous operations do not exist, lack authority-bearing interpretation, or are structurally bounded via parse-don't-validate, object capabilities, and hard quotas.",
+      "supports": ["THESIS", "P3"],
+      "evidence_ids": ["E3"],
+      "section_ref": "5. Changing the Problem Instead of Guarding It"
+    },
+    {
+      "id": "P5",
+      "role": "warrant",
+      "epistemic_status": "model",
+      "statement": "Epistemic burden K(U | I) measures how much must be known about an untrusted subsystem to prove safety; pushing it toward zero eliminates surveillance overhead internally while requiring care not to create outward plausible deniability.",
+      "supports": ["THESIS"],
+      "evidence_ids": [],
+      "section_ref": "6. The Epistemic Burden of Monkeys"
+    },
+    {
+      "id": "P6",
+      "role": "inference",
+      "epistemic_status": "interpretation",
+      "statement": "Multi-agent semantic guardrails form a fragile telephone game; agentic security requires separating control flow from data flow (Dual-LLM / CaMeL-style orchestration) so untrusted text never holds execution authority.",
+      "supports": ["THESIS", "P4"],
+      "evidence_ids": ["E4"],
+      "section_ref": "7. The Telephone Game of Agentic Security"
+    },
+    {
+      "id": "P7",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "statement": "Design reviews should practice premise elimination—driving Assume-Guarantee assumptions |A| -> 0 on external interfaces and reallocating SOC monitoring OpEx into structural encapsulation CapEx.",
+      "supports": ["THESIS"],
+      "evidence_ids": [],
+      "section_ref": "9. Security Architecture as Premise Elimination"
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "kind": "limit",
+      "targets": ["P1"],
+      "statement": "Real air gaps are breached by removable media, insiders, and acoustic or electromagnetic side channels.",
+      "author_response": "Treats each side channel as an identifiable, explicit coupling that demands specific justification rather than normalizing a wide, continuously connected semantic interface.",
+      "resolution": "scoped",
+      "section_ref": "2. We Already Knew the Trick"
+    },
+    {
+      "id": "K2",
+      "kind": "rebuttal",
+      "targets": ["P3"],
+      "statement": "Systems exist to let external actors affect internal states; zero causal aperture yields zero utility (the utility-aperture paradox).",
+      "author_response": "Splits channels into Regime 1 (accidental aperture collapsed to zero) and Regime 2 (essential authority-bearing channels bounded in rate and blast radius).",
+      "resolution": "scoped",
+      "section_ref": "4. Attack Surface Measures the Wrong Thing"
+    },
+    {
+      "id": "K3",
+      "kind": "limit",
+      "targets": ["P5"],
+      "statement": "Elevating 'not my circus, not my monkeys' into a corporate posture can manufacture willful blindness and plausible deniability toward third-party harms.",
+      "author_response": "Explicitly restricts epistemic independence to protecting one's own invariants from untrusted inputs, condemning outward forensic blindness.",
+      "resolution": "conceded",
+      "section_ref": "6. The Epistemic Burden of Monkeys"
+    },
+    {
+      "id": "K4",
+      "kind": "limit",
+      "targets": ["THESIS"],
+      "statement": "Authorized actors (doctors, CFOs, TCB engineers) must hold legitimate authority to mutate protected state, where technical encapsulation reaches its mathematical limit.",
+      "author_response": "Concedes that intent classification, deterrence, and auditing legitimately take over at the boundary of authorized insiders, while rejecting their lazy use on unprivileged channels.",
+      "resolution": "scoped",
+      "section_ref": "8. Why Are You Differentiating Monkeys?"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "NIST Air-Gapped High/Low Side Networks",
+      "kind": "case_study",
+      "summary": "Physical disconnection eliminates packet inspection and sender authentication by removing the automated causal path between classified and unclassified domains.",
+      "illustrates": ["P1"],
+      "limitations": "Remains vulnerable to manual transfer media and physical side channels.",
+      "section_ref": "2. We Already Knew the Trick"
+    },
+    {
+      "id": "E2",
+      "title": "Ten Safe Interfaces vs. One Omnipotent API",
+      "kind": "thought_experiment",
+      "summary": "A system with ten unprivileged interfaces has wider attack surface but zero causal aperture, whereas a single audited root API has small attack surface and catastrophic causal aperture.",
+      "illustrates": ["P3"],
+      "limitations": "Stylized contrast; real systems combine multiple partially privileged interfaces.",
+      "section_ref": "4. Attack Surface Measures the Wrong Thing"
+    },
+    {
+      "id": "E3",
+      "title": "Parse Don't Validate, Ocap, and Pixel-Only Readers",
+      "kind": "case_study",
+      "summary": "Enforcing strict typed parsing, object-capability tokens, rate-limited queries, capped virtual cards, and M-of-N quorums makes invalid or unbounded transitions unrepresentable.",
+      "illustrates": ["P4"],
+      "limitations": "Requires disciplined upfront engineering and cannot eliminate bugs inside the Trusted Computing Base itself.",
+      "section_ref": "5. Changing the Problem Instead of Guarding It"
+    },
+    {
+      "id": "E4",
+      "title": "Dual-LLM / CaMeL Control-Data Separation",
+      "kind": "case_study",
+      "summary": "A Privileged Orchestrator compiles deterministic execution graphs without seeing untrusted data, while a Quarantined Reader with zero tool authority extracts untrusted text into fixed schemas.",
+      "illustrates": ["P6"],
+      "limitations": "Tasks requiring open-ended semantic synthesis across untrusted inputs and privileged actions still require deterministic human-in-the-loop confirmation.",
+      "section_ref": "7. The Telephone Game of Agentic Security"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Semantic guardrail chains (LLM-as-a-Judge) achieve reliability comparable to cryptographic or type-level isolation against adaptive prompt-injection attacks.",
+      "targets": ["P6"],
+      "outcome_status": "untested",
+      "section_ref": "7. The Telephone Game of Agentic Security"
+    },
+    {
+      "criterion": "Reallocating SOC monitoring OpEx into structural premise-elimination CapEx fails to reduce incident blast radius or compliance overhead in enterprise deployments.",
+      "targets": ["P7"],
+      "outcome_status": "untested",
+      "section_ref": "9. Security Architecture as Premise Elimination"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Causal aperture (relevance surface)",
+      "definition": "The number and authority of causal paths by which behavior in an untrusted domain can affect a protected invariant.",
+      "section_ref": "4. Attack Surface Measures the Wrong Thing"
+    },
+    {
+      "term": "Trans-problem encapsulation",
+      "definition": "Transforming a problem so dangerous operations do not exist, have no authority-bearing interpretation, or are structurally bounded.",
+      "section_ref": "5. Changing the Problem Instead of Guarding It"
+    },
+    {
+      "term": "Epistemic burden K(U | I)",
+      "definition": "The amount of knowledge about an untrusted subsystem U required to establish that invariant I holds.",
+      "section_ref": "6. The Epistemic Burden of Monkeys"
+    },
+    {
+      "term": "Premise elimination",
+      "definition": "The architectural discipline of deleting assumptions about untrusted domains from a security proof rather than adding defenses to enforce them.",
+      "section_ref": "9. Security Architecture as Premise Elimination"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Conventional defenses like firewalls, IDS, and anomaly detection make the security invariant conditional on correctly classifying untrusted behavior.",
+      "status": "derived",
+      "basis": "Follows from the conditional proof structure U behaves acceptably => I(P).",
+      "check": "Inspect whether failure of the classifier or firewall permits invariant violation in each architecture.",
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "NIST defines an air gap as an interface between physically disconnected systems where any logical transfer is manual and under human control.",
+      "status": "needs-source",
+      "basis": "Attributed to NIST without citing the specific NIST SP 800-series glossary or publication.",
+      "check": "Verify exact wording in the NIST CSRC Glossary entry for 'air gap'.",
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "Encapsulation differs categorically from deterrence because encapsulation makes bad states unreachable (S_bad intersect R = empty) regardless of actor incentives.",
+      "status": "derived",
+      "basis": "Set-theoretic distinction between reachability exclusion and probabilistic incentive shifting.",
+      "check": "Verify whether an unmotivated or non-self-preserving process can bypass deterrence vs. reachability exclusion.",
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Multi-agent semantic guardrail pipelines degrade into a telephone game where natural-language adversarial inputs exploit the weakest interpretation hop.",
+      "status": "interpretation",
+      "basis": "Structural analysis of chained LLM filters lacking formal control/data separation.",
+      "check": "Test adaptive prompt-injection success rates across multi-hop LLM-as-a-Judge pipelines vs. Dual-LLM architectures.",
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Compliance frameworks such as SOC 2, HIPAA, and PCI-DSS often penalize not logging attacker behavior, creating friction against low-K(U | I) isolation.",
+      "status": "needs-source",
+      "basis": "Claim about audit-logging requirements stated without citing specific framework clauses.",
+      "check": "Audit logging mandates in PCI-DSS Requirement 10, HIPAA Security Rule 164.312(b), and SOC 2 CC7.2.",
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "P3", "relation": "supports" },
+    { "from": "P5", "to": "THESIS", "relation": "supports" },
+    { "from": "P6", "to": "THESIS", "relation": "supports" },
+    { "from": "P6", "to": "P4", "relation": "supports" },
+    { "from": "P7", "to": "THESIS", "relation": "supports" },
+    { "from": "E1", "to": "P1", "relation": "illustrates" },
+    { "from": "E2", "to": "P3", "relation": "illustrates" },
+    { "from": "E3", "to": "P4", "relation": "illustrates" },
+    { "from": "E4", "to": "P6", "relation": "illustrates" },
+    { "from": "K1", "to": "P1", "relation": "qualifies" },
+    { "from": "K2", "to": "P3", "relation": "qualifies" },
+    { "from": "K3", "to": "P5", "relation": "qualifies" },
+    { "from": "K4", "to": "THESIS", "relation": "qualifies" }
+  ],
+  "sections": [
+    { "index": 1, "heading": "An Essay on Monkeys, and on the Security Architecture of Not Caring What They Do", "level": 2, "summary": "Introduces the Polish proverb as an architectural principle of structural independence from untrusted subsystems.", "point_ids": [] },
+    { "index": 2, "heading": "1. The Monkey Problem", "level": 2, "summary": "Contrasts conditional security (U behaves acceptably => I(P)) with universal encapsulation (for all u, I(P)).", "point_ids": ["P1"] },
+    { "index": 3, "heading": "2. We Already Knew the Trick", "level": 2, "summary": "Uses the NIST air gap to show that removing channels eliminates the need for smart guards.", "point_ids": [] },
+    { "index": 4, "heading": "3. Consequences Prove Vulnerability", "level": 2, "summary": "Separates probabilistic deterrence from categorical reachability exclusion.", "point_ids": ["P2"] },
+    { "index": 5, "heading": "4. Attack Surface Measures the Wrong Thing", "level": 2, "summary": "Defines causal aperture and resolves the utility-aperture paradox into accidental vs. essential channels.", "point_ids": ["P3"] },
+    { "index": 6, "heading": "5. Changing the Problem Instead of Guarding It", "level": 2, "summary": "Introduces trans-problem encapsulation, parse-don't-validate, object capabilities, and bounded consequence.", "point_ids": ["P4"] },
+    { "index": 7, "heading": "6. The Epistemic Burden of Monkeys", "level": 2, "summary": "Defines K(U | I), notes its internal humane dividend, and warns against outward willful blindness.", "point_ids": ["P5"] },
+    { "index": 8, "heading": "7. The Telephone Game of Agentic Security", "level": 2, "summary": "Critiques semantic LLM guardrails and advocates Dual-LLM / CaMeL control-data separation.", "point_ids": ["P6"] },
+    { "index": 9, "heading": "8. Why Are You Differentiating Monkeys?", "level": 2, "summary": "Argues invariants should be insensitive to attacker disposition, reserving intent analysis for authorized insiders.", "point_ids": [] },
+    { "index": 10, "heading": "9. Security Architecture as Premise Elimination", "level": 2, "summary": "Frames security design as Assume-Guarantee premise deletion and OpEx-to-CapEx reallocation.", "point_ids": ["P7"] },
+    { "index": 11, "heading": "10. Conclusion: The Wisdom of the Shrug", "level": 2, "summary": "Summarizes the architectural ideal of knowing as little as possible about untrusted components.", "point_ids": [] }
+  ],
+  "citations": [],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [],
+    "mentions_missing_works": [
+      { "label": "NIST Air Gap definition", "relation": "standard", "section_ref": "2. We Already Knew the Trick" },
+      { "label": "CaMeL / Dual-LLM architecture", "relation": "technical_pattern", "section_ref": "7. The Telephone Game of Agentic Security" }
+    ]
+  },
+  "source": {
+    "original_path": "input/not_my_monkeys.md",
+    "format": "markdown",
+    "sha256": "d762f3795c2eaa3c190bb721bdf784abe92dac1a938b18472a4c8da3354e3e95",
+    "ingested_at": "2026-12-19T00:27:42.423Z",
+    "word_count": 3639,
+    "auto_name_source": "detected-title",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "clean",
+    "notes": "Clean argumentative security-architecture essay; maps directly onto Toulmin/AIF structure.",
+    "deficiencies": [],
+    "unmapped_elements": []
+  }
+}

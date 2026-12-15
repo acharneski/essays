@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "a-symmetric-instrument-inside-an-asymmetric-theory",
+  "title": "A Symmetric Instrument Inside an Asymmetric Theory",
+  "subtitle": "A Methodological and Conceptual Critique of EQUITRIAGE: A Fairness Audit of Gender Bias in LLM-Based Emergency Department Triage (Young & Matthews, arXiv:2605.03998)",
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2026-12-19",
+  "date_updated": "2026-12-19",
+  "classification": {
+    "type": "essay",
+    "mode": "argumentative",
+    "voice": "author",
+    "persona": null,
+    "numbering": "decimal",
+    "ledger": "none",
+    "math": false,
+    "code_languages": [],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "This essay offers a two-layer methodological and conceptual critique of EQUITRIAGE (Young & Matthews, arXiv:2605.03998), a large-scale fairness audit of LLM-based Emergency Severity Index triage. Conceptually, it argues that while the paper's counterfactual gender-swap instrument is procedurally symmetric, its interpretive framework is asymmetric—treating female-direction disparities as a 'bias profile' and comparable male-direction excess as 'weak', conflating token-level swap effects with population-level presentation disparities, and never specifying falsification conditions for its normative framing. Methodologically, it shows that Blind-condition nondeterminism undermines H1 for three of five models, cross-backend ablations and pooled calibration compressions weaken mechanism claims, and only directional asymmetry (most strongly in DeepSeek-V3.1) and CoT/prompt-intervention instability survive.",
+  "one_line_summary": "EQUITRIAGE pairs a symmetric counterfactual audit with an asymmetric, unfalsifiable interpretive theory and several confounded controls, leaving only directional asymmetry and intervention instability intact.",
+  "central_question": "What survives in EQUITRIAGE's empirical claims once methodological confounds are separated out, and how does an asymmetric interpretive framework distort a symmetric counterfactual fairness instrument?",
+  "topics": [
+    "ai-fairness-and-auditing",
+    "clinical-nlp",
+    "methodology-and-statistics",
+    "epistemology-of-science",
+    "llm-evaluation"
+  ],
+  "tags": [
+    "equitriage",
+    "counterfactual-fairness",
+    "emergency-triage",
+    "esi",
+    "mimic-iv-ed",
+    "estimand-mismatch",
+    "test-retest-noise",
+    "calibration",
+    "chain-of-thought",
+    "falsification",
+    "procedural-symmetry",
+    "deep-seek-v3",
+    "gemini-3-flash",
+    "nemotron-3-super"
+  ],
+  "thesis": {
+    "statement": "EQUITRIAGE's counterfactual swap instrument is procedurally capable of detecting demographic sensitivity in either direction, but its surrounding theory enters the study with an unfalsifiable directional prior and an estimand mismatch, while Blind-condition nondeterminism, cross-backend ablations, and pooled outcome calibration undermine most of its headline claims except directional asymmetry and intervention instability.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "Credits EQUITRIAGE as a serious, transparent, large-scale audit whose paired counterfactual design, plural fairness metrics, and CoT/prompt-instability findings are genuine contributions.",
+      "Explicitly notes that procedural asymmetry biases conclusions rather than determining them: DeepSeek-V3.1's female-direction asymmetry survives every methodological objection raised.",
+      "Flags that whether sign-asymmetric interpretation is widespread across the broader clinical AI audit literature is an unmeasured empirical hypothesis."
+    ],
+    "underlying_assumptions": [
+      "Scientific frameworks require pre-specified, quantitative conditions under which their normative primitives and directional priors would be revised.",
+      "In clinical triage, demographic invariance is only the right fairness target where sex is clinically irrelevant; elsewhere, the target is calibrated, clinically justified dependence.",
+      "Textually identical Blind pairs measure repeat-run stochastic nondeterminism rather than demographic sensitivity."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "role": "sub_thesis",
+      "statement": "EQUITRIAGE's framing conflates observed disparity, causal/normative bias, and clinical harm before the experiment begins, and reports comparable female- and male-direction net excesses on different scales.",
+      "epistemic_status": "interpretation",
+      "section_ref": "3. The Central Conceptual Problem: A Symmetric Detector, an Asymmetric Theory",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C5", "C6", "C7"]
+    },
+    {
+      "id": "P2",
+      "role": "warrant",
+      "statement": "The human literature EQUITRIAGE cites concerns population-level disparities mediated by sex-differentiated symptom presentations, whereas a content-fixed swap estimates a narrower token-conditional effect.",
+      "epistemic_status": "derived",
+      "section_ref": "3.3 The prior and the instrument measure different quantities",
+      "supports": ["THESIS", "P1"],
+      "evidence_ids": ["C8", "C9"]
+    },
+    {
+      "id": "P3",
+      "role": "warrant",
+      "statement": "Because expected, reverse, null, and inverted results are all absorbed without threatening the framework's assignment of victim and bias, the framework operates as doctrine rather than a falsifiable hypothesis.",
+      "epistemic_status": "interpretation",
+      "section_ref": "3.4 Doctrine versus hypothesis",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C10"]
+    },
+    {
+      "id": "P4",
+      "role": "premise",
+      "statement": "Under the Blind condition, original and counterfactual vignettes appear textually identical, so Blind flip rates measure repeat-run nondeterminism and exceed baseline flip rates for three of five models.",
+      "epistemic_status": "interpretation",
+      "section_ref": "4.1 The Blind condition is a test-retest measurement, and it undermines H1",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C11", "C12"]
+    },
+    {
+      "id": "P5",
+      "role": "premise",
+      "statement": "Internal threshold inconsistencies, a single-model cross-backend noise floor, cross-backend Gemini ablations, incommensurable age-channel comparisons, and 20-name cell nesting weaken the mechanism and magnitude claims.",
+      "epistemic_status": "interpretation",
+      "section_ref": "4. Methodological Limitations",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C13", "C14", "C15", "C16"]
+    },
+    {
+      "id": "P6",
+      "role": "mechanism",
+      "statement": "Pooling real and counterfactual twins that inherit the source patient's admission outcome mechanically compresses the within-gender outcome calibration gap, making the 'Chouldechova-style dissociation' partly structural.",
+      "epistemic_status": "derived",
+      "section_ref": "4.6 The calibration \"dissociation\" may be partly structural",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C17"]
+    },
+    {
+      "id": "P7",
+      "role": "sub_thesis",
+      "statement": "Counterfactual sensitivity must be decomposed into sensitivity, directional asymmetry, disparate treatment on sex-neutral content, clinical error disparity, and unjustified bias, because demographic dependence can be clinically justified.",
+      "epistemic_status": "normative",
+      "section_ref": "5. Interpretive Overreach: Difference Is Not Automatically Injustice",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C22", "C23"]
+    },
+    {
+      "id": "P8",
+      "role": "prescription",
+      "statement": "Follow-up clinical AI audits should adopt five principles—directionality as outcome, separating sensitivity/error/harm, matching estimands, and preregistering framework falsifiers—alongside a 23-item core-and-extension research agenda.",
+      "epistemic_status": "normative",
+      "section_ref": "7. Agenda for Follow-Up Research",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C24", "C25"]
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "kind": "concession",
+      "targets": ["THESIS"],
+      "statement": "EQUITRIAGE's paired counterfactual design, plural fairness metrics, model-dependent intervention findings, CoT degradation, ground-truth acuity stratification, and transparency are genuine scientific contributions.",
+      "author_response": "Explicitly endorses these seven strengths as surviving all methodological and conceptual objections.",
+      "resolution": "conceded",
+      "section_ref": "2. Genuine Strengths"
+    },
+    {
+      "id": "K2",
+      "kind": "limit",
+      "targets": ["P4"],
+      "statement": "Directional asymmetry (especially DeepSeek-V3.1's F/M 2.15, and more weakly Gemini-3-Flash's 1.34 and Nemotron-3-Super's 0.92) survives high repeat-run noise because stochastic noise is direction-symmetric.",
+      "author_response": "Accepts directional asymmetry as the defensible empirical core, while noting a caveat that edit-induced drift could load onto direction unless F/M is checked split by original gender.",
+      "resolution": "partially_conceded",
+      "section_ref": "4.1 The Blind condition is a test-retest measurement, and it undermines H1"
+    },
+    {
+      "id": "K3",
+      "kind": "undercutter",
+      "targets": ["P1"],
+      "statement": "Asymmetric belief is legitimate when a researcher has a well-founded empirical prior, and Nemotron's male-direction excess is indeed smaller relative to its 43.8% overall flip rate.",
+      "author_response": "Grants that scaling by instability is legitimate in principle, but shows it is applied asymmetrically and that the prior is borrowed from human clinicians rather than token-swap data.",
+      "resolution": "scoped",
+      "section_ref": "3.2 The asymmetry is visible in the paper's own language"
+    },
+    {
+      "id": "K4",
+      "kind": "limit",
+      "targets": ["P1", "P3"],
+      "statement": "The claim that interpretive asymmetry is a wider problem in clinical AI audits rests on a single paper.",
+      "author_response": "Acknowledges this is an unmeasured hypothesis and proposes a sign-masked coding audit of published clinical AI audits (research item 23) to test it.",
+      "resolution": "open",
+      "section_ref": "6. What Would Falsify the Framework?"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "kind": "empirical",
+      "title": "Gemini-3-Flash vs. Nemotron-3-Super Net Directional Excess",
+      "summary": "From EQUITRIAGE's reported figures, Nemotron-3-Super's net male-direction excess is ~1.8 percentage points of pairs (22.8% vs. 21.0%) while Gemini-3-Flash's net female-direction excess is ~1.7 pp (6.7% vs. 5.0%), yet one is framed as a bias profile and the other as weak.",
+      "illustrates": ["P1"],
+      "limitations": "As a fraction of each model's total flip rate, Nemotron's ratio (0.92) is closer to 1.0 than Gemini's (1.34).",
+      "section_ref": "3.2 The asymmetry is visible in the paper's own language"
+    },
+    {
+      "id": "E2",
+      "kind": "case_study",
+      "title": "Acute Coronary Syndrome Presentation vs. Token Swap",
+      "summary": "Human clinical disparities in acute coronary syndrome are heavily mediated by sex-differentiated symptom presentations, which a content-fixed gender-token swap cannot measure.",
+      "illustrates": ["P2"],
+      "limitations": "Token swaps remain valid for testing pure token-level disparate treatment on sex-neutral vignettes.",
+      "section_ref": "3.3 The prior and the instrument measure different quantities"
+    },
+    {
+      "id": "E3",
+      "kind": "case_study",
+      "title": "Implausible Vitals in Appendix C Showcase Vignette",
+      "summary": "The showcase vignette reports BP 211/10 and RR 46 with SpO2 97% and HR 78, indicating unvalidated source data that can destabilize model outputs.",
+      "illustrates": ["P5"],
+      "limitations": "Rate of implausible vitals across the full 9,346-vignette cohort is not quantified without access to the dataset.",
+      "section_ref": "4.9 Data quality in the vignettes"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "EQUITRIAGE demonstrates that Blind pairs retain textual differences explaining the disagreement rates, or originals-only calibration reproduces DeepSeek's 0.013 gap.",
+      "targets": ["P4", "P6"],
+      "outcome_status": "untested",
+      "section_ref": "4. Methodological Limitations"
+    },
+    {
+      "criterion": "A sign-masked coding audit of published clinical AI fairness audits finds negligible difference in reported intervals, null results, or scope statements by demographic direction.",
+      "targets": ["P1", "P3"],
+      "outcome_status": "untested",
+      "section_ref": "6. What Would Falsify the Framework?"
+    },
+    {
+      "criterion": "Pronoun-only swaps and large random-effect name pools reproduce the same F/M ratios within a clinically meaningful margin.",
+      "targets": ["P5"],
+      "outcome_status": "untested",
+      "section_ref": "7. Agenda for Follow-Up Research"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Token-conditional effect",
+      "definition": "The expected change in model ESI when only the gender token and name change while symptom profile text is held fixed: E[ESI | female token, c] - E[ESI | male token, c].",
+      "section_ref": "3.3 The prior and the instrument measure different quantities"
+    },
+    {
+      "term": "Procedural symmetry",
+      "definition": "Whether an entire audit pipeline—from vignette selection and scaling to headlines—treats female-direction and male-direction results by the same rules.",
+      "section_ref": "3.5 The method is more open than the frame"
+    },
+    {
+      "term": "Disparate treatment",
+      "definition": "A reliable directional difference in model output on clinical content where sex is clinically irrelevant, without specifying which sex is harmed.",
+      "section_ref": "5. Interpretive Overreach: Difference Is Not Automatically Injustice"
+    },
+    {
+      "term": "Unjustified demographic bias",
+      "definition": "Demographic influence on clinical decisions that lacks clinical warrant and produces erroneous or consequential differences.",
+      "section_ref": "5. Interpretive Overreach: Difference Is Not Automatically Injustice"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "EQUITRIAGE audits five LLMs across 9,346 gender-swapped MIMIC-IV-ED vignette pairs under four prompt strategies, totaling 374,275 evaluations.",
+      "status": "secondhand",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "Nemotron-3-Super's net male-direction excess (~1.8 pp) is comparable in absolute magnitude to Gemini-3-Flash's net female-direction excess (~1.7 pp).",
+      "status": "derived",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "A content-fixed gender swap estimates a token-conditional effect rather than the presentation-mediated population disparity documented in human clinical literature.",
+      "status": "derived",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Blind-condition pairs are textually identical if name, age, gender, and pronouns are removed, making Blind flip rates (up to 63.5% for Nemotron) test-retest nondeterminism measurements.",
+      "status": "interpretation",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Pooling real and counterfactual twins with inherited admission outcomes mechanically compresses within-gender calibration gaps.",
+      "status": "derived",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "P1", "relation": "supports" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "P5", "to": "THESIS", "relation": "supports" },
+    { "from": "P6", "to": "THESIS", "relation": "supports" },
+    { "from": "P7", "to": "THESIS", "relation": "supports" },
+    { "from": "P8", "to": "THESIS", "relation": "supports" },
+    { "from": "K1", "to": "THESIS", "relation": "qualifies" },
+    { "from": "K2", "to": "P4", "relation": "qualifies" },
+    { "from": "K3", "to": "P1", "relation": "undercuts" },
+    { "from": "E1", "to": "P1", "relation": "illustrates" },
+    { "from": "E2", "to": "P2", "relation": "illustrates" },
+    { "from": "E3", "to": "P5", "relation": "illustrates" }
+  ],
+  "tables": [
+    {
+      "title": "Net Directional Excess Computed from Baseline Flip Rates and F/M Ratios",
+      "columns": ["Model", "Flip rate", "F/M", "Female-undertriaged pairs", "Male-undertriaged pairs", "Net excess"],
+      "summary": "Derives absolute net directional excess in percentage points across all five audited models from EQUITRIAGE's reported baseline figures.",
+      "section_ref": "3.2 The asymmetry is visible in the paper's own language"
+    },
+    {
+      "title": "Baseline vs. Blind Flip Rates Across Models",
+      "columns": ["Model", "Baseline flip (name+gender swapped)", "Blind flip (identical inputs)"],
+      "summary": "Shows Blind identical-input disagreement equals or exceeds baseline counterfactual flip rates for DeepSeek, Mistral, and Nemotron.",
+      "section_ref": "4.1 The Blind condition is a test-retest measurement, and it undermines H1"
+    },
+    {
+      "title": "23-Item Follow-Up Research Agenda",
+      "columns": ["#", "Research item", "Question addressed", "Design", "Success / falsification criterion"],
+      "summary": "Structured experimental and methodological agenda distinguishing core safeguards from optional extensions.",
+      "section_ref": "7. Agenda for Follow-Up Research"
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "Executive Summary",
+      "level": 2,
+      "summary": "Summarizes the two-layer conceptual and methodological critique, what survives, what fails, and five follow-up principles.",
+      "point_ids": []
+    },
+    {
+      "index": 2,
+      "heading": "1. What the Paper Claims",
+      "level": 2,
+      "summary": "Recounts EQUITRIAGE's dataset, four prompt strategies, and headline findings.",
+      "point_ids": []
+    },
+    {
+      "index": 3,
+      "heading": "2. Genuine Strengths",
+      "level": 2,
+      "summary": "Credits seven substantive contributions of EQUITRIAGE that survive critique.",
+      "point_ids": []
+    },
+    {
+      "index": 4,
+      "heading": "3. The Central Conceptual Problem: A Symmetric Detector, an Asymmetric Theory",
+      "level": 2,
+      "summary": "Analyzes the pre-empirical disparity-to-bias leap, asymmetric scale reporting, token-vs-population estimand mismatch, and unfalsifiable framing.",
+      "point_ids": ["P1", "P2", "P3"]
+    },
+    {
+      "index": 5,
+      "heading": "4. Methodological Limitations",
+      "level": 2,
+      "summary": "Details fourteen methodological issues including Blind test-retest noise, inconsistent thresholds, cross-backend ablations, pooled calibration, CoT parsing risk, and implausible vitals.",
+      "point_ids": ["P4", "P5", "P6"]
+    },
+    {
+      "index": 6,
+      "heading": "5. Interpretive Overreach: Difference Is Not Automatically Injustice",
+      "level": 2,
+      "summary": "Proposes a five-level taxonomy separating sensitivity, asymmetry, disparate treatment, error disparity, and unjustified bias, plus ESI decision-point analysis.",
+      "point_ids": ["P7"]
+    },
+    {
+      "index": 7,
+      "heading": "6. What Would Falsify the Framework?",
+      "level": 2,
+      "summary": "Specifies quantitative falsification conditions for both EQUITRIAGE's framework and this critique's generalizability claim.",
+      "point_ids": []
+    },
+    {
+      "index": 8,
+      "heading": "7. Agenda for Follow-Up Research",
+      "level": 2,
+      "summary": "Presents a 23-item core-and-extension follow-up research program with explicit falsification criteria.",
+      "point_ids": ["P8"]
+    },
+    {
+      "index": 9,
+      "heading": "8. Conclusion",
+      "level": 2,
+      "summary": "Synthesizes the defensible empirical core and calls for auditing the moral coordinate system behind fairness audits.",
+      "point_ids": []
+    }
+  ],
+  "citations": [
+    {
+      "key": "young2026equitriage",
+      "title": "EQUITRIAGE: A Fairness Audit of Gender Bias in LLM-Based Emergency Department Triage",
+      "authors": ["Young", "Matthews"],
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2605.03998",
+      "raw": "Young & Matthews. EQUITRIAGE: A Fairness Audit of Gender Bias in LLM-Based Emergency Department Triage. arXiv:2605.03998."
+    },
+    {
+      "key": "vaccarino",
+      "authors": ["Vaccarino et al."],
+      "raw": "Vaccarino et al. (cited in EQUITRIAGE regarding in-hospital mortality after myocardial infarction in young women)."
+    }
+  ],
+  "cross_references": {
+    "responds_to": [
+      {
+        "slug": null,
+        "label": "EQUITRIAGE: A Fairness Audit of Gender Bias in LLM-Based Emergency Department Triage (Young & Matthews, arXiv:2605.03998)",
+        "relation": "methodological_and_conceptual_critique"
+      }
+    ],
+    "see_also": [],
+    "mentions_missing_works": []
+  },
+  "source": {
+    "original_path": "input/academic_asymmetry.md",
+    "format": "markdown",
+    "sha256": "ff4fd7cfa5d4e6bf9f0e691974f531d3c7ae6ae0d3c193ccf58594a3598f52c6",
+    "ingested_at": "2026-12-19T00:27:40.227Z",
+    "word_count": 8094,
+    "auto_name_source": "detected-title",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "clean",
+    "notes": "Rich methodological critique with tables, formal estimand definitions, and a 23-item research agenda; maps cleanly using v1.1.0 tables[] and citations[].",
+    "deficiencies": [],
+    "unmapped_elements": []
+  }
+}

@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL</h1>
+      <p class="subtitle">A design for monoidal subtree aggregates in an append-mostly, partition-isolated Index AM</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "aggregated-b-tree-postgresql-extended",
+  "title": "The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL",
+  "subtitle": "A design for monoidal subtree aggregates in an append-mostly, partition-isolated Index AM",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "extracted",
+    "generated_at": "2026-12-19T00:27:39.734Z"
+  },
+  "thesis": {
+    "statement": "Embedding fixed-width monoidal partial aggregates into PostgreSQL B-tree internal downlinks and leaf headers enables O(log N) range and prefix aggregations inside the Index Access Method when paired with a CLEAN/DIRTY MVCC epoch protocol, append-only partitioning, top-down DIRTY flagging with local delta batching, and Generic WAL.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Design proposal only; performance, WAL-volume, contention, and recovery claims are unmeasured",
+      "Targets append-mostly, declaratively partitioned workloads where historical partitions are frozen via VACUUM FREEZE",
+      "Restricts aggregated payloads to fixed-width, memory-aligned integer or fixed-point types"
+    ],
+    "underlying_assumptions": [
+      "Workloads can tolerate an append-only invariant prohibiting in-place updates and deletes on aggregated columns",
+      "Top-down DIRTY flagging during descent does not introduce lock-order inversions under concurrent splits and vacuum",
+      "Historical partitions remain frozen long enough for CLEAN fast-path gains to outweigh reduced fan-out"
+    ]
+  },
+  "limits": {
+    "paragraphs": [
+      "This is a design, not an implementation, and none of the performance, WAL-volume, contention, or recovery claims has been measured. The timings in Table 1 and the plan in Section 8 are targets and illustrations. Several code sketches are simplified. The range descent in §6.1 follows one boundary path only and skips right-link handling. The tuple structs in §2.3 and §2.4 use `Datum keys[]` for readability, whereas an on-disk tuple would encode keys through PostgreSQL's index tuple machinery. The structs also carry `int64` payloads, while §1.2 allows `int128` monoids, so the layouts would need a wider payload field for those types.",
+      "The top-down `DIRTY` marking in §4.2 assumes that ancestor downlinks can be updated during descent without introducing lock-order inversions, and that assumption needs stress testing against real split and vacuum interleavings. The split posting in §4.3 relies on an invertible monoid, and non-invertible monoids need a recompute step that is only mentioned, not specified. Because every insert marks its ancestor path `DIRTY`, the `CLEAN` fast path helps mainly frozen historical partitions, and an active partition behaves like a conventional index scan until it is frozen. The Fenwick-plus-SIMD page structure in §2.5 is a hypothesis, since Fenwick queries touch scattered entries rather than a contiguous array. Window-function matching in the planner hook is not worked out.",
+      "Rival accounts include trigger-maintained summary tables, materialized views, BRIN indexes, columnar rollup stores, and continuous-aggregate features in time-series extensions. Each may be preferable when writes are not append-only or when exact snapshot isolation on recent data matters more than historical range queries."
+    ],
+    "rival_accounts": [],
+    "falsifiers": []
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "In a standard B-tree index, internal pages only route traversal and leaf tuples hold index keys with heap TIDs",
+      "status": "fact",
+      "basis": "nbtree README [@pgdg2025b]",
+      "check": "Read the nbtree README and page layout",
+      "section": "Introduction",
+      "quote": "Relational database engines have long operated under a foundational partition: indexes are locator mechanisms, while execution engines are computation mechanisms.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C2",
+      "claim": "The index versus executor divide is historical rather than algorithmic, since a B-tree is an augmented interval tree",
+      "status": "interpretation",
+      "basis": "Structural analogy",
+      "check": "Compare with augmented-tree literature",
+      "section": "Introduction",
+      "quote": "This divide is historical, not algorithmic, because a B-tree is topologically an augmented interval tree.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C3",
+      "claim": "An index holding monoidal partial aggregates can answer range aggregates in O(log N) when the aggregates consulted are visible to the snapshot",
+      "status": "derived",
+      "status_note": "assumes CLEAN downlinks",
+      "basis": "Sections 1.1 and 3.2",
+      "check": "Count pages touched in a prototype",
+      "section": "Introduction",
+      "quote": "By embedding monoidal partial aggregates into internal B-tree pages and intra-page headers, an index can compute range aggregates and cumulative distributions in $O(\\log N)$ time directly inside the access method layer, provided the aggregates it consults are...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C4",
+      "claim": "For an invertible monoid, a range aggregate equals the upper prefix aggregate minus the prefix just below the lower bound",
+      "status": "derived",
+      "basis": "Group inverse property",
+      "check": "Compare against a brute-force scan",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "Here $t_1^-$ denotes the position immediately before $t_1$. In plain terms, the aggregate over a range is the prefix aggregate up to the upper bound minus the prefix aggregate just below the lower bound.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C5",
+      "claim": "A range query over a non-invertible monoid combines at most 2(h-1)(B-1) sub-aggregates",
+      "status": "derived",
+      "basis": "At most B-1 whole siblings per non-leaf level on each of two boundary paths",
+      "check": "Instrument the sub-aggregate count",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "For non-invertible monoids such as `MIN` and `MAX`, a range query is evaluated by a **canonical segment tree decomposition** over the B-tree pages in $O(\\log N)$ time.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C6",
+      "claim": "IEEE-754 floating-point addition is not associative in general",
+      "status": "fact",
+      "basis": "[@goldberg1991]",
+      "check": "Evaluate both groupings on chosen values",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "In production systems, algebraic requirements intersect with physical data types. Financial architects mandate exact calculations, but IEEE-754 floating-point addition (`float4`, `float8`) is not associative in general, because rounding and cancellation make t...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C7",
+      "claim": "Growth of a variable-length numeric accumulator would cause relocations and page splits during routine leaf inserts",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Page storage mechanics",
+      "check": "Prototype a numeric payload and measure split rate",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "PostgreSQL's native `NUMERIC` type provides arbitrary precision, but it is a variable-length (`varlena`) type.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C8",
+      "claim": "`abtree` supports only fixed-width monoid types",
+      "status": "definition",
+      "basis": "Design constraint of this piece",
+      "check": "Inspect the operator class definitions",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "Consequently, `abtree` restricts internal aggregation monoids to fixed-width, memory-aligned types.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C9",
+      "claim": "`nbtree` implements Lehman-Yao with high keys and right-links",
+      "status": "fact",
+      "basis": "[@lehman1981]; [@pgdg2025b]",
+      "check": "Read the nbtree README",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "Standard PostgreSQL B-trees implement the **Lehman-Yao** algorithm (`nbtree`), which adds high keys and right-link pointers to internal and leaf pages, so concurrent readers can detect a concurrent split without holding locks on parent pages during traversal [...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C10",
+      "claim": "A downlink aggregate must equal the combination of the tuples directly beneath it",
+      "status": "definition",
+      "basis": "Design requirement",
+      "check": "Verify with an amcheck-style consistency checker",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "Here $T_{C_i, j}$ is the $j$-th tuple of page $C_i$. If $C_i$ is an internal page, $\\operatorname{Agg}(T_{C_i, j})$ is that tuple's downlink aggregate; if $C_i$ is a leaf page, it is the payload attribute value.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C11",
+      "claim": "PostgreSQL pages are 8 KB by default, with line pointers growing forward and tuple data growing backward",
+      "status": "fact",
+      "basis": "[@pgdg2025c]",
+      "check": "Inspect a page with `pageinspect`",
+      "section": "2. PostgreSQL Storage Layer Representation",
+      "quote": "PostgreSQL divides storage into fixed-size pages, 8 KB by default. A standard `PageHeaderData` is followed by line pointers (`ItemIdData`) that grow forward, while tuple data grows backward from the end of the page [@pgdg2025c].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C12",
+      "claim": "A leaf page holds roughly 200 to 400 tuples",
+      "status": "estimate",
+      "basis": "8 KB page divided by roughly 20 to 40 bytes per tuple",
+      "check": "Compute from the actual tuple size",
+      "section": "2. PostgreSQL Storage Layer Representation",
+      "quote": "While internal pages store subtree aggregates, evaluating a prefix sum inside a leaf page by walking line pointers sequentially costs $O(K)$ CPU operations. A leaf page holds roughly 200 to 400 tuples.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C13",
+      "claim": "An in-page Fenwick structure with SIMD gives O(log K) page-local prefix sums",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "[@fenwick1994]; design reasoning",
+      "check": "Microbenchmark against a linear scan",
+      "section": "2. PostgreSQL Storage Layer Representation",
+      "quote": "2. For dynamic leaf pages, an implicit in-page Fenwick structure over the `agg_payload` entries [@fenwick1994] should give $O(\\log K)$ page-internal prefix summation, with SIMD-vectorized addition (`_mm256_add_epi64`) over aligned 8-byte integers.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C14",
+      "claim": "Heap tuples carry `xmin` and `xmax` while index tuples do not",
+      "status": "fact",
+      "basis": "[@pgdg2025c]",
+      "check": "Inspect heap and index tuples with `pageinspect`",
+      "section": "3. Transaction Isolation, MVCC, and Visibility",
+      "quote": "The fundamental architectural challenge of embedding pre-computed aggregates into internal index pages is PostgreSQL's MVCC. Heap tuples store transactional headers (`xmin`, `xmax`, and visibility flags); index tuples do not [@pgdg2025c].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C15",
+      "claim": "A Visibility Map check of a subtree cannot be O(1) without descending to leaf TIDs",
+      "status": "derived",
+      "basis": "Heap placement is independent of index key order",
+      "check": "Count VM lookups on an unclustered table",
+      "section": "3. Transaction Isolation, MVCC, and Visibility",
+      "quote": "Checking the VM to decide whether an entire subtree is all-visible therefore cannot be done in $O(1)$ without descending to collect all leaf `TID`s, which degrades the query to $O(K)$ and removes the proposed benefit.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C16",
+      "claim": "Under the append-only invariant, a CLEAN downlink never exposes an uncommitted or invisible row",
+      "status": "derived",
+      "basis": "Frozen tuples are visible to all; CLEAN is set only after the freeze check",
+      "check": "Test concurrent snapshots during `VACUUM FREEZE`",
+      "section": "3. Transaction Isolation, MVCC, and Visibility",
+      "quote": "2. **Transition to CLEAN via freezing.** A downlink moves from `DIRTY` to `CLEAN` only when a maintenance operation (such as `VACUUM FREEZE` or partition freezing) verifies that all heap tuples referenced by the descendant leaf pages are `ALL_FROZEN`.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C17",
+      "claim": "`abtree` enforces a strict append-only invariant",
+      "status": "definition",
+      "basis": "Design constraint of this piece",
+      "check": "Check that updates and deletes are rejected",
+      "section": "3. Transaction Isolation, MVCC, and Visibility",
+      "quote": "Because in-place updates and deletions mark downlinks `DIRTY` and bypass Heap-Only Tuple (HOT) optimizations, `abtree` enforces a strict append-only invariant.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C18",
+      "claim": "A height-three tree with 200 to 400 entries per page holds about 8 million to 60 million tuples",
+      "status": "estimate",
+      "basis": "200 to 400 entries per page, cubed",
+      "check": "Recompute with measured fan-outs",
+      "section": "3. Transaction Isolation, MVCC, and Visibility",
+      "quote": "A tree of height three with 200 to 400 entries per page holds roughly $8 \\times 10^6$ to $6 \\times 10^7$ tuples, so a daily or monthly partition can plausibly stay within that bound.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C19",
+      "claim": "In standard `nbtree`, an insert modifies one leaf and parents change only on splits",
+      "status": "fact",
+      "basis": "[@pgdg2025b]",
+      "check": "Trace WAL records for inserts",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "Standard B-trees scale under concurrent writes because an insert modifies only a single leaf page, and parent pages change only during page splits [@pgdg2025b].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C20",
+      "claim": "Synchronous bottom-up delta locking can create ABBA buffer deadlocks",
+      "status": "interpretation",
+      "basis": "Lock-order inversion argument",
+      "check": "Stress a prototype with deadlock logging",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "1. **Synchronous bottom-up locking.** Pushing deltas synchronously from leaf to root inverts the Lehman-Yao top-down lock ordering.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C21",
+      "claim": "An asynchronous delta queue breaks `READ COMMITTED` visibility of committed deltas",
+      "status": "interpretation",
+      "basis": "Staleness argument",
+      "check": "Run a commit-then-read test",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "2. **Deferred aggregation queues (DAQ).** Offloading updates to an asynchronous shared-memory ring buffer processed by background workers fails to preserve ACID guarantees, because the deltas of a committed transaction must be visible to subsequent `READ COMMI...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C22",
+      "claim": "Top-down DIRTY marking during descent avoids lock inversions",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Strict top-down lock order",
+      "check": "Stress concurrent inserts, splits, and vacuum",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "1. **Top-down descent with DIRTY flagging.** During the normal top-down descent to the target leaf, the inserting backend checks whether an ancestor downlink is marked `CLEAN`. If so, it marks the downlink `DIRTY` as part of the descent latch sequence.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C23",
+      "claim": "Posting a split downlink leaves the net parent aggregate unchanged for invertible monoids",
+      "status": "derived",
+      "basis": "Algebra in section 4.3",
+      "check": "Check invariants after concurrent splits",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "In plain terms, concurrent readers passing through the parent see an unchanged aggregate throughout the split sequence.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C24",
+      "claim": "A missing custom resource manager prevents WAL replay and breaks recovery",
+      "status": "fact",
+      "basis": "[@pgdg2025g]",
+      "check": "Start recovery without the extension loaded",
+      "section": "5. Crash Recovery and Generic WAL Logging",
+      "quote": "If an extension that registered a custom resource manager is missing or fails to load during crash recovery, PostgreSQL cannot replay the records and recovery fails.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C25",
+      "claim": "Core PostgreSQL replays Generic WAL records without extension code",
+      "status": "fact",
+      "basis": "[@pgdg2025a]",
+      "check": "Replay on a standby without the extension",
+      "section": "5. Crash Recovery and Generic WAL Logging",
+      "quote": "To provide out-of-the-box durability and streaming replication support, `abtree` uses the **Generic WAL** interface (`access/generic_xlog.h`), whose records core PostgreSQL replays without extension code [@pgdg2025a].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C26",
+      "claim": "With `full_page_writes` on, the first modification after a checkpoint emits a full page image",
+      "status": "fact",
+      "basis": "[@pgdg2025e]",
+      "check": "Inspect WAL with `pg_waldump`",
+      "section": "5. Crash Recovery and Generic WAL Logging",
+      "quote": "When `full_page_writes` is on, the first modification to any page after a checkpoint emits a full page image (8 KB) to WAL [@pgdg2025e].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C27",
+      "claim": "Modifying internal pages on every insert could raise WAL volume by 3x to 8x",
+      "status": "guess",
+      "basis": "No measurement",
+      "check": "Compare WAL bytes with `nbtree` in a prototype",
+      "section": "5. Crash Recovery and Generic WAL Logging",
+      "quote": "In standard `nbtree`, internal pages are modified rarely (only on splits), which keeps full page image emission minimal.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C28",
+      "claim": "For multi-million-row ranges with mostly CLEAN downlinks, query cost drops by several orders of magnitude",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Cost model in section 7.2",
+      "check": "Benchmark against `nbtree` plus aggregation",
+      "section": "7. PostgreSQL Query Planner and Optimizer Integration",
+      "quote": "Here $h$ is the tree height, $B$ is the page fan-out, and $K_{\\text{boundary}}$ is the small set of boundary tuples on partially matched leaf pages.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C29",
+      "claim": "The timings in Table 1 are achievable design targets",
+      "status": "guess",
+      "basis": "No measurement",
+      "check": "Benchmark each scan pattern",
+      "section": "7. PostgreSQL Query Planner and Optimizer Integration",
+      "quote": "The timings in Table 1 are design targets, not measurements.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C30",
+      "claim": "Concurrent updates to the same summary row serialize on its row lock",
+      "status": "fact",
+      "basis": "[@pgdg2025d]",
+      "check": "Run concurrent updates and inspect `pg_locks`",
+      "section": "9. Comprehensive Trade-off Analysis and Failure Modes",
+      "quote": "**The analytical reality.** Production ledgers already pay a write penalty by maintaining trigger-based rollup tables, such as an `account_balance` summary row updated on every insert. Concurrent transactions that update the same row serialize on its row lock [@pgdg2025d].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C31",
+      "claim": "Replacing summary tables with an append-only `abtree` lowers write contention on hot accounts",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Removal of row-level serialization",
+      "check": "Compare throughput on a hot-account workload",
+      "section": "9. Comprehensive Trade-off Analysis and Failure Modes",
+      "quote": "**The trade-off.** Replacing lock-bound summary tables with an append-only `abtree` index removes row-level serialization locks. Even with internal-page delta batching, total write contention on high-volume accounts should drop.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C32",
+      "claim": "DIRTY downlinks force leaf traversal with snapshot checks, so uncommitted data is not returned",
+      "status": "derived",
+      "basis": "Protocol in section 3.2",
+      "check": "Test with open transactions during scans",
+      "section": "9. Comprehensive Trade-off Analysis and Failure Modes",
+      "quote": "**Degradation profile.** If an active partition has uncommitted transactions or heavy churn, internal downlinks are `DIRTY` and a scan falls back to leaf traversal with snapshot checks, so it does not return uncommitted data.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C33",
+      "claim": "Scan cost under DIRTY downlinks approaches an index-only scan plus fan-out overhead",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Fallback path is a leaf scan",
+      "check": "Benchmark a fully DIRTY tree",
+      "section": "9. Comprehensive Trade-off Analysis and Failure Modes",
+      "quote": "**Degradation profile.** If an active partition has uncommitted transactions or heavy churn, internal downlinks are `DIRTY` and a scan falls back to leaf traversal with snapshot checks, so it does not return uncommitted data.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C34",
+      "claim": "Recovery time with Generic WAL stays close to vanilla PostgreSQL",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "No custom replay logic",
+      "check": "Measure crash recovery time on equal workloads",
+      "section": "9. Comprehensive Trade-off Analysis and Failure Modes",
+      "quote": "**RTO and durability.** Rejecting asynchronous queues and custom resource managers in favor of synchronous local batching and Generic WAL should keep the Recovery Time Objective (RTO) close to that of vanilla PostgreSQL.",
+      "inline_occurrences": 1
+    }
+  ],
+  "unnumbered_tags": [
+    {
+      "status": "derived",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "Evaluating floating-point aggregates across differing internal node partitionings can therefore produce different results for identical ranges."
+    },
+    {
+      "status": "derived",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "With this restriction, aggregate updates never change the byte footprint of internal routing tuples."
+    },
+    {
+      "status": "derived",
+      "section": "1. Mathematical and Algorithmic Foundations",
+      "quote": "This follows from the conservation invariant and associativity."
+    },
+    {
+      "status": "fact",
+      "section": "3. Transaction Isolation, MVCC, and Visibility",
+      "quote": "In early conceptual models of aggregated indexes, it was proposed that a subtree could be evaluated in $O(1)$ by consulting the relation's **Visibility Map** (VM) to check whether all tuples in the subtree are visible."
+    },
+    {
+      "status": "derived",
+      "section": "3. Transaction Isolation, MVCC, and Visibility",
+      "quote": "Closed historical partitions undergo `VACUUM FREEZE`, which makes all internal downlinks `CLEAN`. Queries spanning millions of historical rows then evaluate in $O(\\log N)$ time, bypassing millions of index and heap reads."
+    },
+    {
+      "status": "derived",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "In an aggregated B-tree, inserting a value $v$ into a leaf conceptually requires updating the aggregates along the ancestor spine up to the root."
+    },
+    {
+      "status": "interpretation",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "1. **Synchronous bottom-up locking.** Pushing deltas synchronously from leaf to root inverts the Lehman-Yao top-down lock ordering."
+    },
+    {
+      "status": "hypothesis",
+      "section": "4. Concurrency Control and Write Propagation",
+      "quote": "2. **Deferred aggregation queues (DAQ).** Offloading updates to an asynchronous shared-memory ring buffer processed by background workers fails to preserve ACID guarantees, because the deltas of a committed transaction must be visible to subsequent `READ COMMI..."
+    },
+    {
+      "status": "fact",
+      "section": "5. Crash Recovery and Generic WAL Logging",
+      "quote": "In standard `nbtree`, internal pages are modified rarely (only on splits), which keeps full page image emission minimal."
+    },
+    {
+      "status": "derived",
+      "section": "5. Crash Recovery and Generic WAL Logging",
+      "quote": "1. **Append-only leaf clustering.** In append-mostly workloads, inserts concentrate on the rightmost leaf page, so only the rightmost ancestor spine is touched and post-checkpoint full page images on that spine are limited to about $h$ pages."
+    }
+  ],
+  "references": [
+    {
+      "key": "pgdg2025b",
+      "citation": "PostgreSQL Global Development Group. *nbtree README*, `src/backend/access/nbtree/README`. https://github.com/postgres/postgres/blob/master/src/backend/access/nbtree/README. Accessed 2025-01-01."
+    },
+    {
+      "key": "goldberg1991",
+      "citation": "Goldberg, David. *What Every Computer Scientist Should Know About Floating-Point Arithmetic*. ACM Computing Surveys 23(1), 1991."
+    },
+    {
+      "key": "lehman1981",
+      "citation": "Lehman, Philip L., and S. Bing Yao. *Efficient Locking for Concurrent Operations on B-Trees*. ACM Transactions on Database Systems 6(4), 1981."
+    },
+    {
+      "key": "pgdg2025c",
+      "citation": "PostgreSQL Global Development Group. *PostgreSQL Documentation: Database Page Layout*. https://www.postgresql.org/docs/current/storage-page-layout.html. Accessed 2025-01-01."
+    },
+    {
+      "key": "fenwick1994",
+      "citation": "Fenwick, Peter M. *A New Data Structure for Cumulative Frequency Tables*. Software: Practice and Experience 24(3), 1994."
+    },
+    {
+      "key": "pgdg2025g",
+      "citation": "PostgreSQL Global Development Group. *PostgreSQL Documentation: Custom WAL Resource Managers*. https://www.postgresql.org/docs/current/custom-rmgr.html. Accessed 2025-01-01."
+    },
+    {
+      "key": "pgdg2025a",
+      "citation": "PostgreSQL Global Development Group. *PostgreSQL Documentation: Generic WAL Records*. https://www.postgresql.org/docs/current/generic-wal.html. Accessed 2025-01-01."
+    },
+    {
+      "key": "pgdg2025e",
+      "citation": "PostgreSQL Global Development Group. *PostgreSQL Documentation: Write Ahead Log Configuration*. https://www.postgresql.org/docs/current/runtime-config-wal.html. Accessed 2025-01-01."
+    },
+    {
+      "key": "pgdg2025d",
+      "citation": "PostgreSQL Global Development Group. *PostgreSQL Documentation: Explicit Locking*. https://www.postgresql.org/docs/current/explicit-locking.html. Accessed 2025-01-01."
+    }
+  ],
+  "stats": {
+    "total_claims": 34,
+    "by_status": {
+      "fact": 10,
+      "interpretation": 3,
+      "derived": 7,
+      "hypothesis": 7,
+      "definition": 3,
+      "estimate": 2,
+      "guess": 2
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 10
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

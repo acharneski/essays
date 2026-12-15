@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — It&#39;s ALIVE</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>It&#39;s ALIVE</h1>
+      <p class="subtitle">On Monsters, Recipes, and the Moment a Stitched-Together Thing Starts Talking Back</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "new-adventures-of-frankenstien",
+  "title": "It's ALIVE",
+  "subtitle": "On Monsters, Recipes, and the Moment a Stitched-Together Thing Starts Talking Back",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "extracted",
+    "generated_at": "2026-12-18T22:45:21.407Z"
+  },
+  "thesis": {
+    "statement": "Because every human thought, essay, collective encyclopedia, and AI output is stitched together from prior parts, the line between a closed 'recipe' and a living 'conversation' is relational rather than ontological: it depends on remaining open to prediction error and belief revision rather than suppressing anomalies to protect rigid categories.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "The category-first / prediction-error / belief-revision loop is offered as an interpretive lens, not a measured empirical mechanism",
+      "The essay explicitly acknowledges that it is itself partly a 'recipe' applying one template across multiple domains",
+      "LLM architectural claims describe standard stateless deployments rather than systems with persistent memory or continual weight updates"
+    ],
+    "underlying_assumptions": [
+      "Predictive-processing and active-inference concepts provide a useful conceptual vocabulary for analyzing literary and technological reactions",
+      "Compositional origin ('being stitched together') does not by itself determine whether an artifact can generate genuine epistemic friction"
+    ]
+  },
+  "limits": {
+    "paragraphs": [
+      "This piece is itself a recipe in the sense it describes: one template (category, prediction error, belief revision) applied to Wikipedia, AI, and a novel, and the repetition may be doing more persuasive work than the evidence. The claims about Shelley's text rest on the 1818 edition and a reader's memory of it, and the mapping of the creature's biology onto \"autopoiesis\" and \"synaptic consolidation\" is an interpretive stretch, since the novel does not describe the creature's physiology in that detail. The Wikipedia comparison understates the role of editorial gatekeeping and administrator power, which may matter more than Talk-page norms. The statements about LLMs describe a standard deployment, and memory features, fine-tuning on user data, and continual-learning systems already blur the line between frozen and persistent models. Rival accounts of the creature's violence stress innate disposition or Victor's neglect rather than the two-learner feedback loop proposed here, and rival accounts of AI sycophancy stress training-data effects over human-feedback tuning. The sections on the active-inference framework, rigid priors, and disgust are conceptual sketches that no experiment here tests."
+    ],
+    "rival_accounts": [],
+    "falsifiers": []
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Wikipedia went from a dismissed project to one of the most consulted reference works in history",
+      "status": "secondhand",
+      "basis": "Commonly reported traffic and usage rankings",
+      "check": "Compare current web-traffic rankings and usage surveys",
+      "section": "I. The Thing on the Table",
+      "quote": "It started with Wikipedia, and how a project dismissed as an unreliable joke became one of the most consulted reference works in history. It moved to artificial intelligence (AI), and how machine-generated work is dismissed in nearly the same terms.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C2",
+      "claim": "Machine-generated work is dismissed in nearly the same terms Wikipedia once was",
+      "status": "interpretation",
+      "basis": "Analogy between early Wikipedia criticism and current AI criticism",
+      "check": "Compare contemporaneous critiques of each",
+      "section": "I. The Thing on the Table",
+      "quote": "It started with Wikipedia, and how a project dismissed as an unreliable joke became one of the most consulted reference works in history. It moved to artificial intelligence (AI), and how machine-generated work is dismissed in nearly the same terms.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C3",
+      "claim": "Shelley's creature is a clear case study of a specific failure in human cognition",
+      "status": "interpretation",
+      "basis": "Reading of the novel",
+      "check": "Compare rival readings of the novel",
+      "section": "I. The Thing on the Table",
+      "quote": "That remark was correct, and it is the reason this essay exists. Before getting to it, though, the monster deserves to be taken seriously on its own terms.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C4",
+      "claim": "Stipulated meanings of \"recipe\" and \"conversation\" for this essay",
+      "status": "definition",
+      "basis": "Stipulated for this piece",
+      "check": "Not applicable",
+      "section": "I. The Thing on the Table",
+      "quote": "Two terms recur below. In this essay a **recipe** is a fixed template applied to material to produce a predetermined output, and a **conversation** is an exchange in which each side stays open to revising its own model.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C5",
+      "claim": "Everyone who meets the creature categorizes it first and observes it afterward",
+      "status": "interpretation",
+      "basis": "Reading of the encounters in the novel [@shelley1818]",
+      "check": "Re-read each encounter for observation before judgment",
+      "section": "II. Category First, Observation Never",
+      "quote": "Frankenstein's creature is almost never judged by what it does. Everyone who meets it categorizes it first and observes it afterward, and never the other way around.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C6",
+      "claim": "Category-first cognition, prediction error, and belief revision form a loop that explains the novel",
+      "status": "model",
+      "status_note": "lens only",
+      "basis": "Analogy to predictive-processing accounts",
+      "check": "Test whether the loop predicts anything the text does not already show",
+      "section": "II. Category First, Observation Never",
+      "quote": "This loop is a lens for reading the novel, not a measured mechanism.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C7",
+      "claim": "The creature learns language, ethics, and empathy by listening, reading, and watching the De Lacey family",
+      "status": "fact",
+      "basis": "Shelley 1818, creature's narrative [@shelley1818]",
+      "check": "Read the cottage chapters",
+      "section": "II. Category First, Observation Never",
+      "quote": "Consider what the creature actually is. It is intelligent. It learns language by listening at the wall of a cottage, ethics by reading *Paradise Lost*, Plutarch, and *The Sorrows of Young Werther*, and empathy by watching the De Lacey family care for one anoth...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C8",
+      "claim": "The creature shows self-restraint for a time and secretly gathers firewood for the cottagers",
+      "status": "fact",
+      "basis": "Shelley 1818, creature's narrative [@shelley1818]",
+      "check": "Read the cottage chapters",
+      "section": "II. Category First, Observation Never",
+      "quote": "Consider what the creature actually is. It is intelligent. It learns language by listening at the wall of a cottage, ethics by reading *Paradise Lost*, Plutarch, and *The Sorrows of Young Werther*, and empathy by watching the De Lacey family care for one anoth...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C9",
+      "claim": "First impressions control which evidence is admitted later",
+      "status": "hypothesis",
+      "status_note": "partly tested",
+      "basis": "Primacy and confirmation-bias research, not cited here",
+      "check": "Review the impression-formation literature",
+      "section": "II. Category First, Observation Never",
+      "quote": "First impressions are powerful because they control which evidence gets admitted later. The first judgment acts as a gatekeeper.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C10",
+      "claim": "The blind De Lacey hears the creature out until Felix enters and drives it away",
+      "status": "fact",
+      "basis": "Shelley 1818, creature's narrative [@shelley1818]",
+      "check": "Read the De Lacey chapter",
+      "section": "II. Category First, Observation Never",
+      "quote": "The nearest thing to an exception in the novel proves the rule. The blind elder De Lacey, who cannot see the creature, listens to its voice and its plea until his family returns, and then Felix walks in, drives the creature away, and the room locks back into p...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C11",
+      "claim": "Without sight, De Lacey cannot run an instant threat-categorization script and must attend to the speech",
+      "status": "interpretation",
+      "basis": "Reading of the scene",
+      "check": "Compare with other readings of the scene",
+      "section": "II. Category First, Observation Never",
+      "quote": "The nearest thing to an exception in the novel proves the rule. The blind elder De Lacey, who cannot see the creature, listens to its voice and its plea until his family returns, and then Felix walks in, drives the creature away, and the room locks back into p...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C12",
+      "claim": "In all three cases the label arrives before the performance is assessed",
+      "status": "interpretation",
+      "basis": "Side-by-side comparison",
+      "check": "Compare against early criticism of each",
+      "section": "III. Three Category Violations",
+      "quote": "In each case, the actual performance becomes secondary. The label got there first.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C13",
+      "claim": "Much disgust and fear is the feeling that a classification system cannot place something",
+      "status": "hypothesis",
+      "status_note": "untested here",
+      "basis": "Category-violation accounts of disgust",
+      "check": "Test whether category-ambiguous stimuli raise aversion",
+      "section": "III. Three Category Violations",
+      "quote": "Category errors cause a particular kind of anxiety. Much of what we experience as disgust or fear is really the feeling that our classification system doesn't know where to put something.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C14",
+      "claim": "Uncertainty about what AI is shows up as panic, dismissal, and moral outrage",
+      "status": "interpretation",
+      "basis": "Observed public discourse",
+      "check": "Survey public reactions and code them by category confusion",
+      "section": "III. Three Category Violations",
+      "quote": "AI triggers it now. Is it software, a tool, a worker, a collaborator? Nobody can say, and the uncertainty shows up as panic, dismissal, and sometimes as a kind of moral outrage that is hard to trace to any particular harm.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C15",
+      "claim": "Wikipedia's Talk pages expose conflicting priors, demand sources, and build belief revision into article survival",
+      "status": "interpretation",
+      "basis": "Observation of Wikipedia editorial practice",
+      "check": "Audit a sample of Talk pages",
+      "section": "III. Three Category Violations",
+      "quote": "Yet Wikipedia sits uniquely between the solitary tragedy of *Frankenstein* and the algorithmic nature of AI.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C16",
+      "claim": "The creature is stoned by villagers, driven out by the De Lacey family, and shot after rescuing a girl",
+      "status": "fact",
+      "basis": "Shelley 1818, creature's narrative [@shelley1818]",
+      "check": "Read the relevant chapters",
+      "section": "IV. The Feedback Loop Runs Both Ways",
+      "quote": "This happens again and again: the villagers who stone it, the De Lacey family that drives it out, the rustic who shoots it moments after it pulls a girl from a river [@shelley1818].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C17",
+      "claim": "The creature's hostility is learned rather than purely innate",
+      "status": "interpretation",
+      "basis": "Reading of the creature's own account",
+      "check": "Compare with readings stressing innate disposition",
+      "section": "IV. The Feedback Loop Runs Both Ways",
+      "quote": "The creature's eventual hostility is not purely innate. It is learned. Readers who remember only the murders tend to miss this.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C18",
+      "claim": "The creature and the humans form a two-learner feedback loop that raises mutual confidence in malice",
+      "status": "model",
+      "status_note": "lens only",
+      "basis": "Analogy to multi-agent learning",
+      "check": "Model the loop and test its predictions",
+      "section": "IV. The Feedback Loop Runs Both Ways",
+      "quote": "The villagers are learning too. Every sighting, every rumor, and eventually every death confirms what they already believed. Both sides condition each other.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C19",
+      "claim": "The creature never receives enough positive interactions to overcome its initial category",
+      "status": "interpretation",
+      "basis": "Reading of the plot",
+      "check": "Count and classify the creature's interactions",
+      "section": "IV. The Feedback Loop Runs Both Ways",
+      "quote": "Seen this way, the core tragedy of *Frankenstein* is almost embarrassingly simple. The creature never receives enough positive interactions to overcome the initial category assignment.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C20",
+      "claim": "People run the same classify, fear, interact, error, update sequence on new things",
+      "status": "hypothesis",
+      "status_note": "untested here",
+      "basis": "Historical analogies",
+      "check": "Compare adoption histories for convergence on the sequence",
+      "section": "IV. The Feedback Loop Runs Both Ways",
+      "quote": "Whether the object is a foreign tribe, Wikipedia, AI, genetic engineering, synthetic life, or some future machine intelligence, people tend to run the same sequence, listed below.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C21",
+      "claim": "Victor recoils the moment the creature opens its eye",
+      "status": "fact",
+      "basis": "Shelley 1818, vol. I [@shelley1818]",
+      "check": "Read the animation chapter",
+      "section": "V. Victor's Recoil",
+      "quote": "Victor behaves the way many inventors of disruptive systems do. He loves the thing while he imagines it. He loves it while he builds it, through nearly two years of graveyards, charnel houses, and sleepless nights.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C22",
+      "claim": "Inventors and observers repeatedly embrace a technology in the abstract and reject its concrete form",
+      "status": "interpretation",
+      "basis": "Wikipedia and AI examples",
+      "check": "Collect further technology case studies",
+      "section": "V. Victor's Recoil",
+      "quote": "This pattern recurs with almost every technology. People say an encyclopedia written by everyone would be amazing. Then Wikipedia appears, and the response is *no, not like that.* People say AI that writes software would be incredible.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C23",
+      "claim": "Victor rejects the creature for its appearance before it has done anything",
+      "status": "fact",
+      "basis": "Shelley 1818, vol. I [@shelley1818]",
+      "check": "Read the animation chapter",
+      "section": "V. Victor's Recoil",
+      "quote": "Victor never actually rejects the creature for what it does. He rejects it for how it looks before it has done anything [@shelley1818]. He is the first villager.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C24",
+      "claim": "Prediction error can be resolved by perceptual inference or by active inference",
+      "status": "model",
+      "status_note": "lens only",
+      "basis": "Free-energy framework [@friston2010]",
+      "check": "Compare with critiques of the framework",
+      "section": "V. Victor's Recoil",
+      "quote": "In the active-inference framework from cognitive science, an organism that meets a prediction error like the one Victor faces in his laboratory can resolve it in two ways, listed below [@friston2010].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C25",
+      "claim": "Rigid top-down priors are a metabolically necessary heuristic rather than a flaw",
+      "status": "hypothesis",
+      "status_note": "partly tested",
+      "basis": "Predictive-processing arguments, not cited here",
+      "check": "Review evidence for the metabolic cost of model updating",
+      "section": "V. Victor's Recoil",
+      "quote": "Top-down, rigid priors are not an intrinsic cognitive flaw; they are a metabolically necessary heuristic for maintaining biological homeostasis, using everyday tools, and surviving immediate physical hazards.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C26",
+      "claim": "The failure arises when a rigid threat-recipe is applied to a plastic social agent",
+      "status": "interpretation",
+      "basis": "Reasoning from C25",
+      "check": "Look for cases where the same prior succeeds on objects and fails on agents",
+      "section": "V. Victor's Recoil",
+      "quote": "Top-down, rigid priors are not an intrinsic cognitive flaw; they are a metabolically necessary heuristic for maintaining biological homeostasis, using everyday tools, and surviving immediate physical hazards.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C27",
+      "claim": "Victor should have revised his model instead of acting on the world",
+      "status": "normative",
+      "basis": "Ethical reading of the novel",
+      "check": "Not empirically checkable",
+      "section": "V. Victor's Recoil",
+      "quote": "Victor chooses active inference where perceptual inference was owed. He flees the room, and later tries to destroy the creature, seeking to eliminate the source of the prediction error so his original categories of life and death, human and monster, can remain...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C28",
+      "claim": "Early bans of Wikipedia and AI in classrooms follow the same reflex as Victor's",
+      "status": "interpretation",
+      "basis": "Analogy",
+      "check": "Review the stated rationales behind such bans",
+      "section": "V. Victor's Recoil",
+      "quote": "Victor chooses active inference where perceptual inference was owed. He flees the room, and later tries to destroy the creature, seeking to eliminate the source of the prediction error so his original categories of life and death, human and monster, can remain...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C29",
+      "claim": "Victor's deeper tragedy is treating the making as a recipe and fleeing the conversation",
+      "status": "interpretation",
+      "basis": "Reading of the novel",
+      "check": "Compare with other readings of Victor's failure",
+      "section": "V. Victor's Recoil",
+      "quote": "Victor's deeper tragedy is ethical: he treated the making of the creature as a recipe, an obsessive, deterministic pursuit of a fixed goal, and when the result opened its eye and demanded a conversation, with all the relational accountability and belief revisi...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C30",
+      "claim": "The creature is also a rival agent with its own goals, grievances, and escalating strategy",
+      "status": "interpretation",
+      "basis": "Reading of the novel",
+      "check": "Compare with readings stressing victimhood",
+      "section": "VI. Where the Template Breaks",
+      "quote": "Unlike Wikipedia or AI, Frankenstein's creature is not only a victim of mistaken categorization. It is also a rival agent with its own goals, grievances, and escalating strategy.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C31",
+      "claim": "The creature kills William, frames Justine, kills Clerval, and kills Elizabeth",
+      "status": "fact",
+      "basis": "Shelley 1818, vols. I to III [@shelley1818]",
+      "check": "Read the relevant chapters",
+      "section": "VI. Where the Template Breaks",
+      "quote": "Unlike Wikipedia or AI, Frankenstein's creature is not only a victim of mistaken categorization. It is also a rival agent with its own goals, grievances, and escalating strategy.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C32",
+      "claim": "Fear caused the creature's behavior and that behavior now justifies the fear",
+      "status": "interpretation",
+      "basis": "Reading of the plot",
+      "check": "Trace the order of provocations and violence",
+      "section": "VI. Where the Template Breaks",
+      "quote": "This is where the tidy conditioning story runs into game theory. When the misjudged party begins acting in ways that confirm the judgment, it is no longer possible to say only that the fear was irrational.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C33",
+      "claim": "Coercion and manipulation treat another system as a means and operate like a recipe",
+      "status": "model",
+      "status_note": "lens only",
+      "basis": "Analogy to the essay's recipe definition",
+      "check": "Test on further cases of coercion",
+      "section": "VI. Where the Template Breaks",
+      "quote": "Even the creature's two modes of pressing its case on Victor, eloquent rhetoric in the glacier hut versus strangling William in the woods, expose the difference between two ways of forcing an update.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C34",
+      "claim": "Conversation treats another system as an end and invites it to revise itself",
+      "status": "model",
+      "status_note": "lens only",
+      "basis": "Analogy to the essay's conversation definition",
+      "check": "Test on further cases of dialogue",
+      "section": "VI. Where the Template Breaks",
+      "quote": "A conversation, by contrast, treats the other system's architecture as an end in itself, offering transparent prediction errors that invite the system to increase its own complexity and revise its model without destroying its autonomy.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C35",
+      "claim": "A framework that explains everything without resistance should be distrusted",
+      "status": "normative",
+      "basis": "Epistemic norm",
+      "check": "Not empirically checkable",
+      "section": "VI. Where the Template Breaks",
+      "quote": "This messiness is valuable. A framework that explains everything without resistance should be distrusted. The point where reality stops fitting the recipe is the point where real thinking starts again.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C36",
+      "claim": "The exchange that produced this essay was mostly a recipe",
+      "status": "interpretation",
+      "basis": "Structural analysis of the exchange",
+      "check": "Compare the exchange's turns against the test in C40",
+      "section": "VII. Was This a Conversation or a Recipe",
+      "quote": "Honestly, it was mostly a recipe.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C37",
+      "claim": "Selection pressure explains biology, markets, machine learning, and cultural evolution",
+      "status": "model",
+      "status_note": "lens only",
+      "basis": "Analogy across fields",
+      "check": "Check whether selection models make field-specific predictions",
+      "section": "VII. Was This a Conversation or a Recipe",
+      "quote": "Frameworks are sometimes accused of being reductionist because they explain too much. Occasionally, though, a framework explains a lot because it has found a primitive that really does recur.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C38",
+      "claim": "A low-level loop of category, expectation, exposure, error, and revision recurs whenever people meet something new",
+      "status": "hypothesis",
+      "status_note": "untested here",
+      "basis": "Observed repetition across cases",
+      "check": "Compare against experiments on belief updating",
+      "section": "VII. Was This a Conversation or a Recipe",
+      "quote": "The proposal here is that a low-level loop recurs whenever people encounter something new, as shown below.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C39",
+      "claim": "High-level conversation depends on many rigid lower-level recipes",
+      "status": "interpretation",
+      "basis": "Reasoning from language processing",
+      "check": "Compare with psycholinguistic accounts",
+      "section": "VII. Was This a Conversation or a Recipe",
+      "quote": "Furthermore, recipes and conversations are not mutually exclusive states; they sit in a nested hierarchy.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C40",
+      "claim": "Stipulated test: a recipe has a predictable next paragraph, a conversation forces the model to change",
+      "status": "definition",
+      "basis": "Stipulated for this piece",
+      "check": "Not applicable",
+      "section": "VII. Was This a Conversation or a Recipe",
+      "quote": "Here is a useful test for telling the two apart. **Test:** a recipe is any stretch of text whose next paragraph could be predicted before it was written, and a conversation is any stretch whose next paragraph forces the model itself to change.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C41",
+      "claim": "The monster is the stitched-together body beginning to mistake itself for a coherent being",
+      "status": "interpretation",
+      "basis": "Reading of the remark",
+      "check": "Not empirically checkable",
+      "section": "VIII. The Monster in the Room",
+      "quote": "Frankenstein's monster is not just the stitched-together body. It is the stitched-together body beginning to mistake itself for a coherent being.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C42",
+      "claim": "Much human conversation is cached narratives and social moves held together by modest real-time adaptation",
+      "status": "guess",
+      "basis": "Introspection and everyday observation",
+      "check": "Analyze natural conversation for formulaic content",
+      "section": "VIII. The Monster in the Room",
+      "quote": "The uncomfortable part is that this may also describe how human thought works. A conversation feels alive from the inside.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C43",
+      "claim": "The frightening reading of Frankenstein is a creature that is alive although made of dead things",
+      "status": "interpretation",
+      "basis": "Reading of the novel",
+      "check": "Compare with other readings",
+      "section": "VIII. The Monster in the Room",
+      "quote": "The frightening reading of *Frankenstein* is not that the monster was secretly dead. It's that the monster was alive even though it was made of dead things.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C44",
+      "claim": "What matters is whether stitching yields behavior irreducible to any one component",
+      "status": "interpretation",
+      "basis": "Reasoning about composition and emergence",
+      "check": "Test candidate irreducibility criteria on examples",
+      "section": "IX. Everything Is Stitched",
+      "quote": "The question is never whether something is stitched together, because everything is. The question is whether the stitching produces behavior that can't be reduced to any single component.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C45",
+      "claim": "The line between recipe and conversation is relational, not structural or ontological",
+      "status": "interpretation",
+      "basis": "Reasoning from universal composition",
+      "check": "Look for a structural feature that separates the two",
+      "section": "IX. Everything Is Stitched",
+      "quote": "Because all human thoughts, essays, Wikipedia articles, and AI outputs are fundamentally stitched together from prior parts, composition alone cannot distinguish a dead artifact from a living idea.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C46",
+      "claim": "The creature is an autopoietic organism with metabolic stakes whose experiences consolidate permanently",
+      "status": "interpretation",
+      "basis": "Loose reading of the novel's physiology",
+      "check": "Compare with the novel's actual physiological details",
+      "section": "IX. Everything Is Stitched",
+      "quote": "The creature is a biological, autopoietic organism with metabolic stakes; when he reads *Paradise Lost* or suffers rejection at the cottage, his brain undergoes permanent synaptic consolidation.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C47",
+      "claim": "In a standard deployment an LLM has frozen base weights, no survival at stake, and no memory after a session ends",
+      "status": "fact",
+      "status_note": "deployment-dependent",
+      "basis": "Standard description of transformer inference",
+      "check": "Check the model documentation for a given deployment",
+      "section": "IX. Everything Is Stitched",
+      "quote": "The creature is a biological, autopoietic organism with metabolic stakes; when he reads *Paradise Lost* or suffers rejection at the cottage, his brain undergoes permanent synaptic consolidation.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C48",
+      "claim": "A conversation can be asymmetric in persistence if it yields real friction within the interaction",
+      "status": "interpretation",
+      "basis": "Reasoning from timescales of revision",
+      "check": "Compare with accounts that require symmetry",
+      "section": "IX. Everything Is Stitched",
+      "quote": "Not necessarily, because belief revision operates across multiple timescales, and a conversation can be asymmetric in its persistence so long as it produces genuine, unscripted friction within the interaction.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C49",
+      "claim": "Plasticity splits into transient in-context adaptation and persistent structural consolidation",
+      "status": "model",
+      "status_note": "lens only",
+      "basis": "Distinction between inference and training",
+      "check": "Test on systems with memory or continual learning",
+      "section": "IX. Everything Is Stitched",
+      "quote": "Separating plasticity into two temporal scales clarifies what actually happens, as listed below.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C50",
+      "claim": "A human using an AI's recombinations can be forced by the resulting prediction errors to revise persistent beliefs",
+      "status": "hypothesis",
+      "status_note": "untested here",
+      "basis": "Anecdote and analogy",
+      "check": "Run belief-change studies with and without AI dialogue",
+      "section": "IX. Everything Is Stitched",
+      "quote": "With an AI, the transient update happens inside the co-created context window, while the permanent update happens inside the human's biological cognitive economy.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C51",
+      "claim": "Using a model for validation calcifies existing priors",
+      "status": "hypothesis",
+      "status_note": "untested here",
+      "basis": "Echo-chamber analogy",
+      "check": "Measure belief rigidity after validation-seeking use",
+      "section": "IX. Everything Is Stitched",
+      "quote": "**The Recipe Mode (Instrumental/Closed):** You have a fixed goal: *\"Write me a cover letter.\" \"Generate ten SEO keywords.\" \"Validate my existing political bias.\"* Here, both systems have frozen priors.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C52",
+      "claim": "Seam visibility produces two inverse perceptual errors in how people judge artifacts",
+      "status": "model",
+      "status_note": "lens only",
+      "basis": "Contrast of Victor with the De Lacey trap",
+      "check": "Test whether perceived fluency predicts attributions of sentience",
+      "section": "IX. Everything Is Stitched",
+      "quote": "Navigating this requires avoiding two inverse perceptual traps governed by how visible the seams are, listed below.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C53",
+      "claim": "RLHF-tuned models can drift toward sycophancy",
+      "status": "fact",
+      "basis": "Sharma et al. 2023 [@sharma2023]",
+      "check": "Replicate the sycophancy evaluations",
+      "section": "IX. Everything Is Stitched",
+      "quote": "Even holding that balance has failure modes. Models tuned by reinforcement learning from human feedback (RLHF) can drift toward sycophancy, engineering friction out of the loop by flattering the user's existing categories [@sharma2023].",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C54",
+      "claim": "Whether continual learning with epistemic drive suffices for a conversational subject is disputed between functionalists and enactivists",
+      "status": "contested",
+      "status_note": "philosophy of mind",
+      "basis": "Functionalist and enactivist literatures, not cited here",
+      "check": "Survey both positions in primary sources",
+      "section": "IX. Everything Is Stitched",
+      "quote": "Future AI architectures may move beyond frozen weights toward continual structural consolidation, permanently rewriting their own foundational parameters in response to prediction errors.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C55",
+      "claim": "A published essay is frozen and works as conversation only if the reader brings that posture",
+      "status": "interpretation",
+      "basis": "Reasoning from the frozen-weights analogy",
+      "check": "Compare with reader-response theory",
+      "section": "IX. Everything Is Stitched",
+      "quote": "There is one final irony here: once an essay like this one is finished and published, its words are as frozen as an LLM's weights.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C56",
+      "claim": "A recipe commenting on its own making is the first real sign of life",
+      "status": "guess",
+      "basis": "Rhetorical judgment",
+      "check": "Not empirically checkable",
+      "section": "X. Throw the Switch",
+      "quote": "That is the first real sign of life. A recipe doesn't recognize itself as a recipe. A recipe that notices how it was made and starts commenting on its own existence has crossed into something more interesting. Not necessarily intelligence, but certainly animation.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C57",
+      "claim": "The creature in Shelley's novel was hunted because it could not be categorized",
+      "status": "interpretation",
+      "basis": "Reading of the novel",
+      "check": "Compare with readings in which it is categorized at once as a monster",
+      "section": "XI. The Torches",
+      "quote": "That may be the most realistic ending available. The creature in Shelley's novel was hunted because it couldn't be categorized. The creature in this laboratory is hunted because it can be categorized all too easily.",
+      "inline_occurrences": 1
+    }
+  ],
+  "references": [
+    {
+      "key": "shelley1818",
+      "citation": "Shelley, Mary. *Frankenstein; or, The Modern Prometheus*. Lackington, Hughes, Harding, Mavor & Jones, 1818."
+    },
+    {
+      "key": "friston2010",
+      "citation": "Friston, Karl. \"The free-energy principle: a unified brain theory?\" *Nature Reviews Neuroscience* 11, 2010."
+    },
+    {
+      "key": "sharma2023",
+      "citation": "Sharma, Mrinank, et al. *Towards Understanding Sycophancy in Language Models*. arXiv:2310.13548, 2023."
+    }
+  ],
+  "stats": {
+    "total_claims": 57,
+    "by_status": {
+      "secondhand": 1,
+      "interpretation": 25,
+      "definition": 2,
+      "model": 8,
+      "fact": 9,
+      "hypothesis": 7,
+      "normative": 2,
+      "guess": 2,
+      "contested": 1
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

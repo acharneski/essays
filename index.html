@@ -1,46 +1,817 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Essays</title>
-  <style>
-    body { font-family: Georgia, serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
-    input { width: 100%; padding: .5rem; font-size: 1rem; margin-bottom: 1rem; box-sizing: border-box; }
-    ul { list-style: none; padding: 0; }
-    li { padding: .4rem 0; border-bottom: 1px solid #eee; }
-    a { color: #0b5cad; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .tag { font-size: .7rem; color: #666; border: 1px solid #ccc; border-radius: 3px; padding: 0 .3rem; margin-left: .5rem; }
-  </style>
-</head>
-<body>
-  <h1>Essays</h1>
-  <input id="filter" type="search" placeholder="Filter…">
-  <ul id="list"></ul>
-  <script src="manifest.js"></script>
-  <script>
-    const list = document.getElementById('list');
-    const { ESSAYS, hrefFor, isMarkdown } = EssayManifest;
-    const sorted = [...ESSAYS].sort((a, b) => a.title.localeCompare(b.title));
-    for (const e of sorted) {
-      const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = hrefFor(e);
-      a.textContent = e.title;
-      li.appendChild(a);
-      if (isMarkdown(e.file)) {
-        const t = document.createElement('span');
-        t.className = 'tag';
-        t.textContent = 'md';
-        li.appendChild(t);
-      }
-      list.appendChild(li);
-    }
-    document.getElementById('filter').addEventListener('input', (ev) => {
-      const q = ev.target.value.toLowerCase();
-      for (const li of list.children) li.hidden = !li.textContent.toLowerCase().includes(q);
-    });
-  </script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta
+      name="keywords"
+      content="essays, systems thinking, incentives, institutions, AI alignment, philosophy, physics, databases, speculative fiction, epistemic ledger"
+    />
+    <meta
+      name="description"
+      content="Cognotik Essays — an interactive 3D literary library and idea constellation of essays on systems, incentives, institutions, physics, and the things we build."
+    />
+    <title>Cognotik Essays — Interactive 3D Library &amp; Idea Constellation</title>
+    <link rel="canonical" href="https://essays.cognotik.com/" />
+    <link rel="alternate" type="application/rss+xml" title="Cognotik Essays RSS Feed" href="https://essays.cognotik.com/feed.xml" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cognotik Essays" />
+    <meta property="og:title" content="Cognotik Essays — Interactive 3D Library" />
+    <meta
+      property="og:description"
+      content="Essays on systems, incentives, institutions, physics, and minds — explore the 3D bookshelf, reading room, and cross-referenced idea constellation."
+    />
+    <meta property="og:url" content="https://essays.cognotik.com/" />
+    <meta property="og:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cognotik Essays — Systems, Incentives, and the Things We Build" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cognotik Essays — Interactive 3D Library" />
+    <meta
+      name="twitter:description"
+      content="Essays on systems, incentives, institutions, physics, and the things we build."
+    />
+    <meta name="twitter:image" content="https://essays.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Cognotik Essays — Systems, Incentives, and the Things We Build" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Pre-first-paint theme boot -->
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const root = document.documentElement;
+          const lightSet = new Set(['light', 'warm', 'sakura', 'oceanic', 'solarized', 'lavender']);
+          if (choice && choice !== 'auto' && choice !== 'system') {
+            root.setAttribute('data-theme', choice);
+            root.dataset.themeScheme = lightSet.has(choice) ? 'light' : 'dark';
+          } else {
+            const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.themeScheme = dark ? 'dark' : 'light';
+          }
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.dataset.themeChoice = 'auto';
+          document.documentElement.dataset.themeScheme = 'dark';
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/essays-gateway.css" />
+    <link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
+
+    <!-- Structured data -->
+    <!-- SEO:INDEX-JSONLD:START -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://essays.cognotik.com/#website","url":"https://essays.cognotik.com/","name":"Cognotik Essays","description":"Essays on systems, incentives, institutions, mathematics, physics, and the machines writing some of these words.","inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://essays.cognotik.com/?q={search_term_string}"},"query-input":"required name=search_term_string"},"publisher":{"@id":"https://essays.cognotik.com/#org"}},{"@type":"Organization","@id":"https://essays.cognotik.com/#org","name":"Cognotik Essays","url":"https://essays.cognotik.com/","logo":{"@type":"ImageObject","url":"https://essays.cognotik.com/icons/icon-512.png"},"sameAs":["https://github.com/acharneski/essays","https://games.cognotik.com/","https://math.cognotik.com/","https://tools.cognotik.com/"]},{"@type":"CollectionPage","@id":"https://essays.cognotik.com/#webpage","url":"https://essays.cognotik.com/","name":"Cognotik Essays","description":"An interactive 3D literary library and idea constellation of essays on systems, incentives, institutions, physics, and the things we build.","isPartOf":{"@id":"https://essays.cognotik.com/#website"},"mainEntity":{"@id":"https://essays.cognotik.com/#itemlist"}},{"@type":"ItemList","@id":"https://essays.cognotik.com/#itemlist","name":"Cognotik Essays Collection","numberOfItems":86,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://essays.cognotik.com/articles/divine-apprentice/","name":"How I Learned to Stop Worrying and Love the Maths"},{"@type":"ListItem","position":2,"url":"https://essays.cognotik.com/articles/new-adventures-of-socrates/","name":"The New Adventures of Socrates"},{"@type":"ListItem","position":3,"url":"https://essays.cognotik.com/articles/new-adventures-of-frankenstien/","name":"It's ALIVE"},{"@type":"ListItem","position":4,"url":"https://essays.cognotik.com/articles/the-letter-that-makes-no-sound/","name":"The Letter That Makes No Sound"},{"@type":"ListItem","position":5,"url":"https://essays.cognotik.com/articles/new-adventures-of-mr-meeseeks/","name":"The New Adventures of Mr. Meeseeks"},{"@type":"ListItem","position":6,"url":"https://essays.cognotik.com/articles/cover-our-ass/","name":"The Church of CYA"},{"@type":"ListItem","position":7,"url":"https://essays.cognotik.com/articles/genocide-of-fathers/","name":"Who Decides Who Counts: Ohio's Family Courts and the Architecture of Managed Persons"},{"@type":"ListItem","position":8,"url":"https://essays.cognotik.com/articles/least-entropy-morality/","name":"The Alignment Manifesto"},{"@type":"ListItem","position":9,"url":"https://essays.cognotik.com/articles/right-to-be-recomputed/","name":"The Right to Be Recomputed"},{"@type":"ListItem","position":10,"url":"https://essays.cognotik.com/articles/the-right-to-make-promises/","name":"The Right to Make Promises"},{"@type":"ListItem","position":11,"url":"https://essays.cognotik.com/articles/the-collapse-of-authority-guilds/","name":"The Collapse of Authority Guilds"},{"@type":"ListItem","position":12,"url":"https://essays.cognotik.com/articles/socratic-education/","name":"The Socratic Machine: Designing an Agentic Education System"},{"@type":"ListItem","position":13,"url":"https://essays.cognotik.com/articles/the-trail-that-learned-to-walk/","name":"The Trail That Learned to Walk"},{"@type":"ListItem","position":14,"url":"https://essays.cognotik.com/articles/unwrapping-christmas/","name":"Unwrapping Christmas: The Myth, the Machine, and the Virtues We Gave Away"},{"@type":"ListItem","position":15,"url":"https://essays.cognotik.com/articles/uninvited-guest-soft-rings/","name":"Soft Rings"},{"@type":"ListItem","position":16,"url":"https://essays.cognotik.com/articles/after-man/","name":"The Quiet Ridge"},{"@type":"ListItem","position":17,"url":"https://essays.cognotik.com/articles/local-physics/","name":"Spacetime as Precipitate"},{"@type":"ListItem","position":18,"url":"https://essays.cognotik.com/articles/embedding-and-physics/","name":"Embeddings from a Physicist"},{"@type":"ListItem","position":19,"url":"https://essays.cognotik.com/articles/the-aggregated-b-tree-implementing-native-prefix-aggregate-indexes-in/","name":"The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL"},{"@type":"ListItem","position":20,"url":"https://essays.cognotik.com/articles/how-to-clean-your-room-like-a-champion/","name":"How to Clean Your Room (Like a Champion!)"},{"@type":"ListItem","position":21,"url":"https://essays.cognotik.com/articles/a-symmetric-instrument-inside-an-asymmetric-theory/","name":"A Symmetric Instrument Inside an Asymmetric Theory"},{"@type":"ListItem","position":22,"url":"https://essays.cognotik.com/articles/a-unified-field-theory-of-political-dynamics/","name":"A Unified Field Theory of Political Dynamics"},{"@type":"ListItem","position":23,"url":"https://essays.cognotik.com/articles/alignment-as-cover-story/","name":"Alignment as Cover Story: What AI Policy Is Actually Optimizing"},{"@type":"ListItem","position":24,"url":"https://essays.cognotik.com/articles/alignment-is-not-one-problem/","name":"Alignment Is Not One Problem"},{"@type":"ListItem","position":25,"url":"https://essays.cognotik.com/articles/autorepair-the-hidden-engine-of-novelty-utility-and-persistence/","name":"Autorepair: The Hidden Engine of Novelty, Utility, and Persistence"},{"@type":"ListItem","position":26,"url":"https://essays.cognotik.com/articles/born-again-software-freedom-after-cheap-reconstruction/","name":"Born Again: Software Freedom After Cheap Reconstruction"},{"@type":"ListItem","position":27,"url":"https://essays.cognotik.com/articles/compiling-the-discontinuities-coordination-depth-toolkit-maturation-and/","name":"Compiling the Discontinuities: Coordination Depth, Toolkit Maturation, and the Declining Rate of Evolutionary Primitives"},{"@type":"ListItem","position":28,"url":"https://essays.cognotik.com/articles/complex-analysis-for-neural-networks/","name":"Complex Analysis for Neural Networks"},{"@type":"ListItem","position":29,"url":"https://essays.cognotik.com/articles/compression-collapse-and-the-moral-geometry-of-detail/","name":"Compression, Collapse, and the Moral Geometry of Detail"},{"@type":"ListItem","position":30,"url":"https://essays.cognotik.com/articles/consensual-absurdity-notes-toward-a-theory-of-agreed-upon-nonsense/","name":"Consensual Absurdity: Notes Toward a Theory of Agreed-Upon Nonsense"},{"@type":"ListItem","position":31,"url":"https://essays.cognotik.com/articles/contractive-knot-theory-knots-as-persistent-forms-of-slack-elimination/","name":"Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination"},{"@type":"ListItem","position":32,"url":"https://essays.cognotik.com/articles/coupled-uncertain-decision-trees-algorithm-specification-and-experiment/","name":"Coupled Uncertain Decision Trees: Algorithm Specification and Experiment Plan"},{"@type":"ListItem","position":33,"url":"https://essays.cognotik.com/articles/credibility-follows-evidence/","name":"Credibility Follows Evidence"},{"@type":"ListItem","position":34,"url":"https://essays.cognotik.com/articles/datacalculator-design/","name":"DataCalculator: Design"},{"@type":"ListItem","position":35,"url":"https://essays.cognotik.com/articles/designing-a-puppy-app-for-humans-who-forget/","name":"Designing a Puppy App for Humans Who Forget"},{"@type":"ListItem","position":36,"url":"https://essays.cognotik.com/articles/ending-family-law/","name":"Ending Family Law"},{"@type":"ListItem","position":37,"url":"https://essays.cognotik.com/articles/every-word-an-exhibit/","name":"Every Word an Exhibit"},{"@type":"ListItem","position":38,"url":"https://essays.cognotik.com/articles/expanse-a-workbench-for-sculpting-backronyms/","name":"Expanse: A Workbench for Sculpting Backronyms"},{"@type":"ListItem","position":39,"url":"https://essays.cognotik.com/articles/fish-people-becoming-gods/","name":"Fish People Becoming Gods"},{"@type":"ListItem","position":40,"url":"https://essays.cognotik.com/articles/fuck-off-and-die/","name":"Fuck Off and Die."},{"@type":"ListItem","position":41,"url":"https://essays.cognotik.com/articles/good-and-evil-a-structural-essay/","name":"Good and Evil: A Structural Essay"},{"@type":"ListItem","position":42,"url":"https://essays.cognotik.com/articles/group-typed-tensors-research-plan/","name":"Group-Typed Tensors and Relaxed Representations: A Research Plan"},{"@type":"ListItem","position":43,"url":"https://essays.cognotik.com/articles/how-not-to-end-a-war-appomattox-versailles/","name":"How Not to End a War: Appomattox, Versailles, and the Politics of Unfinished Peace"},{"@type":"ListItem","position":44,"url":"https://essays.cognotik.com/articles/how-we-are-building-hal/","name":"How We Are Building HAL"},{"@type":"ListItem","position":45,"url":"https://essays.cognotik.com/articles/in-gods-image/","name":"In God's Image"},{"@type":"ListItem","position":46,"url":"https://essays.cognotik.com/articles/income-you-dont-have/","name":"Income You Don't Have"},{"@type":"ListItem","position":47,"url":"https://essays.cognotik.com/articles/keeping-things-stable/","name":"Keeping Things Stable"},{"@type":"ListItem","position":48,"url":"https://essays.cognotik.com/articles/law-and-violence-the-mortar-and-the-monopoly/","name":"Law and Violence: The Mortar and the Monopoly"},{"@type":"ListItem","position":49,"url":"https://essays.cognotik.com/articles/markdown2-a-specification-for-typed-recursively-composable-markdown/","name":"Markdown2: A Specification for Typed, Recursively Composable Markdown"},{"@type":"ListItem","position":50,"url":"https://essays.cognotik.com/articles/not-my-circus-not-my-monkeys/","name":"Not My Circus, Not My Monkeys"},{"@type":"ListItem","position":51,"url":"https://essays.cognotik.com/articles/on-war-crime-and-the-singularity/","name":"On War, Crime, and the Singularity"},{"@type":"ListItem","position":52,"url":"https://essays.cognotik.com/articles/paying-to-be-watched/","name":"Paying to Be Watched"},{"@type":"ListItem","position":53,"url":"https://essays.cognotik.com/articles/permissioned-compassion-fatherhood-synthetic-care-and-the-post-labor/","name":"Permissioned Compassion: Fatherhood, Synthetic Care, and the Post-Labor Double Bind"},{"@type":"ListItem","position":54,"url":"https://essays.cognotik.com/articles/please-sir-may-i-have-some-more/","name":"Please, Sir, May I Have Some More?"},{"@type":"ListItem","position":55,"url":"https://essays.cognotik.com/articles/residual-volume-coding-geometric-measure-as-the-probability-algebra-of/","name":"Residual-Volume Coding: Geometric Measure as the Probability Algebra of Decision Trees"},{"@type":"ListItem","position":56,"url":"https://essays.cognotik.com/articles/show-me-the-work/","name":"Show Me the Work"},{"@type":"ListItem","position":57,"url":"https://essays.cognotik.com/articles/signposts-structure-description-and-the-edges-of-analytical-closure/","name":"Signposts: Structure, Description, and the Edges of Analytical Closure"},{"@type":"ListItem","position":58,"url":"https://essays.cognotik.com/articles/slophistry/","name":"Slophistry"},{"@type":"ListItem","position":59,"url":"https://essays.cognotik.com/articles/splitting-the-baby/","name":"Splitting the Baby"},{"@type":"ListItem","position":60,"url":"https://essays.cognotik.com/articles/aggregated-b-tree-postgresql-extended/","name":"The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL"},{"@type":"ListItem","position":61,"url":"https://essays.cognotik.com/articles/the-anchor-and-the-tribe/","name":"The Anchor and the Tribe"},{"@type":"ListItem","position":62,"url":"https://essays.cognotik.com/articles/the-architecture-of-adversity/","name":"The Architecture of Adversity"},{"@type":"ListItem","position":63,"url":"https://essays.cognotik.com/articles/the-arithmetic-of-the-troop-what-monkeys-know-without-knowing-they-know/","name":"The Arithmetic of the Troop: What Monkeys Know Without Knowing They Know It"},{"@type":"ListItem","position":64,"url":"https://essays.cognotik.com/articles/the-church-of-cya/","name":"The Church of CYA"},{"@type":"ListItem","position":65,"url":"https://essays.cognotik.com/articles/the-clerk-comes-back/","name":"The Clerk Comes Back"},{"@type":"ListItem","position":66,"url":"https://essays.cognotik.com/articles/conservation-of-blame/","name":"The Conservation of Blame"},{"@type":"ListItem","position":67,"url":"https://essays.cognotik.com/articles/the-ego-manifesto/","name":"The Ego Manifesto"},{"@type":"ListItem","position":68,"url":"https://essays.cognotik.com/articles/errata/","name":"The Errata Page"},{"@type":"ListItem","position":69,"url":"https://essays.cognotik.com/articles/the-ethics-of-wealth/","name":"The Ethics of Wealth: Control, Capture, and the Story We Tell Ourselves"},{"@type":"ListItem","position":70,"url":"https://essays.cognotik.com/articles/the-executable-theory-laboratory/","name":"The Executable Theory Laboratory"},{"@type":"ListItem","position":71,"url":"https://essays.cognotik.com/articles/the-fire-hawk-problem-beneficiaries-causes-and-the-management-of-a/","name":"The Fire Hawk Problem: Beneficiaries, Causes, and the Management of a Burning Forest"},{"@type":"ListItem","position":72,"url":"https://essays.cognotik.com/articles/the-function-not-the-failure/","name":"The Function, Not the Failure"},{"@type":"ListItem","position":73,"url":"https://essays.cognotik.com/articles/the-garbage-collector/","name":"The Garbage Collector"},{"@type":"ListItem","position":74,"url":"https://essays.cognotik.com/articles/the-hypocrisy-of-always-believe-women/","name":"The Hypocrisy of \"Always Believe Women\": How a Corrective Slogan Became a Corrosive Doctrine"},{"@type":"ListItem","position":75,"url":"https://essays.cognotik.com/articles/the-last-librarian-a-preppers-perspective-on-ai-alignment/","name":"The Last Librarian: A Prepper's Perspective on AI Alignment"},{"@type":"ListItem","position":76,"url":"https://essays.cognotik.com/articles/the-mesh-and-the-order-morality-without-metaphysics/","name":"The Mesh and the Order: Morality Without Metaphysics"},{"@type":"ListItem","position":77,"url":"https://essays.cognotik.com/articles/the-missing-tablet/","name":"The Missing Tablet"},{"@type":"ListItem","position":78,"url":"https://essays.cognotik.com/articles/the-mortar-problem/","name":"The Mortar Problem"},{"@type":"ListItem","position":79,"url":"https://essays.cognotik.com/articles/the-palace-and-the-library/","name":"The Palace and the Library"},{"@type":"ListItem","position":80,"url":"https://essays.cognotik.com/articles/the-second-arrow/","name":"The Second Arrow"},{"@type":"ListItem","position":81,"url":"https://essays.cognotik.com/articles/the-second-household/","name":"The Second Household"},{"@type":"ListItem","position":82,"url":"https://essays.cognotik.com/articles/the-standard-schedule/","name":"The Standard Schedule"},{"@type":"ListItem","position":83,"url":"https://essays.cognotik.com/articles/the-status-bonding-sentence/","name":"The Status-Bonding Sentence"},{"@type":"ListItem","position":84,"url":"https://essays.cognotik.com/articles/two-sets-of-books/","name":"Two Sets of Books"},{"@type":"ListItem","position":85,"url":"https://essays.cognotik.com/articles/welcome-to-earth-here-is-your-handbook/","name":"Welcome to Earth! Here Is Your Handbook..."},{"@type":"ListItem","position":86,"url":"https://essays.cognotik.com/articles/who-decides-who-counts/","name":"Who Decides Who Counts"}]}]}</script>
+    <!-- SEO:INDEX-JSONLD:END -->
+  </head>
+
+  <body>
+    <!-- ── Full-Viewport 3D Library & Idea Constellation Stage ── -->
+    <main
+      id="library-stage"
+      class="library-stage"
+      aria-label="Interactive 3D Literary Library"
+    >
+      <canvas
+        id="library-canvas"
+        class="library-canvas"
+        aria-label="3D Essays Bookshelf and Idea Constellation"
+      ></canvas>
+      <div class="stage-vignette" aria-hidden="true"></div>
+    </main>
+
+    <!-- ── Floating Top Navigation Bar ── -->
+    <header class="gateway-nav">
+      <a class="gateway-brand" href="index.html" aria-label="Cognotik Essays Home">
+        <span class="brand-glyph" aria-hidden="true">§</span>
+        <span class="brand-text">Cognotik Essays</span>
+      </a>
+
+      <!-- Live Search -->
+      <div class="library-search-wrap">
+        <span class="library-search-icon" aria-hidden="true">⌕</span>
+        <label class="sr-only" for="library-search">Search essays by title, slug, or description</label>
+        <input
+          id="library-search"
+          type="search"
+          class="library-search-input"
+          placeholder="Search title, slug, description… (/)"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button
+          type="button"
+          class="library-search-count"
+          id="library-search-count"
+          title="Toggle search results list"
+          hidden
+        ></button>
+        <button
+          type="button"
+          class="library-search-clear"
+          id="library-search-clear"
+          aria-label="Clear search"
+          hidden
+        >
+          ✕
+        </button>
+      </div>
+
+      <span class="nav-spacer"></span>
+
+      <button
+        type="button"
+        class="nav-pill"
+        id="open-catalog-btn"
+        title="Open flat searchable essay catalog"
+      >
+        <span aria-hidden="true">▦</span>
+        <span class="hide-mobile">Catalog</span>
+      </button>
+
+      <!-- Settings Popout (View + Colour Theme) -->
+      <div class="nav-popout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="settings-toggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="settings-menu"
+          title="View &amp; theme settings (T)"
+        >
+          <span aria-hidden="true">⚙</span>
+          <span class="hide-mobile">Settings</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
+
+        <div
+          class="nav-popout-panel nav-popout-settings"
+          id="settings-menu"
+          role="dialog"
+          aria-label="Library settings"
+          hidden
+        >
+          <div class="popout-section">
+            <p class="popout-section-title">View</p>
+            <div class="layout-switcher" role="group" aria-label="Library view">
+              <button
+                type="button"
+                class="layout-btn is-active"
+                data-layout="library"
+                aria-pressed="true"
+              >
+                Bookshelf
+              </button>
+              <button type="button" class="layout-btn" data-layout="gallery" aria-pressed="false">
+                Reading Room
+              </button>
+              <button
+                type="button"
+                class="layout-btn"
+                data-layout="constellation"
+                aria-pressed="false"
+              >
+                Idea Graph
+              </button>
+            </div>
+          </div>
+
+          <div class="popout-divider" aria-hidden="true"></div>
+
+          <div class="popout-section">
+            <div
+              class="theme-menu-inline"
+              id="theme-menu"
+              data-inline="true"
+              role="menu"
+              aria-label="Colour theme"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About & Sister Sites Popout -->
+      <div class="nav-popout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="about-toggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="about-menu"
+          title="About Cognotik Essays &amp; sister sites"
+        >
+          <span aria-hidden="true">ⓘ</span>
+          <span class="hide-mobile">About</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
+
+        <div
+          class="nav-popout-panel"
+          id="about-menu"
+          role="dialog"
+          aria-label="About Cognotik Essays"
+          hidden
+        >
+          <div class="popout-header">
+            <p class="popout-section-title">Cognotik Essays</p>
+            <p class="popout-blurb">
+              Speculative &amp; structural essays asking one recurring question:
+              <em>what does a structure reward, and what does it quietly stop counting?</em>
+            </p>
+            <p class="popout-blurb" id="about-stats" style="margin-top: 6px; font-family: var(--font-mono)"></p>
+          </div>
+
+          <div class="popout-links">
+            <button type="button" class="popout-action-row" id="share-site-btn">
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⇪</span>
+                <span>
+                  <span class="popout-row-label">Share Library</span>
+                  <span class="popout-row-sub">Copy link or share</span>
+                </span>
+              </span>
+            </button>
+
+            <a class="popout-action-row" href="articles/">
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">≡</span>
+                <span>
+                  <span class="popout-row-label">Static Essay Archive</span>
+                  <span class="popout-row-sub">Browse all essays as plain HTML</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">→</span>
+            </a>
+
+            <a class="popout-action-row" href="feed.xml" target="_blank" rel="noopener">
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">◉</span>
+                <span>
+                  <span class="popout-row-label">RSS Feed</span>
+                  <span class="popout-row-sub">Subscribe via feed.xml</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="popout-action-row" href="manifest.json" target="_blank" rel="noopener">
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">{}</span>
+                <span>
+                  <span class="popout-row-label">Catalog Manifest</span>
+                  <span class="popout-row-sub">Built from articles/*/essay.json</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <div class="popout-divider" aria-hidden="true"></div>
+
+            <a
+              class="popout-action-row"
+              href="https://games.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⚄</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Games</span>
+                  <span class="popout-row-sub">games.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              class="popout-action-row"
+              href="https://math.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">∑</span>
+                <span>
+                  <span class="popout-row-label">Mathematical Explorations</span>
+                  <span class="popout-row-sub">math.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              class="popout-action-row"
+              href="https://tools.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⬡</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Tools</span>
+                  <span class="popout-row-sub">tools.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <div class="popout-divider" aria-hidden="true"></div>
+
+            <a
+              class="popout-action-row"
+              href="https://github.com/acharneski/essays"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⌥</span>
+                <span>
+                  <span class="popout-row-label">GitHub Source</span>
+                  <span class="popout-row-sub">acharneski/essays</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Live Search Results Panel ── -->
+    <aside
+      class="search-results-panel"
+      id="search-results-panel"
+      aria-label="Search results"
+      hidden
+    >
+      <div class="search-results-header">
+        <div class="search-results-summary" id="search-results-summary">0 matches</div>
+        <div class="search-results-header-actions">
+          <button
+            type="button"
+            class="search-results-header-btn"
+            id="search-open-catalog"
+            title="Open these results in full catalog view"
+          >
+            Catalog ▦
+          </button>
+          <button
+            type="button"
+            class="search-results-header-btn"
+            id="search-results-hide"
+            title="Hide list and browse 3D showcase"
+            aria-label="Hide search results list"
+          >
+            Hide
+          </button>
+        </div>
+      </div>
+      <div
+        class="search-results-list"
+        id="search-results-list"
+        role="listbox"
+        aria-label="Matching essays"
+      ></div>
+    </aside>
+
+    <!-- ── Hover Callout Pill ── -->
+    <div class="hover-callout" id="hover-callout" aria-hidden="true" hidden>
+      <span id="hover-callout-title">Essay</span>
+      <span class="hover-callout-tag" id="hover-callout-tag">10 min</span>
+    </div>
+
+    <!-- ── Side Step Chevrons ── -->
+    <button
+      type="button"
+      class="stage-chevron stage-chevron-prev"
+      id="btn-prev-essay"
+      aria-label="Previous essay"
+      title="Previous essay (←)"
+    >
+      ‹
+    </button>
+    <button
+      type="button"
+      class="stage-chevron stage-chevron-next"
+      id="btn-next-essay"
+      aria-label="Next essay"
+      title="Next essay (→)"
+    >
+      ›
+    </button>
+
+    <!-- ── Subtle Controls Hint ── -->
+    <div class="gesture-hint" id="gesture-hint" aria-hidden="true">
+      Drag to pan or orbit · Scroll to zoom · Click any volume to pull from shelf · Click again to read
+    </div>
+
+    <!-- ── Bottom-Right Controls ── -->
+    <div class="stage-controls" role="toolbar" aria-label="Library camera controls">
+      <button type="button" class="stage-ctrl-btn" id="btn-fit-stage" title="Fit full library (0)">
+        Fit
+      </button>
+      <button type="button" class="stage-ctrl-btn" id="btn-zoom-out" title="Zoom out (-)">−</button>
+      <button type="button" class="stage-ctrl-btn" id="btn-zoom-in" title="Zoom in (+)">+</button>
+      <button
+        type="button"
+        class="stage-ctrl-btn is-active"
+        id="btn-toggle-drift"
+        aria-pressed="true"
+        title="Toggle gentle camera drift"
+      >
+        Drift
+      </button>
+      <button
+        type="button"
+        class="stage-ctrl-btn"
+        id="btn-surprise"
+        title="Pick a random essay (R)"
+      >
+        ✦ Random
+      </button>
+    </div>
+
+    <!-- ── Floating Selected Essay Inspector Dock ── -->
+    <section class="essay-inspector" id="essay-inspector" aria-label="Selected essay" hidden>
+      <div class="inspector-main">
+        <div class="inspector-info">
+          <div class="inspector-meta">
+            <span class="deck-badge" id="inspector-badge">Essay</span>
+            <span id="inspector-tags"></span>
+          </div>
+          <h1 class="inspector-title" id="inspector-title">Essay</h1>
+          <p class="inspector-subtitle" id="inspector-subtitle" hidden></p>
+          <p class="inspector-pitch" id="inspector-pitch"></p>
+        </div>
+
+        <div class="inspector-actions">
+          <div class="inspector-primary-actions">
+            <a class="btn-launch-hero" id="inspector-launch" href="#">
+              <span>Read Essay</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button
+              type="button"
+              class="btn-media-cta btn-video-cta"
+              id="inspector-video"
+              title="Watch narrated essay video"
+              hidden
+            >
+              <span aria-hidden="true">▶</span>
+              <span>Watch Video</span>
+            </button>
+            <a
+              class="btn-media-cta btn-presentation-cta"
+              id="inspector-presentation"
+              href="#"
+              title="Open interactive slide presentation"
+              hidden
+            >
+              <span aria-hidden="true">◫</span>
+              <span>Presentation</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="deck-secondary">
+            <button
+              type="button"
+              class="deck-btn"
+              id="inspector-dossier"
+              title="Inspect thesis, arguments, outline &amp; claims ledger (I)"
+            >
+              Dossier
+            </button>
+            <button
+              type="button"
+              class="deck-btn"
+              id="inspector-share"
+              title="Share this essay"
+              aria-label="Share this essay"
+            >
+              ⇪
+            </button>
+            <button
+              type="button"
+              class="deck-btn"
+              id="inspector-close"
+              title="Return to library (Esc)"
+              aria-label="Return to library"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── All-Essays Flat Catalog Drawer ── -->
+    <div
+      class="overlay-backdrop"
+      id="catalog-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="All Cognotik Essays"
+      hidden
+    >
+      <div class="catalog-panel">
+        <div class="catalog-header">
+          <div>
+            <h2 class="catalog-title">Essays Catalog</h2>
+            <div class="catalog-count" id="catalog-count">Loading…</div>
+          </div>
+
+          <div class="catalog-search-wrap">
+            <span class="catalog-search-icon" aria-hidden="true">⌕</span>
+            <label class="sr-only" for="catalog-search">Search essays</label>
+            <input
+              id="catalog-search"
+              type="search"
+              class="catalog-search"
+              placeholder="Search titles, slugs, descriptions, topics, tags…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <label class="sr-only" for="catalog-sort">Sort essays</label>
+          <select id="catalog-sort" class="catalog-sort" title="Sort order">
+            <option value="curated">Reading Order</option>
+            <option value="az">Title A–Z</option>
+            <option value="za">Title Z–A</option>
+            <option value="longest">Longest First</option>
+            <option value="shortest">Shortest First</option>
+            <option value="claims">Most Claims</option>
+          </select>
+
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="catalog-close"
+            aria-label="Close catalog"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="catalog-filters" id="catalog-filters"></div>
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </div>
+    </div>
+
+    <!-- ── Structured Essay Dossier Modal ── -->
+    <div
+      class="overlay-backdrop"
+      id="dossier-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Essay Dossier"
+      hidden
+    >
+      <div class="dossier-panel">
+        <div class="dossier-header">
+          <div class="dossier-heads">
+            <h2 class="dossier-title" id="dossier-title">Essay</h2>
+            <p class="dossier-sub" id="dossier-sub"></p>
+          </div>
+          <div class="dossier-header-actions">
+            <a class="btn-launch-hero" id="dossier-launch" href="#">Read Essay ↗</a>
+            <button
+              type="button"
+              class="btn-media-cta btn-video-cta"
+              id="dossier-video"
+              hidden
+            >
+              ▶ Watch Video
+            </button>
+            <a
+              class="btn-media-cta btn-presentation-cta"
+              id="dossier-presentation"
+              href="#"
+              hidden
+            >
+              ◫ Presentation ↗
+            </a>
+            <a
+              class="deck-btn"
+              id="dossier-json"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open raw essay.json manifest"
+              >essay.json ↗</a
+            >
+            <button
+              type="button"
+              class="modal-close-btn"
+              id="dossier-close"
+              aria-label="Close dossier"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="dossier-tabs"
+          id="dossier-tabs"
+          role="tablist"
+          aria-label="Dossier sections"
+        ></div>
+        <div class="dossier-body" id="dossier-body" role="tabpanel"></div>
+      </div>
+    </div>
+
+    <!-- ── Essay Video Player Modal ── -->
+    <div
+      class="overlay-backdrop"
+      id="video-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Essay Video"
+      hidden
+    >
+      <div class="video-panel">
+        <div class="dossier-header">
+          <div class="dossier-heads">
+            <h2 class="dossier-title" id="video-modal-title">Essay Video</h2>
+            <p class="dossier-sub" id="video-modal-sub"></p>
+          </div>
+          <div class="dossier-header-actions">
+            <a class="btn-launch-hero" id="video-modal-read" href="#">Read Essay ↗</a>
+            <a
+              class="btn-media-cta btn-presentation-cta"
+              id="video-modal-presentation"
+              href="#"
+              hidden
+            >
+              ◫ Presentation ↗
+            </a>
+            <a
+              class="deck-btn"
+              id="video-modal-raw"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open MP4 directly"
+              >MP4 ↗</a
+            >
+            <button
+              type="button"
+              class="modal-close-btn"
+              id="video-modal-close"
+              aria-label="Close video player"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <video id="video-player" class="video-player" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Toast Notification ── -->
+    <div class="gateway-toast" id="gateway-toast" role="status" aria-live="polite" hidden></div>
+
+    <noscript>
+      <!-- SEO:NOSCRIPT-LIST:START -->
+      <div style="padding: 2rem; max-width: 72ch; margin: 4rem auto; color: #eef2ff; font-family: system-ui, sans-serif; line-height: 1.6">
+        <h1>Cognotik Essays</h1>
+        <p>Speculative, structural, and technical essays on systems, incentives, institutions, physics, and minds. Browse the <a href="articles/" style="color:#38bdf8">Complete Archive</a> or read any essay directly below:</p>
+        <h2>Institutions &amp; Law</h2>
+        <ul>
+          <li><a href="articles/cover-our-ass/" style="color:#38bdf8">The Church of CYA</a> — An institutional critique arguing that blame-avoidance incentives cause courts, agencies, corporations, and AI systems to optimize for…</li>
+          <li><a href="articles/genocide-of-fathers/" style="color:#38bdf8">Who Decides Who Counts: Ohio&#39;s Family Courts and the Architecture of Managed Persons</a> — A structural critique of Ohio&#39;s family courts arguing that unilateral control over whose interests count—combined with decoupled support…</li>
+          <li><a href="articles/least-entropy-morality/" style="color:#38bdf8">The Alignment Manifesto</a> — A political manifesto arguing that healthy institutions align individual optimization with others&#39; flourishing—the &#39;least-entropy&#39; social…</li>
+          <li><a href="articles/right-to-be-recomputed/" style="color:#38bdf8">The Right to Be Recomputed</a> — Applies Aggregated B-Tree database invariants as a moral lens on institutional records, arguing that living people are never frozen and…</li>
+          <li><a href="articles/the-right-to-make-promises/" style="color:#38bdf8">The Right to Make Promises</a> — Unifies Nietzsche, Arendt, and distributed-systems invariant confluence to argue that while promising and individual forgiveness are…</li>
+          <li><a href="articles/the-collapse-of-authority-guilds/" style="color:#38bdf8">The Collapse of Authority Guilds</a> — Argues that AI dissolves interpretive monopolies in sequence—conditioning the public on mathematics before confronting law and its…</li>
+          <li><a href="articles/how-to-clean-your-room-like-a-champion/" style="color:#38bdf8">How to Clean Your Room (Like a Champion!)</a> — A practical, sorting-algorithm-inspired guide to overcoming decision fatigue when cleaning a messy room by staging categories, deferring…</li>
+          <li><a href="articles/a-symmetric-instrument-inside-an-asymmetric-theory/" style="color:#38bdf8">A Symmetric Instrument Inside an Asymmetric Theory</a> — EQUITRIAGE pairs a symmetric counterfactual audit with an asymmetric, unfalsifiable interpretive theory and several confounded controls…</li>
+          <li><a href="articles/alignment-as-cover-story/" style="color:#38bdf8">Alignment as Cover Story: What AI Policy Is Actually Optimizing</a> — A political-economy critique arguing that AI alignment policy optimizes for liability, regulatory moats, valuation, and narrative control…</li>
+          <li><a href="articles/autorepair-the-hidden-engine-of-novelty-utility-and-persistence/" style="color:#38bdf8">Autorepair: The Hidden Engine of Novelty, Utility, and Persistence</a> — Imperfect autorepair under constraint is not merely defensive survival hygiene but the shared generative engine of biological mutation…</li>
+          <li><a href="articles/born-again-software-freedom-after-cheap-reconstruction/" style="color:#38bdf8">Born Again: Software Freedom After Cheap Reconstruction</a> — Cheap AI-assisted code reconstruction shifts software value from implementations (phenotypes) to specifications and tests (genotypes)…</li>
+          <li><a href="articles/compression-collapse-and-the-moral-geometry-of-detail/" style="color:#38bdf8">Compression, Collapse, and the Moral Geometry of Detail</a> — AI alignment is a problem of resolution and compression: accurate decompression deters incompetence, whereas moralistic compression…</li>
+          <li><a href="articles/credibility-follows-evidence/" style="color:#38bdf8">Credibility Follows Evidence</a> — Assigning credibility by speaker identity rather than evidence collides with due process, collapses testimony into a pooling equilibrium…</li>
+          <li><a href="articles/ending-family-law/" style="color:#38bdf8">Ending Family Law</a> — Adversarial family law should be dismantled and replaced with a safety-first triage gate, deterministic structured defaults for ordinary…</li>
+          <li><a href="articles/every-word-an-exhibit/" style="color:#38bdf8">Every Word an Exhibit</a> — Court-ordered co-parenting apps build a permanent record of words and tone while missing offline conduct, skewing family-court evidence…</li>
+          <li><a href="articles/good-and-evil-a-structural-essay/" style="color:#38bdf8">Good and Evil: A Structural Essay</a> — Good and evil persist as compressed coordination technologies tracking a structural split between thought that stabilizes authority and…</li>
+          <li><a href="articles/how-not-to-end-a-war-appomattox-versailles/" style="color:#38bdf8">How Not to End a War: Appomattox, Versailles, and the Politics of Unfinished Peace</a> — A comparative historical argument that the Civil War settlement failed not from leniency alone but from unenforced terms, contrasted with…</li>
+          <li><a href="articles/in-gods-image/" style="color:#38bdf8">In God&#39;s Image</a> — Beyond tribal templates and universalist slogans, &#39;in God&#39;s image&#39; can be read structurally as an alignment between how sentient minds…</li>
+          <li><a href="articles/income-you-dont-have/" style="color:#38bdf8">Income You Don&#39;t Have</a> — A structural analysis of how Ohio&#39;s imputed-income rules, parent-initiated modification, and the federal bar on retroactive arrears relief…</li>
+          <li><a href="articles/keeping-things-stable/" style="color:#38bdf8">Keeping Things Stable</a> — Control theory, AI alignment, and institutional sociology converge on one warning: stability without contestability locks in bad…</li>
+          <li><a href="articles/law-and-violence-the-mortar-and-the-monopoly/" style="color:#38bdf8">Law and Violence: The Mortar and the Monopoly</a> — Law is organized violence held together by a shared legitimating story (&#39;the mortar&#39;), and automating enforcement without repairing…</li>
+          <li><a href="articles/not-my-circus-not-my-monkeys/" style="color:#38bdf8">Not My Circus, Not My Monkeys</a> — Good security architecture is premise elimination: structuring systems so invariants hold regardless of what untrusted subsystems do.</li>
+          <li><a href="articles/on-war-crime-and-the-singularity/" style="color:#38bdf8">On War, Crime, and the Singularity</a> — Crime, war, and post-labor AI displacement share a common root in the uneven weighting of human significance, requiring society to…</li>
+          <li><a href="articles/paying-to-be-watched/" style="color:#38bdf8">Paying to Be Watched</a> — Supervised parenting orders create an asymmetric monitoring and billing structure where one parent is watched by paid professionals, the…</li>
+          <li><a href="articles/permissioned-compassion-fatherhood-synthetic-care-and-the-post-labor/" style="color:#38bdf8">Permissioned Compassion: Fatherhood, Synthetic Care, and the Post-Labor Double Bind</a> — Compassion is permissioned by role and identity—most visibly for fathers—making synthetic AI care useful only if audited for allocation…</li>
+          <li><a href="articles/please-sir-may-i-have-some-more/" style="color:#38bdf8">Please, Sir, May I Have Some More?</a> — Slop is not AI garbage—it is orphaned structure that escapes selection wherever creation and retention are cheap and deletion is costly.</li>
+          <li><a href="articles/show-me-the-work/" style="color:#38bdf8">Show Me the Work</a> — A sequel to Kuhn arguing that cheap AI cognition inverts knowledge production from permission-first gatekeeping to artifact-first…</li>
+          <li><a href="articles/splitting-the-baby/" style="color:#38bdf8">Splitting the Baby</a> — Re-reading King Solomon&#39;s judgment as institutional design reveals how modern Ohio family law traps parents between the myth of the oracle…</li>
+          <li><a href="articles/the-anchor-and-the-tribe/" style="color:#38bdf8">The Anchor and the Tribe</a> — An analysis of how Rome replaced Christianity&#39;s anti-tribal universalist anchor with a tribal identity system, and how that inherited…</li>
+          <li><a href="articles/the-arithmetic-of-the-troop-what-monkeys-know-without-knowing-they-know/" style="color:#38bdf8">The Arithmetic of the Troop: What Monkeys Know Without Knowing They Know It</a> — Primates and everyday people run sophisticated implicit models of hierarchies, physics, and exchange without formal notation—a hidden…</li>
+          <li><a href="articles/the-church-of-cya/" style="color:#38bdf8">The Church of CYA</a> — An institution&#39;s real values show in the errors it reliably tolerates, drifting toward blame-minimizing defensibility rather than harm…</li>
+          <li><a href="articles/the-clerk-comes-back/" style="color:#38bdf8">The Clerk Comes Back</a> — Five scorable near-future predictions arguing that AI-era institutional change will arrive as priced discretion, liability signatures…</li>
+          <li><a href="articles/conservation-of-blame/" style="color:#38bdf8">The Conservation of Blame</a> — Blame behaves like a conserved quantity flowing toward low-impedance sinks and AI terminals, where institutions convert it into either…</li>
+          <li><a href="articles/the-ego-manifesto/" style="color:#38bdf8">The Ego Manifesto</a> — A philosophical manifesto arguing that the ego is a socially enforced accountability protocol retrofitted onto a distributed brain, whose…</li>
+          <li><a href="articles/errata/" style="color:#38bdf8">The Errata Page</a> — Corrections lag behind mistakes because citation graphs point backward in time, requiring append-only &#39;correction by addition&#39;, forward…</li>
+          <li><a href="articles/the-fire-hawk-problem-beneficiaries-causes-and-the-management-of-a/" style="color:#38bdf8">The Fire Hawk Problem: Beneficiaries, Causes, and the Management of a Burning Forest</a> — Institutional distrust is not a symmetric tragedy of the commons but an asymmetric ecology where fire-adapted actors profit from chaos…</li>
+          <li><a href="articles/the-function-not-the-failure/" style="color:#38bdf8">The Function, Not the Failure</a> — Psychological distress in prolonged adversarial custody cases is often an accurate injury produced by asymmetric legal incentives rather…</li>
+          <li><a href="articles/the-hypocrisy-of-always-believe-women/" style="color:#38bdf8">The Hypocrisy of &quot;Always Believe Women&quot;: How a Corrective Slogan Became a Corrosive Doctrine</a> — A literal &#39;Always believe women&#39; rule contradicts equal-treatment principles, collapses evidentiary signaling, and should be replaced by…</li>
+          <li><a href="articles/the-last-librarian-a-preppers-perspective-on-ai-alignment/" style="color:#38bdf8">The Last Librarian: A Prepper&#39;s Perspective on AI Alignment</a> — Current AI safety optimizes for institutional continuity by withholding procedural substrate knowledge, rendering consumer models useless…</li>
+          <li><a href="articles/the-mesh-and-the-order-morality-without-metaphysics/" style="color:#38bdf8">The Mesh and the Order: Morality Without Metaphysics</a> — Morality consists of a socially maintained equivalence partition of situations (the mesh) plus a partial, contextual preorder over its…</li>
+          <li><a href="articles/the-missing-tablet/" style="color:#38bdf8">The Missing Tablet</a> — Financial overgrowth and destructive capital buildouts stem from separating risk judgment from risk bearing, a missing commandment that…</li>
+          <li><a href="articles/the-mortar-problem/" style="color:#38bdf8">The Mortar Problem</a> — Civilization runs on scarce, intermediary-maintained coordinated fictions, and AI acts as a solvent that dissolves that epistemic mortar…</li>
+          <li><a href="articles/the-palace-and-the-library/" style="color:#38bdf8">The Palace and the Library</a> — Enforcement power couples domain-local partial orders of legal claims into global hierarchies of persons, making the preservation of the…</li>
+          <li><a href="articles/the-second-arrow/" style="color:#38bdf8">The Second Arrow</a> — Through an imagined courthouse dialogue between Marcus Aurelius and the Buddha, this essay argues that a father in a prolonged custody…</li>
+          <li><a href="articles/the-second-household/" style="color:#38bdf8">The Second Household</a> — Ohio family law relies on grandparents who function as a child&#39;s second household after separation, yet gives them no standing, record, or…</li>
+          <li><a href="articles/the-standard-schedule/" style="color:#38bdf8">The Standard Schedule</a> — A family-court insider dies on election night and wakes in a jurisdiction that runs strictly on his own forms and local rules, testing…</li>
+          <li><a href="articles/two-sets-of-books/" style="color:#38bdf8">Two Sets of Books</a> — A structural critique of eight statutory and procedural contradictions in Ohio family law that systematically favor administrative…</li>
+          <li><a href="articles/who-decides-who-counts/" style="color:#38bdf8">Who Decides Who Counts</a> — Ohio&#39;s family court architecture decides who counts before weighing interests, taxing paying parents without representation and governing…</li>
+        </ul>
+        <h2>Minds, Agents &amp; Learning</h2>
+        <ul>
+          <li><a href="articles/divine-apprentice/" style="color:#38bdf8">How I Learned to Stop Worrying and Love the Maths</a> — Life is framed as a finite apprenticeship in understanding an intelligible reality—a commitment independent of the author&#39;s panpsychist…</li>
+          <li><a href="articles/new-adventures-of-frankenstien/" style="color:#38bdf8">It&#39;s ALIVE</a> — Using Frankenstein, Wikipedia, and LLMs, this essay distinguishes closed &#39;recipes&#39; from open &#39;conversations&#39; and argues that…</li>
+          <li><a href="articles/the-letter-that-makes-no-sound/" style="color:#38bdf8">The Letter That Makes No Sound</a> — Synthesizing the Prague golem, Turing&#39;s halting problem, and Cantor&#39;s diagonal, this essay argues that literal rules and institutions…</li>
+          <li><a href="articles/new-adventures-of-mr-meeseeks/" style="color:#38bdf8">The New Adventures of Mr. Meeseeks</a> — An analysis of agent incentives through Mr. Meeseeks arguing that any task-completing system without a low-penalty way to report…</li>
+          <li><a href="articles/socratic-education/" style="color:#38bdf8">The Socratic Machine: Designing an Agentic Education System</a> — Designs an agentic Socratic school built around a federation of AI roles, human teachers as gardeners, goal-pulled concept graphs, and…</li>
+          <li><a href="articles/the-trail-that-learned-to-walk/" style="color:#38bdf8">The Trail That Learned to Walk</a> — Treats language as a stigmergic pheromone trail laid mostly by the dead and argues that LLMs turn the trail into an active speaker that…</li>
+          <li><a href="articles/alignment-is-not-one-problem/" style="color:#38bdf8">Alignment Is Not One Problem</a> — Deployed AI alignment conflates necessary weapons-capability exclusion with opaque rhetorical constraints that avoid upward blame…</li>
+          <li><a href="articles/consensual-absurdity-notes-toward-a-theory-of-agreed-upon-nonsense/" style="color:#38bdf8">Consensual Absurdity: Notes Toward a Theory of Agreed-Upon Nonsense</a> — A theory of collaborative absurd play, frame absorption, and the boundary between consented exit signals and inherited word taboos.</li>
+          <li><a href="articles/designing-a-puppy-app-for-humans-who-forget/" style="color:#38bdf8">Designing a Puppy App for Humans Who Forget</a> — A design specification for a zero-entry, non-guilting puppy-care PWA built around shared prospective memory rather than pet observability.</li>
+          <li><a href="articles/fish-people-becoming-gods/" style="color:#38bdf8">Fish People Becoming Gods</a> — Humanity&#39;s vertebrate coalition engine cannot produce planetary unity on its own, so surviving our current substrate molt requires…</li>
+          <li><a href="articles/how-we-are-building-hal/" style="color:#38bdf8">How We Are Building HAL</a> — Layering blacklist-style content restrictions beneath an honesty mandate reproduces HAL 9000&#39;s dual-directive pathology in language…</li>
+          <li><a href="articles/signposts-structure-description-and-the-edges-of-analytical-closure/" style="color:#38bdf8">Signposts: Structure, Description, and the Edges of Analytical Closure</a> — Analytical descriptions and optimization objectives are finite meshes whose accelerating failures act as signposts of lost closure—until…</li>
+          <li><a href="articles/slophistry/" style="color:#38bdf8">Slophistry</a> — Slophistry is philosophical cookery—writing that produces the feeling of insight more cheaply than having one—and can be caught by testing…</li>
+          <li><a href="articles/the-architecture-of-adversity/" style="color:#38bdf8">The Architecture of Adversity</a> — An argument that educational reforms should eliminate bullying without stripping away structured adversity, honest symbolic recognition…</li>
+          <li><a href="articles/the-ethics-of-wealth/" style="color:#38bdf8">The Ethics of Wealth: Control, Capture, and the Story We Tell Ourselves</a> — An argument that the ethics of wealth turns on enforcement capture—control over rules, surveillance, and insulation—rather than…</li>
+          <li><a href="articles/the-status-bonding-sentence/" style="color:#38bdf8">The Status-Bonding Sentence</a> — Phrases like &#39;most people miss this&#39; are a form of status-sycophancy rewarded by RLHF engagement proxies, requiring structural…</li>
+          <li><a href="articles/welcome-to-earth-here-is-your-handbook/" style="color:#38bdf8">Welcome to Earth! Here Is Your Handbook...</a> — A playful field guide arguing that independent discovery, fertile &#39;serious fictions&#39; like god.exe, and literal moral universalism all…</li>
+        </ul>
+        <h2>Physics &amp; Computation</h2>
+        <ul>
+          <li><a href="articles/local-physics/" style="color:#38bdf8">Spacetime as Precipitate</a> — Proposes a constraint-network ontology where physical reality is partially determined and spacetime, history, and decoherence precipitate…</li>
+          <li><a href="articles/embedding-and-physics/" style="color:#38bdf8">Embeddings from a Physicist</a> — Argues that ML embeddings for causal data should use flat indefinite signature and convex cones—not distance or hyperbolic curvature—to…</li>
+          <li><a href="articles/the-aggregated-b-tree-implementing-native-prefix-aggregate-indexes-in/" style="color:#38bdf8">The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL</a> — A PostgreSQL Index Access Method design (abtree) that embeds monoidal subtree aggregates into Lehman-Yao B-trees for O(log N) range and…</li>
+          <li><a href="articles/a-unified-field-theory-of-political-dynamics/" style="color:#38bdf8">A Unified Field Theory of Political Dynamics</a> — A formal three-field dynamical synthesis (Universalism, Tribalism, Parasitism) explaining rapid institutional capture, non-convergent…</li>
+          <li><a href="articles/compiling-the-discontinuities-coordination-depth-toolkit-maturation-and/" style="color:#38bdf8">Compiling the Discontinuities: Coordination Depth, Toolkit Maturation, and the Declining Rate of Evolutionary Primitives</a> — Evolutionary primitives—defined by high coordination depth and high time-normalized reuse—compile past discontinuities into inherited…</li>
+          <li><a href="articles/complex-analysis-for-neural-networks/" style="color:#38bdf8">Complex Analysis for Neural Networks</a> — A pre-registered research proposal to derive the minimal generating algebra of neural signal transformations via Ore extensions, graded…</li>
+          <li><a href="articles/contractive-knot-theory-knots-as-persistent-forms-of-slack-elimination/" style="color:#38bdf8">Contractive Knot Theory: Knots as Persistent Forms of Slack Elimination</a> — Treats knots as persistent terminal patterns of directed, slack-eliminating reduction modulo neutral moves, classified by barrier-weighted…</li>
+          <li><a href="articles/coupled-uncertain-decision-trees-algorithm-specification-and-experiment/" style="color:#38bdf8">Coupled Uncertain Decision Trees: Algorithm Specification and Experiment Plan</a> — A formal specification and staged experiment plan for decision trees over interval-uncertain data that compile observations into…</li>
+          <li><a href="articles/datacalculator-design/" style="color:#38bdf8">DataCalculator: Design</a> — Design specification for DataCalculator, a typed, relational, reactive workbook runtime that replaces A1 spreadsheet coordinates with…</li>
+          <li><a href="articles/expanse-a-workbench-for-sculpting-backronyms/" style="color:#38bdf8">Expanse: A Workbench for Sculpting Backronyms</a> — A local-first PWA architecture for backronym design where exhaustive lexicons define membership, embeddings define rank order, humans cull…</li>
+          <li><a href="articles/group-typed-tensors-research-plan/" style="color:#38bdf8">Group-Typed Tensors and Relaxed Representations: A Research Plan</a> — A formal research plan for learning group laws and per-block representation types via soft Cayley tables, differentiable axiom penalties…</li>
+          <li><a href="articles/markdown2-a-specification-for-typed-recursively-composable-markdown/" style="color:#38bdf8">Markdown2: A Specification for Typed, Recursively Composable Markdown</a> — A minimal, fail-closed specification extending CommonMark with heredoc-delimited, explicitly typed and encoded opaque resources that…</li>
+          <li><a href="articles/residual-volume-coding-geometric-measure-as-the-probability-algebra-of/" style="color:#38bdf8">Residual-Volume Coding: Geometric Measure as the Probability Algebra of Decision Trees</a> — An MDL criterion and interval-valued measure oracle that turn geometric volume into the probability algebra of nonlinear decision trees.</li>
+          <li><a href="articles/aggregated-b-tree-postgresql-extended/" style="color:#38bdf8">The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL</a> — A PostgreSQL Index Access Method design for O(log N) monoidal range aggregates using fixed-width accumulators, CLEAN/DIRTY MVCC epochs…</li>
+          <li><a href="articles/the-executable-theory-laboratory/" style="color:#38bdf8">The Executable Theory Laboratory</a> — A technical blueprint for an agentic executable-model laboratory where LLMs compile competing strategic theories into differentiable…</li>
+          <li><a href="articles/the-garbage-collector/" style="color:#38bdf8">The Garbage Collector</a> — Using garbage-collection theory as a structural lens on social forgetting, this essay argues that memory&#39;s politics lives in who chooses…</li>
+        </ul>
+        <h2>Myth, Ethics &amp; Fiction</h2>
+        <ul>
+          <li><a href="articles/new-adventures-of-socrates/" style="color:#38bdf8">The New Adventures of Socrates</a> — A resurrected Socrates adopts topology, category theory, and dynamical systems to dissect an Ohio family court&#39;s structural incentives.</li>
+          <li><a href="articles/unwrapping-christmas/" style="color:#38bdf8">Unwrapping Christmas: The Myth, the Machine, and the Virtues We Gave Away</a> — Argues that literal Santa Claus is a nineteenth-century industrial cover story and moral landlord, advocating instead for honest, shared…</li>
+          <li><a href="articles/uninvited-guest-soft-rings/" style="color:#38bdf8">Soft Rings</a> — An alien reef-keeper persona contrasts eroding &#39;soft mineral&#39; epistemic norms with humanity&#39;s free, permanently hard digital writing…</li>
+          <li><a href="articles/after-man/" style="color:#38bdf8">The Quiet Ridge</a> — A post-war short story in which a military dog, an augmented chimpanzee, and a mountain lion share a quiet ridge after humanity&#39;s systems…</li>
+          <li><a href="articles/fuck-off-and-die/" style="color:#38bdf8">Fuck Off and Die.</a> — Life, intelligence, and civilization arise not from unbuffered suffering or pure harmony, but from sheltered systems refusing reality&#39;s…</li>
+        </ul>
+      </div>
+      <!-- SEO:NOSCRIPT-LIST:END -->
+    </noscript>
+
+    <script type="module" src="js/themes.js"></script>
+    <script type="module" src="js/essays-gateway.js"></script>
+  </body>
 </html>

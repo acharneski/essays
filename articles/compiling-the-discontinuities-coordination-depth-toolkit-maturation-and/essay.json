@@ -1,0 +1,690 @@
+{
+  "schema_version": "1.1.0",
+  "slug": "compiling-the-discontinuities-coordination-depth-toolkit-maturation-and",
+  "title": "Compiling the Discontinuities: Coordination Depth, Toolkit Maturation, and the Declining Rate of Evolutionary Primitives",
+  "subtitle": null,
+  "authors": [],
+  "in_language": "en",
+  "date_created": "2026-12-19",
+  "date_updated": "2026-12-19",
+  "classification": {
+    "type": "technical",
+    "mode": "argumentative",
+    "voice": "author",
+    "persona": null,
+    "audience": "evolutionary biologists, paleobiologists, and artificial life / evolutionary computation researchers",
+    "numbering": "decimal",
+    "ledger": "optional",
+    "math": true,
+    "code_languages": [],
+    "lifecycle": "ingested",
+    "content_flags": []
+  },
+  "abstract": "This paper distinguishes configurational evolutionary novelty (rearranging existing developmental machinery) from primitive novelty (creating a new reusable developmental capability at a standardized molecular grain of GRN kernels, ChINs, and CoRCs). It formalizes the distinction via coordination depth K, valley depth V, and time-normalized reusability (windowed R_dt and instantaneous metric compression R_pot), then argues that evolution exhibits 'evolutionary self-smoothing': as primitives accumulate, they shorten future adaptive paths, entrench ancient components, and allow fast K=1 configurations to preempt slow high-K structural innovations. After correcting a chronological misreading of fruit and legumes at the K-Pg boundary and guarding against right-censoring and stem-group erasure, the paper specifies four controlled computational experiments and a five-step empirical paleobiological test.",
+  "one_line_summary": "Evolutionary primitives—defined by high coordination depth and high time-normalized reuse—compile past discontinuities into inherited gradients, causing configurational diversity to rise while primitive invention declines.",
+  "central_question": "Why does the rate of genuinely new evolutionary primitives appear to decline over deep time even as morphological and ecological diversity continues to grow?",
+  "topics": [
+    "evolutionary-biology",
+    "evo-devo",
+    "fitness-landscapes",
+    "artificial-life",
+    "paleobiology"
+  ],
+  "tags": [
+    "coordination-depth",
+    "evolutionary-self-smoothing",
+    "preemption-by-adequacy",
+    "generative-entrenchment",
+    "reusability",
+    "grn-kernel",
+    "character-identity-network",
+    "stem-group-erasure",
+    "stochastic-tunneling",
+    "clonal-interference",
+    "avida",
+    "facilitated-variation"
+  ],
+  "thesis": {
+    "statement": "Evolutionary novelty splits into low-coordination configurational rearrangements and high-coordination, high-reusability developmental primitives; as primitives accumulate, metric compression, generative entrenchment, and preemption by adequate configurations drive 'evolutionary self-smoothing,' causing configurational diversity to rise while the rate of new primitive invention declines.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "The declining primitive rate may be specific to large multicellular organisms with entrenched development, whereas microbial HGT, endosymbiosis, and human culture/technology may bypass coordination barriers.",
+      "Effective population size (N_e) drops in macroscopic eukaryotes and could independently suppress stochastic tunneling across high-K plateaus unless controlled for.",
+      "Phenotypic plasticity and mechanical accommodation can scaffold new structures and lower K, pulling against self-smoothing; which effect dominates is an empirical question."
+    ],
+    "underlying_assumptions": [
+      "Developmental primitives can be compared across lineages at a standardized molecular grain (GRN kernels, ChINs, and CoRCs) rather than subjective anatomical part counts.",
+      "Biological lineages carry an evolvable phenotype-generating language whose metric d_L(x, y) changes as primitives are added to the library L.",
+      "Preemption between fast K=1 sweeps and slow high-K nucleation can be modeled via waiting-time inequalities analogous to clonal interference."
+    ]
+  },
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Fossil records over-report radiation time and under-report invention and incubation time; mass extinctions like K-Pg accelerate radiation of pre-existing angiosperm/fruit machinery rather than inventing primitives.",
+      "role": "premise",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "2. A Chronological Correction: Invention, Incubation, Radiation",
+      "source_quote": "Mass extinctions matter to the theory, but as accelerators of radiation, not as generators of primitives."
+    },
+    {
+      "id": "P2",
+      "statement": "A biological primitive must be defined at a standardized molecular grain (GRN kernel, ChIN, or CoRC) and satisfy two independent criteria: high coordination depth K and high time-normalized reusability (R_dt or R_pot).",
+      "role": "definition",
+      "epistemic_status": "definition",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "3. What Counts as \"New\"?",
+      "source_quote": "primitive = high coordination cost ^ high time-normalized reuse."
+    },
+    {
+      "id": "P3",
+      "statement": "Coordination depth K (plateau width / critical nucleus size) is independent of fitness-valley depth V, though charging maintenance cost c per partial assembly silently converts width into valley depth V = (K-1)c.",
+      "role": "warrant",
+      "epistemic_status": "derived",
+      "supports": [
+        "P2",
+        "THESIS"
+      ],
+      "section_ref": "5. Coordination Depth Versus Fitness Valleys",
+      "source_quote": "Valley depth V measures how bad the worst intermediate is. Coordination depth K measures how wide the coordinated move must be."
+    },
+    {
+      "id": "P4",
+      "statement": "Adding a primitive p to library L compresses mutational distances d_{L U {p}}(x, y) <= d_L(x, y), turning past structural discontinuities into K=1 inherited gradients.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "6. The Mechanism: Evolutionary Self-Smoothing",
+      "source_quote": "It turns regions that once required high-K conjunctions into regions reachable by K = 1 steps. In effect, it compiles a past discontinuity into an inherited gradient."
+    },
+    {
+      "id": "P5",
+      "statement": "Generative entrenchment—amplified in biology by pleiotropy and regulatory cross-talk—makes ancient primitives progressively harder to replace as downstream callers accumulate.",
+      "role": "mechanism",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "6. The Mechanism: Evolutionary Self-Smoothing",
+      "source_quote": "Entrenchment comes from cross-talk as well as from explicit reuse."
+    },
+    {
+      "id": "P6",
+      "statement": "Preemption by adequacy suppresses structural innovation: a fast K=1 configurational solution sweeps before a slow high-K primitive can nucleate, capturing the selective gradient.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "6. The Mechanism: Evolutionary Self-Smoothing",
+      "source_quote": "Existing tools do not merely offer alternatives to primitive innovation. They preempt the selective gradient that might have supported it."
+    },
+    {
+      "id": "P7",
+      "statement": "Four controlled computational experiments (hypergraph innovation chemistry, compositional chunking, preemption by adequacy, and evolvable instruction sets) can test self-smoothing without fossil-record confounds.",
+      "role": "prescription",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "8. Experimental Program",
+      "source_quote": "The goal is to show a specific causal chain: primitive fixation -> shorter future adaptive paths -> more reuse -> preemption of competing primitives -> declining structural fixation."
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Demographic shift: the transition from large microbial populations to smaller, sexually recombining multicellular populations suppresses stochastic tunneling across high-K plateaus regardless of toolkit maturity.",
+      "kind": "rival_account",
+      "targets": [
+        "THESIS"
+      ],
+      "author_response": "Must be beaten empirically by controlling for effective population size N_e within clades and computationally by holding N and mutation parameters identical in Experiment 3.",
+      "resolution": "open",
+      "section_ref": "7. Relation to Existing Theory"
+    },
+    {
+      "id": "K2",
+      "statement": "Passive exhaustion / coupon-collector saturation: there may simply be a finite number of physically workable developmental motifs or tasks in a fixed grammar.",
+      "kind": "rival_account",
+      "targets": [
+        "THESIS"
+      ],
+      "author_response": "Guarded against via expanding-basis controls that inject orthogonal task structure, coupon-collector null comparisons, and no-reuse controls.",
+      "resolution": "scoped",
+      "section_ref": "9. Controls and Methodological Traps"
+    },
+    {
+      "id": "K3",
+      "statement": "Right-censoring and the 'push of the past': cumulative reuse automatically favors older innovations, creating a spurious decline in high-K, high-R primitives toward the present even under a constant-rate null.",
+      "kind": "undercutter",
+      "targets": [
+        "P2",
+        "THESIS"
+      ],
+      "author_response": "Conceded as fatal to cumulative reuse; replaced by fixed-window R_dt (excluding innovations younger than dt) and instantaneous R_pot.",
+      "resolution": "rebutted",
+      "section_ref": "4. Formalizing the Evolutionary Gradient"
+    },
+    {
+      "id": "K4",
+      "statement": "Stem-group erasure: extinction of intermediate lineages makes gradual K=1 paths (like theropod feather stages) appear as high-K saltational leaps in living crown taxa.",
+      "kind": "undercutter",
+      "targets": [
+        "P2"
+      ],
+      "author_response": "Conceded: empirical K from crown taxa is an upper bound; Section 8.2 introduces a simulated fossil filter (pruning 95-99% of extinct lineages) to calibrate inflation.",
+      "resolution": "scoped",
+      "section_ref": "5. Coordination Depth Versus Fitness Valleys"
+    },
+    {
+      "id": "K5",
+      "statement": "Using single-origin convergence frequency to infer high K is circular when preemption itself predicts single origins.",
+      "kind": "undercutter",
+      "targets": [
+        "P6"
+      ],
+      "author_response": "Conceded: convergence frequency is demoted to a heuristic, replaced by molecular bricolage depth and phylogenetic searches for failed parallel assemblies.",
+      "resolution": "rebutted",
+      "section_ref": "5. Coordination Depth Versus Fitness Valleys"
+    },
+    {
+      "id": "K6",
+      "statement": "Endosymbiosis, horizontal gene transfer, phenotypic plasticity, and cultural inheritance can bypass or lower coordination barriers late in evolutionary history.",
+      "kind": "limit",
+      "targets": [
+        "THESIS"
+      ],
+      "author_response": "Explicitly listed as caveats that could weaken the thesis or restrict self-smoothing to multicellular developmental evolution.",
+      "resolution": "conceded",
+      "section_ref": "11. Implications and Caveats"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Theropod feather stages vs. the tubular beta-keratin follicle",
+      "kind": "historical",
+      "summary": "Non-avian dinosaur fossils preserve five gradual feather stages (filament to asymmetric vane) driven by low-K BMP/Shh tuning, showing the true primitive was the earlier tubular follicle.",
+      "illustrates": [
+        "P2"
+      ],
+      "limitations": "Exceptional theropod preservation is rare; most lineages lose stem intermediates.",
+      "section_ref": "3. What Counts as \"New\"?"
+    },
+    {
+      "id": "E2",
+      "title": "Angiosperm fruit and legumes vs. the end-Cretaceous extinction",
+      "kind": "historical",
+      "summary": "Fruits originated with Cretaceous angiosperms before the K-Pg extinction, and fleshy fruits evolved repeatedly from dry-fruited ancestors; K-Pg accelerated radiation rather than inventing the primitive.",
+      "illustrates": [
+        "P1"
+      ],
+      "limitations": "Early angiosperm fossil record is sparse and relies heavily on pollen and detached leaves.",
+      "section_ref": "2. A Chronological Correction: Invention, Incubation, Radiation"
+    },
+    {
+      "id": "E3",
+      "title": "Aerobic citrate use in Lenski's LTEE and Avida logic functions",
+      "kind": "empirical",
+      "summary": "E. coli evolved aerobic citrate utilization after 30,000+ generations via earlier potentiating mutations and a promoter-capture duplication (K > 1); Avida evolved complex logic functions via stepping stones.",
+      "illustrates": [
+        "P3"
+      ],
+      "limitations": "Microbial and digital systems lack multicellular developmental GRN entrenchment.",
+      "section_ref": "5. Coordination Depth Versus Fitness Valleys"
+    },
+    {
+      "id": "E4",
+      "title": "Nilsson and Pelger's camera-eye model",
+      "kind": "formal_derivation",
+      "summary": "Once photoreceptors and pigment exist, a camera eye is reachable by small, individually advantageous steps (K = 1 configuration), explaining multiple independent origins.",
+      "illustrates": [
+        "P4"
+      ],
+      "limitations": "Presupposes the earlier high-K origin of opsins and photoreceptor cell types.",
+      "section_ref": "4. Formalizing the Evolutionary Gradient"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "In Experiment 3, structural solutions fix at the same rate regardless of whether adequate K=1 reuse solutions are available (refuting preemption by adequacy).",
+      "targets": [
+        "P6",
+        "THESIS"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "8. Experimental Program"
+    },
+    {
+      "criterion": "In Experiment 2, the declining primitive invention rate disappears in the no-reuse control or fails to appear in the strictly neutral V=0 regime.",
+      "targets": [
+        "P3",
+        "P4",
+        "THESIS"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "8. Experimental Program"
+    },
+    {
+      "criterion": "In the biological record, any secular decline in high-K, high-R_dt innovations disappears once effective population size N_e is controlled for.",
+      "targets": [
+        "THESIS"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "10. Toward an Empirical Test in the Biological Record"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Configurational novelty",
+      "definition": "The rearrangement, resizing, redeployment, and specialization of existing developmental machinery (K = 1 or low coordination depth).",
+      "section_ref": "Abstract"
+    },
+    {
+      "term": "Primitive novelty",
+      "definition": "An evolutionary innovation at a standardized molecular grain (GRN kernel, ChIN, or CoRC) that exhibits both high coordination depth K and high time-normalized reusability.",
+      "section_ref": "3. What Counts as \"New\"?"
+    },
+    {
+      "term": "Coordination depth (K)",
+      "definition": "The minimum over all permitted evolutionary paths of the maximum number of mutually dependent modifications that must coexist at a step before the step pays off.",
+      "section_ref": "4. Formalizing the Evolutionary Gradient"
+    },
+    {
+      "term": "Valley depth (V)",
+      "definition": "The largest fitness deficit [F(A) - F(s)]+ along the cheapest evolutionary path from ancestral state A to derived state B.",
+      "section_ref": "4. Formalizing the Evolutionary Gradient"
+    },
+    {
+      "term": "Evolutionary self-smoothing",
+      "definition": "The secular process by which accumulated primitives compress mutational distances, entrench core machinery, and allow fast K=1 configurations to preempt slow high-K structural innovations.",
+      "section_ref": "6. The Mechanism: Evolutionary Self-Smoothing"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Fruits predate the end-Cretaceous extinction because angiosperms diversified heavily during the Cretaceous, and fleshy animal-dispersed fruit evolved repeatedly from dry-fruited ancestors.",
+      "status": "fact",
+      "basis": "Standard paleobotanical and angiosperm phylogeny evidence.",
+      "check": "Verify Cretaceous angiosperm fossil/molecular record and multiple origins of fleshy fruit.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "Feather structures in non-avian theropod dinosaurs preserve at least five morphological stages (filament to asymmetric vane), indicating the tubular follicle was the primitive while later stages were configurational shifts.",
+      "status": "interpretation",
+      "basis": "Theropod fossil sequence combined with BMP/Shh follicle signaling evo-devo.",
+      "check": "Verify theropod feather sequence (Prum & Brush / Xu et al.) and ChIN status of the feather follicle.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "Nilsson and Pelger's model showed a light-sensitive patch can evolve into a camera-type eye through small, individually advantageous steps once photoreceptors and pigment exist.",
+      "status": "fact",
+      "basis": "Nilsson & Pelger (1994) Proceedings of the Royal Society B.",
+      "check": "Verify Nilsson & Pelger (1994) pessimistic-estimate eye evolution model.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Charging a maintenance cost c per incomplete component silently converts a fitness plateau of width K into a fitness valley of depth V = (K - 1)c.",
+      "status": "derived",
+      "basis": "Algebraic consequence of summing c across K - 1 non-functional intermediate components.",
+      "check": "Verify the arithmetic relation between plateau width K, per-component cost c, and valley depth V.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "In Lenski's long-term E. coli experiment, aerobic citrate utilization evolved after 30,000+ generations via earlier potentiating mutations followed by an actualizing promoter-capture duplication.",
+      "status": "fact",
+      "basis": "Blount, Borland & Lenski (2008) PNAS and Blount et al. (2012) Nature.",
+      "check": "Verify Blount et al. (2008, 2012) LTEE replay and genomic sequencing results.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C6",
+      "claim": "Because stochastic tunneling time scales as 1 / (N mu^K) while configurational sweep time scales logarithmically in N, preemption holds for almost any realistic K >= 3 once an adequate configuration exists.",
+      "status": "derived",
+      "basis": "Waiting-time inequality comparing tau_config + t_sweep against tau_prim.",
+      "check": "Evaluate the waiting-time inequality across realistic N, mu, s_1, and K >= 3.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C7",
+      "claim": "Evolutionary self-smoothing causes configurational novelty to increase while primitive novelty decreases over deep time.",
+      "status": "hypothesis",
+      "basis": "Synthesis of metric compression, generative entrenchment, and preemption by adequacy.",
+      "check": "Test via Experiments 1–4 and Section 10 paleobiological regression controlling for N_e.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C8",
+      "claim": "Pruning 95–99% of extinct stepping-stone lineages systematically inflates apparent coordination depth K reconstructed from surviving crown taxa.",
+      "status": "hypothesis",
+      "basis": "Predicted outcome of the simulated fossil filter (Section 8.2).",
+      "check": "Run the phylogenetic pruning test at the end of Experiments 1–4 and compare true vs. reconstructed K.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P2",
+      "to": "THESIS",
+      "relation": "defines"
+    },
+    {
+      "from": "P3",
+      "to": "P2",
+      "relation": "supports"
+    },
+    {
+      "from": "P4",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P5",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P6",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P7",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "K1",
+      "to": "THESIS",
+      "relation": "attacks"
+    },
+    {
+      "from": "K2",
+      "to": "THESIS",
+      "relation": "attacks"
+    },
+    {
+      "from": "K3",
+      "to": "P2",
+      "relation": "undercuts"
+    },
+    {
+      "from": "K4",
+      "to": "P2",
+      "relation": "undercuts"
+    },
+    {
+      "from": "K5",
+      "to": "P6",
+      "relation": "undercuts"
+    },
+    {
+      "from": "E1",
+      "to": "P2",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E2",
+      "to": "P1",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E3",
+      "to": "P3",
+      "relation": "illustrates"
+    }
+  ],
+  "symbols": [
+    {
+      "symbol": "K(A -> B)",
+      "meaning": "Coordination depth: minimum over paths P of max |Delta_s| mutually dependent changes required before a step pays off",
+      "section_ref": "4. Formalizing the Evolutionary Gradient"
+    },
+    {
+      "symbol": "V(A -> B)",
+      "meaning": "Valley depth: minimum over paths P of largest fitness deficit [F(A) - F(s)]+",
+      "section_ref": "4. Formalizing the Evolutionary Gradient"
+    },
+    {
+      "symbol": "R_dt(B)",
+      "meaning": "Windowed reusability: downstream adaptations using B within [t_B, t_B + dt] normalized by diversification rate lambda",
+      "section_ref": "4. Formalizing the Evolutionary Gradient"
+    },
+    {
+      "symbol": "R_pot(B)",
+      "meaning": "Potential reusability: mean reduction in mutational distance d_L(x, y) - d_{L U {B}}(x, y) across test suite T",
+      "section_ref": "4. Formalizing the Evolutionary Gradient"
+    },
+    {
+      "symbol": "d_L(x, y)",
+      "meaning": "Shortest mutational distance between phenotypes x and y under primitive library L",
+      "section_ref": "6. The Mechanism: Evolutionary Self-Smoothing"
+    }
+  ],
+  "tables": [
+    {
+      "title": "Independence of coordination depth K and valley depth V",
+      "columns": [
+        "Regime",
+        "Low K",
+        "High K"
+      ],
+      "summary": "2x2 classification crossing Low/High V (energy barrier) with Low/High K (critical nucleus size / plateau width).",
+      "row_count": 2,
+      "section_ref": "5. Coordination Depth Versus Fitness Valleys"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "simulation",
+      "title": "Experiment 1: Hypergraph Innovation Chemistry",
+      "summary": "Procedural directed-hyperedge chemistry where arity equals coordination depth K and completed hyperedges become reusable nodes.",
+      "runnable": false,
+      "section_ref": "8. Experimental Program"
+    },
+    {
+      "kind": "simulation",
+      "title": "Experiment 2: Evolutionary Chunking on Compositional Tasks",
+      "summary": "Expression-tree / Boolean circuit and Wagner GRN matrix evolution with blind subtree encapsulation and expanding-basis grammar injections.",
+      "runnable": false,
+      "section_ref": "8. Experimental Program"
+    },
+    {
+      "kind": "simulation",
+      "title": "Experiment 3: Preemption by Adequacy",
+      "summary": "Two-population and intra-population clonal-interference tests comparing mature vs. impoverished toolkits under parameter parity.",
+      "runnable": false,
+      "section_ref": "8. Experimental Program"
+    },
+    {
+      "kind": "simulation",
+      "title": "Experiment 4: Digital Organisms with an Evolvable Instruction Set",
+      "summary": "Avida-style self-replicating programs with heritable multi-part interpreter opcodes testing emergent legacy API entrenchment.",
+      "runnable": false,
+      "section_ref": "8. Experimental Program"
+    }
+  ],
+  "procedures": [
+    {
+      "title": "Empirical test of evolutionary self-smoothing in the biological record",
+      "mode_or_level": "Paleobiological & comparative genomic protocol",
+      "steps": [
+        "Catalog developmental innovations across the tree of life at standardized GRN-kernel, ChIN, and CoRC grain.",
+        "Estimate K via molecular bricolage depth (scRNA-seq and ancestral sequence reconstruction), calibrated with the simulated fossil filter.",
+        "Estimate time-normalized reusability R_dt over a fixed ~50 Myr window normalized by clade diversification rate.",
+        "Date invention rather than radiation using molecular clocks and ancestral-state reconstruction.",
+        "Test for a secular decline in high-K, high-R_dt innovations controlling for N_e, lineage survival, preservation, clade size, and failed parallel assemblies."
+      ],
+      "section_ref": "10. Toward an Empirical Test in the Biological Record"
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "Abstract",
+      "level": 2,
+      "voice": "author",
+      "summary": "Distinguishes configurational from primitive novelty, defines coordination depth and time-normalized reuse, and previews evolutionary self-smoothing and four experiments.",
+      "point_ids": []
+    },
+    {
+      "index": 2,
+      "heading": "1. The Intuition",
+      "level": 2,
+      "voice": "author",
+      "summary": "Introduces the evolutionary API analogy and the software-maintenance ratchet, noting pleiotropy as a key biological difference.",
+      "point_ids": []
+    },
+    {
+      "index": 3,
+      "heading": "2. A Chronological Correction: Invention, Incubation, Radiation",
+      "level": 2,
+      "voice": "author",
+      "summary": "Corrects the K-Pg fruit/legume chronology, separating invention, incubation, and radiation and casting mass extinctions as radiation accelerators.",
+      "point_ids": [
+        "P1"
+      ]
+    },
+    {
+      "index": 4,
+      "heading": "3. What Counts as \"New\"?",
+      "level": 2,
+      "voice": "author",
+      "summary": "Contrasts wings with the feather follicle and standardizes developmental primitives at the molecular grain of GRN kernels, ChINs, and CoRCs.",
+      "point_ids": [
+        "P2"
+      ]
+    },
+    {
+      "index": 5,
+      "heading": "4. Formalizing the Evolutionary Gradient",
+      "level": 2,
+      "voice": "author",
+      "summary": "Formalizes smooth accessibility, structural discontinuities, coordination depth K, valley depth V, and time-normalized reusability R_dt and R_pot.",
+      "point_ids": [
+        "P2"
+      ]
+    },
+    {
+      "index": 6,
+      "heading": "5. Coordination Depth Versus Fitness Valleys",
+      "level": 2,
+      "voice": "author",
+      "summary": "Separates plateau width K from valley depth V, surveys biological examples (LTEE citrate, Avida, follicles), and warns against convergence circularity and stem-group erasure.",
+      "point_ids": [
+        "P3"
+      ]
+    },
+    {
+      "index": 7,
+      "heading": "6. The Mechanism: Evolutionary Self-Smoothing",
+      "level": 2,
+      "voice": "author",
+      "summary": "Derives self-smoothing from metric compression, generative entrenchment, and a waiting-time inequality for preemption by adequacy.",
+      "point_ids": [
+        "P4",
+        "P5",
+        "P6"
+      ]
+    },
+    {
+      "index": 8,
+      "heading": "7. Relation to Existing Theory",
+      "level": 2,
+      "voice": "author",
+      "summary": "Positions self-smoothing relative to facilitated variation, neutral networks, clonal interference, NK models, and demographic/exhaustion rivals.",
+      "point_ids": []
+    },
+    {
+      "index": 9,
+      "heading": "8. Experimental Program",
+      "level": 2,
+      "voice": "author",
+      "summary": "Specifies four controlled computational experiments (hypergraph chemistry, chunking, preemption, evolvable opcodes) and a simulated fossil filter.",
+      "point_ids": [
+        "P7"
+      ]
+    },
+    {
+      "index": 10,
+      "heading": "9. Controls and Methodological Traps",
+      "level": 2,
+      "voice": "author",
+      "summary": "Details nine experimental controls (expanding basis, coupon-collector null, no-reuse, no-preemption, width-depth separation) and the tautology trap.",
+      "point_ids": [
+        "P7"
+      ]
+    },
+    {
+      "index": 11,
+      "heading": "10. Toward an Empirical Test in the Biological Record",
+      "level": 2,
+      "voice": "author",
+      "summary": "Outlines a five-step paleobiological and comparative-genomic test using molecular bricolage depth, R_dt, molecular clocks, and N_e covariates.",
+      "point_ids": []
+    },
+    {
+      "index": 12,
+      "heading": "11. Implications and Caveats",
+      "level": 2,
+      "voice": "author",
+      "summary": "Explains how novelty migrates upward in abstraction and lists seven biological caveats (microbes, demography, plasticity, symbiosis, environmental shifts, culture, measurement).",
+      "point_ids": []
+    },
+    {
+      "index": 13,
+      "heading": "12. Conclusion",
+      "level": 2,
+      "voice": "author",
+      "summary": "Summarizes how coordination depth, self-smoothing, and the four controlled experiments test whether evolution compiles discontinuities into a maturing platform.",
+      "point_ids": []
+    }
+  ],
+  "citations": [],
+  "cross_references": {
+    "responds_to": [],
+    "see_also": [],
+    "mentions_missing_works": []
+  },
+  "source": {
+    "original_path": "input/innovation.md",
+    "format": "markdown",
+    "sha256": "56c4915dc41f89796dafff1e9d8caef8e66a38c2c64d1cac05c37bf6acf63b33",
+    "ingested_at": "2026-12-19T00:27:42.014Z",
+    "word_count": 9451,
+    "auto_name_source": "detected-title",
+    "extracted_text_path": "extracted.txt"
+  },
+  "schema_feedback": {
+    "fit_rating": "clean",
+    "notes": "The v1.1.0 schema's symbols, tables, artifacts (simulation designs), and procedures blocks captured this theoretical biology and artificial-life paper cleanly.",
+    "deficiencies": [],
+    "unmapped_elements": []
+  }
+}

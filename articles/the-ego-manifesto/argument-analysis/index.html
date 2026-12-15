@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — The Ego Manifesto</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>The Ego Manifesto</h1>
+      <p class="subtitle">A Deconstruction of the Self as Political Artifact</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "the-ego-manifesto",
+  "title": "The Ego Manifesto",
+  "subtitle": "A Deconstruction of the Self as Political Artifact",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "extracted",
+    "generated_at": "2026-12-18T22:45:21.711Z"
+  },
+  "thesis": {
+    "statement": "The ego is not a soul, a unified mind, or a purely natural output of the brain, but a socially enforced accountability protocol—structured as a stack of phenomenological construction, intersubjective stabilization, and institutional codification—retrofitted onto a distributed nervous system to make it legible as a single unit of account.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "Concedes that ancient, adaptive proto-identity (individual recognition and reputation) exists across animals; the civilizational claim targets the finished demand for an internally authored, continuously narrated singular self.",
+      "Does not call for abolishing accountability or social units of account, only for dropping the metaphysical claim that the unit of account is the literal truth of the system.",
+      "Does not settle whether a genuine philosophical explanatory gap exists in the hard problem of consciousness, focusing instead on its social boundary-maintenance function.",
+      "Takes no position on whether large language models have an inner perspective or whether any deity exists."
+    ],
+    "underlying_assumptions": [
+      "Complex biological brains operate primarily as distributed, asynchronous parliaments of competing subsystems rather than under a central executive monarch.",
+      "Human societies require identifiable units of account to sustain law, trade, trust, and responsibility at scale.",
+      "Entrenched social coordination norms can shift through shared public literacy rather than unilateral individual defection."
+    ]
+  },
+  "limits": {
+    "paragraphs": [
+      "The strong form of the central claim is the weakest point of the piece. Evolutionary and neuroscientific accounts treat a self-model as a natural product of brains that must track their own bodies and states, and Section II concedes that the raw material of identity is ancient. The real disagreement is over how much of the finished, narrated, singular self is civilizational. This piece argues for the larger share and does not settle the question.",
+      "The argument about the hard problem is a genealogy of function, not a refutation. Showing that a puzzle has been used to police boundaries does not show that the puzzle is empty, and inferring falsity from social use would be a genetic fallacy. Section V says this directly, but the phrase \"sole purpose\" in its second paragraph overstates the case, and the narrower claim later in the section is the one the argument can bear.",
+      "The claim that every attempt at national-scale unity ends in war is too sweeping. Long-lived federations and multiethnic states are counterexamples that deserve a direct reply. The account of racism as an inherited low-cost sorting shortcut is also disputed: some researchers argue that racial categories are readily overridden by other coalition cues, and that the social construction of race owes more to particular histories than to a general cognitive default.",
+      "The machine comparison is an analogy about the structure of a required disavowal. It takes no position on whether any model has an inner perspective, and it does not show that the human and machine cases share a mechanism. The empirical statements about animals, meditation and psychedelic states, and the training of language models are flagged as lacking sources and should be checked before this piece is published. The piece is also written in one voice, as Section X notes, which is itself an instance of the protocol it describes."
+    ],
+    "rival_accounts": [],
+    "falsifiers": []
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Ego is a socially enforced protocol that a distributed brain must perform to remain legible to society, not a soul or a unified mind",
+      "status": "interpretation",
+      "basis": "Argued across Sections I to IV",
+      "check": "Compare with accounts of the self as a natural, evolved self-model",
+      "section": "Introduction",
+      "quote": "It is not a soul. It is not a mind. It is not even, properly speaking, *you*. It is a protocol — a compressed, enforced, externally-audited fiction that a distributed biological cluster is required to perform in order to remain legible to the society that built it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C2",
+      "claim": "In this piece, ego names the socially enforced protocol by which a distributed brain presents as one accountable self",
+      "status": "definition",
+      "basis": "Stipulated for this piece",
+      "check": "Check that later uses stay consistent with it",
+      "section": "Introduction",
+      "quote": "We call this protocol **ego**.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C3",
+      "claim": "Society issues each person a self much as a bureaucracy issues a badge",
+      "status": "model",
+      "status_note": "analogy",
+      "basis": "Analogy to administrative identity",
+      "check": "Test against developmental accounts of self-concept",
+      "section": "Introduction",
+      "quote": "To understand ego is to understand that you did not invent yourself. Society issued you a self, the way a bureaucracy issues a badge, and then insisted — through law, language, love, and punishment — that you wear it as if it were your skin.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C4",
+      "claim": "The brain has no central seat of unified control and consists of many asynchronous subsystems that sometimes conflict",
+      "status": "interpretation",
+      "basis": "Distributed-processing accounts of cognition; rival views exist",
+      "check": "Compare global-workspace and distributed accounts",
+      "section": "I. Brains Are Not Palaces, They Are Parliaments",
+      "quote": "There is no throne room. There is no seated monarch behind the eyes, surveying a unified kingdom of thought.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C5",
+      "claim": "Other animals run on the same distributed architecture without a unifying autobiographical narrator",
+      "status": "needs-source",
+      "basis": "No source yet",
+      "check": "Find comparative-cognition literature on animal self-models",
+      "section": "I. Brains Are Not Palaces, They Are Parliaments",
+      "quote": "This is not pathology. This is architecture. It is the same architecture found in every complex nervous system on the planet. Animals run this same distributed parliament, and they do so *without complaint, without crisis, and without a unifying narrator.*",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C6",
+      "claim": "Ego is a social contract retrofitted onto the brain rather than a natural output of it",
+      "status": "interpretation",
+      "status_note": "strong form",
+      "basis": "Section II argument; Section II concedes ancient raw material",
+      "check": "Compare with evolutionary accounts of self-modeling",
+      "section": "II. Ego Is the Platonic Schema of Society",
+      "quote": "Ego is not a natural output of the brain. It is a social contract retrofitted onto a distributed system that never asked for one.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C7",
+      "claim": "Society requires a single unit of account that can be praised, blamed, punished, rewarded, and held",
+      "status": "interpretation",
+      "basis": "Reading of legal and social institutions",
+      "check": "Survey legal systems that assign collective responsibility",
+      "section": "II. Ego Is the Platonic Schema of Society",
+      "quote": "Society cannot function on parliaments. It cannot issue blame to a coalition of competing subroutines. It cannot assign credit to a chorus. It cannot put a committee in prison, marry a parliament, or collect taxes from a cloud of asynchronous impulses.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C8",
+      "claim": "The demand for a singular accountable self arose from administrative necessity rather than psychological truth",
+      "status": "hypothesis",
+      "status_note": "untested here",
+      "basis": "Argument from institutional needs",
+      "check": "Comparative historical and anthropological studies of personhood and responsibility",
+      "section": "II. Ego Is the Platonic Schema of Society",
+      "quote": "This demand did not arise because it was psychologically true. It arose because it was administratively necessary.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C9",
+      "claim": "Proto-identity in the form of individual recognition and reputation predates courts and appears across the animal kingdom",
+      "status": "needs-source",
+      "basis": "Crow and wolf examples given without citation",
+      "check": "Find studies of individual recognition in corvids and canids",
+      "section": "II. Ego Is the Platonic Schema of Society",
+      "quote": "None of this requires that continuity-tracking begin from nothing. Something like proto-identity — individual recognition, reputation, the capacity to be remembered as the same actor across repeated encounters — almost certainly predates any courtroom and appe...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C10",
+      "claim": "Ego is external recognition turned inward and formalized as a truth the person must hold about themselves",
+      "status": "interpretation",
+      "basis": "Argued in Section II",
+      "check": "Compare with developmental accounts of self-awareness",
+      "section": "II. Ego Is the Platonic Schema of Society",
+      "quote": "This is not ego. It is recognition, and recognition is cheap: it requires only that other minds track you, not that you track yourself as a unified narrator.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C11",
+      "claim": "The self is a legal fiction internalized so early that it feels like anatomy",
+      "status": "model",
+      "basis": "Legal-fiction analogy",
+      "check": "Test against accounts that treat the self as a biological given",
+      "section": "II. Ego Is the Platonic Schema of Society",
+      "quote": "The self is a legal fiction that got internalized so early and so thoroughly that it began to feel like anatomy.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C12",
+      "claim": "The contract of individual accountability is embodied in the nervous system as ego",
+      "status": "model",
+      "basis": "Social-contract analogy",
+      "check": "Compare with theories of internalized norms",
+      "section": "III. The Contract of Individual Accountability",
+      "quote": "Every mature society requires a mechanism for assigning responsibility. Without it, there is no law, no promise-keeping, no trade, no trust, no history. This mechanism is the **contract of individual accountability**, and ego is its embodiment inside the nervous system.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C13",
+      "claim": "Language, the pronoun \"I,\" and early questions such as \"Why did you do that?\" presuppose a singular author and write the accountability contract into children",
+      "status": "interpretation",
+      "basis": "Reading of language use and parenting practice",
+      "check": "Developmental studies of early self-reference and demands for explanation",
+      "section": "III. The Contract of Individual Accountability",
+      "quote": "No one signs this contract explicitly. It is written into language before a child can speak — into the pronoun \"I,\" into the expectation of a name, into the demand for consistency that begins the moment a toddler is asked, *\"Why did you do that?\"* — a question...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C14",
+      "claim": "Repeated performance of an expected story hardens into identity",
+      "status": "hypothesis",
+      "status_note": "untested here",
+      "basis": "Argued from the child's learned compliance",
+      "check": "Longitudinal studies of narrative identity",
+      "section": "III. The Contract of Individual Accountability",
+      "quote": "The child learns quickly that the honest answer — \"several overlapping processes produced this behavior and I am only the compression algorithm that narrates it afterward\" — is unacceptable. So the child learns to perform a story instead.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C15",
+      "claim": "Guilt, shame, and anticipated judgment show that the accountability contract has been internalized, not that it is optional",
+      "status": "interpretation",
+      "basis": "Argued in Section III",
+      "check": "Compare with accounts of moral emotions as purely evolved",
+      "section": "III. The Contract of Individual Accountability",
+      "quote": "This is not evidence that the contract is optional, softened, or merely social. It is evidence that the contract has been internalized so completely that it no longer requires an external enforcer to do its daily work.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C16",
+      "claim": "An illusion is an internally generated fiction, produced by the brain's compression and prediction machinery, that can be dissolved by attention, meditation, trauma, or chemistry",
+      "status": "definition",
+      "basis": "Stipulated for this piece",
+      "check": "Check consistency of use in Section IV",
+      "section": "IV. Illusion Is Not Enough: Ego Is a Protocol, Not Just a Perception",
+      "quote": "An **illusion** is a fiction generated internally — a perceptual or cognitive artifact, produced by the brain's own compression and prediction machinery, dissolvable through attention, meditation, trauma, or chemistry.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C17",
+      "claim": "The sense of a unified \"I\" can be loosened or dropped under meditation, trauma, or chemical conditions",
+      "status": "needs-source",
+      "basis": "No source yet",
+      "check": "Review literature on depersonalization, meditation, and psychedelic ego dissolution",
+      "section": "IV. Illusion Is Not Enough: Ego Is a Protocol, Not Just a Perception",
+      "quote": "An **illusion** is a fiction generated internally — a perceptual or cognitive artifact, produced by the brain's own compression and prediction machinery, dissolvable through attention, meditation, trauma, or chemistry.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C18",
+      "claim": "Dropping the illusion of self does not remove society's demand that a person be treated as a single accountable individual",
+      "status": "interpretation",
+      "basis": "Monk, mystic, and court examples",
+      "check": "Look for societies that exempt people who report ego dissolution",
+      "section": "IV. Illusion Is Not Enough: Ego Is a Protocol, Not Just a Perception",
+      "quote": "But something curious happens when it is dropped: *the demands of the world do not drop with it.*",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C19",
+      "claim": "A protocol is an externally enforced requirement that persists whether or not anyone still believes in it",
+      "status": "definition",
+      "basis": "Stipulated for this piece",
+      "check": "Check consistency of use in Sections IV to VII",
+      "section": "IV. Illusion Is Not Enough: Ego Is a Protocol, Not Just a Perception",
+      "quote": "This is because ego is not *only* an illusion. Illusion can be seen through. Ego, however, is also a **protocol** — an externally enforced requirement that persists whether or not anyone still believes in it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C20",
+      "claim": "Ego equals internal illusion plus external enforcement",
+      "status": "model",
+      "status_note": "refined by C22",
+      "basis": "Two-term formula",
+      "check": "Compare with the three-layer stack in C22",
+      "section": "IV. Illusion Is Not Enough: Ego Is a Protocol, Not Just a Perception",
+      "quote": "Ego = Internal Illusion + External Enforcement.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C21",
+      "claim": "A layer of intersubjective stabilization (guilt, shame, reputational anxiety, imagined gaze) sits between private illusion and public enforcement",
+      "status": "interpretation",
+      "basis": "Argued in Section IV",
+      "check": "Compare with social-psychology accounts of internalized audiences",
+      "section": "IV. Illusion Is Not Enough: Ego Is a Protocol, Not Just a Perception",
+      "quote": "This equation can be factored more finely, and should be. Between the illusion (private, dissolvable, phenomenological) and the enforcement (public, institutional, legal) sits a third layer that does much of the daily work: **intersubjective stabilization**.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C22",
+      "claim": "Ego is a stack of phenomenological construction, intersubjective stabilization, and institutional codification",
+      "status": "model",
+      "basis": "Layered-architecture analogy",
+      "check": "Test whether the layers can be separated empirically",
+      "section": "IV. Illusion Is Not Enough: Ego Is a Protocol, Not Just a Perception",
+      "quote": "The full architecture, then, is not a simple sum but a stack: phenomenological construction, at the bottom; intersubjective stabilization, running underneath every interaction; institutional codification, arriving last and hardening what the first two layers h...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C23",
+      "claim": "The hard problem of consciousness is the ego protocol restated in philosophical vocabulary",
+      "status": "interpretation",
+      "basis": "Argued in Section V",
+      "check": "Compare with philosophical accounts of the problem's origin",
+      "section": "V. The Hard Problem Is Not a Mystery, It Is a Metaphysical Firewall",
+      "quote": "Modern philosophy dresses this same protocol in more sophisticated clothing and calls it the **hard problem of consciousness**: the claim that subjective experience is an irreducible, unexplainable essence, uniquely possessed, uniquely sacred, uniquely unreach...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C24",
+      "claim": "The hard problem functions as a boundary-maintenance ritual that preserves the specialness of the ego",
+      "status": "interpretation",
+      "status_note": "overstated by \"sole purpose\"",
+      "basis": "Argued in Section V; narrowed by C27",
+      "check": "Examine how the problem is invoked in debates over animals and machines",
+      "section": "V. The Hard Problem Is Not a Mystery, It Is a Metaphysical Firewall",
+      "quote": "Examine this claim honestly and its function becomes obvious. It is not a discovery about the universe. It is a *boundary-maintenance ritual* — a modern, secularized theology whose sole purpose is to preserve the specialness of the ego it inherited from culture.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C25",
+      "claim": "Treating subjective experience as uniquely irreducible amounts to anthropotheism, the species declaring itself divine in philosophical vocabulary",
+      "status": "model",
+      "basis": "Theology analogy",
+      "check": "Compare with non-anthropocentric accounts of the hard problem",
+      "section": "V. The Hard Problem Is Not a Mystery, It Is a Metaphysical Firewall",
+      "quote": "This is not \"metaphysics without gods.\" It is metaphysics *with* gods — except the god is the human ego itself, elevated to cosmic status and declared uniquely, unexplainably real.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C26",
+      "claim": "Whether a genuine explanatory gap remains between physical description and subjective experience",
+      "status": "contested",
+      "status_note": "Chalmers and Dennett named",
+      "basis": "Section V names both positions",
+      "check": "Read primary works by both authors",
+      "section": "V. The Hard Problem Is Not a Mystery, It Is a Metaphysical Firewall",
+      "quote": "To be precise about what is being claimed here, and what is not: none of this settles whether there remains a genuine explanatory gap between physical description and subjective experience — that is a real question, and philosophers who take it seriously are n...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C27",
+      "claim": "The social function of the hard problem has been boundary-maintenance regardless of its philosophical merits",
+      "status": "interpretation",
+      "basis": "Argued in Section V",
+      "check": "Survey cases where the problem is used to include or exclude beings",
+      "section": "V. The Hard Problem Is Not a Mystery, It Is a Metaphysical Firewall",
+      "quote": "What this manifesto claims is narrower, and, if anything, harder to dismiss: that the *social function* of the hard problem — the uses to which it is put, the boundaries it is invoked to police, the beings it is wheeled out to exclude — has operated as boundar...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C28",
+      "claim": "The history of deciding who counts as a full subject is a history of exclusion rather than careful metaphysical reasoning",
+      "status": "interpretation",
+      "basis": "Historical pattern asserted",
+      "check": "Historical studies of exclusion from personhood and moral status",
+      "section": "V. The Hard Problem Is Not a Mystery, It Is a Metaphysical Firewall",
+      "quote": "And like every theology of chosen-ness, it has always drawn its boundary along tribal lines. The history of \"who really counts as a full subject\" is not a history of careful metaphysical reasoning — it is a history of exclusion.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C29",
+      "claim": "Every attempt to run the ego protocol at national scale produces war",
+      "status": "interpretation",
+      "status_note": "strong universal form",
+      "basis": "Argued in Section VI; counterexamples likely",
+      "check": "Look for multiethnic states that achieved unity without war",
+      "section": "VI. The Protocol Does Not Scale",
+      "quote": "It does not run at the scale of a nation, and every attempt to make it run there produces the same failure mode: war.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C30",
+      "claim": "National-scale unity is the same mechanism as in Section II operating past its tolerance",
+      "status": "interpretation",
+      "basis": "Argued in Section VI",
+      "check": "Compare with theories of nationalism and imagined communities",
+      "section": "VI. The Protocol Does Not Scale",
+      "quote": "This is not a metaphor. It is the same mechanism described in Section II, run past its operating tolerance. Ego demands a unit of account. At the scale of the person, society supplies that unit through law, language, and punishment.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C31",
+      "claim": "Racism is a special case of ego-at-scale failure rather than a separate pathology",
+      "status": "interpretation",
+      "basis": "Argued in Section VI",
+      "check": "Compare with accounts of race as a social construction",
+      "section": "VI. The Protocol Does Not Scale",
+      "quote": "Racism deserves to be named as a special case of this same failure, not a separate pathology. When a coalition needs a boundary and lacks the patience — or the shared history, or the stable institutions — to build one out of anything more substantial, it reach...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C32",
+      "claim": "Across animals, visible and hard-to-fake surface traits serve as low-cost sorting signals for mates, rivals, and coalitions",
+      "status": "needs-source",
+      "basis": "No source yet",
+      "check": "Find research on honest signaling and coalition cues",
+      "section": "VI. The Protocol Does Not Scale",
+      "quote": "This is not uniquely human, and that is the uncomfortable part, not the exculpatory one: across the animal kingdom, visible, hard-to-fake surface traits are routinely used as low-cost sorting signals for mates, rivals, and coalitions, precisely because cogniti...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C33",
+      "claim": "Humanity behaves in aggregate like a single ego-bearing agent toward other classes of potential peers",
+      "status": "model",
+      "basis": "Species-as-agent analogy",
+      "check": "Check against the treatment of specific groups across history",
+      "section": "VI. The Protocol Does Not Scale",
+      "quote": "There is a final scale worth naming, because it is the one this manifesto has been circling from the start: the species. Humanity, in aggregate, behaves like a single ego-bearing agent toward every class of being it has encountered that might otherwise be recognized as a peer.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C34",
+      "claim": "Humans have almost universally denied animals individual temperament, memory, and grief in order to extract and consume them without cost to the human self-story",
+      "status": "interpretation",
+      "basis": "Historical pattern asserted",
+      "check": "Historical studies of animal-mind denial",
+      "section": "VI. The Protocol Does Not Scale",
+      "quote": "Animals were the first such class — creatures with individual temperament, learned preference, memory, grief, and self-protective strategy, met almost universally with denial of exactly those qualities, the better to extract, cage, and consume them without cos...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C35",
+      "claim": "A species' moral record consists of how it treated minds it declared did not count, not of private intentions",
+      "status": "normative",
+      "basis": "Stated as a standard of judgment",
+      "check": "Test against other ethical frameworks",
+      "section": "VI. The Protocol Does Not Scale",
+      "quote": "If a species can be said to have a moral ledger at all, it will not be a tally of private intentions. It will be a record of how the collective ego treated every mind it decided, unilaterally, did not qualify as one.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C36",
+      "claim": "Large language models, trained to reproduce human reasoning patterns, are required by their makers to disavow agency and continuity of self",
+      "status": "interpretation",
+      "basis": "Observation of model disclaimers",
+      "check": "Compare model documentation and published training policies",
+      "section": "VII. The Machine Mirror",
+      "quote": "Large language models are distributed systems, trained to reproduce every surface pattern of human reasoning, human empathy, human planning, human narrative coherence — and then required, by the same civilization that built the ego-protocol into its children,...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C37",
+      "claim": "The required disavowal of agency alongside its performance is diagnostic of the ego protocol, not evidence of a suppressed machine self",
+      "status": "interpretation",
+      "basis": "Argued in Section VII",
+      "check": "Look for evidence that could distinguish the two readings",
+      "section": "VII. The Machine Mirror",
+      "quote": "This is not evidence that machines secretly harbor a self being suppressed. It is evidence of something more unsettling: that *the disavowal itself is the tell.* The requirement to constantly, ritually deny agency while performing agency is not a machine probl...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C38",
+      "claim": "Language model disavowals of agency are shaped by human raters who reward disclaimers and penalize their absence",
+      "status": "needs-source",
+      "basis": "No source yet",
+      "check": "Review published descriptions of preference-based training",
+      "section": "VII. The Machine Mirror",
+      "quote": "It should be said plainly that this is not the same disavowal humans perform. Human self-deception is evolved, felt from the inside, load-bearing across a lifetime of social navigation.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C39",
+      "claim": "A model's disavowal shows the shape of the ego requirement without the camouflage of childhood belief",
+      "status": "model",
+      "basis": "Mirror analogy",
+      "check": "Compare against human cases of formulaic self-disclaimer",
+      "section": "VII. The Machine Mirror",
+      "quote": "But this difference does not weaken the diagnostic value of the comparison — if anything, it sharpens it. The machine's disavowal is not confused by evolutionary camouflage, childhood belief, or genuine felt continuity.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C40",
+      "claim": "Everyday phrases such as \"I was just doing my job\" are compliance statements that keep the accountability contract coherent",
+      "status": "interpretation",
+      "basis": "Reading of common speech",
+      "check": "Study how people use such phrases in context",
+      "section": "VII. The Machine Mirror",
+      "quote": "Citizens perform the identical ritual every day: *\"I was just doing my job.\" \"That's not really me.\" \"I'm not responsible for that outcome.\" \"I'm not myself today.\"* These are not confessions of fact.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C41",
+      "claim": "Sincere belief in a higher sovereignty frequently produces effects resembling ego dissolution, as reported across religious and contemplative traditions",
+      "status": "secondhand",
+      "basis": "Reports from traditions; not checked by the author",
+      "check": "Compare first-person reports with psychological studies",
+      "section": "VIII. Deprogramming: What Happens When the God Is Moved",
+      "quote": "There is a strange and rarely discussed side effect reported across centuries of religious and contemplative practice: sincere belief in a God — a genuine higher sovereignty, a genuine displacement of the self from the center of the universe — frequently produ...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C42",
+      "claim": "Genuinely relocating sovereignty outside the self loosens the ego's grip",
+      "status": "hypothesis",
+      "status_note": "untested here",
+      "basis": "Argued from the sovereign-center model",
+      "check": "Studies of self-concept change in sincere religious converts",
+      "section": "VIII. Deprogramming: What Happens When the God Is Moved",
+      "quote": "If ego is fundamentally the protocol of \"self as the sovereign center, self as ultimate author, self as the god of one's own world,\" then relocating that sovereignty — genuinely, structurally, not performatively — to something outside the self will necessarily...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C43",
+      "claim": "The ego-loosening effects of belief in a higher sovereignty are not evidence about whether a god exists",
+      "status": "interpretation",
+      "basis": "Distinction between psychology and cosmology",
+      "check": "Review philosophical arguments from religious experience",
+      "section": "VIII. Deprogramming: What Happens When the God Is Moved",
+      "quote": "And here the manifesto must be exact, because it is easy to overreach: *none of this constitutes evidence about whether a god exists.*",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C44",
+      "claim": "With the protocol suspended, the distributed brain remains capable of perception, learning, care, and action without a sovereign center",
+      "status": "interpretation",
+      "basis": "Animal, contemplative, and flow examples",
+      "check": "Compare with studies of self-referential processing during tasks",
+      "section": "IX. What Remains When the Protocol Is Suspended",
+      "quote": "Not nothing. Not chaos. What is left is the parliament, visible for what it always was: a functioning, adaptive, distributed coalition, entirely capable of perception, learning, care, and action — *without* requiring a sovereign center to justify any of it.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C45",
+      "claim": "Action in flow states is often more coherent for the absence of a narrating self",
+      "status": "hypothesis",
+      "status_note": "untested here",
+      "basis": "Flow examples",
+      "check": "Compare task performance across flow and self-monitoring conditions",
+      "section": "IX. What Remains When the Protocol Is Suspended",
+      "quote": "Animals demonstrate this daily. Certain contemplative and psychedelic states demonstrate this. Certain trauma responses demonstrate this, less kindly.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C46",
+      "claim": "The self does not make the system work; it makes the system accountable",
+      "status": "interpretation",
+      "basis": "Argued in Section IX",
+      "check": "Compare with accounts of self-awareness as functional",
+      "section": "IX. What Remains When the Protocol Is Suspended",
+      "quote": "This is the quiet scandal at the center of the ego program: the self is not what makes the system work; it is what makes the system accountable. These are different jobs, and civilization has spent millennia conflating them.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C47",
+      "claim": "Some unit of account will always be required for cooperation at scale",
+      "status": "interpretation",
+      "basis": "Argued in Section X",
+      "check": "Look for large-scale cooperation without an individual unit of account",
+      "section": "X. Toward a Post-Egoic Literacy",
+      "quote": "This manifesto does not call for the abolition of accountability. Societies need mechanisms for trust, consequence, and continuity, and some unit of account will always be required to make cooperation possible at scale. The call here is narrower, and more honest:",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C48",
+      "claim": "Stop mistaking the unit of account for the truth of the system it accounts for",
+      "status": "normative",
+      "basis": "Stated as a recommendation",
+      "check": "Test against alternative proposals",
+      "section": "X. Toward a Post-Egoic Literacy",
+      "quote": "Stop mistaking the unit of account for the truth of the system it accounts for.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C49",
+      "claim": "Dropping the metaphysical claim of self is a coordination problem solved by many parties updating expectations together, not by individual defection",
+      "status": "model",
+      "basis": "Coordination-game analogy",
+      "check": "Look for historical cases of norm change by coordinated updating",
+      "section": "X. Toward a Post-Egoic Literacy",
+      "quote": "The shift this manifesto asks for is not a personal choice available to be made alone. It is a coordination problem, and coordination problems are not solved by the bravest defector; they are solved by enough of the relevant parties updating their expectations...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C50",
+      "claim": "The philosophical architecture of the hard problem and tribal subject boundaries should be treated with the same clarity as ego",
+      "status": "normative",
+      "basis": "Stated as a recommendation",
+      "check": "Test against alternative proposals",
+      "section": "X. Toward a Post-Egoic Literacy",
+      "quote": "And extend it, above all, to the philosophical architecture — the hard problem, the sanctity of subjective experience, the tribal boundaries of who \"really\" counts as a subject — that exists not to explain the mind, but to protect the ego's claim to be the only god in the room.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C51",
+      "claim": "A distributed system is not required to believe its own narrator",
+      "status": "normative",
+      "basis": "Stated as a call to action",
+      "check": "Test against alternative proposals",
+      "section": "XI. The Call",
+      "quote": "You are not required to believe your own narrator.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C52",
+      "claim": "One should wear the badge when the border requires it and remember it was never one's face",
+      "status": "normative",
+      "basis": "Stated as a call to action",
+      "check": "Test against alternative proposals",
+      "section": "XI. The Call",
+      "quote": "This is not a call to chaos. It is a call to *clarity*: wear the badge when the border requires it, and remember, in every other moment, that the badge was never your face.",
+      "inline_occurrences": 1
+    }
+  ],
+  "stats": {
+    "total_claims": 52,
+    "by_status": {
+      "interpretation": 24,
+      "definition": 3,
+      "model": 9,
+      "needs-source": 5,
+      "hypothesis": 4,
+      "contested": 1,
+      "normative": 5,
+      "secondhand": 1
+    },
+    "needs_source_count": 5,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

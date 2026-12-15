@@ -1,0 +1,695 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "embedding-and-physics",
+  "title": "Embeddings from a Physicist",
+  "subtitle": "Signature, Causality, and the Case Against Distance as a Primitive",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "extracted",
+    "generated_at": "2026-12-18T22:45:21.119Z"
+  },
+  "thesis": {
+    "statement": "For causal and dependency data, machine learning should shift from distance-based resemblance embeddings to flat indefinite-signature spaces whose convex cones make scale-free reachability—rather than metric proximity or hyperbolic curvature—the representational primitive.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "Applies specifically to causal, dependency, and reachability-governed data—not pure resemblance tasks (near-duplicate images, paraphrases), where metric embeddings remain appropriate.",
+      "Learned causal geometry is justified primarily under partial observability, implicit dependencies, or predictive tasks—not as a replacement for exact graph traversal on fully observed deterministic DAGs.",
+      "The literature-gap claim rests on an informal search, and all proposed empirical gains (scale transfer, null-boundary calibration, scale-invariant training) remain untested hypotheses."
+    ],
+    "underlying_assumptions": [
+      "A broad class of practically important ML data is organized by asymmetric, transitive reachability (influence/constraints) rather than symmetric similarity.",
+      "Geometric inductive biases that match the invariant structure of the data (scale-free cone orders) will generalize better across scales than mis-specified curved or metric priors."
+    ]
+  },
+  "limits": {
+    "paragraphs": [
+      "This essay could be wrong in several places. The survey in Section VI rests on an informal search, so the claimed gap may simply reflect work I did not find. Every claim tagged `hypothesis` or `conjecture` is untested here, and the central empirical bet, that flat cone embeddings transfer across scales where curved ones do not, could fail for reasons that have nothing to do with signature, such as optimization difficulty or noise in real graphs. A rival account is that hyperbolic entailment cones, box embeddings, or well-tuned asymmetric heads already capture most of the available benefit, and that the gain from Lorentz-invariant cones is small once models are trained on noisy data. Another is that exact graph indices (two-hop cover labeling, transitive-closure compression) leave little room for an approximate geometric index except under partial observation. The Penrose-diamond proposal has not been checked against the angular-ratio loss, and the compactifying map does not commute with dilations of the original coordinates, so scale invariance may survive only approximately. Finally, the optimization paradox is stated, not resolved: a loss that is exactly scale-invariant may still be hard to train."
+    ],
+    "rival_accounts": [],
+    "falsifiers": []
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Machine learning has borrowed indefinite signature only narrowly and mostly as scaffolding for curvature",
+      "status": "interpretation",
+      "basis": "Reading of the literature in Section VI",
+      "check": "Survey ML uses of pseudo-Riemannian geometry and classify their stated motivations",
+      "section": "Introduction",
+      "quote": "These are different mathematical objects. Distance is a function to the non-negative reals. Reachability is a relation, specifically a **partial order** (a relation that is reflexive, antisymmetric, and transitive).",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C2",
+      "claim": "Signature entered ML as a computational convenience for implementing hyperbolic curvature, not as an object in its own right",
+      "status": "interpretation",
+      "basis": "Use of the hyperboloid model in hyperbolic embedding papers",
+      "check": "Check stated motivations in Lorentz-model papers",
+      "section": "I. Three Structures That Are Not the Same Thing",
+      "quote": "The ML literature's path into these ideas has mostly run through hyperbolic space, and the hyperboloid model of hyperbolic space is built *inside* a Lorentzian space. So signature arrived as a computational convenience for implementing curvature.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C3",
+      "claim": "The sign of Q applied to a displacement is exactly invariant under positive rescaling",
+      "status": "derived",
+      "basis": "Q(lambda v) = lambda^2 Q(v)",
+      "check": "Direct algebra",
+      "section": "II. What a Signed Form Actually Buys You",
+      "quote": "In plain terms, the sign of $Q$ is exactly invariant under rescaling. Whether a displacement is timelike, null, or spacelike does not depend on how large it is. A relationship spanning a millimeter and one spanning a light-year are classified by the same rule.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C4",
+      "claim": "The closed future cone of a Lorentzian form defines a partial order on points",
+      "status": "derived",
+      "basis": "Convex cone containing no line gives reflexivity, transitivity, antisymmetry",
+      "check": "Verify the three properties",
+      "section": "II. What a Signed Form Actually Buys You",
+      "quote": "That is a partial order, which is the mathematical structure of reachability. It arrives with the geometry rather than being trained on afterward, and it inherits the scale invariance above.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C5",
+      "claim": "Coordinate proximity and causal accessibility can come apart",
+      "status": "derived",
+      "basis": "Spacelike pairs can be close; timelike pairs can be far",
+      "check": "Exhibit explicit point pairs",
+      "section": "II. What a Signed Form Actually Buys You",
+      "quote": "**Sparsity is native.** Given a point $\\mathbf{x}$, the set of points it can reach is not \"everything nearby.\" It is the specific region $\\mathbf{x} + \\overline{C^+}$.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C6",
+      "claim": "Tight or saturated transitions concentrate on the null cone",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Null cone is the symmetry-preserved limit of reachability",
+      "check": "Boundary-calibration test on PERT/CPM DAGs (Section VIII)",
+      "section": "II. What a Signed Form Actually Buys You",
+      "quote": "The **null cone** $Q(\\mathbf{v}) = 0$ is not just the edge between two classes. It is a distinguished set in its own right, preserved by all the symmetries, and it marks the limit of reachability.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C7",
+      "claim": "For well-behaved spacetimes the causal relation determines topology and conformal geometry",
+      "status": "fact",
+      "basis": "[@hawking1976] [@malament1977]",
+      "check": "Read the theorems and their regularity conditions",
+      "section": "III. Order Before Measurement",
+      "quote": "Results by Hawking, King, and McCarthy (1976) [@hawking1976] and Malament (1977) [@malament1977] established that, for well-behaved spacetimes, the causal relation alone (which events can influence which) determines the spacetime's topology and its metric *up...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C8",
+      "claim": "Data fundamentally about reachability should be represented with reachability as the primitive",
+      "status": "normative",
+      "basis": "Physics precedent (Section III)",
+      "check": "Compare against metric-first baselines on reachability tasks",
+      "section": "III. Order Before Measurement",
+      "quote": "This reverses the usual design of embeddings. Standard practice starts from measurement (a distance or inner product) and hopes structure emerges. The physics tradition shows that structure can come first, with measurement as an optional extra layer.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C9",
+      "claim": "Happens-before is a partial order on events in a distributed system",
+      "status": "fact",
+      "basis": "[@lamport1978]",
+      "check": "Read the paper",
+      "section": "IV. Why Causal Data Is the Natural Home",
+      "quote": "**Distributed systems** use Lamport's *happens-before* relation (1978) [@lamport1978], a partial order on events defined by message passing and local sequencing. Vector clocks implement it as a product order.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C10",
+      "claim": "The light cone generalizes dependency structures that engineers rebuild by hand",
+      "status": "model",
+      "status_note": "lens, not literal",
+      "basis": "Analogy across Section IV examples",
+      "check": "Test whether cone embeddings recover real DAG reachability",
+      "section": "IV. Why Causal Data Is the Natural Home",
+      "quote": "All of these are partial orders that people already handle through causal partitions rather than metric neighborhoods. The light cone is the continuous, symmetry-rich generalization of the structure these engineers rebuild by hand.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C11",
+      "claim": "Learned causal geometry pays off mainly when dependency structure is partially observed, implicit, or predictive",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Exact traversal beats approximation on fully observed DAGs",
+      "check": "Held-out-edge reachability experiments",
+      "section": "IV. Why Causal Data Is the Natural Home",
+      "quote": "A practical caveat belongs here. When an engineer already has the exact, deterministic DAG in memory, as in a clean Git history or a local Bazel build, nobody should replace fast, exact graph traversal or two-hop cover indices with an approximate embedding whe...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C12",
+      "claim": "Causal failures in real systems are usually blocked by constraints, not by large distance",
+      "status": "interpretation",
+      "basis": "Examples: missing resource, permission, invariant",
+      "check": "Audit failure causes in real traces",
+      "section": "IV. Why Causal Data Is the Natural Home",
+      "quote": "When one event fails to cause another in a real system, the explanation is rarely \"they were too far apart.\" It is usually that a constraint prevented the transition: a missing resource, a violated invariant, an absent permission, an incompatible mechanism, a conservation law.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C13",
+      "claim": "A built-in curvature scale is a mis-specified prior for scale-free causal systems",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Same motif sees different regimes at different scales",
+      "check": "Zero-shot scale-transfer experiment",
+      "section": "IV. Why Causal Data Is the Natural Home",
+      "quote": "A curved embedding space does care. With a built-in radius of curvature, every structure is implicitly placed in a regime: small relative to the curvature scale (where the space looks flat), comparable (where things bend), or large (where exponential growth do...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C14",
+      "claim": "A flat signed space has a cone partition and no preferred scale",
+      "status": "derived",
+      "basis": "Flatness and homogeneity of Q",
+      "check": "Direct algebra",
+      "section": "IV. Why Causal Data Is the Natural Home",
+      "quote": "The signed flat space $\\mathbb{R}^{p,q}$ has no curvature and therefore no preferred scale, yet it still provides the cone partition.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C15",
+      "claim": "With q at least 2, a single (p,q) form does not by itself define a reachability order",
+      "status": "derived",
+      "basis": "Timelike set is connected and not convex",
+      "check": "Exhibit two timelike vectors with a spacelike sum",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "*With $q \\ge 2$, the timelike region no longer gives a causal order by itself.* In Lorentzian signature, the timelike set splits into two components (future and past), and each is convex.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C16",
+      "claim": "A product of Lorentzian future cones defines a partial order",
+      "status": "derived",
+      "basis": "Product of convex cones containing no line is such a cone",
+      "check": "Verify the three order properties",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "**Products of Lorentzian blocks.** Take $\\mathbb{R}^{n_1,1} \\oplus \\mathbb{R}^{n_2,1}$ and define $\\mathbf{x} \\preceq \\mathbf{y}$ iff $\\mathbf{y} - \\mathbf{x}$ lies in the future cone of *both* blocks: $C = \\overline{C_1^+} \\times \\overline{C_2^+}$.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C17",
+      "claim": "Fixed Lorentzian blocks with annealed soft-min avoid dead dimensions better than learning signature signs",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Signature is a discrete invariant and gradients degenerate at zero",
+      "check": "Ablation across training schemes",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "**Weighted block intersections.** The signature $(p,q)$ is a discrete invariant under Sylvester's law, so attempting to learn eigenvalue signs dynamically through zero creates degenerate gradients and dead dimensions.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C18",
+      "claim": "Systems with several independent constraint kinds fit product cones better than a single time direction",
+      "status": "interpretation",
+      "basis": "Multi-constraint reasoning in Section V",
+      "check": "Constraint-disentanglement test (Section VIII)",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "The block construction makes the earlier intuition precise. A causal system with several independent kinds of constraint (resource, informational, dependency, authority) has no reason to collapse them into a single \"time\" direction.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C19",
+      "claim": "The causal order of R^{1,1} is the product order on R^2, so it represents exactly posets of order dimension at most two",
+      "status": "derived",
+      "basis": "Light-cone coordinates [@dushnik1941]",
+      "check": "Direct algebra",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "There is one more physics-to-combinatorics link that matters for practitioners, and it exposes an algebraic trap.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C20",
+      "claim": "A product of k copies of R^{1,1} equals the product order on R^{2k}, an axis-aligned order embedding",
+      "status": "derived",
+      "basis": "Light-cone coordinates in each block [@vendrov2016]",
+      "check": "Direct algebra",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "Consequently, a product of $k$ two-dimensional Lorentzian cones ($\\bigoplus_{i=1}^k \\mathbb{R}^{1,1}$) is mathematically identical to the product order on $\\mathbb{R}^{2k}$. That is simply the axis-aligned order embedding of Vendrov et al.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C21",
+      "claim": "Non-polyhedral cone structure requires blocks with spatial dimension at least two",
+      "status": "derived",
+      "basis": "The R^{1,1} cone has two extreme rays; higher n gives infinitely many",
+      "check": "Count extreme rays",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "Consequently, a product of $k$ two-dimensional Lorentzian cones ($\\bigoplus_{i=1}^k \\mathbb{R}^{1,1}$) is mathematically identical to the product order on $\\mathbb{R}^{2k}$. That is simply the axis-aligned order embedding of Vendrov et al.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C22",
+      "claim": "A compact timelike dimension creates closed timelike curves and destroys antisymmetry",
+      "status": "derived",
+      "basis": "Closed timelike curves imply x precedes y and y precedes x",
+      "check": "Direct construction",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "One sharp edge here is that literally adding a continuous compact manifold like $S^1$ creates severe problems. A compact timelike dimension introduces closed timelike curves, immediately destroying antisymmetry and the partial order.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C23",
+      "claim": "A compact spacelike dimension of radius R breaks scale invariance and makes constraints vacuous beyond Delta t of pi R",
+      "status": "derived",
+      "basis": "Wrapped paths on the cylinder",
+      "check": "Direct construction",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "One sharp edge here is that literally adding a continuous compact manifold like $S^1$ creates severe problems. A compact timelike dimension introduces closed timelike curves, immediately destroying antisymmetry and the partial order.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C24",
+      "claim": "Discrete fibers or categorical gates model hidden admissibility sectors better than continuous compact dimensions",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Failure modes of compact sectors",
+      "check": "Compare gated and compact-sector models",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "One sharp edge here is that literally adding a continuous compact manifold like $S^1$ creates severe problems. A compact timelike dimension introduces closed timelike curves, immediately destroying antisymmetry and the partial order.",
+      "inline_occurrences": 2
+    },
+    {
+      "id": "C25",
+      "claim": "No existing order-embedding method treats the cone of a flat signed space as the primitive",
+      "status": "guess",
+      "status_note": "informal search",
+      "basis": "Survey of Layer 2 methods",
+      "check": "Systematic literature search",
+      "section": "VI. What the Field Has Actually Done",
+      "quote": "**Layer 2: explicit partial-order embeddings (moderately explored).** *Order embeddings* (Vendrov et al., 2016) [@vendrov2016] encode entailment as the reverse product order on the positive orthant.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C26",
+      "claim": "No prior work combines flat signed spaces, cone orders, null structure, and hidden sectors",
+      "status": "guess",
+      "status_note": "informal search",
+      "basis": "Informal literature search",
+      "check": "Systematic literature search",
+      "section": "VI. What the Field Has Actually Done",
+      "quote": "I found no work that brings these together, though my search was informal and not systematic. The missing combination has four parts:",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C27",
+      "claim": "Recent preprints argue hierarchy is encoded by Minkowski causal relations and propose accessibility retrieval",
+      "status": "secondhand",
+      "status_note": "not checked",
+      "basis": "Reported, no source verified",
+      "check": "Locate and read the preprints",
+      "section": "VI. What the Field Has Actually Done",
+      "quote": "There are also scattered recent preprints arguing that semantic hierarchy can be encoded in Minkowski causal relations, and proposing retrieval governed by causal accessibility rather than proximity.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C28",
+      "claim": "Indefinite signature as scale-free classification more basic than curvature is almost unexplored in ML",
+      "status": "guess",
+      "basis": "Absence in the surveyed literature",
+      "check": "Systematic literature search",
+      "section": "VI. What the Field Has Actually Done",
+      "quote": "The overall picture is that the field's center of gravity is still \"Lorentzian spaces are good for hierarchies.\" The stronger hypothesis, that a large class of meaningful data is organized by reachability rather than resemblance, sits on the fringe.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C29",
+      "claim": "Benchmark-oriented incentives explain part of the gap between physics and ML geometry",
+      "status": "interpretation",
+      "basis": "Publication incentives",
+      "check": "Survey how geometry papers are evaluated",
+      "section": "VII. Why the Gap Exists",
+      "quote": "**Incentives reward benchmarks over unification.** A paper that shows hyperbolic space improves link prediction on WordNet gets published.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C30",
+      "claim": "On self-similar DAGs, curved embeddings need distortion growing with scale range while flat cone embeddings do not",
+      "status": "conjecture",
+      "status_note": "no proof yet",
+      "basis": "Scale argument in Section IV",
+      "check": "Construct the separating family and prove bounds",
+      "section": "VIII. A Research Program",
+      "quote": "3. **Separating examples.** Construct families of DAGs, especially self-similar and multi-scale ones, on which curved embeddings provably need distortion that grows with scale range while flat cone embeddings do not.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C31",
+      "claim": "Exact order dimension is NP-hard beyond dimension two, while standard examples give cheap lower bounds",
+      "status": "fact",
+      "basis": "[@yannakakis1982]",
+      "check": "Read the paper and the standard-example construction",
+      "section": "VIII. A Research Program",
+      "quote": "4. **Signature selection.** Treat block-Lorentzian $(n_i,1)$ products and cone constructions (with $n_i \\ge 2$) as an inductive-bias choice selected by the data's constraint structure.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C32",
+      "claim": "Benchmarks should avoid homophily-dominated and cyclic graphs",
+      "status": "normative",
+      "basis": "Cyclic graphs violate antisymmetry",
+      "check": "Compare benchmark properties against order axioms",
+      "section": "VIII. A Research Program",
+      "quote": "Benchmarks should avoid graphs dominated by topical homophily (like citation networks) or homeostatic feedback loops (like cyclic gene regulatory networks, which violate partial-order antisymmetry).",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C33",
+      "claim": "MIPS lifting, bounded ranking modes, and foliated retrieval together make accessibility search practical",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Systems reasoning in Section VIII",
+      "check": "Build and benchmark the index",
+      "section": "VIII. A Research Program",
+      "quote": "I propose three engineering choices to make accessibility search practical.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C34",
+      "claim": "The proposed lift gives an inner product equal to minus Q(y - x)",
+      "status": "derived",
+      "basis": "Polarization identity",
+      "check": "Expand the inner product",
+      "section": "VIII. A Research Program",
+      "quote": "one has $\\langle \\phi(\\mathbf{x}), \\psi(\\mathbf{y})\\rangle = -Q(\\mathbf{y}-\\mathbf{x})$ exactly.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C35",
+      "claim": "An exact cone order collapses a strongly connected component to a point",
+      "status": "derived",
+      "basis": "Antisymmetry of the cone order",
+      "check": "Direct argument",
+      "section": "IX. Caveats and the Optimization Paradox",
+      "quote": "**Cone orders are rigid.** A convex cone order is transitive and antisymmetric by construction. Real data has noise, missing edges, and spurious ones.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C36",
+      "claim": "Hinge margins, sigmoid temperatures, and weight decay break scale invariance",
+      "status": "derived",
+      "basis": "Each introduces a fixed scale",
+      "check": "Direct algebra",
+      "section": "IX. Caveats and the Optimization Paradox",
+      "quote": "Introducing a standard hinge margin $\\max(0, Q(\\mathbf{y}-\\mathbf{x}) + m)$ with $m > 0$, a sigmoid temperature $\\sigma(-\\beta Q(\\mathbf{y}-\\mathbf{x}))$, or $L_2$ weight decay immediately breaks scale invariance and sneaks a characteristic ruler back into the...",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C37",
+      "claim": "A dimensionless angular margin gives smooth gradients while keeping the objective scale-invariant",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Degree-zero ratios are invariant",
+      "check": "Train and test with rescaled data",
+      "section": "IX. Caveats and the Optimization Paradox",
+      "quote": "Both are invariant under rescaling, apart from the $\\varepsilon$ guard in $\\theta$, which breaks exact homogeneity and should be treated as a numerical safeguard rather than a modeling parameter.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C38",
+      "claim": "A bounded Penrose-style diamond can stop coordinate drift without a scale-breaking penalty",
+      "status": "hypothesis",
+      "status_note": "untested",
+      "basis": "Conformal maps preserve causal structure",
+      "check": "Train with and without the compactification",
+      "section": "IX. Caveats and the Optimization Paradox",
+      "quote": "To prevent coordinates from drifting to infinity along null directions without adding a scale-breaking $L_2$ penalty, embeddings could be mapped into a bounded Penrose-style conformal diamond, since that map is conformal and so preserves causal and null structure.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C39",
+      "claim": "Spacetime's strength for ML is invariant classification of allowed, forbidden, and borderline transitions without a ruler",
+      "status": "interpretation",
+      "basis": "Synthesis of Sections II to V",
+      "check": "Evaluate on reachability benchmarks",
+      "section": "Conclusion",
+      "quote": "Machine learning borrowed Lorentzian geometry because trees look good in it. That was a reasonable thing to borrow, but it was the wrong lesson. What spacetime is exceptionally good at is not hierarchy.",
+      "inline_occurrences": 1
+    },
+    {
+      "id": "C40",
+      "claim": "The embedding literature has explored little of what the available mathematics offers",
+      "status": "guess",
+      "basis": "Informal survey in Section VI",
+      "check": "Systematic literature search",
+      "section": "Conclusion",
+      "quote": "Mathematics has had the tools for this for about a century. Relative to that history, the embedding literature has explored very little of what is available.",
+      "inline_occurrences": 1
+    }
+  ],
+  "unnumbered_tags": [
+    {
+      "status": "derived",
+      "section": "I. Three Structures That Are Not the Same Thing",
+      "quote": "Symmetry is the first warning sign for causal data. If $A$ causes $B$, it is generally false that $B$ causes $A$."
+    },
+    {
+      "status": "definition",
+      "section": "I. Three Structures That Are Not the Same Thing",
+      "quote": "Every displacement vector falls into exactly one of three classes: in physics language, spacelike, null, or timelike. In this essay a negative value of $Q$ means timelike. The pair $(p,q)$ is the **signature**."
+    },
+    {
+      "status": "fact",
+      "section": "I. Three Structures That Are Not the Same Thing",
+      "quote": "Every displacement vector falls into exactly one of three classes: in physics language, spacelike, null, or timelike. In this essay a negative value of $Q$ means timelike. The pair $(p,q)$ is the **signature**."
+    },
+    {
+      "status": "fact",
+      "section": "I. Three Structures That Are Not the Same Thing",
+      "quote": "Curvature is what makes hyperbolic embeddings good at trees: volume grows exponentially with radius, just as the number of nodes does in a branching hierarchy."
+    },
+    {
+      "status": "interpretation",
+      "section": "I. Three Structures That Are Not the Same Thing",
+      "quote": "Curvature is what makes hyperbolic embeddings good at trees: volume grows exponentially with radius, just as the number of nodes does in a branching hierarchy."
+    },
+    {
+      "status": "fact",
+      "section": "I. Three Structures That Are Not the Same Thing",
+      "quote": "The ML literature's path into these ideas has mostly run through hyperbolic space, and the hyperboloid model of hyperbolic space is built *inside* a Lorentzian space. So signature arrived as a computational convenience for implementing curvature."
+    },
+    {
+      "status": "derived",
+      "section": "II. What a Signed Form Actually Buys You",
+      "quote": "In Lorentzian signature $(n,1)$ with $n \\ge 1$, the timelike vectors $\\{\\mathbf{v} : Q(\\mathbf{v}) < 0\\}$ form two disjoint solid cones, a future cone and a past cone. Choose one as \"future\" (a **time orientation**) and define"
+    },
+    {
+      "status": "interpretation",
+      "section": "II. What a Signed Form Actually Buys You",
+      "quote": "**Sparsity is native.** Given a point $\\mathbf{x}$, the set of points it can reach is not \"everything nearby.\" It is the specific region $\\mathbf{x} + \\overline{C^+}$."
+    },
+    {
+      "status": "fact",
+      "section": "III. Order Before Measurement",
+      "quote": "The **causal set** program, launched by Bombelli, Lee, Meyer, and Sorkin in 1987 [@bombelli1987], takes this to its logical end. Spacetime is modeled as a discrete partially ordered set, and the missing volume information is supplied by *counting elements*."
+    },
+    {
+      "status": "interpretation",
+      "section": "IV. Why Causal Data Is the Natural Home",
+      "quote": "Current embeddings mostly encode the first and try to recover the second through asymmetric heads, link-prediction losses, or post-hoc graph reasoning. A causal geometry would encode the second directly and treat the first as secondary, if it needs it at all."
+    },
+    {
+      "status": "normative",
+      "section": "IV. Why Causal Data Is the Natural Home",
+      "quote": "A practical caveat belongs here. When an engineer already has the exact, deterministic DAG in memory, as in a clean Git history or a local Bazel build, nobody should replace fast, exact graph traversal or two-hop cover indices with an approximate embedding whe..."
+    },
+    {
+      "status": "interpretation",
+      "section": "IV. Why Causal Data Is the Natural Home",
+      "quote": "The same pattern of regulation, feedback, or dependency appears at levels separated by many orders of magnitude. A mechanism does not care how big it is."
+    },
+    {
+      "status": "interpretation",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "These questions have *completely different answers*, and neither answer has anything to do with representation learning. An embedding space is not subject to the dynamical, stability, or anthropic constraints that select $(3,1)$ in nature."
+    },
+    {
+      "status": "derived",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "**Products of Lorentzian blocks.** Take $\\mathbb{R}^{n_1,1} \\oplus \\mathbb{R}^{n_2,1}$ and define $\\mathbf{x} \\preceq \\mathbf{y}$ iff $\\mathbf{y} - \\mathbf{x}$ lies in the future cone of *both* blocks: $C = \\overline{C_1^+} \\times \\overline{C_2^+}$."
+    },
+    {
+      "status": "derived",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "is not a pair of cones over a sphere, as in Lorentzian signature. It is a cone over a torus $S^1 \\times S^1$. The symmetry group $SO(2,2)$ is locally isomorphic to $SL(2,\\mathbb{R}) \\times SL(2,\\mathbb{R})$, so it factorizes into two independent pieces."
+    },
+    {
+      "status": "fact",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "is not a pair of cones over a sphere, as in Lorentzian signature. It is a cone over a torus $S^1 \\times S^1$. The symmetry group $SO(2,2)$ is locally isomorphic to $SL(2,\\mathbb{R}) \\times SL(2,\\mathbb{R})$, so it factorizes into two independent pieces."
+    },
+    {
+      "status": "derived",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "is not a pair of cones over a sphere, as in Lorentzian signature. It is a cone over a torus $S^1 \\times S^1$. The symmetry group $SO(2,2)$ is locally isomorphic to $SL(2,\\mathbb{R}) \\times SL(2,\\mathbb{R})$, so it factorizes into two independent pieces."
+    },
+    {
+      "status": "guess",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "At this point \"time\" is plainly the wrong word. What $(2,2)$ describes is interacting pairs of constraint directions with a large, structured family of boundary configurations."
+    },
+    {
+      "status": "derived",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "There is one more physics-to-combinatorics link that matters for practitioners, and it exposes an algebraic trap."
+    },
+    {
+      "status": "guess",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "So the choice of $(p,q)$ and of cone construction is a real capacity question: which partial orders can be embedded faithfully, and in how many dimensions? This is a theoretical lever for choosing signatures, and the embedding literature has mostly left it unused."
+    },
+    {
+      "status": "fact",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "Physics offers one more idea: dimensions that exist but are not directly observed. Kaluza-Klein theory and its descendants use compact directions whose geometry shapes what happens in the visible dimensions."
+    },
+    {
+      "status": "model",
+      "section": "V. Why the Physical Signature Is Irrelevant",
+      "quote": "For causal embeddings, the analogue is *latent sectors that govern admissibility without appearing in the observed similarity structure*: mechanism class, hidden context, conservation laws, resource budgets."
+    },
+    {
+      "status": "fact",
+      "section": "VI. What the Field Has Actually Done",
+      "quote": "**Layer 1: hyperbolic and Lorentzian geometry for hierarchy (well explored).** Poincare embeddings [@nickel2017] and their Lorentz-model successors made hyperbolic space standard for tree-like data."
+    },
+    {
+      "status": "fact",
+      "section": "VI. What the Field Has Actually Done",
+      "quote": "**Layer 2: explicit partial-order embeddings (moderately explored).** *Order embeddings* (Vendrov et al., 2016) [@vendrov2016] encode entailment as the reverse product order on the positive orthant."
+    },
+    {
+      "status": "fact",
+      "section": "VI. What the Field Has Actually Done",
+      "quote": "**Layer 3: spacetime causal structure for directed graphs (uncommon).** *Spacetime Representation Learning* (Law and Lucas, ICLR 2023) [@law2023] represents directed graphs as events in a spacetime and uses the causal ordering of events to represent edge direc..."
+    },
+    {
+      "status": "fact",
+      "section": "VI. What the Field Has Actually Done",
+      "quote": "**Layer 3: spacetime causal structure for directed graphs (uncommon).** *Spacetime Representation Learning* (Law and Lucas, ICLR 2023) [@law2023] represents directed graphs as events in a spacetime and uses the causal ordering of events to represent edge direc..."
+    },
+    {
+      "status": "secondhand",
+      "section": "VI. What the Field Has Actually Done",
+      "quote": "**Layer 3: spacetime causal structure for directed graphs (uncommon).** *Spacetime Representation Learning* (Law and Lucas, ICLR 2023) [@law2023] represents directed graphs as events in a spacetime and uses the causal ordering of events to represent edge direc..."
+    },
+    {
+      "status": "fact",
+      "section": "VI. What the Field Has Actually Done",
+      "quote": "**Layer 4: signature as a design space (sparse, and still tied to curvature).** Some work does go beyond $(n,1)$."
+    },
+    {
+      "status": "interpretation",
+      "section": "VI. What the Field Has Actually Done",
+      "quote": "**Layer 4: signature as a design space (sparse, and still tied to curvature).** Some work does go beyond $(n,1)$."
+    },
+    {
+      "status": "interpretation",
+      "section": "VI. What the Field Has Actually Done",
+      "quote": "The overall picture is that the field's center of gravity is still \"Lorentzian spaces are good for hierarchies.\" The stronger hypothesis, that a large class of meaningful data is organized by reachability rather than resemblance, sits on the fringe."
+    },
+    {
+      "status": "interpretation",
+      "section": "VI. What the Field Has Actually Done",
+      "quote": "The overall picture is that the field's center of gravity is still \"Lorentzian spaces are good for hierarchies.\" The stronger hypothesis, that a large class of meaningful data is organized by reachability rather than resemblance, sits on the fringe."
+    },
+    {
+      "status": "interpretation",
+      "section": "VII. Why the Gap Exists",
+      "quote": "**The entry point shaped the framing.** ML met spacetime geometry through the problem that \"trees are hard to embed in Euclidean space.\" Starting there, Lorentzian geometry looks like a tool for hierarchy, and its cones look like an implementation detail."
+    },
+    {
+      "status": "fact",
+      "section": "VII. Why the Gap Exists",
+      "quote": "**Mathematical timescales differ.** Hyperbolic geometry dates from the 19th century. Lorentzian geometry, conformal geometry, and the relevant causal-structure theorems date from the 20th century, the decisive results only from the 1970s and 1980s."
+    },
+    {
+      "status": "interpretation",
+      "section": "VII. Why the Gap Exists",
+      "quote": "**Mathematical timescales differ.** Hyperbolic geometry dates from the 19th century. Lorentzian geometry, conformal geometry, and the relevant causal-structure theorems date from the 20th century, the decisive results only from the 1970s and 1980s."
+    },
+    {
+      "status": "normative",
+      "section": "VII. Why the Gap Exists",
+      "quote": "The typical paper asks, \"How can embeddings use spacetime ideas?\" The better question is, \"What does signature buy an embedding, independent of spacetime?\""
+    },
+    {
+      "status": "interpretation",
+      "section": "VIII. A Research Program",
+      "quote": "This requires solving a real systems bottleneck. Standard sub-linear vector indices (HNSW graphs, inverted-file partitions, and similar) are tuned for metric proximity or inner-product ranking, and they prune on that basis."
+    },
+    {
+      "status": "derived",
+      "section": "VIII. A Research Program",
+      "quote": "The condition $\\langle\\phi(\\mathbf{x}),\\psi(\\mathbf{y})\\rangle \\ge 0$ selects the closed *double* cone, both future and past. The time-orientation filter $t_y \\ge t_x$ is therefore not optional."
+    },
+    {
+      "status": "derived",
+      "section": "VIII. A Research Program",
+      "quote": "**Product cones need one lift per block.** For $\\bigoplus_{i=1}^k \\mathbb{R}^{n_i,1}$, membership is a *conjunction* of $k$ sign conditions, and a single inner product does not express a conjunction: the summed score is implied by the conjunction but does not..."
+    },
+    {
+      "status": "interpretation",
+      "section": "IX. Caveats and the Optimization Paradox",
+      "quote": "**Not all data is causal.** For pure resemblance tasks, such as finding near-duplicate images or paraphrases, metric embeddings are the right tool and signature adds nothing. The claim here is about a specific and important class of data, not all of it."
+    },
+    {
+      "status": "hypothesis",
+      "section": "IX. Caveats and the Optimization Paradox",
+      "quote": "**Cone orders are rigid.** A convex cone order is transitive and antisymmetric by construction. Real data has noise, missing edges, and spurious ones."
+    },
+    {
+      "status": "derived",
+      "section": "IX. Caveats and the Optimization Paradox",
+      "quote": "To preserve the no-ruler thesis during training, the loss must be invariant under $\\mathbf{v} \\mapsto \\lambda \\mathbf{v}$ for $\\mathbf{v} = \\mathbf{y} - \\mathbf{x}$. That means formulating it on a homogeneous degree-zero ratio."
+    }
+  ],
+  "references": [
+    {
+      "key": "hawking1976",
+      "citation": "Hawking, S. W., A. R. King, and P. J. McCarthy. \"A New Topology for Curved Space-Time Which Incorporates the Causal, Differential, and Conformal Structures.\" *Journal of Mathematical Physics* 17(2), 1976."
+    },
+    {
+      "key": "malament1977",
+      "citation": "Malament, David B. \"The Class of Continuous Timelike Curves Determines the Topology of Spacetime.\" *Journal of Mathematical Physics* 18(7), 1977."
+    },
+    {
+      "key": "lamport1978",
+      "citation": "Lamport, Leslie. \"Time, Clocks, and the Ordering of Events in a Distributed System.\" *Communications of the ACM* 21(7), 1978."
+    },
+    {
+      "key": "dushnik1941",
+      "citation": "Dushnik, Ben, and E. W. Miller. \"Partially Ordered Sets.\" *American Journal of Mathematics* 63(3), 1941."
+    },
+    {
+      "key": "vendrov2016",
+      "citation": "Vendrov, Ivan, Ryan Kiros, Sanja Fidler, and Raquel Urtasun. \"Order-Embeddings of Images and Language.\" *International Conference on Learning Representations*, 2016."
+    },
+    {
+      "key": "yannakakis1982",
+      "citation": "Yannakakis, Mihalis. \"The Complexity of the Partial Order Dimension Problem.\" *SIAM Journal on Algebraic and Discrete Methods* 3(3), 1982."
+    }
+  ],
+  "stats": {
+    "total_claims": 40,
+    "by_status": {
+      "interpretation": 6,
+      "derived": 14,
+      "hypothesis": 8,
+      "fact": 3,
+      "normative": 2,
+      "model": 1,
+      "guess": 4,
+      "secondhand": 1,
+      "conjecture": 1
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 41
+  }
+}
