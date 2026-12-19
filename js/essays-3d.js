@@ -4,8 +4,8 @@
    by Three.js (vendored locally in lib/three/three.module.js).
 
    Layouts:
-     - 'library'       : Architectural 2x2 illuminated bookshelf bays
-                         grouped by domain, cloth-bound volumes spine-out.
+     - 'library'       : Grand curved multi-bay illuminated library wall
+                         grouped by domain wings, cloth-bound volumes spine-out.
      - 'gallery'       : Curved reading-room exhibition arc, covers forward.
      - 'constellation' : 3D orbital idea graph with luminous cross-reference
                          threads linking related essays.
@@ -271,30 +271,104 @@ function createPagesTexture() {
   return tex;
 }
 
-function createPlaqueTexture(title, accentHex, light) {
+function createPlaqueTexture(title, accentHex, light, count = null) {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 76;
+  canvas.width = 640;
+  canvas.height = 88;
   const ctx = canvas.getContext('2d');
 
-  ctx.fillStyle = light ? '#e2e8f0' : '#111827';
-  ctx.fillRect(0, 0, 512, 76);
+  // Subtle architectural bevel gradient
+  const grad = ctx.createLinearGradient(0, 0, 0, 88);
+  if (light) {
+    grad.addColorStop(0, '#f1f5f9');
+    grad.addColorStop(1, '#dce3ee');
+  } else {
+    grad.addColorStop(0, '#182034');
+    grad.addColorStop(1, '#0e1322');
+  }
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 640, 88);
 
+  // Outer brass/accent border & inner hairline
   ctx.strokeStyle = accentHex;
   ctx.lineWidth = 4;
-  ctx.strokeRect(4, 4, 504, 68);
+  ctx.strokeRect(4, 4, 632, 80);
+  ctx.globalAlpha = 0.3;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(11, 11, 618, 66);
+  ctx.globalAlpha = 1;
 
+  // Accent bar on left
   ctx.fillStyle = accentHex;
-  ctx.fillRect(18, 22, 6, 32);
+  ctx.fillRect(22, 24, 7, 40);
 
-  ctx.fillStyle = light ? '#0f172a' : '#f1f5f9';
-  ctx.font = '700 28px "Fraunces", Georgia, serif';
+  // Domain title
+  const maxTitleW = count != null ? 465 : 570;
+  ctx.fillStyle = light ? '#0f172a' : '#f8fafc';
+  ctx.font = '700 30px "Fraunces", Georgia, serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(title, 38, 39);
+  ctx.fillText(title, 44, 45, maxTitleW);
+
+  // Volume count pill on right
+  if (count != null) {
+    const badgeText = `${count} VOL`;
+    ctx.font = '700 18px "JetBrains Mono", monospace';
+    const textW = ctx.measureText(badgeText).width;
+    const pillW = textW + 26;
+    const pillX = 640 - 24 - pillW;
+    ctx.fillStyle = accentHex;
+    ctx.globalAlpha = light ? 0.18 : 0.22;
+    ctx.fillRect(pillX, 26, pillW, 36);
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = accentHex;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(pillX, 26, pillW, 36);
+    ctx.fillStyle = light ? '#0f172a' : accentHex;
+    ctx.textAlign = 'center';
+    ctx.fillText(badgeText, pillX + pillW / 2, 45);
+  }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createFloorTexture(light) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = light ? '#dfe5ee' : '#0f1524';
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Subtle architectural parquet / library floor plank lines
+  const plankH = 32;
+  for (let y = 0; y < 512; y += plankH) {
+    ctx.fillStyle =
+      (y / plankH) % 2 === 0
+        ? light
+          ? 'rgba(15, 23, 42, 0.025)'
+          : 'rgba(255, 255, 255, 0.02)'
+        : 'rgba(0, 0, 0, 0)';
+    ctx.fillRect(0, y, 512, plankH);
+
+    ctx.fillStyle = light ? 'rgba(15, 23, 42, 0.07)' : 'rgba(0, 0, 0, 0.34)';
+    ctx.fillRect(0, y, 512, 1);
+
+    const stagger = ((y / plankH) % 2) * 128;
+    for (let x = stagger; x < 512; x += 256) {
+      ctx.fillRect(x, y, 1, plankH);
+    }
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(16, 10);
   tex.anisotropy = 4;
   return tex;
 }
@@ -311,6 +385,7 @@ export class EssaysLibrary3D {
     this.selectedId = null;
     this.hoveredId = null;
     this.externalHoveredId = null;
+    this.activeWingId = null;
     this.searchMatches = null;
     this.searchShowcaseMap = null;
     this.searchShowcaseBounds = null;
@@ -322,9 +397,13 @@ export class EssaysLibrary3D {
     this.shelfGroup = new THREE.Group();
     this.threadsGroup = new THREE.Group();
     this.threads = [];
+    this.wings = [];
+    this.wingById = new Map();
+    this.galleryLights = [];
 
     this.camTarget = new THREE.Vector3(0, 0.2, 0);
     this.camDesiredTarget = new THREE.Vector3(0, 0.2, 0);
+    this.camBaseTheta = 0;
     this.camSpherical = { theta: 0, phi: 1.46, radius: 13.8 };
     this.camDesiredSpherical = { theta: 0, phi: 1.46, radius: 13.8 };
 
@@ -339,6 +418,7 @@ export class EssaysLibrary3D {
     this._initScene();
     this._buildBooks();
     this._buildShelfArchitecture();
+    this._updateLightingAndFog();
     this._buildThreads();
     this.setLayout('library', true);
     this._bindEvents();
@@ -347,7 +427,7 @@ export class EssaysLibrary3D {
 
   _initScene() {
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 120);
+    this.camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 240);
 
     this.renderer = new THREE.WebGLRenderer({
       canvas: this.canvas,
@@ -358,22 +438,28 @@ export class EssaysLibrary3D {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.12;
+    this.renderer.toneMappingExposure = 1.16;
 
-    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.78);
     this.scene.add(this.ambientLight);
 
-    this.keyLight = new THREE.DirectionalLight(0xfff4e0, 1.35);
-    this.keyLight.position.set(8, 12, 14);
+    this.hemiLight = new THREE.HemisphereLight(0xfef3c7, 0x1e293b, 0.45);
+    this.scene.add(this.hemiLight);
+
+    this.keyLight = new THREE.DirectionalLight(0xfff5e4, 1.35);
+    this.keyLight.position.set(10, 16, 22);
     this.scene.add(this.keyLight);
 
-    this.rimLight = new THREE.DirectionalLight(0x60a5fa, 0.65);
-    this.rimLight.position.set(-10, 6, -8);
+    this.rimLight = new THREE.DirectionalLight(0x60a5fa, 0.55);
+    this.rimLight.position.set(-14, 8, -10);
     this.scene.add(this.rimLight);
 
-    this.warmPoint = new THREE.PointLight(0xfbbf24, 1.1, 30);
-    this.warmPoint.position.set(0, 5, 7);
-    this.scene.add(this.warmPoint);
+    // Three warm gallery lights distributed across the library wall
+    for (let i = 0; i < 3; i++) {
+      const pt = new THREE.PointLight(0xfbbf24, 0.9, 48, 1.4);
+      this.scene.add(pt);
+      this.galleryLights.push(pt);
+    }
 
     this.scene.add(this.shelfGroup);
     this.scene.add(this.threadsGroup);
@@ -381,67 +467,160 @@ export class EssaysLibrary3D {
     this.syncTheme();
   }
 
+  _updateLightingAndFog() {
+    const light = isLightScheme();
+    const bg = readCssColor('--color-canvas', light ? '#eef2f8' : '#0b1020');
+    const bounds = this.libraryBounds || { totalW: 26, totalH: 15, centerY: 0, maxY: 7.5 };
+    const fit = this._getLibraryFitSpherical();
+    const fitR = fit.spherical.radius;
+
+    // Linear fog starting well past the overview camera distance so bookshelves stay crisp
+    const fogNear = Math.max(fitR * 1.65, 36);
+    const fogFar = Math.max(fitR * 4.0, 96);
+    this.scene.background = bg;
+    this.scene.fog = new THREE.Fog(bg, fogNear, fogFar);
+
+    // Spread warm reading-lamp point lights evenly along the library front
+    const lightY = bounds.maxY - 1.2;
+    const lightSpan = Math.max(12, bounds.totalW * 0.72);
+    const lightDist = Math.max(36, bounds.totalW * 1.45);
+    this.galleryLights.forEach((pt, idx) => {
+      const frac = this.galleryLights.length > 1 ? idx / (this.galleryLights.length - 1) - 0.5 : 0;
+      pt.position.set(frac * lightSpan, lightY, 7.5);
+      pt.distance = lightDist;
+      pt.intensity = light ? 0.55 : 0.95;
+    });
+  }
+
   syncTheme() {
     const light = isLightScheme();
     const bg = readCssColor('--color-canvas', light ? '#eef2f8' : '#0b1020');
     this.scene.background = bg;
-    this.scene.fog = new THREE.FogExp2(bg, light ? 0.016 : 0.022);
-    this.ambientLight.intensity = light ? 0.95 : 0.68;
+    this.ambientLight.intensity = light ? 0.96 : 0.74;
+    if (this.hemiLight) {
+      this.hemiLight.color.set(light ? 0xffffff : 0xfef3c7);
+      this.hemiLight.groundColor.set(light ? 0xcbd5e1 : 0x1e293b);
+      this.hemiLight.intensity = light ? 0.6 : 0.42;
+    }
 
     if (this.shelfWoodMat) {
-      this.shelfWoodMat.color.set(light ? 0xcbd5e1 : 0x1e2536);
+      this.shelfWoodMat.color.set(light ? 0xc8c0b4 : 0x22283a);
     }
     if (this.shelfBackMat) {
-      this.shelfBackMat.color.set(light ? 0xdbe3ee : 0x111726);
+      this.shelfBackMat.color.set(light ? 0xdce3ee : 0x101524);
+    }
+    if (this.brassMat) {
+      this.brassMat.color.set(light ? 0x9c7b4b : 0xd4a459);
+    }
+    if (this.floorMat) {
+      if (this.floorMat.map) this.floorMat.map.dispose();
+      this.floorMat.map = createFloorTexture(light);
+      this.floorMat.needsUpdate = true;
+    }
+    if (this.libraryBounds) {
+      this._updateLightingAndFog();
+    } else {
+      this.scene.fog = new THREE.Fog(bg, 40, 110);
     }
     this._rebuildPlaques();
   }
 
-  _packBooksIntoRows(books, maxRowWidth, gap) {
-    if (!books.length) return [[]];
-    const rows = [];
-    let currentRow = [];
-    let currentW = 0;
+  _rowWidth(books, gap) {
+    if (!books.length) return 0;
+    return books.reduce((s, b) => s + b.thickness, 0) + (books.length - 1) * gap;
+  }
 
+  _packBooksBalanced(books, numRows, gap) {
+    const safeRows = Math.max(1, numRows);
+    if (!books.length) return Array.from({ length: safeRows }, () => []);
+    if (books.length <= safeRows) {
+      const rows = books.map((b) => [b]);
+      while (rows.length < safeRows) rows.push([]);
+      return rows;
+    }
+
+    const totalW = this._rowWidth(books, gap);
+    let lo = Math.max(...books.map((b) => b.thickness));
+    let hi = totalW;
+
+    const canPack = (limit) => {
+      let rowsUsed = 1;
+      let cur = 0;
+      for (const b of books) {
+        const next = cur === 0 ? b.thickness : cur + gap + b.thickness;
+        if (cur > 0 && next > limit) {
+          rowsUsed++;
+          cur = b.thickness;
+          if (rowsUsed > safeRows) return false;
+        } else {
+          cur = next;
+        }
+      }
+      return true;
+    };
+
+    for (let iter = 0; iter < 24; iter++) {
+      const mid = (lo + hi) * 0.5;
+      if (canPack(mid)) hi = mid;
+      else lo = mid;
+    }
+
+    const limit = hi + 1e-4;
+    const rows = [];
+    let curRow = [];
+    let curW = 0;
     for (const b of books) {
-      const nextW = currentRow.length === 0 ? b.thickness : currentW + gap + b.thickness;
-      if (currentRow.length > 0 && nextW > maxRowWidth) {
-        rows.push(currentRow);
-        currentRow = [b];
-        currentW = b.thickness;
+      const next = curRow.length === 0 ? b.thickness : curW + gap + b.thickness;
+      if (curRow.length > 0 && next > limit && rows.length < safeRows - 1) {
+        rows.push(curRow);
+        curRow = [b];
+        curW = b.thickness;
       } else {
-        currentRow.push(b);
-        currentW = nextW;
+        curRow.push(b);
+        curW = next;
       }
     }
-    if (currentRow.length > 0) rows.push(currentRow);
+    if (curRow.length) rows.push(curRow);
+    while (rows.length < safeRows) rows.push([]);
     return rows;
   }
 
   _buildShelfArchitecture() {
     const light = isLightScheme();
     this.shelfWoodMat = new THREE.MeshStandardMaterial({
-      color: light ? 0xcbd5e1 : 0x1e2536,
-      roughness: 0.68,
-      metalness: 0.12,
+      color: light ? 0xc8c0b4 : 0x22283a,
+      roughness: 0.64,
+      metalness: 0.14,
     });
     this.shelfBackMat = new THREE.MeshStandardMaterial({
-      color: light ? 0xdbe3ee : 0x111726,
-      roughness: 0.85,
-      metalness: 0.08,
+      color: light ? 0xdce3ee : 0x101524,
+      roughness: 0.86,
+      metalness: 0.06,
+    });
+    this.brassMat = new THREE.MeshStandardMaterial({
+      color: light ? 0x9c7b4b : 0xd4a459,
+      roughness: 0.34,
+      metalness: 0.72,
+    });
+    this.floorMat = new THREE.MeshStandardMaterial({
+      map: createFloorTexture(light),
+      roughness: 0.88,
+      metalness: 0.04,
     });
 
-    const bayW = 7.4;
-    const bayD = 1.8;
-    const sideW = 0.14;
-    const topH = 0.14;
-    const plankH = 0.16;
-    const compartmentH = 2.6;
+    const bayD = 1.72;
+    const sideW = 0.18;
+    const topCorniceH = 0.24;
+    const basePlinthH = 0.36;
+    const plankH = 0.14;
+    const compartmentH = 2.42;
     const shelfStep = compartmentH + plankH;
-    const colGap = 0.72;
-    this.bookGap = 0.16;
-    // Usable inner span leaving clearance for side dividers, 0.16 rad Y-rotation, and end-book tilt
-    const maxRowWidth = bayW - sideW - 1.06;
+    const intraWingGap = 0.08;
+    const interWingGap = 0.56;
+    const minBayInnerW = 3.1;
+    const maxBayInnerW = 6.6;
+    const rowPadding = 0.54;
+    this.bookGap = 0.12;
 
     // Group built books by domain
     const byDomain = new Map();
@@ -451,7 +630,7 @@ export class EssaysLibrary3D {
       byDomain.get(d).push(b);
     }
 
-    // Preserve canonical 2-column order, plus any additional domains from manifest/entries
+    // Preserve canonical domain order, plus any additional domains from manifest/entries
     const defaultOrder = ['institutions', 'minds-and-ai', 'physics-and-cs', 'myth-and-fiction'];
     const domainIds = [];
     for (const id of defaultOrder) {
@@ -466,150 +645,330 @@ export class EssaysLibrary3D {
       if (!domainIds.includes(id)) domainIds.push(id);
     }
 
-    // Distribute domain bays into left and right columns and pack overflowing shelves vertically
-    const columns = [
-      { x: -4.2, bays: [] },
-      { x: 4.2, bays: [] },
-    ];
+    // Choose uniform rowsPerBay so the grand library wall matches a widescreen ~1.72:1 aspect ratio
+    const targetAspect = 1.72;
+    let bestPlan = null;
+    let bestScore = Infinity;
 
-    domainIds.forEach((id, idx) => {
-      const list = byDomain.get(id) || [];
-      const rows = this._packBooksIntoRows(list, maxRowWidth, this.bookGap);
-      const bayH = topH + rows.length * shelfStep;
-      const col = columns[idx % 2];
-      col.bays.push({
-        id,
-        x: col.x,
-        y: 0,
-        bayH,
-        rows,
-        shelfFloorYs: [],
+    for (let rowsPerBay = 2; rowsPerBay <= 7; rowsPerBay++) {
+      const wingPlans = [];
+      let totalLinearW = 0;
+
+      domainIds.forEach((id, wIdx) => {
+        const list = byDomain.get(id) || [];
+        const rawW = this._rowWidth(list, this.bookGap);
+        const approxRowW = rawW / rowsPerBay;
+        const numBays = Math.max(1, Math.ceil(approxRowW / maxBayInnerW));
+        const allRows = this._packBooksBalanced(list, numBays * rowsPerBay, this.bookGap);
+
+        let maxRowW = 0;
+        for (const row of allRows) {
+          maxRowW = Math.max(maxRowW, this._rowWidth(row, this.bookGap));
+        }
+
+        const innerW = Math.max(minBayInnerW, maxRowW + rowPadding);
+        const bayW = innerW + sideW * 2;
+        const wingW = numBays * bayW + Math.max(0, numBays - 1) * intraWingGap;
+
+        if (wIdx > 0) totalLinearW += interWingGap;
+        totalLinearW += wingW;
+
+        wingPlans.push({
+          id,
+          list,
+          numBays,
+          bayW,
+          innerW,
+          wingW,
+          allRows,
+        });
       });
-    });
 
-    // Stack each column from a shared top cornice line, vertically centering the tallest column
-    let maxColHeight = 0;
-    for (const col of columns) {
-      const h =
-        col.bays.reduce((s, b) => s + b.bayH, 0) + Math.max(0, col.bays.length - 1) * colGap;
-      col.height = h;
-      if (h > maxColHeight) maxColHeight = h;
-    }
+      const bayH = basePlinthH + rowsPerBay * shelfStep + topCorniceH;
+      const totalH = bayH + 1.05; // includes top domain plaque frieze
+      const aspect = totalLinearW / totalH;
+      const score = Math.abs(aspect - targetAspect) + (rowsPerBay > 6 ? 0.25 : 0);
 
-    const topEdgeY = maxColHeight / 2 - 0.2;
-    let minY = Infinity;
-    let maxY = -Infinity;
-    this.bayCoords = [];
-
-    for (const col of columns) {
-      let cursorY = topEdgeY;
-      for (const bay of col.bays) {
-        bay.y = cursorY - bay.bayH / 2;
-        cursorY -= bay.bayH + colGap;
-        minY = Math.min(minY, bay.y - bay.bayH / 2);
-        maxY = Math.max(maxY, bay.y + bay.bayH / 2 + 0.6);
-        this.bayCoords.push(bay);
+      if (score < bestScore) {
+        bestScore = score;
+        bestPlan = { rowsPerBay, bayH, totalH, totalLinearW, wingPlans };
       }
     }
 
-    if (!Number.isFinite(minY) || !Number.isFinite(maxY)) {
-      minY = -3.2;
-      maxY = 3.8;
-    }
+    const { rowsPerBay, bayH, totalLinearW, wingPlans } = bestPlan;
+    // Gentle concave reading-hall arc wrapping slightly around the viewer
+    const arcRadius = Math.max(54, totalLinearW * 2.55);
+    const shelfCenterY = 0;
+    const minY = shelfCenterY - bayH / 2;
+    const maxY = shelfCenterY + bayH / 2 + 1.05;
+
+    this.bayCoords = [];
+    this.wings = [];
+    this.wingById.clear();
+    this.plaqueMeshes = [];
+
+    let cursorS = -totalLinearW / 2;
+    let maxZ = -0.45;
+    let minX = Infinity;
+    let maxX = -Infinity;
+
+    wingPlans.forEach((wp, wIdx) => {
+      if (wIdx > 0) cursorS += interWingGap;
+
+      const dom = this.domains.find((d) => d.id === wp.id) || {
+        id: wp.id,
+        label: wp.id,
+        shortLabel: wp.id,
+        accent: DOMAIN_COLORS[wp.id] || '#38bdf8',
+      };
+      const accent = dom.accent || DOMAIN_COLORS[wp.id] || '#38bdf8';
+      const wingStartS = cursorS;
+      const wingEndS = cursorS + wp.wingW;
+      const wingCenterS = (wingStartS + wingEndS) * 0.5;
+      const wingAngle = wingCenterS / arcRadius;
+      const wingX = Math.sin(wingAngle) * arcRadius;
+      const wingZ = -0.45 + (arcRadius - Math.cos(wingAngle) * arcRadius);
+      const wingRotY = -wingAngle;
+
+      const wingBays = [];
+
+      for (let bIdx = 0; bIdx < wp.numBays; bIdx++) {
+        const bayCenterS = wingStartS + bIdx * (wp.bayW + intraWingGap) + wp.bayW * 0.5;
+        const bayAngle = bayCenterS / arcRadius;
+        const bayX = Math.sin(bayAngle) * arcRadius;
+        const bayZ = -0.45 + (arcRadius - Math.cos(bayAngle) * arcRadius);
+        const bayRotY = -bayAngle;
+
+        minX = Math.min(minX, bayX - wp.bayW * 0.5);
+        maxX = Math.max(maxX, bayX + wp.bayW * 0.5);
+        maxZ = Math.max(maxZ, bayZ);
+
+        // Slice rows for this bay (fill left bay top-to-bottom, then right bay top-to-bottom)
+        const bayRows = wp.allRows.slice(bIdx * rowsPerBay, (bIdx + 1) * rowsPerBay);
+
+        const bayGroup = new THREE.Group();
+        bayGroup.position.set(bayX, shelfCenterY, bayZ);
+        bayGroup.rotation.y = bayRotY;
+
+        // Back panel
+        const back = new THREE.Mesh(
+          new THREE.BoxGeometry(wp.bayW, bayH, 0.12),
+          this.shelfBackMat
+        );
+        back.position.set(0, 0, -bayD / 2);
+        bayGroup.add(back);
+
+        // Base plinth
+        const plinth = new THREE.Mesh(
+          new THREE.BoxGeometry(wp.bayW + 0.16, basePlinthH, bayD + 0.12),
+          this.shelfWoodMat
+        );
+        plinth.position.set(0, -bayH / 2 + basePlinthH / 2, 0.04);
+        bayGroup.add(plinth);
+
+        // Subtle brass kickplate trim along plinth top
+        const plinthTrim = new THREE.Mesh(
+          new THREE.BoxGeometry(wp.bayW + 0.18, 0.035, 0.04),
+          this.brassMat
+        );
+        plinthTrim.position.set(0, -bayH / 2 + basePlinthH, bayD / 2 + 0.09);
+        bayGroup.add(plinthTrim);
+
+        // Top architectural crown cornice
+        const top = new THREE.Mesh(
+          new THREE.BoxGeometry(wp.bayW + 0.24, topCorniceH, bayD + 0.18),
+          this.shelfWoodMat
+        );
+        top.position.set(0, bayH / 2 - topCorniceH / 2, 0.06);
+        bayGroup.add(top);
+
+        // Brass crown molding strip
+        const crownTrim = new THREE.Mesh(
+          new THREE.BoxGeometry(wp.bayW + 0.26, 0.04, 0.045),
+          this.brassMat
+        );
+        crownTrim.position.set(0, bayH / 2 - topCorniceH + 0.02, bayD / 2 + 0.14);
+        bayGroup.add(crownTrim);
+
+        // Left & right vertical pilasters
+        const sideGeo = new THREE.BoxGeometry(sideW, bayH, bayD + 0.04);
+        const left = new THREE.Mesh(sideGeo, this.shelfWoodMat);
+        left.position.set(-wp.bayW / 2 + sideW / 2, 0, 0.01);
+        bayGroup.add(left);
+        const right = new THREE.Mesh(sideGeo, this.shelfWoodMat);
+        right.position.set(wp.bayW / 2 - sideW / 2, 0, 0.01);
+        bayGroup.add(right);
+
+        // Accent illumination strip under each shelf ceiling
+        const stripMat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(accent),
+          transparent: true,
+          opacity: 0.68,
+        });
+
+        const shelfFloorYs = [];
+        for (let r = 0; r < rowsPerBay; r++) {
+          const ceilingLocalY = bayH / 2 - topCorniceH - r * shelfStep;
+          const plankCenterLocalY = ceilingLocalY - compartmentH - plankH / 2;
+
+          const plank = new THREE.Mesh(
+            new THREE.BoxGeometry(wp.bayW - sideW * 1.4, plankH, bayD),
+            this.shelfWoodMat
+          );
+          plank.position.set(0, plankCenterLocalY, 0);
+          bayGroup.add(plank);
+
+          const strip = new THREE.Mesh(
+            new THREE.BoxGeometry(wp.bayW - sideW * 2 - 0.18, 0.032, 0.045),
+            stripMat
+          );
+          strip.position.set(0, ceilingLocalY - 0.02, bayD / 2 - 0.14);
+          bayGroup.add(strip);
+
+          shelfFloorYs.push(shelfCenterY + plankCenterLocalY + plankH / 2 + 0.01);
+        }
+
+        this.shelfGroup.add(bayGroup);
+
+        const bayObj = {
+          id: wp.id,
+          bayIndex: bIdx,
+          x: bayX,
+          y: shelfCenterY,
+          z: bayZ,
+          rotY: bayRotY,
+          bayW: wp.bayW,
+          bayH,
+          rows: bayRows,
+          shelfFloorYs,
+        };
+        this.bayCoords.push(bayObj);
+        wingBays.push(bayObj);
+      }
+
+      // Centered domain wing plaque mounted cleanly above the wing's cornice
+      const plaqueW = Math.min(Math.max(3.2, wp.wingW * 0.78), 6.2);
+      const plaqueH = plaqueW * (88 / 640);
+      const plaqueTex = createPlaqueTexture(dom.label, accent, light, wp.list.length);
+      const plaqueMat = new THREE.MeshBasicMaterial({ map: plaqueTex });
+      const plaque = new THREE.Mesh(new THREE.PlaneGeometry(plaqueW, plaqueH), plaqueMat);
+      const plaqueZOffset = bayD / 2 + 0.08;
+      plaque.position.set(
+        wingX + Math.sin(wingRotY) * plaqueZOffset,
+        shelfCenterY + bayH / 2 + plaqueH * 0.5 + 0.2,
+        wingZ + Math.cos(wingRotY) * plaqueZOffset
+      );
+      plaque.rotation.y = wingRotY;
+      plaque.userData = {
+        wingId: wp.id,
+        domainLabel: dom.label,
+        accent,
+        count: wp.list.length,
+      };
+      this.shelfGroup.add(plaque);
+      this.plaqueMeshes.push(plaque);
+
+      const wingInfo = {
+        id: wp.id,
+        label: dom.label,
+        shortLabel: dom.shortLabel || dom.label,
+        accent,
+        count: wp.list.length,
+        x: wingX,
+        y: shelfCenterY + 0.25,
+        z: wingZ,
+        rotY: wingRotY,
+        width: wp.wingW,
+        height: bayH + 1.0,
+        bays: wingBays,
+      };
+      this.wings.push(wingInfo);
+      this.wingById.set(wp.id, wingInfo);
+
+      cursorS += wp.wingW;
+    });
+
+    // Architectural reading-room floor plane grounded directly under the bookcase plinths
+    const floorW = Math.max(64, totalLinearW * 2.6);
+    const floorD = Math.max(44, totalLinearW * 1.6);
+    const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(floorW, floorD), this.floorMat);
+    floorMesh.rotation.x = -Math.PI / 2;
+    floorMesh.position.set(0, minY - 0.02, floorD * 0.22);
+    this.shelfGroup.add(floorMesh);
+
+    const spanW = Number.isFinite(minX) && Number.isFinite(maxX) ? maxX - minX : totalLinearW;
     this.libraryBounds = {
+      minX: Number.isFinite(minX) ? minX : -totalLinearW / 2,
+      maxX: Number.isFinite(maxX) ? maxX : totalLinearW / 2,
       minY,
       maxY,
       centerY: (minY + maxY) / 2,
       totalH: maxY - minY,
-      totalW: 16.0,
+      totalW: Math.max(12, spanW),
+      maxZ,
+      rowsPerBay,
+    };
+  }
+
+  getWings() {
+    return this.wings.map((w) => ({
+      id: w.id,
+      label: w.label,
+      shortLabel: w.shortLabel,
+      accent: w.accent,
+      count: w.count,
+    }));
+  }
+
+  focusWing(domainId) {
+    if (!domainId || !this.wingById.has(domainId)) {
+      this.activeWingId = null;
+      this.selectedId = null;
+      this.fitView();
+      if (this.callbacks.onWingChange) this.callbacks.onWingChange(null);
+      return;
+    }
+
+    if (this.layout !== 'library') {
+      this.setLayout('library', false);
+    }
+
+    this.selectedId = null;
+    this.activeWingId = domainId;
+    const wing = this.wingById.get(domainId);
+
+    const fovRad = THREE.MathUtils.degToRad(this.camera.fov);
+    const halfTanV = Math.tan(fovRad / 2);
+    const aspect = Math.max(0.55, this.camera.aspect || window.innerWidth / window.innerHeight);
+
+    const radiusV = ((wing.height * 0.5) / halfTanV) * 1.12;
+    const radiusH = ((wing.width * 0.5) / (halfTanV * aspect)) * 1.16;
+    const radius = Math.max(11.5, Math.min(26, Math.max(radiusV, radiusH)));
+
+    this.camDesiredTarget.set(wing.x, wing.y, wing.z + 0.4);
+    this.camBaseTheta = wing.rotY;
+    this.camDesiredSpherical = {
+      theta: wing.rotY,
+      phi: 1.5,
+      radius,
     };
 
-    this.plaqueMeshes = [];
-
-    for (const bay of this.bayCoords) {
-      const dom = this.domains.find((d) => d.id === bay.id) || {
-        id: bay.id,
-        label: bay.id,
-        accent: DOMAIN_COLORS[bay.id] || '#38bdf8',
-      };
-      const accent = dom.accent || DOMAIN_COLORS[bay.id] || '#38bdf8';
-      const bayH = bay.bayH;
-      const rowCount = bay.rows.length;
-
-      const bayGroup = new THREE.Group();
-      bayGroup.position.set(bay.x, bay.y, -0.45);
-
-      // Back panel
-      const back = new THREE.Mesh(new THREE.BoxGeometry(bayW, bayH, 0.12), this.shelfBackMat);
-      back.position.set(0, 0, -bayD / 2);
-      bayGroup.add(back);
-
-      // Top cornice
-      const top = new THREE.Mesh(new THREE.BoxGeometry(bayW + 0.2, topH, bayD), this.shelfWoodMat);
-      top.position.set(0, bayH / 2 - topH / 2, 0);
-      bayGroup.add(top);
-
-      // Left & right dividers spanning all shelves in this bay
-      const sideGeo = new THREE.BoxGeometry(sideW, bayH, bayD);
-      const left = new THREE.Mesh(sideGeo, this.shelfWoodMat);
-      left.position.set(-bayW / 2, 0, 0);
-      bayGroup.add(left);
-      const right = new THREE.Mesh(sideGeo, this.shelfWoodMat);
-      right.position.set(bayW / 2, 0, 0);
-      bayGroup.add(right);
-
-      const stripMat = new THREE.MeshBasicMaterial({
-        color: new THREE.Color(accent),
-        transparent: true,
-        opacity: 0.72,
-      });
-
-      // Spawn a shelf plank and subtle illumination strip for each row
-      bay.shelfFloorYs = [];
-      for (let r = 0; r < rowCount; r++) {
-        const ceilingLocalY = bayH / 2 - topH - r * shelfStep;
-        const plankCenterLocalY = ceilingLocalY - compartmentH - plankH / 2;
-        const isBottomPlank = r === rowCount - 1;
-        const plankW = isBottomPlank ? bayW + 0.2 : bayW - sideW;
-
-        const plank = new THREE.Mesh(
-          new THREE.BoxGeometry(plankW, plankH, bayD),
-          this.shelfWoodMat
-        );
-        plank.position.set(0, plankCenterLocalY, 0);
-        bayGroup.add(plank);
-
-        const strip = new THREE.Mesh(new THREE.BoxGeometry(bayW - 0.4, 0.035, 0.05), stripMat);
-        strip.position.set(0, ceilingLocalY - 0.02, bayD / 2 - 0.12);
-        bayGroup.add(strip);
-
-        bay.shelfFloorYs.push(bay.y + plankCenterLocalY + plankH / 2 + 0.01);
-      }
-
-      // Domain plaque on top front
-      const plaqueTex = createPlaqueTexture(dom.label, accent, light);
-      const plaqueMat = new THREE.MeshBasicMaterial({ map: plaqueTex });
-      const plaque = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.5), plaqueMat);
-      plaque.position.set(0, bayH / 2 + 0.32, bayD / 2 - 0.05);
-      plaque.userData = { domainLabel: dom.label, accent };
-      bayGroup.add(plaque);
-      this.plaqueMeshes.push(plaque);
-
-      this.shelfGroup.add(bayGroup);
-    }
+    if (this.callbacks.onWingChange) this.callbacks.onWingChange(domainId);
   }
 
   _getLibraryFitSpherical() {
-    const bounds = this.libraryBounds || { totalW: 16, totalH: 7, centerY: 0.1 };
+    const bounds = this.libraryBounds || { totalW: 26, totalH: 15, centerY: 0.2, maxZ: 0.5 };
     const fovRad = THREE.MathUtils.degToRad(this.camera.fov);
     const halfTanV = Math.tan(fovRad / 2);
-    const aspect = Math.max(0.5, this.camera.aspect || window.innerWidth / window.innerHeight);
-    const radiusV = ((bounds.totalH * 0.5) / halfTanV) * 1.22;
-    const radiusH = ((bounds.totalW * 0.5) / (halfTanV * aspect)) * 1.14;
-    const radius = Math.max(13.6, radiusV, radiusH);
+    const aspect = Math.max(0.55, this.camera.aspect || window.innerWidth / window.innerHeight);
+    // Tight framing so the full library fills ~82-88% of the viewport without wasted void
+    const radiusV = ((bounds.totalH * 0.5) / halfTanV) * 1.16;
+    const radiusH = ((bounds.totalW * 0.5) / (halfTanV * aspect)) * 1.1;
+    const radius = Math.max(13.5, radiusV, radiusH);
     return {
-      targetY: bounds.centerY,
-      spherical: { theta: 0, phi: 1.48, radius },
+      targetY: bounds.centerY + 0.15,
+      targetZ: (bounds.maxZ || 0) * 0.35,
+      spherical: { theta: 0, phi: 1.49, radius },
     };
   }
 
@@ -617,9 +976,9 @@ export class EssaysLibrary3D {
     if (!this.plaqueMeshes) return;
     const light = isLightScheme();
     for (const p of this.plaqueMeshes) {
-      const { domainLabel, accent } = p.userData;
+      const { domainLabel, accent, count } = p.userData;
       if (p.material.map) p.material.map.dispose();
-      p.material.map = createPlaqueTexture(domainLabel, accent, light);
+      p.material.map = createPlaqueTexture(domainLabel, accent, light, count);
       p.material.needsUpdate = true;
     }
   }
@@ -683,6 +1042,8 @@ export class EssaysLibrary3D {
         targetRot: new THREE.Euler(),
         basePos: new THREE.Vector3(),
         baseRot: new THREE.Euler(),
+        bayRotY: 0,
+        bayNormal: new THREE.Vector3(0, 0, 1),
         floatPhase: Math.random() * Math.PI * 2,
       };
       this.books.push(item);
@@ -748,32 +1109,44 @@ export class EssaysLibrary3D {
     this.shelfGroup.visible = layout === 'library';
 
     if (layout === 'library') {
-      const gap = this.bookGap || 0.16;
+      const gap = this.bookGap || 0.12;
+      const localZ = 0.08;
 
       for (const bay of this.bayCoords) {
+        const cosR = Math.cos(bay.rotY);
+        const sinR = Math.sin(bay.rotY);
+
         bay.rows.forEach((rowBooks, rowIdx) => {
           const totalW =
             rowBooks.reduce((s, b) => s + b.thickness, 0) + Math.max(0, rowBooks.length - 1) * gap;
-          let cursorX = bay.x - totalW / 2;
+          let cursorLocalX = -totalW / 2;
           const shelfFloorY = bay.shelfFloorYs[rowIdx];
 
           rowBooks.forEach((b, idx) => {
-            const cx = cursorX + b.thickness / 2;
-            cursorX += b.thickness + gap;
+            const lx = cursorLocalX + b.thickness / 2;
+            cursorLocalX += b.thickness + gap;
             const cy = shelfFloorY + b.height / 2;
-            const tilt = idx === rowBooks.length - 1 && rowBooks.length > 2 ? -0.09 : 0;
+            const tilt = idx === rowBooks.length - 1 && rowBooks.length > 3 ? -0.07 : 0;
 
-            b.basePos.set(cx, cy, -0.35);
-            // Spine (+z) faces camera directly, slightly angled so covers catch light
-            b.baseRot.set(0, 0.16, tilt);
+            const wx = bay.x + lx * cosR + localZ * sinR;
+            const wz = bay.z - lx * sinR + localZ * cosR;
+
+            b.basePos.set(wx, cy, wz);
+            b.bayRotY = bay.rotY;
+            b.bayNormal.set(sinR, 0, cosR);
+            // Spine (+z) faces outward along bay normal, gently angled so covers catch warm light
+            b.baseRot.set(0, bay.rotY + 0.07, tilt);
           });
         });
       }
 
       if (!this.selectedId) {
+        this.activeWingId = null;
         const fit = this._getLibraryFitSpherical();
-        this.camDesiredTarget.set(0, fit.targetY, 0);
+        this.camDesiredTarget.set(0, fit.targetY, fit.targetZ);
+        this.camBaseTheta = fit.spherical.theta;
         this.camDesiredSpherical = { ...fit.spherical };
+        if (this.callbacks.onWingChange) this.callbacks.onWingChange(null);
       }
     } else if (layout === 'gallery') {
       const n = this.books.length;
@@ -798,6 +1171,7 @@ export class EssaysLibrary3D {
       });
 
       if (!this.selectedId) {
+        this.camBaseTheta = 0;
         this.camDesiredTarget.set(0, 0.1, -1.2);
         this.camDesiredSpherical = { theta: 0, phi: 1.5, radius: 13.2 };
       }
@@ -949,13 +1323,22 @@ export class EssaysLibrary3D {
     const rest = this._getBookRestPose(book);
     // Position camera right in front of where the focused book slides out
     const focusPos = rest.pos.clone();
-    focusPos.z += rest.inShowcase ? 0.95 : this.layout === 'library' ? 2.1 : 1.2;
-    this.camDesiredTarget.set(focusPos.x, focusPos.y - 0.25, focusPos.z);
-    this.camDesiredSpherical = { theta: 0, phi: 1.52, radius: 5.0 };
+    if (!rest.inShowcase && this.layout === 'library') {
+      focusPos.addScaledVector(book.bayNormal, 2.1);
+      this.camBaseTheta = book.bayRotY;
+      this.camDesiredTarget.set(focusPos.x, focusPos.y - 0.22, focusPos.z);
+      this.camDesiredSpherical = { theta: book.bayRotY, phi: 1.52, radius: 5.0 };
+    } else {
+      focusPos.z += rest.inShowcase ? 0.95 : 1.2;
+      this.camBaseTheta = 0;
+      this.camDesiredTarget.set(focusPos.x, focusPos.y - 0.25, focusPos.z);
+      this.camDesiredSpherical = { theta: 0, phi: 1.52, radius: 5.0 };
+    }
   }
 
   fitView() {
     this.selectedId = null;
+    this.activeWingId = null;
     if (this.searchShowcaseBounds) {
       this._fitSearchShowcase();
       return;
@@ -964,10 +1347,12 @@ export class EssaysLibrary3D {
   }
 
   zoomBy(delta) {
-    const maxRadius = Math.max(24, this._getLibraryFitSpherical().spherical.radius * 1.6);
+    const fitR = this._getLibraryFitSpherical().spherical.radius;
+    const maxRadius = Math.max(26, fitR * 1.45);
+    const factor = Math.exp(delta * 0.085);
     this.camDesiredSpherical.radius = Math.min(
       maxRadius,
-      Math.max(4.2, this.camDesiredSpherical.radius + delta)
+      Math.max(4.0, this.camDesiredSpherical.radius * factor)
     );
   }
 
@@ -1014,6 +1399,12 @@ export class EssaysLibrary3D {
       this.camera.aspect = window.innerWidth / window.innerHeight;
       this.camera.updateProjectionMatrix();
       this.renderer.setSize(window.innerWidth, window.innerHeight);
+      if (this.layout === 'library' && !this.selectedId && !this.activeWingId && !this.searchShowcaseBounds) {
+        const fit = this._getLibraryFitSpherical();
+        this.camDesiredTarget.set(0, fit.targetY, fit.targetZ);
+        this.camDesiredSpherical.radius = fit.spherical.radius;
+        this._updateLightingAndFog();
+      }
     };
     window.addEventListener('resize', this._onResize);
 
@@ -1041,14 +1432,19 @@ export class EssaysLibrary3D {
         }
 
         if (this.layout === 'library' && !this.selectedId) {
-          const panScale = this.camSpherical.radius * 0.0014;
+          const panScale = this.camSpherical.radius * 0.00145;
           const centerY = this.libraryBounds?.centerY ?? 0;
-          const halfH = Math.max(4, (this.libraryBounds?.totalH ?? 7) * 0.5);
-          this.camDesiredTarget.x = Math.max(-7, Math.min(7, this.camDesiredTarget.x - dx * panScale));
+          const halfW = Math.max(8, (this.libraryBounds?.totalW ?? 24) * 0.52);
+          const halfH = Math.max(5, (this.libraryBounds?.totalH ?? 14) * 0.52);
+          this.camDesiredTarget.x = Math.max(-halfW, Math.min(halfW, this.camDesiredTarget.x - dx * panScale));
           this.camDesiredTarget.y = Math.max(
             centerY - halfH,
             Math.min(centerY + halfH, this.camDesiredTarget.y + dy * panScale)
           );
+          if (this.activeWingId) {
+            this.activeWingId = null;
+            if (this.callbacks.onWingChange) this.callbacks.onWingChange(null);
+          }
         } else {
           this.camDesiredSpherical.theta -= dx * 0.006;
           this.camDesiredSpherical.phi = Math.max(
@@ -1059,7 +1455,7 @@ export class EssaysLibrary3D {
         return;
       }
 
-      // Hover raycast
+      // Hover raycast (books + clickable wing plaques in library view)
       this.raycaster.setFromCamera(this.pointerNDC, this.camera);
       const pickMeshes =
         this.searchMatches && this.searchMatches.size > 0
@@ -1067,10 +1463,15 @@ export class EssaysLibrary3D {
           : this.books.map((b) => b.mesh);
       const hits = this.raycaster.intersectObjects(pickMeshes, false);
       const hitId = hits.length > 0 ? hits[0].object.userData.entryId : null;
+      let hitPlaque = false;
+      if (!hitId && this.layout === 'library' && this.plaqueMeshes?.length) {
+        const plaqueHits = this.raycaster.intersectObjects(this.plaqueMeshes, false);
+        hitPlaque = plaqueHits.length > 0;
+      }
       if (hitId !== this.hoveredId) {
         this.hoveredId = hitId;
-        this.canvas.style.cursor = hitId ? 'pointer' : 'grab';
       }
+      this.canvas.style.cursor = hitId || hitPlaque ? 'pointer' : 'grab';
       if (this.callbacks.onHover) {
         const entry = hitId ? this.bookById.get(hitId)?.entry : null;
         this.callbacks.onHover(entry, ev.clientX, ev.clientY);
@@ -1095,6 +1496,18 @@ export class EssaysLibrary3D {
         if (this.callbacks.onSelect) {
           this.callbacks.onSelect(this.bookById.get(hitId)?.entry || null, hitId === this.selectedId);
         }
+      } else if (this.layout === 'library' && this.plaqueMeshes?.length) {
+        const plaqueHits = this.raycaster.intersectObjects(this.plaqueMeshes, false);
+        if (plaqueHits.length > 0) {
+          const wingId = plaqueHits[0].object.userData.wingId;
+          if (wingId) {
+            this.focusWing(this.activeWingId === wingId ? null : wingId);
+            return;
+          }
+        }
+        if (this.selectedId && this.callbacks.onSelect) {
+          this.callbacks.onSelect(null, false);
+        }
       } else if (this.selectedId && this.callbacks.onSelect) {
         this.callbacks.onSelect(null, false);
       }
@@ -1102,7 +1515,9 @@ export class EssaysLibrary3D {
 
     this._onWheel = (ev) => {
       ev.preventDefault();
-      this.zoomBy(ev.deltaY * 0.008);
+      // Normalize wheel delta across mouse wheels and trackpads for smooth proportional zoom
+      const clamped = Math.max(-180, Math.min(180, ev.deltaY));
+      this.zoomBy(clamped * 0.014);
     };
 
     this.canvas.addEventListener('pointerdown', this._onPointerDown);
@@ -1119,10 +1534,11 @@ export class EssaysLibrary3D {
     const t = this.clock.elapsedTime;
 
     if (this.autoDrift && !this.isDragging && !this.selectedId) {
+      const baseTheta = this.camBaseTheta || 0;
       if (this.layout === 'constellation' && !this.searchShowcaseBounds) {
         this.camDesiredSpherical.theta += dt * 0.085;
       } else if (!this.searchShowcaseBounds) {
-        this.camDesiredSpherical.theta = Math.sin(t * 0.22) * 0.08;
+        this.camDesiredSpherical.theta = baseTheta + Math.sin(t * 0.22) * 0.045;
       } else {
         this.camDesiredSpherical.theta = Math.sin(t * 0.22) * 0.03;
       }
@@ -1156,15 +1572,29 @@ export class EssaysLibrary3D {
       }
 
       if (isSelected) {
-        // Pull volume forward and turn its Front Cover (+x) to face camera (+z)
-        b.targetPos.z += rest.inShowcase ? 0.95 : this.layout === 'library' ? 2.1 : 1.2;
-        b.targetPos.y += 0.12;
-        b.targetRot.set(0.04, -Math.PI / 2 + Math.sin(t * 0.8) * 0.08, 0);
+        // Pull volume forward along its bay normal and turn Front Cover (+x) toward camera
+        if (!rest.inShowcase && this.layout === 'library') {
+          b.targetPos.addScaledVector(b.bayNormal, 2.1);
+          b.targetPos.y += 0.12;
+          b.targetRot.set(0.04, b.bayRotY - Math.PI / 2 + Math.sin(t * 0.8) * 0.06, 0);
+        } else {
+          b.targetPos.z += rest.inShowcase ? 0.95 : 1.2;
+          b.targetPos.y += 0.12;
+          b.targetRot.set(0.04, -Math.PI / 2 + Math.sin(t * 0.8) * 0.08, 0);
+        }
       } else if (isHovered) {
-        b.targetPos.z += rest.inShowcase ? 0.55 : this.layout === 'library' ? 0.55 : 0.4;
-        b.targetPos.y += 0.1;
+        if (!rest.inShowcase && this.layout === 'library') {
+          b.targetPos.addScaledVector(b.bayNormal, 0.55);
+        } else {
+          b.targetPos.z += rest.inShowcase ? 0.55 : 0.4;
+        }
+        b.targetPos.y += 0.08;
       } else if (this.searchMatches && !isMatched) {
-        b.targetPos.z -= 0.7;
+        if (this.layout === 'library') {
+          b.targetPos.addScaledVector(b.bayNormal, -0.55);
+        } else {
+          b.targetPos.z -= 0.7;
+        }
       }
 
       b.group.position.lerp(b.targetPos, damp);

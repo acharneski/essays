@@ -957,6 +957,30 @@ async function init() {
   const callout = $('hover-callout');
   const calloutTitle = $('hover-callout-title');
   const calloutTag = $('hover-callout-tag');
+  const wingNav = $('wing-nav');
+
+  function updateWingNavState(activeWingId) {
+    if (!wingNav) return;
+    wingNav.querySelectorAll('.wing-pill').forEach((btn) => {
+      const id = btn.dataset.wing || '';
+      const active = activeWingId ? id === activeWingId : id === '';
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function renderWingNav(wings) {
+    if (!wingNav || !wings?.length) return;
+    const total = allEntries.length;
+    wingNav.innerHTML = [
+      `<button type="button" class="wing-pill is-active" data-wing="" aria-pressed="true"><span>All Wings</span><span class="wing-count">${total}</span></button>`,
+      ...wings.map(
+        (w) =>
+          `<button type="button" class="wing-pill" data-wing="${esc(w.id)}" aria-pressed="false" style="--wing-accent:${esc(w.accent)}"><span class="wing-dot" aria-hidden="true"></span><span>${esc(w.shortLabel || w.label)}</span><span class="wing-count">${w.count}</span></button>`
+      ),
+    ].join('');
+    wingNav.hidden = false;
+  }
 
   try {
     library3d = new EssaysLibrary3D(canvas, manifest, {
@@ -982,11 +1006,23 @@ async function init() {
         }
         selectEntry(entry);
       },
+      onWingChange(wingId) {
+        updateWingNavState(wingId);
+      },
     });
+    renderWingNav(library3d.getWings());
   } catch (err) {
     console.warn('WebGL unavailable, falling back to 2D library grid:', err);
     renderFallbackGrid();
   }
+
+  wingNav?.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('[data-wing]');
+    if (!btn) return;
+    const wingId = btn.dataset.wing || null;
+    if (selectedEntry) renderInspector(null);
+    library3d?.focusWing(wingId);
+  });
 
   document.addEventListener('themechange', () => library3d?.syncTheme());
 
@@ -999,7 +1035,9 @@ async function init() {
       });
       btn.classList.add('is-active');
       btn.setAttribute('aria-pressed', 'true');
-      library3d?.setLayout(btn.dataset.layout);
+      const nextLayout = btn.dataset.layout;
+      library3d?.setLayout(nextLayout);
+      if (wingNav) wingNav.hidden = nextLayout !== 'library';
     });
   });
 
