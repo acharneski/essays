@@ -34,10 +34,6 @@ Consider three postures a person might take toward a story like this, each one r
 - **Leveling device.** All people are equal; hierarchy itself is a spiritual defect, and anyone who asserts otherwise has failed some basic moral test. This is adjacent to the first but adds teeth — moral condemnation of anyone who claims superiority.
 - **Membership test.** Christian identity becomes conditional, something a person can be expelled from for holding the wrong view on the matter. Belonging is tied to conformity, not to compassion.
 
-![Three distinct uses of the word 'Christian' — as a de-emphasizer, a leveling device, and a membership test — each answering a different unspoken question about identity.](images/three-postures-of-christian-identity.png)
-
-Figure 1: Three distinct uses of the word "Christian" — as a de-emphasizer, a leveling device, and a membership test — each answering a different unspoken question about identity.
-
 Three different answers to three different unspoken questions: Is Christianity a moral stance? A community? A tribal identity? Each posture quietly picks one, and any conversation that mixes them will feel like people talking past each other — because they are answering different questions while believing they're answering the same one.
 
 The conflict ignites specifically around Palestinian Christians because that topic forces a genuine contradiction to the surface. American Christian identity, in particular, has been built to hold together three things that don't actually cohere: universal compassion for all suffering humans, tribal loyalty to "our people," and political alignment with the state of Israel. Settlers pressuring Christian families out of the West Bank detonates the usual narrative in which "Israel" and "Christian ally" sit comfortably in the same sentence. When the narrative destabilizes, people reach for whatever identity tool restores their sense of coherence. That reach is what produces the disproportionate tension whenever this story comes up at all.
