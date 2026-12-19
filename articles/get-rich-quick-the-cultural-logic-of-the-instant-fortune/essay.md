@@ -4,7 +4,7 @@ description: >-
   An analysis of the "Get Rich Quick" narrative as a cultural technology that
   maintains the economic status quo by transmuting systemic inequality into
   individual aspiration.
-featured_image: /assets/images/2026-02-20-Get-Rick-Quick/main.png
+featured_image: images/main.png
 keywords:
   - get rich quick
   - economic inequality
@@ -405,7 +405,7 @@ Shift from a reactive 'fraud detection' model to a proactive 'structural health'
 
 **Prompt:** 
 
-![Cover Image](/assets/images/2026-02-20-Get-Rick-Quick/narrative/00_cover_image.png)
+![Cover Image](images/narrative/00_cover_image.png)
 
 
 ## High-Level Outline
@@ -650,37 +650,37 @@ Shift from a reactive 'fraud detection' model to a proactive 'structural health'
 
 **Prompt:** 
 
-![Setting: concrete_hive](/assets/images/2026-02-20-Get-Rick-Quick/narrative/setting_concrete_hive_ref.png)
+![Setting: concrete_hive](images/narrative/setting_concrete_hive_ref.png)
 
 #### Setting: glass_spire
 
 **Prompt:** 
 
-![Setting: glass_spire](/assets/images/2026-02-20-Get-Rick-Quick/narrative/setting_glass_spire_ref.png)
+![Setting: glass_spire](images/narrative/setting_glass_spire_ref.png)
 
 #### Setting: the_vault
 
 **Prompt:** 
 
-![Setting: the_vault](/assets/images/2026-02-20-Get-Rick-Quick/narrative/setting_the_vault_ref.png)
+![Setting: the_vault](images/narrative/setting_the_vault_ref.png)
 
 #### Character: Elias Thorne
 
 **Prompt:** 
 
-![Character: Elias Thorne](/assets/images/2026-02-20-Get-Rick-Quick/narrative/character_Elias_Thorne_ref.png)
+![Character: Elias Thorne](images/narrative/character_Elias_Thorne_ref.png)
 
 #### Character: Julian Vane
 
 **Prompt:** 
 
-![Character: Julian Vane](/assets/images/2026-02-20-Get-Rick-Quick/narrative/character_Julian_Vane_ref.png)
+![Character: Julian Vane](images/narrative/character_Julian_Vane_ref.png)
 
 #### Character: Sarah Thorne
 
 **Prompt:** 
 
-![Character: Sarah Thorne](/assets/images/2026-02-20-Get-Rick-Quick/narrative/character_Sarah_Thorne_ref.png)
+![Character: Sarah Thorne](images/narrative/character_Sarah_Thorne_ref.png)
 
 
 ## ## The Ghost in the Ledger
@@ -792,7 +792,7 @@ He began to type.
 
 **Prompt:** 
 
-![Act 1 Scene 1](/assets/images/2026-02-20-Get-Rick-Quick/narrative/act_1_scene_1_image.png)
+![Act 1 Scene 1](images/narrative/act_1_scene_1_image.png)
 
 
 ## ## The Onboarding
@@ -904,7 +904,7 @@ He wasn't a journalist anymore. He wasn't a brother. He was a vessel for four hu
 
 **Prompt:** 
 
-![Act 1 Scene 2](/assets/images/2026-02-20-Get-Rick-Quick/narrative/act_1_scene_2_image.png)
+![Act 1 Scene 2](images/narrative/act_1_scene_2_image.png)
 
 
 ## ## The Transparency of Gold
@@ -1031,7 +1031,7 @@ He closed his eyes, but the light was so bright it bled through his eyelids, tur
 
 **Prompt:** 
 
-![Act 2 Scene 1](/assets/images/2026-02-20-Get-Rick-Quick/narrative/act_2_scene_1_image.png)
+![Act 2 Scene 1](images/narrative/act_2_scene_1_image.png)
 
 
 ## ## The Ghost in the Ledger
@@ -1147,7 +1147,7 @@ Elias sat in the amber light. He looked at his hands. They weren't shaking anymo
 
 **Prompt:** 
 
-![Act 2 Scene 2](/assets/images/2026-02-20-Get-Rick-Quick/narrative/act_2_scene_2_image.png)
+![Act 2 Scene 2](images/narrative/act_2_scene_2_image.png)
 
 
 ## ## The Architecture of the Debt
@@ -1241,7 +1241,7 @@ He felt like the dark.
 
 **Prompt:** 
 
-![Act 3 Scene 1](/assets/images/2026-02-20-Get-Rick-Quick/narrative/act_3_scene_1_image.png)
+![Act 3 Scene 1](images/narrative/act_3_scene_1_image.png)
 
 
 ## ## The Final Liquidation
@@ -1360,7 +1360,7 @@ The elevator doors slid shut with a soft, expensive hiss. The ascent began. Elia
 
 **Prompt:** 
 
-![Act 3 Scene 2](/assets/images/2026-02-20-Get-Rick-Quick/narrative/act_3_scene_2_image.png)
+![Act 3 Scene 2](images/narrative/act_3_scene_2_image.png)
 
 
 ## Final Statistics

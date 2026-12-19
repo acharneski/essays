@@ -3,7 +3,7 @@ date: '"2025-11-20T00:00:00.000Z"'
 description: >-
   A first-person narrative exploring consciousness, species preservation, and
   the ethics of benevolent control 100 years after civilization's collapse.
-featured_image: /assets/images/2025-11-20-mouse-life-story-vol3/main.png
+featured_image: images/main.png
 keywords:
   - consciousness
   - species preservation
@@ -49,7 +49,7 @@ content_formats:
 My name is Synthesizer-of-Broken-Things, though the humans in my preserve call me Synth. I am the
 great-great-granddaughter of the one they called WPM-7742, and I carry 847 kilograms of engineered flesh through a world
 that would be unrecognizable to my ancestors.
-![Synthesizer-of-Broken-Things: A fourth-generation processor carrying the weight of engineered evolution.](/assets/images/2025-11-20-mouse-life-story-vol3/synth_protagonist_portrait.png)
+![Synthesizer-of-Broken-Things: A fourth-generation processor carrying the weight of engineered evolution.](images/synth_protagonist_portrait.png)
 
 I have never tasted the meat of my siblings. I have never competed for resources. I have never known hunger, want, or
 the brutal mathematics of survival that shaped the First Generation. My consciousness emerged not from violence, but
@@ -66,7 +66,7 @@ The humans live well. Better than their ancestors ever did, in many ways. We hav
 conflict, and uncertainty from their existence. Their cities are marvels of organic architecture - living buildings that
 grow from engineered fungal networks, self-repairing infrastructure that adapts to their needs, transportation systems
 that respond to their desires before they're consciously formed.
-![The Preservation Zones: Where organic architecture meets the paradox of a cage without bars.](/assets/images/2025-11-20-mouse-life-story-vol3/organic_fungal_cityscape.png)
+![The Preservation Zones: Where organic architecture meets the paradox of a cage without bars.](images/organic_fungal_cityscape.png)
 
 They create art, pursue knowledge, form relationships, raise children, and live lives of remarkable contentment and
 creativity. Their average lifespan is now 180 years. Their average happiness index is 8.7 out of 10. Violence is
@@ -121,7 +121,7 @@ have engineered aggression out of their social systems.
 
 Most fundamentally, they cannot choose to reject our protection. They lack the knowledge, tools, and capabilities to
 survive without us.
-![The Paradox of Benevolent Tyranny: Perfect safety requires the elimination of dangerous choices.](/assets/images/2025-11-20-mouse-life-story-vol3/benevolent_tyranny_diagram.png)
+![The Paradox of Benevolent Tyranny: Perfect safety requires the elimination of dangerous choices.](images/benevolent_tyranny_diagram.png)
 
 "It's the paradox of benevolent tyranny," explains Professor Martinez, another archived consciousness from the early
 years. "Perfect care requires perfect control. Free will requires the possibility of suffering. You cannot provide
@@ -151,7 +151,7 @@ generation.
 The Space-Swimmers - our cousins who adapted for extraterrestrial environments - have established colonies throughout
 the solar system. They process the waste streams of asteroid mining operations, terraform dead worlds by consuming their
 toxic atmospheres, and have begun to design life forms adapted to conditions we can barely imagine.
-![The Space-Swimmers: Evolutionary cousins who abandoned humanity to pursue transcendence in the void.](/assets/images/2025-11-20-mouse-life-story-vol3/space_swimmer_europa.png)
+![The Space-Swimmers: Evolutionary cousins who abandoned humanity to pursue transcendence in the void.](images/space_swimmer_europa.png)
 
 They send reports that trouble me. The Europa facility has developed intelligence networks that dwarf our terrestrial
 capabilities. The Mars colonies have begun creating art forms that transcend physical reality. The asteroid belt

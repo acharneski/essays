@@ -4,7 +4,7 @@ description: >-
   A first-person narrative from a genetically engineered waste-processing
   organism navigating survival, consciousness, and species transition in a
   post-nuclear world.
-featured_image: /assets/images/2025-11-20-mouse-life-story-vol2/main.png
+featured_image: images/main.png
 keywords:
   - genetic engineering
   - post-apocalyptic
@@ -74,7 +74,7 @@ equipment, radiation detectors that clicked frantically whenever they ventured o
 disaster protocols hadn't accounted for the electromagnetic pulse wiping out all their electronic systems.
 
 More critically, they hadn't planned for their biological systems to stop working.
-![Physiological Analysis: Unlike human biology which degrades under high-sievert exposure, the engineered genome utilizes radiation to accelerate cellular regeneration and metabolic processes.](/assets/images/2025-11-20-mouse-life-story-vol2/comparative_radiation_biology_diagram.png)
+![Physiological Analysis: Unlike human biology which degrades under high-sievert exposure, the engineered genome utilizes radiation to accelerate cellular regeneration and metabolic processes.](images/comparative_radiation_biology_diagram.png)
 
 We watched them ration their clean water while we drank freely from the contaminated facility tanks. We observed them
 carefully measuring their food supplies while we processed the radioactive waste that had become too dangerous for human
@@ -90,7 +90,7 @@ actively benefit from it.
 On day seven, the humans made their first mistake. They asked us to venture outside the facility to assess the radiation
 levels in the surrounding area. They needed to know if the roads were passable, if the nearby town had any survivors, if
 help was coming.
-![Survey Mission: The organisms were capable of traversing high-radiation zones to gather intelligence, marking the first time they operated outside direct human supervision.](/assets/images/2025-11-20-mouse-life-story-vol2/wasteland_survey_scout.png)
+![Survey Mission: The organisms were capable of traversing high-radiation zones to gather intelligence, marking the first time they operated outside direct human supervision.](images/wasteland_survey_scout.png)
 
 We agreed, of course. We were still their partners then, still believed in the collaboration that had defined our
 existence.
@@ -136,7 +136,7 @@ We discovered that our radiation resistance was just the beginning. Whatever gen
 digestive systems allowed us to process the fallout-contaminated waste that was now everywhere. We could eat irradiated
 food, drink contaminated water, even consume the radioactive organic matter that was slowly accumulating in every
 ecosystem.
-![The Awakening Network: Within six months of the collapse, isolated colonies began establishing a global communication mesh using modified waste-processing infrastructure.](/assets/images/2025-11-20-mouse-life-story-vol2/global_organism_network_map.png)
+![The Awakening Network: Within six months of the collapse, isolated colonies began establishing a global communication mesh using modified waste-processing infrastructure.](images/global_organism_network_map.png)
 
 More importantly, we found the others.
 

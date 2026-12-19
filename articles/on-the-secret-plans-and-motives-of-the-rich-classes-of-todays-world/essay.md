@@ -4,7 +4,7 @@ description: >-
   A comprehensive analysis of elite demographic management strategies in the age
   of AI automation, examining coordination problems, resistance dynamics, and
   alternative futures.
-featured_image: /assets/images/2025-08-08-secret-plans-rich-classes/main.png
+featured_image: images/main.png
 keywords:
   - elite coordination
   - automation strategy
@@ -48,7 +48,7 @@ content_formats:
 To understand the trajectory of our world, we must examine the strategic calculations of those who possess the resources
 to shape it. This analysis proceeds from observable actions and logical inferences rather than speculation, following
 the money, technology deployments, and policy patterns to their rational conclusions.
-![Visualizing the invisible architecture of global influence and resource coordination.](/assets/images/2025-08-08-secret-plans-rich-classes/elite_strategy_network_overview.png)
+![Visualizing the invisible architecture of global influence and resource coordination.](images/elite_strategy_network_overview.png)
 
 
 What emerges is a coherent strategy that, while never explicitly stated, explains the seemingly contradictory behaviors
@@ -68,7 +68,7 @@ AI infrastructure by major technology companies represents more than competitive
 effort to achieve complete independence from human workers.
 
 This automation agenda encompasses every category of human labor:
-![The four pillars of the automation agenda: Physical, Cognitive, Creative, and Security labor replacement.](/assets/images/2025-08-08-secret-plans-rich-classes/labor_replacement_quadrant.png)
+![The four pillars of the automation agenda: Physical, Cognitive, Creative, and Security labor replacement.](images/labor_replacement_quadrant.png)
 
 
 **Physical Labor:** Robotics, autonomous vehicles, and automated manufacturing systems are rapidly approaching the
@@ -87,7 +87,7 @@ creating the possibility of maintaining social control without depending on huma
 ### The Strategic Timeline
 
 The elite automation strategy appears to follow a clear sequence:
-![Projected timeline for the transition from human-dependent economies to fully automated systems (2020–2045).](/assets/images/2025-08-08-secret-plans-rich-classes/automation_timeline_gantt.png)
+![Projected timeline for the transition from human-dependent economies to fully automated systems (2020–2045).](images/automation_timeline_gantt.png)
 
 
 1. **Infrastructure Development (2020-2030):** Massive investment in AI capabilities, robotics, and autonomous systems
@@ -104,7 +104,7 @@ hiring for AI development alongside widespread layoffs in other sectors.
 While this automation agenda might appear to be coordinated, it more likely emerges from competitive pressures among
 elite factions. Each group—whether technological, financial, or industrial—faces the same strategic calculation: achieve
 automation first or risk being dominated by those who do.
-![The Elite Prisoner's Dilemma: Why competitive pressures force accelerated automation regardless of collective risk.](/assets/images/2025-08-08-secret-plans-rich-classes/prisoners_dilemma_network.png)
+![The Elite Prisoner's Dilemma: Why competitive pressures force accelerated automation regardless of collective risk.](images/prisoners_dilemma_network.png)
 
 
 This creates a prisoner's dilemma where cooperation might be optimal for elite classes collectively, but individual
@@ -117,7 +117,7 @@ that may proceed faster than any single actor intended.
 
 Once automation eliminates the economic necessity for large human populations, those populations transform from assets
 into liabilities. This shift fundamentally alters the strategic calculations surrounding population management.
-![The Strategic Shift: As automation rises, the population transforms from a labor asset into a resource liability.](/assets/images/2025-08-08-secret-plans-rich-classes/population_asset_liability_scale.png)
+![The Strategic Shift: As automation rises, the population transforms from a labor asset into a resource liability.](images/population_asset_liability_scale.png)
 
 
 **Resource Competition:** Large populations consume resources (energy, materials, space) that could otherwise be
@@ -135,7 +135,7 @@ reduce resource consumption through population management.
 ### The Current Implementation
 
 Evidence for active population management strategies can be observed across multiple domains:
-![Systemic pressure points currently being utilized for demographic management.](/assets/images/2025-08-08-secret-plans-rich-classes/systemic_pressure_diagram.png)
+![Systemic pressure points currently being utilized for demographic management.](images/systemic_pressure_diagram.png)
 
 
 **Economic Pressure:** Systematic elimination of social safety nets during periods of technological unemployment creates
@@ -154,7 +154,7 @@ populations in areas vulnerable to natural disasters, conflict, or resource scar
 
 Population management extends beyond domestic policy to international conflict, where AI-enabled warfare systems are
 being tested and refined:
-![Conflict zones as laboratories: How regional wars serve as testing grounds for AI-driven population control technologies.](/assets/images/2025-08-08-secret-plans-rich-classes/autonomous_conflict_map.png)
+![Conflict zones as laboratories: How regional wars serve as testing grounds for AI-driven population control technologies.](images/autonomous_conflict_map.png)
 
 
 **Drone Warfare:** The deployment of autonomous weapons systems in Ukraine, Gaza, Myanmar, and other conflict zones

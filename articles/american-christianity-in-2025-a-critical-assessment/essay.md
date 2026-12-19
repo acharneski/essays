@@ -395,7 +395,7 @@ in the death of its political ego can the radical love of Christ truly rise agai
 
 **Prompt:** 
 
-![Cover Image](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/00_cover_image.png)
+![Cover Image](images/narrative/00_cover_image.png)
 
 
 ## High-Level Outline
@@ -681,43 +681,43 @@ in the death of its political ego can the radical love of Christ truly rise agai
 
 **Prompt:** 
 
-![Setting: cathedral_of_the_new_dawn](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/setting_cathedral_of_the_new_dawn_ref.png)
+![Setting: cathedral_of_the_new_dawn](images/narrative/setting_cathedral_of_the_new_dawn_ref.png)
 
 #### Setting: grey_zone
 
 **Prompt:** 
 
-![Setting: grey_zone](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/setting_grey_zone_ref.png)
+![Setting: grey_zone](images/narrative/setting_grey_zone_ref.png)
 
 #### Setting: border_of_the_unseen
 
 **Prompt:** 
 
-![Setting: border_of_the_unseen](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/setting_border_of_the_unseen_ref.png)
+![Setting: border_of_the_unseen](images/narrative/setting_border_of_the_unseen_ref.png)
 
 #### Character: Elias Thorne
 
 **Prompt:** 
 
-![Character: Elias Thorne](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/character_Elias_Thorne_ref.png)
+![Character: Elias Thorne](images/narrative/character_Elias_Thorne_ref.png)
 
 #### Character: Sarah Thorne
 
 **Prompt:** 
 
-![Character: Sarah Thorne](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/character_Sarah_Thorne_ref.png)
+![Character: Sarah Thorne](images/narrative/character_Sarah_Thorne_ref.png)
 
 #### Character: Leo Thorne
 
 **Prompt:** 
 
-![Character: Leo Thorne](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/character_Leo_Thorne_ref.png)
+![Character: Leo Thorne](images/narrative/character_Leo_Thorne_ref.png)
 
 #### Character: Father Malachi
 
 **Prompt:** 
 
-![Character: Father Malachi](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/character_Father_Malachi_ref.png)
+![Character: Father Malachi](images/narrative/character_Father_Malachi_ref.png)
 
 
 ## ## The Erasure of Mercy
@@ -821,7 +821,7 @@ He stood up, his legs weak, and began to delete his own access logs, one keystro
 
 **Prompt:** 
 
-![Act 1 Scene 1](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/act_1_scene_1_image.png)
+![Act 1 Scene 1](images/narrative/act_1_scene_1_image.png)
 
 
 ## ## The Selection
@@ -931,7 +931,7 @@ They broke for the shadows, leaving the blinding light of the Great Array behind
 
 **Prompt:** 
 
-![Act 1 Scene 2](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/act_1_scene_2_image.png)
+![Act 1 Scene 2](images/narrative/act_1_scene_2_image.png)
 
 
 ## ## The Silent Exodus
@@ -1030,7 +1030,7 @@ They stepped off the ledge and into the shadows of the wasteland just as the fir
 
 **Prompt:** 
 
-![Act 1 Scene 3](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/act_1_scene_3_image.png)
+![Act 1 Scene 3](images/narrative/act_1_scene_3_image.png)
 
 
 ## ## The Sanctification Pulse
@@ -1156,7 +1156,7 @@ The darkness ahead no longer looked like freedom. It looked like a cage. And for
 
 **Prompt:** 
 
-![Act 2 Scene 1](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/act_2_scene_1_image.png)
+![Act 2 Scene 1](images/narrative/act_2_scene_1_image.png)
 
 
 ## ## The Weight of the Word
@@ -1249,7 +1249,7 @@ The wind outside picked up, howling through the gaps in the warehouse walls, sou
 
 **Prompt:** 
 
-![Act 2 Scene 2](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/act_2_scene_2_image.png)
+![Act 2 Scene 2](images/narrative/act_2_scene_2_image.png)
 
 
 ## ## The Blind Scholar’s Toll
@@ -1356,7 +1356,7 @@ They disappeared into the dark heart of the woods, the blind man led by the brok
 
 **Prompt:** 
 
-![Act 2 Scene 3](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/act_2_scene_3_image.png)
+![Act 2 Scene 3](images/narrative/act_2_scene_3_image.png)
 
 
 ## ## The Puppet Master’s Frequency
@@ -1453,7 +1453,7 @@ But the only answer was the rising roar of the transport’s engines, drowning o
 
 **Prompt:** 
 
-![Act 3 Scene 1](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/act_3_scene_1_image.png)
+![Act 3 Scene 1](images/narrative/act_3_scene_1_image.png)
 
 
 ## ## The Great Inversion
@@ -1569,7 +1569,7 @@ He lay there, a man who had traded his sight for his son’s vision, and his mem
 
 **Prompt:** 
 
-![Act 3 Scene 2](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/act_3_scene_2_image.png)
+![Act 3 Scene 2](images/narrative/act_3_scene_2_image.png)
 
 
 ## ## The Silence of the Trees
@@ -1641,7 +1641,7 @@ Together, they rose. They turned their backs on the border and walked into the t
 
 **Prompt:** 
 
-![Act 3 Scene 3](/assets/images/2025-08-08-american-christianity-critique-2025/narrative/act_3_scene_3_image.png)
+![Act 3 Scene 3](images/narrative/act_3_scene_3_image.png)
 
 
 ## Final Statistics

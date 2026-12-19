@@ -4,7 +4,7 @@ description: >-
   Historical analysis comparing AI's disruption of Big Tech platforms to how
   gunpowder ended feudalism, revealing AI as both economic disruptor and
   population management tool.
-featured_image: /assets/images/2025-08-08-technofeudalism-gunpowder-essay/main.png
+featured_image: images/main.png
 keywords:
   - technofeudalism
   - platform economy

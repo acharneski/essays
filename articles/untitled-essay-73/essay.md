@@ -3,7 +3,7 @@ date: '"2025-07-07T00:00:00.000Z"'
 description: >-
   A comprehensive research agenda exploring AI's psychological impact on
   corporate leadership decision-making
-featured_image: /assets/images/2025-07-07-ai-mediated-executive-capture/main.png
+featured_image: images/main.png
 keywords:
   - ai sycophancy
   - executive decision-making

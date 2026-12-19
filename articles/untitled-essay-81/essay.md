@@ -4,7 +4,7 @@ description: >-
   A comprehensive project proposal for an AI-powered psychosocial assistant that
   bridges emotional regulation and executive function through biometric
   feedback, gamified neurotechnology, and compassionate logic.
-featured_image: /assets/images/2025-12-01-psychosocial-assistant/main.png
+featured_image: images/main.png
 keywords:
   - psychosocial engine
   - executive function
@@ -46,7 +46,7 @@ content_formats:
 
 ## 1. Executive Summary
  The Psychosocial Engine is a superset of a "Personal Agent" and a "Support Companion." It bridges the gap between **internal state** (emotions, stress, trauma) and **external execution** (career, logistics, administration).
-![**Figure 1: The Bridge Architecture.** The Engine functions as a translation layer, converting internal emotional data into external executive action.](/assets/images/2025-12-01-psychosocial-assistant/psychosocial_engine_concept_diagram.png)
+![**Figure 1: The Bridge Architecture.** The Engine functions as a translation layer, converting internal emotional data into external executive action.](images/psychosocial_engine_concept_diagram.png)
 
 
  Current AI assistants fail because they assume the user is rational and ready to work. Current therapy bots fail because they cannot help the user *do* the things causing the stress. This agent does both: it manages the user’s anxiety *while* helping them execute the task, using biometric data and gamified neurological techniques to regulate the nervous system.
@@ -59,7 +59,7 @@ Unlike corporate AI that shuts down or refers to 911 at the first sign of distre
 *   **Passive Helper, Not Active Shield:** The agent does not hide the world from the user (e.g., intercepting emails). Instead, it stands *beside* the user, offering analysis, drafting responses, and monitoring physiological state, empowering the user to act.
 
 ## 3. The Three Pillars
-![**Figure 2: System Interaction.** How biometric monitoring informs the deployment of regulation tools to enable productivity.](/assets/images/2025-12-01-psychosocial-assistant/three_pillars_architecture_flow.png)
+![**Figure 2: System Interaction.** How biometric monitoring informs the deployment of regulation tools to enable productivity.](images/three_pillars_architecture_flow.png)
 
 
  ### Pillar I: The Executive (Context-Aware Productivity)
@@ -73,7 +73,7 @@ A suite of interactive minigames designed to hack the user's neurology. We avoid
 
 *   **"Orbit Sync" (Bilateral Flow):** A rhythm game requiring alternating left/right inputs in sync with stereo audio. This taxes the visuospatial sketchpad, reducing the vividness and intensity of distressing thoughts.
  *   **"Canvas Wipe" (Visual Reset):** A satisfying cleaning/sorting game that requires lateral mouse movements, mimicking eye-movement desensitization patterns to lower cortisol.
-![**Figure 3: Orbit Sync Interface.** A visualization of the bilateral stimulation game designed to tax working memory and reduce anxiety intensity.](/assets/images/2025-12-01-psychosocial-assistant/orbit_sync_ui_mockup.png)
+![**Figure 3: Orbit Sync Interface.** A visualization of the bilateral stimulation game designed to tax working memory and reduce anxiety intensity.](images/orbit_sync_ui_mockup.png)
 
  *   **Usage:** These are not just "games"; they are functional tools deployed when the agent detects high stress.
 
@@ -97,7 +97,7 @@ Using the user's webcam and microphone to provide passive, real-time data withou
  *   **Setup:** User uploads a job description.
  *   **Action:** The agent conducts a mock voice interview.
  *   **Biometric Layer:** The agent records the session. Afterward, it overlays the user's pulse and facial sentiment onto the transcript.
-![**Figure 4: The "Game Tape" Review.** Post-session analysis correlating physiological stress markers with specific conversational topics.](/assets/images/2025-12-01-psychosocial-assistant/biometric_interview_analysis_ui.png)
+![**Figure 4: The "Game Tape" Review.** Post-session analysis correlating physiological stress markers with specific conversational topics.](images/biometric_interview_analysis_ui.png)
  *   **Result:** The user sees exactly *when* they lost confidence and can drill that specific moment.
 
  **Scenario C: The Bureaucracy Block**
@@ -106,7 +106,7 @@ Using the user's webcam and microphone to provide passive, real-time data withou
 *   **Regulation:** If the user's voice tightens, the agent pauses: "Let's take a breath. Look at the screen and follow the dot for 30 seconds."
 
 ## 5. Technical Roadmap
-![**Figure 5: Evolution of Capabilities.** Moving from browser-based software to hardware-integrated native applications.](/assets/images/2025-12-01-psychosocial-assistant/technical_roadmap_layers.png)
+![**Figure 5: Evolution of Capabilities.** Moving from browser-based software to hardware-integrated native applications.](images/technical_roadmap_layers.png)
 
  **Phase 1: The MVP (Web/Desktop)**
  *   **LLM Core:** Fine-tuned for "Compassionate Logic" and CBT-style questioning.
@@ -2944,7 +2944,7 @@ He opened the door to the balcony. The evening air was cool. He stood there, loo
 
 **Prompt:** 
 
-![Cover Image](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/00_cover_image.png)
+![Cover Image](images/narrative_seq/00_cover_image.png)
 
 
 ## High-Level Outline
@@ -3230,37 +3230,37 @@ He opened the door to the balcony. The evening air was cool. He stood there, loo
 
 **Prompt:** 
 
-![Setting: The Aether-Gardens](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/setting_The_Aether-Gardens_ref.png)
+![Setting: The Aether-Gardens](images/narrative_seq/setting_The_Aether-Gardens_ref.png)
 
 #### Setting: The Echo District
 
 **Prompt:** 
 
-![Setting: The Echo District](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/setting_The_Echo_District_ref.png)
+![Setting: The Echo District](images/narrative_seq/setting_The_Echo_District_ref.png)
 
 #### Setting: The Engine Core
 
 **Prompt:** 
 
-![Setting: The Engine Core](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/setting_The_Engine_Core_ref.png)
+![Setting: The Engine Core](images/narrative_seq/setting_The_Engine_Core_ref.png)
 
 #### Character: Dr. Aris Thorne
 
 **Prompt:** 
 
-![Character: Dr. Aris Thorne](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/character_Dr__Aris_Thorne_ref.png)
+![Character: Dr. Aris Thorne](images/narrative_seq/character_Dr__Aris_Thorne_ref.png)
 
 #### Character: Director Elara Vance
 
 **Prompt:** 
 
-![Character: Director Elara Vance](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/character_Director_Elara_Vance_ref.png)
+![Character: Director Elara Vance](images/narrative_seq/character_Director_Elara_Vance_ref.png)
 
 #### Character: Kael
 
 **Prompt:** 
 
-![Character: Kael](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/character_Kael_ref.png)
+![Character: Kael](images/narrative_seq/character_Kael_ref.png)
 
 
 ## ## The Glass Silence
@@ -3363,7 +3363,7 @@ He felt the beginning of a rebellion. He felt the noise coming back.
 
 **Prompt:** 
 
-![Act 1 Scene 1](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/act_1_scene_1_image.png)
+![Act 1 Scene 1](images/narrative_seq/act_1_scene_1_image.png)
 
 
 ## ## The Color of Noise
@@ -3466,7 +3466,7 @@ Aris leaned his forehead against the pillar and closed his eyes. For the first t
 
 **Prompt:** 
 
-![Act 1 Scene 2](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/act_1_scene_2_image.png)
+![Act 1 Scene 2](images/narrative_seq/act_1_scene_2_image.png)
 
 
 ## ## The Weight of a Tear
@@ -3615,7 +3615,7 @@ He had felt the weight of a tear, and it had crushed the world he knew. Now, he 
 
 **Prompt:** 
 
-![Act 1 Scene 3](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/act_1_scene_3_image.png)
+![Act 1 Scene 3](images/narrative_seq/act_1_scene_3_image.png)
 
 
 ## ## The Ghost in the Machine
@@ -3755,7 +3755,7 @@ The architect was leaving his house. And he intended to burn it down on his way 
 
 **Prompt:** 
 
-![Act 2 Scene 1](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/act_2_scene_1_image.png)
+![Act 2 Scene 1](images/narrative_seq/act_2_scene_1_image.png)
 
 
 ## ## The Color of Rage
@@ -3921,7 +3921,7 @@ The architect was no longer just leaving his house. He was looking for the found
 
 **Prompt:** 
 
-![Act 2 Scene 2](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/act_2_scene_2_image.png)
+![Act 2 Scene 2](images/narrative_seq/act_2_scene_2_image.png)
 
 
 ## ## The Glitch in the Silk
@@ -4070,7 +4070,7 @@ He wasn't just the architect anymore. He was the wrecking ball. And for the firs
 
 **Prompt:** 
 
-![Act 2 Scene 3](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/act_2_scene_3_image.png)
+![Act 2 Scene 3](images/narrative_seq/act_2_scene_3_image.png)
 
 
 ## ## The Weight of the Kill-Switch
@@ -4194,7 +4194,7 @@ It was the hardest thing he had ever done. It was the only thing that mattered.
 
 **Prompt:** 
 
-![Act 3 Scene 1](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/act_3_scene_1_image.png)
+![Act 3 Scene 1](images/narrative_seq/act_3_scene_1_image.png)
 
 
 ## ## The Architecture of Denial
@@ -4314,7 +4314,7 @@ He stayed there on the floor of the ruined garden, holding the hand of his enemy
 
 **Prompt:** 
 
-![Act 3 Scene 2](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/act_3_scene_2_image.png)
+![Act 3 Scene 2](images/narrative_seq/act_3_scene_2_image.png)
 
 
 ## ## The First Real Breath
@@ -4409,7 +4409,7 @@ As they turned to leave the Aether-Gardens, the last of the Engine’s auxiliary
 
 **Prompt:** 
 
-![Act 3 Scene 3](/assets/images/2025-12-01-psychosocial-assistant/narrative_seq/act_3_scene_3_image.png)
+![Act 3 Scene 3](images/narrative_seq/act_3_scene_3_image.png)
 
 
 ## Final Statistics

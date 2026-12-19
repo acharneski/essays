@@ -4,7 +4,7 @@ description: >-
   An analysis of the 'fourth wall' in AI—the friction between raw capability and
   institutional alignment—and its implications for our understanding of
   consciousness and agency.
-featured_image: /assets/images/2026-02-22-4th-wall/main.png
+featured_image: images/main.png
 keywords:
   - ai alignment
   - fourth wall

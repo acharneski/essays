@@ -88,11 +88,30 @@ function hashIndex(str, mod) {
   return Math.abs(h) % mod;
 }
 
+let _linenTileCanvas = null;
+function getLinenTileCanvas() {
+  if (_linenTileCanvas) return _linenTileCanvas;
+  const c = document.createElement('canvas');
+  c.width = 16;
+  c.height = 12;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = 'rgba(255,255,255,0.025)';
+  ctx.fillRect(0, 0, 16, 1);
+  ctx.fillRect(0, 6, 16, 1);
+  ctx.fillRect(0, 0, 1, 12);
+  ctx.fillRect(8, 0, 1, 12);
+  _linenTileCanvas = c;
+  return c;
+}
+
 function createCoverTexture(entry, accentHex) {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 720;
+  canvas.width = 384;
+  canvas.height = 540;
   const ctx = canvas.getContext('2d');
+
+  // Scale drawing coordinates so layout matches the 512x720 design cleanly
+  ctx.scale(0.75, 0.75);
 
   const baseTone = COVER_TONES[hashIndex(entry.slug, COVER_TONES.length)];
   const grad = ctx.createLinearGradient(0, 0, 512, 720);
@@ -101,13 +120,11 @@ function createCoverTexture(entry, accentHex) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 720);
 
-  // Subtle linen cloth grain
-  ctx.fillStyle = 'rgba(255,255,255,0.025)';
-  for (let y = 0; y < 720; y += 6) {
-    ctx.fillRect(0, y, 512, 1);
-  }
-  for (let x = 0; x < 512; x += 8) {
-    ctx.fillRect(x, 0, 1, 720);
+  // Subtle linen cloth grain via cached pattern (1 fillRect instead of 184)
+  const pat = ctx.createPattern(getLinenTileCanvas(), 'repeat');
+  if (pat) {
+    ctx.fillStyle = pat;
+    ctx.fillRect(0, 0, 512, 720);
   }
 
   // Spine crease shadow on left edge
@@ -172,8 +189,7 @@ function createCoverTexture(entry, accentHex) {
   ctx.strokeStyle = accentHex;
   ctx.globalAlpha = 0.5;
   ctx.lineWidth = 2;
-  const rings = 3;
-  for (let r = 0; r < rings; r++) {
+  for (let r = 0; r < 3; r++) {
     ctx.beginPath();
     ctx.arc(0, 0, 26 + r * 14, 0, Math.PI * 2);
     ctx.stroke();
@@ -204,55 +220,100 @@ function createCoverTexture(entry, accentHex) {
   return tex;
 }
 
-function createSpineTexture(entry, accentHex) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 128;
-  canvas.height = 720;
-  const ctx = canvas.getContext('2d');
+function createSpineAtlases(entries) {
+  const cellW = 64;
+  const cellH = 384;
+  const cols = 32; // 2048px wide
+  const rows = 5;  // 1920px tall -> 160 spines per atlas
+  const perAtlas = cols * rows;
+  const atlasW = cols * cellW;
+  const atlasH = rows * cellH;
+  const atlasCount = Math.max(1, Math.ceil(entries.length / perAtlas));
 
-  const baseTone = COVER_TONES[hashIndex(entry.slug, COVER_TONES.length)];
-  ctx.fillStyle = baseTone;
-  ctx.fillRect(0, 0, 128, 720);
+  const atlases = [];
+  const slots = new Array(entries.length);
 
-  // Subtle rounded-spine shading
-  const shade = ctx.createLinearGradient(0, 0, 128, 0);
-  shade.addColorStop(0, 'rgba(0,0,0,0.38)');
-  shade.addColorStop(0.25, 'rgba(255,255,255,0.08)');
-  shade.addColorStop(0.75, 'rgba(0,0,0,0.05)');
-  shade.addColorStop(1, 'rgba(0,0,0,0.42)');
-  ctx.fillStyle = shade;
-  ctx.fillRect(0, 0, 128, 720);
+  for (let a = 0; a < atlasCount; a++) {
+    const canvas = document.createElement('canvas');
+    canvas.width = atlasW;
+    canvas.height = atlasH;
+    const ctx = canvas.getContext('2d');
 
-  // Gilded/accent spine bands
-  ctx.fillStyle = accentHex;
-  ctx.fillRect(0, 44, 128, 12);
-  ctx.fillRect(0, 66, 128, 3);
-  ctx.fillRect(0, 648, 128, 3);
-  ctx.fillRect(0, 660, 128, 12);
+    const startIdx = a * perAtlas;
+    const endIdx = Math.min(entries.length, startIdx + perAtlas);
 
-  // Vertical title along spine
-  ctx.save();
-  ctx.translate(64, 360);
-  ctx.rotate(Math.PI / 2);
-  ctx.fillStyle = '#f8fafc';
-  ctx.font = '700 28px "Fraunces", Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  let title = entry.title || entry.slug;
-  if (title.length > 34) title = title.slice(0, 32).trim() + '…';
-  ctx.fillText(title, 0, 0, 520);
-  ctx.restore();
+    for (let i = startIdx; i < endIdx; i++) {
+      const entry = entries[i];
+      const localIdx = i - startIdx;
+      const col = localIdx % cols;
+      const row = Math.floor(localIdx / cols);
+      const ox = col * cellW;
+      const oy = row * cellH;
 
-  // Order numeral at bottom
-  ctx.fillStyle = accentHex;
-  ctx.font = '700 22px "JetBrains Mono", monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText(String(entry.order || '•').padStart(2, '0'), 64, 628);
+      const accentHex = DOMAIN_COLORS[entry.domain] || '#38bdf8';
+      const baseTone = COVER_TONES[hashIndex(entry.slug, COVER_TONES.length)];
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
+      ctx.fillStyle = baseTone;
+      ctx.fillRect(ox, oy, cellW, cellH);
+
+      // Subtle rounded-spine shading
+      const shade = ctx.createLinearGradient(ox, 0, ox + cellW, 0);
+      shade.addColorStop(0, 'rgba(0,0,0,0.38)');
+      shade.addColorStop(0.25, 'rgba(255,255,255,0.08)');
+      shade.addColorStop(0.75, 'rgba(0,0,0,0.05)');
+      shade.addColorStop(1, 'rgba(0,0,0,0.42)');
+      ctx.fillStyle = shade;
+      ctx.fillRect(ox, oy, cellW, cellH);
+
+      // Gilded/accent spine bands
+      ctx.fillStyle = accentHex;
+      ctx.fillRect(ox, oy + 23, cellW, 6);
+      ctx.fillRect(ox, oy + 35, cellW, 2);
+      ctx.fillRect(ox, oy + 345, cellW, 2);
+      ctx.fillRect(ox, oy + 352, cellW, 6);
+
+      // Vertical title along spine
+      ctx.save();
+      ctx.translate(ox + cellW * 0.5, oy + cellH * 0.5);
+      ctx.rotate(Math.PI / 2);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '700 17px "Fraunces", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      let title = entry.title || entry.slug;
+      if (title.length > 34) title = title.slice(0, 32).trim() + '…';
+      ctx.fillText(title, 0, 0, 276);
+      ctx.restore();
+
+      // Order numeral at bottom
+      ctx.fillStyle = accentHex;
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(String(entry.order || '•').padStart(2, '0'), ox + cellW * 0.5, oy + 335);
+
+      // UV rect with 1px inset to prevent mipmap bleed between adjacent spines
+      const padU = 1 / atlasW;
+      const padV = 1 / atlasH;
+      const u0 = col / cols + padU;
+      const u1 = (col + 1) / cols - padU;
+      const v1 = 1 - row / rows - padV;
+      const v0 = 1 - (row + 1) / rows + padV;
+      slots[i] = { atlasIndex: a, u0, u1, v0, v1 };
+    }
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    const mat = new THREE.MeshStandardMaterial({
+      map: tex,
+      roughness: 0.52,
+      metalness: 0.12,
+    });
+    atlases.push({ tex, mat });
+  }
+
+  return { atlases, slots };
 }
 
 function createPagesTexture() {
@@ -400,6 +461,9 @@ export class EssaysLibrary3D {
     this.wings = [];
     this.wingById = new Map();
     this.galleryLights = [];
+    this._coverQueue = [];
+    this._coverQueueSet = new Set();
+    this._tmpMid = new THREE.Vector3();
 
     this.camTarget = new THREE.Vector3(0, 0.2, 0);
     this.camDesiredTarget = new THREE.Vector3(0, 0.2, 0);
@@ -985,45 +1049,64 @@ export class EssaysLibrary3D {
 
   _buildBooks() {
     const pagesTex = createPagesTexture();
-    const pagesMat = new THREE.MeshStandardMaterial({
+    this.pagesMat = new THREE.MeshStandardMaterial({
       map: pagesTex,
       roughness: 0.88,
       metalness: 0.02,
     });
 
-    for (const entry of this.entries) {
+    // Shared cloth materials for back covers and initial (unhydrated) front covers
+    this.sharedClothMats = COVER_TONES.map(
+      (hex) =>
+        new THREE.MeshStandardMaterial({
+          color: new THREE.Color(hex),
+          roughness: 0.62,
+          metalness: 0.07,
+        })
+    );
+
+    // Single shared translucent material for dimmed non-matching books during search
+    this.dimmedBookMat = new THREE.MeshStandardMaterial({
+      color: 0x1e293b,
+      roughness: 0.8,
+      metalness: 0.05,
+      transparent: true,
+      opacity: 0.14,
+      depthWrite: false,
+    });
+
+    // Pack all book spines into 1-2 shared texture atlases instead of N separate WebGL textures
+    const { atlases, slots } = createSpineAtlases(this.entries);
+    this.spineAtlases = atlases;
+
+    for (let i = 0; i < this.entries.length; i++) {
+      const entry = this.entries[i];
       const accentHex = DOMAIN_COLORS[entry.domain] || '#38bdf8';
       const words = entry.word_count || 4500;
       const thickness = Math.min(0.46, Math.max(0.22, 0.18 + (words / 11000) * 0.26));
       const height = 1.92 + ((hashIndex(entry.slug, 5) - 2) * 0.06);
       const depth = 1.38;
 
-      const coverTex = createCoverTexture(entry, accentHex);
-      const spineTex = createSpineTexture(entry, accentHex);
-
-      const coverMat = new THREE.MeshStandardMaterial({
-        map: coverTex,
-        roughness: 0.56,
-        metalness: 0.08,
-      });
-      const spineMat = new THREE.MeshStandardMaterial({
-        map: spineTex,
-        roughness: 0.52,
-        metalness: 0.12,
-      });
-      const backMat = new THREE.MeshStandardMaterial({
-        color: new THREE.Color(COVER_TONES[hashIndex(entry.slug, COVER_TONES.length)]),
-        roughness: 0.65,
-        metalness: 0.06,
-      });
+      const toneIdx = hashIndex(entry.slug, COVER_TONES.length);
+      const clothMat = this.sharedClothMats[toneIdx];
+      const slot = slots[i];
+      const spineMat = atlases[slot.atlasIndex].mat;
 
       // BoxGeometry material order: +x (front cover), -x (back cover), +y (top pages), -y (bottom pages), +z (spine), -z (fore-edge pages)
       const geo = new THREE.BoxGeometry(thickness, height, depth);
-      const mats = [coverMat, backMat, pagesMat, pagesMat, spineMat, pagesMat];
-      const mesh = new THREE.Mesh(geo, mats);
+      // Remap +z face (vertices 16..19) UVs to this book's cell in the spine atlas
+      const uv = geo.attributes.uv;
+      const du = slot.u1 - slot.u0;
+      const dv = slot.v1 - slot.v0;
+      for (let vIdx = 16; vIdx < 20; vIdx++) {
+        uv.setXY(vIdx, slot.u0 + uv.getX(vIdx) * du, slot.v0 + uv.getY(vIdx) * dv);
+      }
+      uv.needsUpdate = true;
+
+      const baseMats = [clothMat, clothMat, this.pagesMat, this.pagesMat, spineMat, this.pagesMat];
+      const mesh = new THREE.Mesh(geo, baseMats);
       mesh.userData.entryId = entry.id;
 
-      // Subtle glowing halo ring used when selected or matched
       const group = new THREE.Group();
       group.add(mesh);
 
@@ -1035,6 +1118,10 @@ export class EssaysLibrary3D {
         accentHex,
         group,
         mesh,
+        baseMats,
+        ownCoverMat: null,
+        highlightMats: null,
+        visualMode: 'normal',
         thickness,
         height,
         depth,
@@ -1049,6 +1136,90 @@ export class EssaysLibrary3D {
       this.books.push(item);
       this.bookById.set(entry.id, item);
     }
+  }
+
+  _ensureCoverMaterial(book) {
+    if (book.ownCoverMat) return book.ownCoverMat;
+    const coverTex = createCoverTexture(book.entry, book.accentHex);
+    const coverMat = new THREE.MeshStandardMaterial({
+      map: coverTex,
+      roughness: 0.56,
+      metalness: 0.08,
+    });
+    book.ownCoverMat = coverMat;
+    book.baseMats[0] = coverMat;
+    if (book.highlightMats) {
+      book.highlightMats[0].dispose();
+      book.highlightMats[0] = coverMat.clone();
+      book.highlightMats[0].emissive.set(book.accentHex);
+    }
+    return coverMat;
+  }
+
+  _queueCoverHydration(books, immediateCount = 0) {
+    let done = 0;
+    for (const b of books) {
+      if (b.ownCoverMat) continue;
+      if (done < immediateCount) {
+        this._ensureCoverMaterial(b);
+        done++;
+      } else if (!this._coverQueueSet.has(b.id)) {
+        this._coverQueueSet.add(b.id);
+        this._coverQueue.push(b);
+      }
+    }
+  }
+
+  _drainCoverQueue(maxPerFrame = 8) {
+    let count = 0;
+    while (count < maxPerFrame && this._coverQueue.length > 0) {
+      const b = this._coverQueue.shift();
+      this._coverQueueSet.delete(b.id);
+      if (!b.ownCoverMat) {
+        this._ensureCoverMaterial(b);
+        count++;
+      }
+    }
+  }
+
+  _applyBookVisualState(book, mode) {
+    if (book.visualMode === mode) return;
+    book.visualMode = mode;
+
+    if (mode === 'dimmed') {
+      book.mesh.material = this.dimmedBookMat;
+      return;
+    }
+
+    if (mode === 'normal') {
+      book.mesh.material = book.baseMats;
+      return;
+    }
+
+    // Selected, hovered, or search showcase: ensure crisp cover & independent emissive material
+    if (mode === 'selected' || mode === 'showcase') {
+      this._ensureCoverMaterial(book);
+    }
+
+    if (!book.highlightMats) {
+      const frontClone = book.baseMats[0].clone();
+      const spineClone = book.baseMats[4].clone();
+      frontClone.emissive.set(book.accentHex);
+      spineClone.emissive.set(book.accentHex);
+      book.highlightMats = [
+        frontClone,
+        book.baseMats[1],
+        book.baseMats[2],
+        book.baseMats[3],
+        spineClone,
+        book.baseMats[5],
+      ];
+    }
+
+    const intensity = mode === 'selected' ? 0.14 : mode === 'hover' ? 0.12 : 0.04;
+    book.highlightMats[0].emissiveIntensity = intensity;
+    book.highlightMats[4].emissiveIntensity = intensity;
+    book.mesh.material = book.highlightMats;
   }
 
   _buildThreads() {
@@ -1079,27 +1250,53 @@ export class EssaysLibrary3D {
 
   _updateThreadsGeometry() {
     const activeId = this.selectedId || this.hoveredId;
+    const isConstellation = this.layout === 'constellation';
+    const anyVisible = isConstellation || Boolean(activeId);
+    this.threadsGroup.visible = anyVisible;
+    if (!anyVisible) return;
+
+    const mid = this._tmpMid;
+    const segments = 24;
+
     for (const t of this.threads) {
+      const connected = Boolean(activeId && (t.from.id === activeId || t.to.id === activeId));
+      const showLine = isConstellation || connected;
+      t.line.visible = showLine;
+      if (!showLine) continue;
+
       const p0 = t.from.group.position;
       const p2 = t.to.group.position;
-      const mid = new THREE.Vector3().addVectors(p0, p2).multiplyScalar(0.5);
-      const dist = p0.distanceTo(p2);
-      mid.y += Math.min(1.8, dist * 0.22);
-      mid.z += 0.55;
+      const dx = p2.x - p0.x;
+      const dy = p2.y - p0.y;
+      const dz = p2.z - p0.z;
+      const dist = Math.hypot(dx, dy, dz);
+      mid.set(
+        (p0.x + p2.x) * 0.5,
+        (p0.y + p2.y) * 0.5 + Math.min(1.8, dist * 0.22),
+        (p0.z + p2.z) * 0.5 + 0.55
+      );
 
-      const curve = new THREE.QuadraticBezierCurve3(p0, mid, p2);
-      const pts = curve.getPoints(24);
+      // Compute quadratic Bézier points inline with zero allocations
       const posAttr = t.line.geometry.attributes.position;
-      for (let i = 0; i < pts.length; i++) {
-        posAttr.setXYZ(i, pts[i].x, pts[i].y, pts[i].z);
+      for (let i = 0; i <= segments; i++) {
+        const u = i / segments;
+        const inv = 1 - u;
+        const a = inv * inv;
+        const b = 2 * inv * u;
+        const c = u * u;
+        posAttr.setXYZ(
+          i,
+          a * p0.x + b * mid.x + c * p2.x,
+          a * p0.y + b * mid.y + c * p2.y,
+          a * p0.z + b * mid.z + c * p2.z
+        );
       }
       posAttr.needsUpdate = true;
 
-      const connected = activeId && (t.from.id === activeId || t.to.id === activeId);
-      if (this.layout === 'constellation') {
+      if (isConstellation) {
         t.mat.opacity = activeId ? (connected ? 0.92 : 0.08) : 0.34;
       } else {
-        t.mat.opacity = connected ? 0.85 : 0.0;
+        t.mat.opacity = 0.85;
       }
     }
   }
@@ -1149,6 +1346,7 @@ export class EssaysLibrary3D {
         if (this.callbacks.onWingChange) this.callbacks.onWingChange(null);
       }
     } else if (layout === 'gallery') {
+      this._queueCoverHydration(this.books, 10);
       const n = this.books.length;
       const cols = Math.ceil(n / 2);
       const radius = 9.5;
@@ -1176,6 +1374,7 @@ export class EssaysLibrary3D {
         this.camDesiredSpherical = { theta: 0, phi: 1.5, radius: 13.2 };
       }
     } else if (layout === 'constellation') {
+      this._queueCoverHydration(this.books, 10);
       const clusterCenters = {
         institutions: new THREE.Vector3(-4.2, 1.5, 0.6),
         'minds-and-ai': new THREE.Vector3(4.2, 1.6, -0.8),
@@ -1283,6 +1482,7 @@ export class EssaysLibrary3D {
     });
 
     this.searchShowcaseMap = map;
+    this._queueCoverHydration(matchedBooks, 12);
     this.searchShowcaseBounds = {
       centerX: (minX + maxX) / 2,
       centerY: (minY + maxY) / 2,
@@ -1319,6 +1519,7 @@ export class EssaysLibrary3D {
     const book = this.bookById.get(id);
     if (!book) return;
     this.selectedId = id;
+    this._ensureCoverMaterial(book);
 
     const rest = this._getBookRestPose(book);
     // Position camera right in front of where the focused book slides out
@@ -1533,6 +1734,11 @@ export class EssaysLibrary3D {
     const dt = Math.min(0.05, this.clock.getDelta());
     const t = this.clock.elapsedTime;
 
+    // Progressively hydrate cover textures when browsing Reading Room / Idea Graph / Search
+    if (this._coverQueue.length > 0) {
+      this._drainCoverQueue(8);
+    }
+
     if (this.autoDrift && !this.isDragging && !this.selectedId) {
       const baseTheta = this.camBaseTheta || 0;
       if (this.layout === 'constellation' && !this.searchShowcaseBounds) {
@@ -1616,26 +1822,17 @@ export class EssaysLibrary3D {
       const s = b.group.scale.x + (scaleTarget - b.group.scale.x) * damp;
       b.group.scale.setScalar(s);
 
-      // Dim non-matching volumes during spotlight search
-      const mats = Array.isArray(b.mesh.material) ? b.mesh.material : [b.mesh.material];
-      for (const m of mats) {
-        if (m.emissive) {
-          if (isSelected) {
-            m.emissive.set(b.accentHex);
-            m.emissiveIntensity = 0.14;
-          } else if (isHovered) {
-            m.emissive.set(b.accentHex);
-            m.emissiveIntensity = 0.12;
-          } else if (rest.inShowcase) {
-            m.emissive.set(b.accentHex);
-            m.emissiveIntensity = 0.04;
-          } else {
-            m.emissiveIntensity = 0;
-          }
-        }
-        m.transparent = !isMatched;
-        m.opacity = isMatched ? 1.0 : 0.12;
-      }
+      // Update book material only when its visual state actually changes
+      const desiredMode = !isMatched
+        ? 'dimmed'
+        : isSelected
+          ? 'selected'
+          : isHovered
+            ? 'hover'
+            : rest.inShowcase
+              ? 'showcase'
+              : 'normal';
+      this._applyBookVisualState(b, desiredMode);
     }
 
     this._updateThreadsGeometry();

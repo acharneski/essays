@@ -3,7 +3,7 @@ date: '"2026-02-07T00:00:00.000Z"'
 description: >-
   A generated comic book script describing a young girl's journey to learn
   roller skating, combining narrative storytelling with instructional steps.
-featured_image: /assets/images/2026-02-07-learn2skate/page_1_row_1.png
+featured_image: images/page_1_row_1.png
 keywords:
   - roller skating
   - comic generation
@@ -170,53 +170,53 @@ content_formats:
 
 ## Character: Lily
 
-![Lily](/assets/images/2026-02-07-learn2skate/char_Lily.png)
+![Lily](images/char_Lily.png)
 
 *An enthusiastic, expressive girl who is excited about new adventures but gets nervous when things feel wobbly. She's determined and resilient — when she falls, she gets back up with a smile.*
 
 ## Character: Dad (Mike)
 
-![Dad (Mike)](/assets/images/2026-02-07-learn2skate/char_Dad__Mike_.png)
+![Dad (Mike)](images/char_Dad__Mike_.png)
 
 *Warm, patient, and encouraging. He's the kind of dad who gets down on one knee to help buckle a helmet and cheers like it's the Olympics when his daughter rolls three feet. He offers gentle instructions and never rushes Lily.*
 
 ## Character: Robin & Jay
 
-![Robin & Jay](/assets/images/2026-02-07-learn2skate/char_Robin___Jay.png)
+![Robin & Jay](images/char_Robin___Jay.png)
 
 *A pair of friendly birds — one robin (reddish-orange breast) and one blue jay — who are always perched somewhere on or near the house. They serve as a recurring visual motif, silent cheerful observers of Lily's progress.*
 
-![Page 1 Row 1](/assets/images/2026-02-07-learn2skate/page_1_row_1.png)
+![Page 1 Row 1](images/page_1_row_1.png)
 
-![Page 1 Row 2](/assets/images/2026-02-07-learn2skate/page_1_row_2.png)
+![Page 1 Row 2](images/page_1_row_2.png)
 
-![Page 1 Row 3](/assets/images/2026-02-07-learn2skate/page_1_row_3.png)
+![Page 1 Row 3](images/page_1_row_3.png)
 
-![Page 1 Row 4](/assets/images/2026-02-07-learn2skate/page_1_row_4.png)
+![Page 1 Row 4](images/page_1_row_4.png)
 
-![Page 2 Row 1](/assets/images/2026-02-07-learn2skate/page_2_row_1.png)
+![Page 2 Row 1](images/page_2_row_1.png)
 
-![Page 2 Row 2](/assets/images/2026-02-07-learn2skate/page_2_row_2.png)
+![Page 2 Row 2](images/page_2_row_2.png)
 
-![Page 2 Row 3](/assets/images/2026-02-07-learn2skate/page_2_row_3.png)
+![Page 2 Row 3](images/page_2_row_3.png)
 
-![Page 2 Row 4](/assets/images/2026-02-07-learn2skate/page_2_row_4.png)
+![Page 2 Row 4](images/page_2_row_4.png)
 
-![Page 3 Row 1](/assets/images/2026-02-07-learn2skate/page_3_row_1.png)
+![Page 3 Row 1](images/page_3_row_1.png)
 
-![Page 3 Row 2](/assets/images/2026-02-07-learn2skate/page_3_row_2.png)
+![Page 3 Row 2](images/page_3_row_2.png)
 
-![Page 3 Row 3](/assets/images/2026-02-07-learn2skate/page_3_row_3.png)
+![Page 3 Row 3](images/page_3_row_3.png)
 
-![Page 3 Row 4](/assets/images/2026-02-07-learn2skate/page_3_row_4.png)
+![Page 3 Row 4](images/page_3_row_4.png)
 
-![Page 4 Row 1](/assets/images/2026-02-07-learn2skate/page_4_row_1.png)
+![Page 4 Row 1](images/page_4_row_1.png)
 
-![Page 4 Row 2](/assets/images/2026-02-07-learn2skate/page_4_row_2.png)
+![Page 4 Row 2](images/page_4_row_2.png)
 
-![Page 4 Row 3](/assets/images/2026-02-07-learn2skate/page_4_row_3.png)
+![Page 4 Row 3](images/page_4_row_3.png)
 
-![Page 4 Row 4](/assets/images/2026-02-07-learn2skate/page_4_row_4.png)
+![Page 4 Row 4](images/page_4_row_4.png)
 
 
 
@@ -239,13 +239,13 @@ Inspired by Lily’s journey in the "Learn to Skate!" comic, this tutorial guide
 
 ✓ Correctly wear and secure all essential safety gear (helmet, wrist guards, knee/elbow pads).
 ✓ Demonstrate the "Ready Position" to maintain balance and center of gravity.
-![The Ready Position: Knees bent and "nose over toes" lowers your center of gravity and makes you much harder to knock over.](/assets/images/2026-02-07-learn2skate/skating_ready_position.png)
+![The Ready Position: Knees bent and "nose over toes" lowers your center of gravity and makes you much harder to knock over.](images/skating_ready_position.png)
 ✓ Execute a safe fall and return to a standing position without assistance.
-!["Fall Small": When you lose balance, drop low and aim to land on your pads, sliding forward on your wrist guards.](/assets/images/2026-02-07-learn2skate/safe_fall_sequence.png)
+!["Fall Small": When you lose balance, drop low and aim to land on your pads, sliding forward on your wrist guards.](images/safe_fall_sequence.png)
 ✓ Perform the "Duck Walk" to initiate forward movement.
-![The "Duck Walk" prevents your wheels from rolling backward as you take your first small steps forward.](/assets/images/2026-02-07-learn2skate/duck_walk_v_stance.png)
+![The "Duck Walk" prevents your wheels from rolling backward as you take your first small steps forward.](images/duck_walk_v_stance.png)
 ✓ Apply the toe-stop brake to bring the skates to a halt.
-![To stop, shift your weight to one leg and gently drag the toe-stop of the other foot behind you like a kickstand.](/assets/images/2026-02-07-learn2skate/toe_stop_brake_demonstration.png)
+![To stop, shift your weight to one leg and gently drag the toe-stop of the other foot behind you like a kickstand.](images/toe_stop_brake_demonstration.png)
 
 ---
 
@@ -282,22 +282,22 @@ Sort your pads (knee pads are larger) and check for 'L' or 'R' labels. Orient th
 
 **Completed:** 2026-02-08 19:22:31
 ack. Slide your hand in through the thumb hole so the hard plastic rests against the heel of your palm. Secure the middle strap tightly across the back of your wrist, then secure the top and bottom straps. The plastic should feel like a skid plate on your palm, allowing your hands to slide if you fall forward.
-![The "Skid Plate" Rule: The hard plastic splint must always face your palm to allow you to slide safely during a fall.](/assets/images/2026-02-07-learn2skate/wrist_guard_correct_orientation.png)
+![The "Skid Plate" Rule: The hard plastic splint must always face your palm to allow you to slide safely during a fall.](images/wrist_guard_correct_orientation.png)
 
 
 **3. Fasten and Test Your Helmet**
 Position the helmet level on your head, covering your forehead (it should not be tilted back). Snap the buckle under your chin. Perform the 'Two-Finger Test': insert your index and middle finger between the strap and your chin. If more than two fingers fit, tighten the strap until only two fingers fit snugly. Finally, perform the 'Shake Test' by shaking your head vigorously 'no'; the helmet should move with your head, not slide independently.
-![The Two-Finger Test: Your helmet strap should be tight enough that only two fingers fit snugly between the strap and your chin.](/assets/images/2026-02-07-learn2skate/helmet_two_finger_test.png)
+![The Two-Finger Test: Your helmet strap should be tight enough that only two fingers fit snugly between the strap and your chin.](images/helmet_two_finger_test.png)
 
 
 📸 Close-up photo of a knee pad properly secured. The user's leg is bent at a 90-degree angle, showing the plastic cap centered over the knee and straps pulled taut.
-![Ensure the hard plastic cap is centered directly over your joint to provide maximum impact protection.](/assets/images/2026-02-07-learn2skate/knee_pad_proper_fit.png)
+![Ensure the hard plastic cap is centered directly over your joint to provide maximum impact protection.](images/knee_pad_proper_fit.png)
 
 📸 A first-person view of a user's hands. The palms are facing up, clearly showing the hard plastic splint covering the palm and wrist area. The straps are fastened on the back of the hand.
-![The hard plastic splint must face your palm; this allows you to slide forward safely during a fall rather than catching your skin on the ground.](/assets/images/2026-02-07-learn2skate/wrist_guard_palm_view.png)
+![The hard plastic splint must face your palm; this allows you to slide forward safely during a fall rather than catching your skin on the ground.](images/wrist_guard_palm_view.png)
 
 📸 Side profile photo of a user wearing a helmet. The helmet sits low on the forehead. The user is demonstrating the "two-finger test" by placing two fingers between the strap and their chin.
-![The "Two-Finger Test" ensures your helmet is snug enough to stay in place during a fall without being uncomfortably tight.](/assets/images/2026-02-07-learn2skate/helmet_fit_test.png)
+![The "Two-Finger Test" ensures your helmet is snug enough to stay in place during a fall without being uncomfortably tight.](images/helmet_fit_test.png)
 
 **Expected Outcome:** You are now fully armored. You should feel slightly restricted in movement (like a turtle or the Michelin Man)—this is normal.
 *   Knees/Elbows: The hard caps cover your joints completely.
@@ -330,18 +330,18 @@ Proper lacing is the single most critical factor in preventing ankle injuries an
 *   **Zone 1 (Toes/Bridge):** Pull the laces snugly up to the bend of your ankle.
 *   **Zone 2 (The Ankle - Critical):** Pull the laces very tight at the ankle bend to create a heel lock.
 *   **Zone 3 (The Cuff):** Lace up the remaining eyelets/hooks to be snug but allow forward flex. Tie a secure double bow knot and tuck the loops away.
-![Focus your tightening efforts on Zone 2 (the ankle) to lock your heel down and prevent the foot from sliding forward.](/assets/images/2026-02-07-learn2skate/zonal_lacing_diagram.png)
+![Focus your tightening efforts on Zone 2 (the ankle) to lock your heel down and prevent the foot from sliding forward.](images/zonal_lacing_diagram.png)
 
 
 **5. Secure Straps and Buckles:** If applicable, pull the Velcro Power Strap (45-degree strap) tight across the heel. Feed the plastic ladder strap into the Top Buckle (Cuff) receiver and ratchet it tight until it clicks firmly. It should feel rigid against your shin, but not painful.
 
 📸 Side view of a skater sitting, tapping the back wheel of the skate against the ground to seat the heel.
-![Tapping your heel back ensures your foot is properly seated in the "heel pocket," which is vital for ankle stability.](/assets/images/2026-02-07-learn2skate/seating_the_heel_action.png)
+![Tapping your heel back ensures your foot is properly seated in the "heel pocket," which is vital for ankle stability.](images/seating_the_heel_action.png)
 
 📸 Close-up of hands tightening laces. Arrows indicate pulling slack out from the bottom eyelets upward, not just pulling the top.
 
 📸 Close-up of a finger pressing the ratchet buckle to tighten the top cuff strap.
-![Use the ratchet buckle to achieve a rigid, supportive fit around your lower shin.](/assets/images/2026-02-07-learn2skate/skate_buckle_tightening.png)
+![Use the ratchet buckle to achieve a rigid, supportive fit around your lower shin.](images/skate_buckle_tightening.png)
 
 **Expected Outcome:** The skate should feel like a very firm handshake or hug around your entire foot (The "Firm Hug"). Your heel should be locked in the back of the boot and should not lift up when you flex your foot (Immobile Heel). When you look down, the skate boot should align straight with your leg, not leaning inward or outward (Straight Ankles).
 
@@ -362,7 +362,7 @@ Proper lacing is the single most critical factor in preventing ankle injuries an
 Wheels are designed to reduce friction, making standing unstable for beginners. To learn balance without the panic of rolling, you must first stand on a high-friction surface (thick carpet, rug, or firm grass). This 'mutes' the wheels, allowing you to focus entirely on posture and center of gravity.
 
 **Instructions for Standing Up:**
-![From the ground to vertical: Use the "Knight's Pose" to transition safely without your wheels rolling out from under you.](/assets/images/2026-02-07-learn2skate/knights_pose_sequence.png)
+![From the ground to vertical: Use the "Knight's Pose" to transition safely without your wheels rolling out from under you.](images/knights_pose_sequence.png)
 
 1. **Select Surface:** Choose a firm, high-friction surface (carpet, rug, or dry grass).
 2. **Get to All-Fours:** Crawl onto the surface and assume a hands-and-knees position.
@@ -756,7 +756,7 @@ Once the rubber contacts the ground, you will feel resistance.
 - Transitions (Front-to-Back)
 - Crossovers
 - The T-Stop
-![Essential hardware: Quad skates, a certified helmet, and a full set of protective pads are non-negotiable for safety.](/assets/images/2026-02-07-learn2skate/skating_gear_knolling_flatlay.png)
-![Everything you need to start your skating journey safely: quad skates, full protective padding, and a certified helmet.](/assets/images/2026-02-07-learn2skate/roller_skating_starter_kit.png)
+![Essential hardware: Quad skates, a certified helmet, and a full set of protective pads are non-negotiable for safety.](images/skating_gear_knolling_flatlay.png)
+![Everything you need to start your skating journey safely: quad skates, full protective padding, and a certified helmet.](images/roller_skating_starter_kit.png)
 
 </div>

@@ -6,7 +6,7 @@ description: >-
   city from a vengeful villain. Spanning origin, training, conflict, and
   resolution across five acts with detailed character development and
   world-building.
-featured_image: /assets/images/2025-11-23-teenage-mutant-ninja-kittens/main.png
+featured_image: images/main.png
 keywords:
   - teenage mutant ninja kittens
   - illustrated story
@@ -98,7 +98,7 @@ USER: illustrated story: teenage mutant ninja kittens
 
 **Prompt:**
 
-![Cover Image](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/00_cover_image.png)
+![Cover Image](images/00_cover_image.png)
 
 ## High-Level Outline
 
@@ -590,79 +590,79 @@ protectors, and hint at future challenges while providing emotional closure and 
 
 **Prompt:**
 
-![Setting: sewers](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/setting_sewers_ref.png)
+![Setting: sewers](images/setting_sewers_ref.png)
 
 #### Setting: rooftops
 
 **Prompt:**
 
-![Setting: rooftops](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/setting_rooftops_ref.png)
+![Setting: rooftops](images/setting_rooftops_ref.png)
 
 #### Setting: city_streets
 
 **Prompt:**
 
-![Setting: city_streets](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/setting_city_streets_ref.png)
+![Setting: city_streets](images/setting_city_streets_ref.png)
 
 #### Setting: abandoned_warehouse
 
 **Prompt:**
 
-![Setting: abandoned_warehouse](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/setting_abandoned_warehouse_ref.png)
+![Setting: abandoned_warehouse](images/setting_abandoned_warehouse_ref.png)
 
 #### Setting: library_district
 
 **Prompt:**
 
-![Setting: library_district](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/setting_library_district_ref.png)
+![Setting: library_district](images/setting_library_district_ref.png)
 
 #### Character: WHISKER
 
 **Prompt:**
 
-![Character: WHISKER](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/character_WHISKER_ref.png)
+![Character: WHISKER](images/character_WHISKER_ref.png)
 
 #### Character: SHADOW
 
 **Prompt:**
 
-![Character: SHADOW](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/character_SHADOW_ref.png)
+![Character: SHADOW](images/character_SHADOW_ref.png)
 
 #### Character: POUNCE
 
 **Prompt:**
 
-![Character: POUNCE](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/character_POUNCE_ref.png)
+![Character: POUNCE](images/character_POUNCE_ref.png)
 
 #### Character: ZIGZAG
 
 **Prompt:**
 
-![Character: ZIGZAG](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/character_ZIGZAG_ref.png)
+![Character: ZIGZAG](images/character_ZIGZAG_ref.png)
 
 #### Character: MASTER WHISKERS
 
 **Prompt:**
 
-![Character: MASTER WHISKERS](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/character_MASTER_WHISKERS_ref.png)
+![Character: MASTER WHISKERS](images/character_MASTER_WHISKERS_ref.png)
 
 #### Character: PROFESSOR WHISKER
 
 **Prompt:**
 
-![Character: PROFESSOR WHISKER](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/character_PROFESSOR_WHISKER_ref.png)
+![Character: PROFESSOR WHISKER](images/character_PROFESSOR_WHISKER_ref.png)
 
 #### Character: SHADOW PAWS
 
 **Prompt:**
 
-![Character: SHADOW PAWS](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/character_SHADOW_PAWS_ref.png)
+![Character: SHADOW PAWS](images/character_SHADOW_PAWS_ref.png)
 
 #### Character: THE SHADOW RATS
 
 **Prompt:**
 
-![Character: THE SHADOW RATS](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/character_THE_SHADOW_RATS_ref.png)
+![Character: THE SHADOW RATS](images/character_THE_SHADOW_RATS_ref.png)
 
 ## ## FOUR PATHS CONVERGE
 
@@ -1142,7 +1142,7 @@ The real adventure was only just beginning.
 
 **Prompt:**
 
-![Act 1 Scene 1](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/act_1_scene_1_image.png)
+![Act 1 Scene 1](images/act_1_scene_1_image.png)
 
 ## ## THE DOJO AWAKENS
 
@@ -1546,7 +1546,7 @@ The game was about to begin.
 
 **Prompt:**
 
-![Act 2 Scene 1](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/act_2_scene_1_image.png)
+![Act 2 Scene 1](images/act_2_scene_1_image.png)
 
 ## ## SHADOWS ON THE ROOFTOPS
 
@@ -1830,7 +1830,7 @@ And he was going to enjoy every moment of their struggle.
 
 **Prompt:**
 
-![Act 3 Scene 1](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/act_3_scene_1_image.png)
+![Act 3 Scene 1](images/act_3_scene_1_image.png)
 
 ## ## THE WAREHOUSE INFILTRATION & FINAL CONFRONTATION
 
@@ -2026,7 +2026,7 @@ greatest battles are not won with claws and teeth, but with the simple, revoluti
 
 **Prompt:**
 
-![Act 4 Scene 1](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/act_4_scene_1_image.png)
+![Act 4 Scene 1](images/act_4_scene_1_image.png)
 
 ## ## THE SEWER SANCTUARY - DAWN AFTER VICTORY
 
@@ -2124,7 +2124,7 @@ the terrible wisdom it had cost them.
 
 **Prompt:**
 
-![Act 5 Scene 1](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/act_5_scene_1_image.png)
+![Act 5 Scene 1](images/act_5_scene_1_image.png)
 
 ## ## THE CITY AWAKENS - MORNING
 
@@ -2224,7 +2224,7 @@ learned to wait.
 
 **Prompt:**
 
-![Act 5 Scene 2](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/act_5_scene_2_image.png)
+![Act 5 Scene 2](images/act_5_scene_2_image.png)
 
 ## ## THE SEWER CELEBRATION - EVENING
 
@@ -2347,7 +2347,7 @@ And somehow, that was enough.
 
 **Prompt:**
 
-![Act 5 Scene 3](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/act_5_scene_3_image.png)
+![Act 5 Scene 3](images/act_5_scene_3_image.png)
 
 ## ## THE ROOFTOP VIGIL - NIGHT
 
@@ -2450,7 +2450,7 @@ unaware of the shadows gathering at the city's borders.
 
 **Prompt:**
 
-![Act 5 Scene 4](/assets/images/2025-11-23-teenage-mutant-ninja-kittens/act_5_scene_4_image.png)
+![Act 5 Scene 4](images/act_5_scene_4_image.png)
 
 ## Final Statistics
 

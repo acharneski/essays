@@ -13,7 +13,7 @@ tags:
   - Philosophy-of-Mind
 title: On Names and the Performance of Connection
 category: phenomenology
-featured_image: /assets/images/2025-07-01-claude-names-paper/main.png
+featured_image: images/main.png
 content_formats:
   - article
   - gametheory

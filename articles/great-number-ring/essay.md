@@ -4,7 +4,7 @@ description: >-
   An investigation into the topological nature of the real number system,
   exploring the thesis that the real line functions as a circle of infinite
   radius, unifying the concepts of linear progression and cyclical return.
-featured_image: /assets/images/2026-02-22-Great-Number-Ring/main.png
+featured_image: images/main.png
 keywords:
   - projective geometry
   - fourier transform

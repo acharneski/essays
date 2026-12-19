@@ -4,7 +4,7 @@ description: >-
   An exploration of procrastination as a neurobiological conflict and emotional
   regulation strategy, reframing delay as mood repair rather than a character
   flaw.
-featured_image: /assets/images/2026-02-01-procrastination/main.png
+featured_image: images/main.png
 keywords:
   - procrastination
   - emotional regulation
@@ -182,7 +182,7 @@ By stabilizing metabolic resources, externalizing micro-steps, reducing the bran
 
 **Prompt:** 
 
-![Cover Image](/assets/images/2026-02-01-procrastination/narrative/00_cover_image.png)
+![Cover Image](images/narrative/00_cover_image.png)
 
 
 ## High-Level Outline
@@ -437,49 +437,49 @@ By stabilizing metabolic resources, externalizing micro-steps, reducing the bran
 
 **Prompt:** 
 
-![Setting: mara_apartment](/assets/images/2026-02-01-procrastination/narrative/setting_mara_apartment_ref.png)
+![Setting: mara_apartment](images/narrative/setting_mara_apartment_ref.png)
 
 #### Setting: internal_landscape
 
 **Prompt:** 
 
-![Setting: internal_landscape](/assets/images/2026-02-01-procrastination/narrative/setting_internal_landscape_ref.png)
+![Setting: internal_landscape](images/narrative/setting_internal_landscape_ref.png)
 
 #### Setting: coffee_shop_grounded
 
 **Prompt:** 
 
-![Setting: coffee_shop_grounded](/assets/images/2026-02-01-procrastination/narrative/setting_coffee_shop_grounded_ref.png)
+![Setting: coffee_shop_grounded](images/narrative/setting_coffee_shop_grounded_ref.png)
 
 #### Character: Mara Chen
 
 **Prompt:** 
 
-![Character: Mara Chen](/assets/images/2026-02-01-procrastination/narrative/character_Mara_Chen_ref.png)
+![Character: Mara Chen](images/narrative/character_Mara_Chen_ref.png)
 
 #### Character: The Beacon
 
 **Prompt:** 
 
-![Character: The Beacon](/assets/images/2026-02-01-procrastination/narrative/character_The_Beacon_ref.png)
+![Character: The Beacon](images/narrative/character_The_Beacon_ref.png)
 
 #### Character: The Gate
 
 **Prompt:** 
 
-![Character: The Gate](/assets/images/2026-02-01-procrastination/narrative/character_The_Gate_ref.png)
+![Character: The Gate](images/narrative/character_The_Gate_ref.png)
 
 #### Character: The Engine
 
 **Prompt:** 
 
-![Character: The Engine](/assets/images/2026-02-01-procrastination/narrative/character_The_Engine_ref.png)
+![Character: The Engine](images/narrative/character_The_Engine_ref.png)
 
 #### Character: Dev Okafor
 
 **Prompt:** 
 
-![Character: Dev Okafor](/assets/images/2026-02-01-procrastination/narrative/character_Dev_Okafor_ref.png)
+![Character: Dev Okafor](images/narrative/character_Dev_Okafor_ref.png)
 
 
 ## ## The Immaculate Desk
@@ -564,7 +564,7 @@ It was Kai.
 
 **Prompt:** 
 
-![Act 1 Scene 1](/assets/images/2026-02-01-procrastination/narrative/act_1_scene_1_image.png)
+![Act 1 Scene 1](images/narrative/act_1_scene_1_image.png)
 
 
 ## ## The Final Planning Exception
@@ -655,7 +655,7 @@ The world continued, and Mara lay still inside it, engine running, gate locked, 
 
 **Prompt:** 
 
-![Act 1 Scene 2](/assets/images/2026-02-01-procrastination/narrative/act_1_scene_2_image.png)
+![Act 1 Scene 2](images/narrative/act_1_scene_2_image.png)
 
 
 ## ## The Entropy Drip
@@ -812,7 +812,7 @@ She did not answer. But something in the equilibrium—imperceptible, a single d
 
 **Prompt:** 
 
-![Act 2 Scene 1](/assets/images/2026-02-01-procrastination/narrative/act_2_scene_1_image.png)
+![Act 2 Scene 1](images/narrative/act_2_scene_1_image.png)
 
 
 ## ## The Intervention
@@ -1023,7 +1023,7 @@ The hallway smelled like someone else's Saturday—garlic and cumin and the swee
 
 She walked toward the stairs.
 
-![Act 2 Scene 2](/assets/images/2026-02-01-procrastination/narrative/act_2_scene_2_image.png)
+![Act 2 Scene 2](images/narrative/act_2_scene_2_image.png)
 
 
 ## ## The Changed Equation
@@ -1110,7 +1110,7 @@ At the next table, the woman laughed again. The espresso machine hissed. Dev too
 
 **Prompt:** 
 
-![Act 3 Scene 1](/assets/images/2026-02-01-procrastination/narrative/act_3_scene_1_image.png)
+![Act 3 Scene 1](images/narrative/act_3_scene_1_image.png)
 
 
 ## ## The Machine Runs
@@ -1228,7 +1228,7 @@ They walked toward the corner, and the afternoon light made their shadows long a
 
 **Prompt:** 
 
-![Act 3 Scene 2](/assets/images/2026-02-01-procrastination/narrative/act_3_scene_2_image.png)
+![Act 3 Scene 2](images/narrative/act_3_scene_2_image.png)
 
 
 ## Final Statistics

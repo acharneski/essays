@@ -4,7 +4,7 @@ description: >-
   A six-page comic exploring dimensional physics through the story of Dr. Marcus
   Vance, a physicist trapped in a two-dimensional universe where origami physics
   governs reality.
-featured_image: /assets/images/2025-11-27-fold-unfold/main.png
+featured_image: images/main.png
 keywords:
   - dimensional physics
   - origami physics
@@ -23,41 +23,41 @@ tags:
 title: 'FOLD/UNFOLD: A Dimensional Comic'
 category: creative
 ---
-![Page 1 Row 1](/assets/images/2025-11-27-fold-unfold/page_1_row_1.png)
+![Page 1 Row 1](images/page_1_row_1.png)
 
-![Page 1 Row 2](/assets/images/2025-11-27-fold-unfold/page_1_row_2.png)
+![Page 1 Row 2](images/page_1_row_2.png)
 
-![Page 1 Row 3](/assets/images/2025-11-27-fold-unfold/page_1_row_3.png)
+![Page 1 Row 3](images/page_1_row_3.png)
 
-![Page 2 Row 1](/assets/images/2025-11-27-fold-unfold/page_2_row_1.png)
+![Page 2 Row 1](images/page_2_row_1.png)
 
-![Page 2 Row 2](/assets/images/2025-11-27-fold-unfold/page_2_row_2.png)
+![Page 2 Row 2](images/page_2_row_2.png)
 
-![Page 2 Row 3](/assets/images/2025-11-27-fold-unfold/page_2_row_3.png)
+![Page 2 Row 3](images/page_2_row_3.png)
 
-![Page 3 Row 1](/assets/images/2025-11-27-fold-unfold/page_3_row_1.png)
+![Page 3 Row 1](images/page_3_row_1.png)
 
-![Page 3 Row 2](/assets/images/2025-11-27-fold-unfold/page_3_row_2.png)
+![Page 3 Row 2](images/page_3_row_2.png)
 
-![Page 3 Row 3](/assets/images/2025-11-27-fold-unfold/page_3_row_3.png)
+![Page 3 Row 3](images/page_3_row_3.png)
 
-![Page 4 Row 1](/assets/images/2025-11-27-fold-unfold/page_4_row_1.png)
+![Page 4 Row 1](images/page_4_row_1.png)
 
-![Page 4 Row 2](/assets/images/2025-11-27-fold-unfold/page_4_row_2.png)
+![Page 4 Row 2](images/page_4_row_2.png)
 
-![Page 4 Row 3](/assets/images/2025-11-27-fold-unfold/page_4_row_3.png)
+![Page 4 Row 3](images/page_4_row_3.png)
 
-![Page 5 Row 1](/assets/images/2025-11-27-fold-unfold/page_5_row_1.png)
+![Page 5 Row 1](images/page_5_row_1.png)
 
-![Page 5 Row 2](/assets/images/2025-11-27-fold-unfold/page_5_row_2.png)
+![Page 5 Row 2](images/page_5_row_2.png)
 
-![Page 5 Row 3](/assets/images/2025-11-27-fold-unfold/page_5_row_3.png)
+![Page 5 Row 3](images/page_5_row_3.png)
 
-![Page 6 Row 1](/assets/images/2025-11-27-fold-unfold/page_6_row_1.png)
+![Page 6 Row 1](images/page_6_row_1.png)
 
-![Page 6 Row 2](/assets/images/2025-11-27-fold-unfold/page_6_row_2.png)
+![Page 6 Row 2](images/page_6_row_2.png)
 
-![Page 6 Row 3](/assets/images/2025-11-27-fold-unfold/page_6_row_3.png)
+![Page 6 Row 3](images/page_6_row_3.png)
 
 
 # Comic Book Generation Task
@@ -231,24 +231,24 @@ category: creative
   - **Marcus**: "I've got a lot of dimensions to apologize to."
 ## Dr. Marcus Vance
 
-![Dr. Marcus Vance](/assets/images/2025-11-27-fold-unfold/char_Dr__Marcus_Vance.png)
+![Dr. Marcus Vance](images/char_Dr__Marcus_Vance.png)
 
 *34-year-old experimental physicist. Dark-skinned with stark bleached blond hair cropped short. Right arm is a sleek gunmetal prosthetic with visible articulation joints; right leg is a similar prosthetic from mid-thigh down. Confident to the point of arrogance, but genuinely brilliant. Wears a form-fitting black dimensional suit with glowing blue circuit traces.*
 
 ## The Tessellator (Elder Zhe)
 
-![The Tessellator (Elder Zhe)](/assets/images/2025-11-27-fold-unfold/char_The_Tessellator__Elder_Zhe_.png)
+![The Tessellator (Elder Zhe)](images/char_The_Tessellator__Elder_Zhe_.png)
 
 *Ancient being of Flatlands, appears as an ever-shifting hexagonal form covered in impossibly intricate fold-lines that seem to move. Gender is a foreign concept; uses no pronouns. Speaks in geometric metaphors. Patient but alien in morality.*
 
 ## Kira-Seven-Angles
 
-![Kira-Seven-Angles](/assets/images/2025-11-27-fold-unfold/char_Kira_Seven_Angles.png)
+![Kira-Seven-Angles](images/char_Kira_Seven_Angles.png)
 
 *Young heptagon who serves as Marcus's reluctant guide. Rebellious by Flatland standards—has experimented with forbidden folds that allow brief three-dimensional perception. Curious about Marcus's strange depth.*
 
 ## The Unfolded
 
-![The Unfolded](/assets/images/2025-11-27-fold-unfold/char_The_Unfolded.png)
+![The Unfolded](images/char_The_Unfolded.png)
 
 *Antagonist force—beings who have folded themselves so many times they've become tears in reality itself. Neither 2D nor 3D but something broken. Seek to unfold all of existence into infinite flatness.*

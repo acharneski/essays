@@ -145,24 +145,6 @@
         </button>
       </div>
 
-      <!-- Layout Switcher -->
-      <div class="layout-switcher" role="group" aria-label="Library view">
-        <button
-          type="button"
-          class="layout-btn is-active"
-          data-layout="library"
-          aria-pressed="true"
-        >
-          Bookshelf
-        </button>
-        <button type="button" class="layout-btn" data-layout="gallery" aria-pressed="false">
-          Reading Room
-        </button>
-        <button type="button" class="layout-btn" data-layout="constellation" aria-pressed="false">
-          Idea Graph
-        </button>
-      </div>
-
       <span class="nav-spacer"></span>
 
       <button
@@ -175,40 +157,67 @@
         <span class="hide-mobile">Catalog</span>
       </button>
 
-      <!-- Theme Popout -->
+      <!-- Settings Popout (View + Colour Theme) -->
       <div class="nav-popout">
         <button
           type="button"
           class="nav-pill nav-popout-toggle"
-          id="theme-toggle"
+          id="settings-toggle"
           aria-haspopup="true"
           aria-expanded="false"
-          aria-controls="theme-popout-menu"
-          title="Colour theme"
+          aria-controls="settings-menu"
+          title="View &amp; theme settings (T)"
         >
-          <span class="theme-swatch-dot" aria-hidden="true"></span>
-          <span class="hide-mobile">Theme</span>
+          <span aria-hidden="true">⚙</span>
+          <span class="hide-mobile">Settings</span>
           <span class="popout-arrow" aria-hidden="true">▾</span>
         </button>
 
         <div
-          class="nav-popout-panel nav-popout-theme"
-          id="theme-popout-menu"
+          class="nav-popout-panel nav-popout-settings"
+          id="settings-menu"
           role="dialog"
-          aria-label="Colour theme"
+          aria-label="Library settings"
           hidden
         >
-          <div
-            class="theme-menu-inline"
-            id="theme-menu"
-            role="menu"
-            aria-label="Colour theme"
-          ></div>
+          <div class="popout-section">
+            <p class="popout-section-title">View</p>
+            <div class="layout-switcher" role="group" aria-label="Library view">
+              <button
+                type="button"
+                class="layout-btn is-active"
+                data-layout="library"
+                aria-pressed="true"
+              >
+                Bookshelf
+              </button>
+              <button type="button" class="layout-btn" data-layout="gallery" aria-pressed="false">
+                Reading Room
+              </button>
+              <button
+                type="button"
+                class="layout-btn"
+                data-layout="constellation"
+                aria-pressed="false"
+              >
+                Idea Graph
+              </button>
+            </div>
+          </div>
+
+          <div class="popout-divider" aria-hidden="true"></div>
+
+          <div class="popout-section">
+            <div
+              class="theme-menu-inline"
+              id="theme-menu"
+              data-inline="true"
+              role="menu"
+              aria-label="Colour theme"
+            ></div>
+          </div>
         </div>
       </div>
-
-      <!-- Cognotik Web Ring -->
-      <div data-cognotik-ring="nav" data-ring-current="essays"></div>
 
       <!-- About & Sister Sites Popout -->
       <div class="nav-popout">

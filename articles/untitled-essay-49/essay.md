@@ -3,7 +3,7 @@ date: '"2025-06-29T00:00:00.000Z"'
 description: >-
   Revolutionary approach to nuclear fusion using quantum-coherent superfluid
   helium for controlled fusion and heavy element synthesis
-featured_image: /assets/images/2025-06-29-superfluid-fusion-proposal/main.png
+featured_image: images/main.png
 keywords:
   - superfluid helium
   - quantum coherence
@@ -56,7 +56,7 @@ Conventional fusion approaches face fundamental obstacles:
 * Complex plasma confinement and instability issues
 * Limited fuel cycles (primarily deuterium-tritium)
 * Neutron activation and tritium breeding challenges
-  ![Comparison between conventional high-temperature plasma fusion (left) requiring extreme temperatures and complex confinement, versus the proposed quantum-coherent superfluid approach (right) operating near absolute zero with collective tunneling mechanisms.](/assets/images/2025-06-29-superfluid-fusion-proposal/conventional_vs_quantum_fusion_comparison.png)
+  ![Comparison between conventional high-temperature plasma fusion (left) requiring extreme temperatures and complex confinement, versus the proposed quantum-coherent superfluid approach (right) operating near absolute zero with collective tunneling mechanisms.](images/conventional_vs_quantum_fusion_comparison.png)
 
 ### 1.2 Superfluid Physics Foundation
 
@@ -109,7 +109,7 @@ fusion sites where nuclear wavefunctions overlap significantly.
 
 **Vortex Catalysis**: Quantized vortices create regions of modified quantum statistics and enhanced local density,
 potentially reducing effective fusion barriers.
-![Conceptual diagram of vortex-mediated fusion catalysis in superfluid helium-4, showing quantized vortices concentrating nuclei at their cores while magnetic fields control vortex positioning. The overlapping quantum wavefunctions enable coherent tunneling through Coulomb barriers.](/assets/images/2025-06-29-superfluid-fusion-proposal/superfluid_vortex_fusion_mechanism.png)
+![Conceptual diagram of vortex-mediated fusion catalysis in superfluid helium-4, showing quantized vortices concentrating nuclei at their cores while magnetic fields control vortex positioning. The overlapping quantum wavefunctions enable coherent tunneling through Coulomb barriers.](images/superfluid_vortex_fusion_mechanism.png)
 
 **Muon-Catalyzed Enhancement**: Introduction of muons into the superfluid system provides critical catalysis:
 
@@ -117,7 +117,7 @@ potentially reducing effective fusion barriers.
 * Muonic helium atoms can approach within nuclear reaction distances
 * Superfluid coherence may extend muon lifetimes through collective effects
 * Vortex cores could trap and concentrate muonic atoms
-  ![Muon catalysis mechanism showing how muons replace electrons in helium atoms, reducing the atomic radius by approximately 200x and enabling nuclei to approach within fusion reaction distances. Vortex cores in the superfluid trap and concentrate muonic atoms.](/assets/images/2025-06-29-superfluid-fusion-proposal/muon_catalysis_atomic_scale.png)
+  ![Muon catalysis mechanism showing how muons replace electrons in helium atoms, reducing the atomic radius by approximately 200x and enabling nuclei to approach within fusion reaction distances. Vortex cores in the superfluid trap and concentrate muonic atoms.](images/muon_catalysis_atomic_scale.png)
 
 ### 3.2 Nucleosynthesis Pathways
 
@@ -153,7 +153,7 @@ The revised reaction pathway involves:
 
 This mechanism bypasses traditional neutron capture, instead forming heavy nuclei directly from quark-gluon plasma-like
 conditions.
-![The four-phase nucleosynthesis pathway: (1) Laser-driven ignition creates coherent shock waves in superfluid helium, (2) Muon-catalyzed fusion cascade initiates nuclear reactions, (3) Ultra-dense nuclear plasma forms temporarily, (4) Heavy elements coalesce as plasma expands and cools.](/assets/images/2025-06-29-superfluid-fusion-proposal/nucleosynthesis_four_phase_diagram.png)
+![The four-phase nucleosynthesis pathway: (1) Laser-driven ignition creates coherent shock waves in superfluid helium, (2) Muon-catalyzed fusion cascade initiates nuclear reactions, (3) Ultra-dense nuclear plasma forms temporarily, (4) Heavy elements coalesce as plasma expands and cools.](images/nucleosynthesis_four_phase_diagram.png)
 
 ### 3.3 Magnetic Field Effects
 
@@ -179,7 +179,7 @@ Building on existing inertial confinement fusion techniques:
 
 ### 4.1 Phase I: Theoretical Foundation (Years 1-2)
 
-![Research timeline showing Phase I theoretical foundation work including parallel tracks for Quantum Monte Carlo simulations and many-body wavefunction calculations, with key deliverables marked at milestone points.](/assets/images/2025-06-29-superfluid-fusion-proposal/research_phases_timeline.png)
+![Research timeline showing Phase I theoretical foundation work including parallel tracks for Quantum Monte Carlo simulations and many-body wavefunction calculations, with key deliverables marked at milestone points.](images/research_phases_timeline.png)
 
 **Quantum Monte Carlo Simulations**
 

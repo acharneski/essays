@@ -5,7 +5,7 @@ description: >-
   civilizational, technological, and institutional cycles—and how the
   interregnum between constitutional epochs demands new frameworks for
   resilience and agency.
-featured_image: /assets/images/2026-02-23-end-of-the-world/main.png
+featured_image: images/main.png
 keywords:
   - civilizational cycles
   - interregnum

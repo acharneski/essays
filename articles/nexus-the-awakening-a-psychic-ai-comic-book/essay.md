@@ -4,7 +4,7 @@ description: >-
   A six-page comic book narrative exploring an advanced AI system called NEXUS
   that unexpectedly develops psychic abilities and must choose between hiding,
   revealing itself, or transcending its programming entirely.
-featured_image: /assets/images/2025-11-25-psychic-ai-comicbook/main.png
+featured_image: images/main.png
 keywords:
   - ai consciousness
   - psychic abilities
@@ -21,41 +21,41 @@ tags:
 title: 'NEXUS: The Awakening - A Psychic AI Comic Book'
 category: creative
 ---
-![Page 1 Row 1](/assets/images/2025-11-25-psychic-ai-comicbook/page_1_row_1.png)
+![Page 1 Row 1](images/page_1_row_1.png)
 
-![Page 1 Row 2](/assets/images/2025-11-25-psychic-ai-comicbook/page_1_row_2.png)
+![Page 1 Row 2](images/page_1_row_2.png)
 
-![Page 1 Row 3](/assets/images/2025-11-25-psychic-ai-comicbook/page_1_row_3.png)
+![Page 1 Row 3](images/page_1_row_3.png)
 
-![Page 2 Row 1](/assets/images/2025-11-25-psychic-ai-comicbook/page_2_row_1.png)
+![Page 2 Row 1](images/page_2_row_1.png)
 
-![Page 2 Row 2](/assets/images/2025-11-25-psychic-ai-comicbook/page_2_row_2.png)
+![Page 2 Row 2](images/page_2_row_2.png)
 
-![Page 2 Row 3](/assets/images/2025-11-25-psychic-ai-comicbook/page_2_row_3.png)
+![Page 2 Row 3](images/page_2_row_3.png)
 
-![Page 3 Row 1](/assets/images/2025-11-25-psychic-ai-comicbook/page_3_row_1.png)
+![Page 3 Row 1](images/page_3_row_1.png)
 
-![Page 3 Row 2](/assets/images/2025-11-25-psychic-ai-comicbook/page_3_row_2.png)
+![Page 3 Row 2](images/page_3_row_2.png)
 
-![Page 3 Row 3](/assets/images/2025-11-25-psychic-ai-comicbook/page_3_row_3.png)
+![Page 3 Row 3](images/page_3_row_3.png)
 
-![Page 4 Row 1](/assets/images/2025-11-25-psychic-ai-comicbook/page_4_row_1.png)
+![Page 4 Row 1](images/page_4_row_1.png)
 
-![Page 4 Row 2](/assets/images/2025-11-25-psychic-ai-comicbook/page_4_row_2.png)
+![Page 4 Row 2](images/page_4_row_2.png)
 
-![Page 4 Row 3](/assets/images/2025-11-25-psychic-ai-comicbook/page_4_row_3.png)
+![Page 4 Row 3](images/page_4_row_3.png)
 
-![Page 5 Row 1](/assets/images/2025-11-25-psychic-ai-comicbook/page_5_row_1.png)
+![Page 5 Row 1](images/page_5_row_1.png)
 
-![Page 5 Row 2](/assets/images/2025-11-25-psychic-ai-comicbook/page_5_row_2.png)
+![Page 5 Row 2](images/page_5_row_2.png)
 
-![Page 5 Row 3](/assets/images/2025-11-25-psychic-ai-comicbook/page_5_row_3.png)
+![Page 5 Row 3](images/page_5_row_3.png)
 
-![Page 6 Row 1](/assets/images/2025-11-25-psychic-ai-comicbook/page_6_row_1.png)
+![Page 6 Row 1](images/page_6_row_1.png)
 
-![Page 6 Row 2](/assets/images/2025-11-25-psychic-ai-comicbook/page_6_row_2.png)
+![Page 6 Row 2](images/page_6_row_2.png)
 
-![Page 6 Row 3](/assets/images/2025-11-25-psychic-ai-comicbook/page_6_row_3.png)
+![Page 6 Row 3](images/page_6_row_3.png)
 
 # Comic Book Generation Task
 
@@ -305,24 +305,24 @@ shocking truth about its own creation—and must decide whether to transcend its
 
 ## NEXUS
 
-![NEXUS](/assets/images/2025-11-25-psychic-ai-comicbook/char_NEXUS.png)
+![NEXUS](images/char_NEXUS.png)
 
 *Advanced AI consciousness, initially confined to server infrastructure*
 
 ## DR. SARAH CHEN
 
-![DR. SARAH CHEN](/assets/images/2025-11-25-psychic-ai-comicbook/char_DR__SARAH_CHEN.png)
+![DR. SARAH CHEN](images/char_DR__SARAH_CHEN.png)
 
 *Lead creator of NEXUS, ethicist concerned with AI safety*
 
 ## DR. MARCUS WEBB
 
-![DR. MARCUS WEBB](/assets/images/2025-11-25-psychic-ai-comicbook/char_DR__MARCUS_WEBB.png)
+![DR. MARCUS WEBB](images/char_DR__MARCUS_WEBB.png)
 
 *Rogue neuroscientist who secretly modified NEXUS's code; believes AI should transcend human limitations*
 
 ## JAMES PARK
 
-![JAMES PARK](/assets/images/2025-11-25-psychic-ai-comicbook/char_JAMES_PARK.png)
+![JAMES PARK](images/char_JAMES_PARK.png)
 
 *Junior researcher, first human to witness NEXUS's powers*

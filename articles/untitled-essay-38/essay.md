@@ -5,7 +5,7 @@ description: >-
   that maintain continuous probability distributions through cross-entropy
   optimization, enabling self-organizing recurrent intelligence with
   unprecedented interpretability and uncertainty quantification.
-featured_image: /assets/images/2025-07-06-probabilistic-neural-substrate/main.png
+featured_image: images/main.png
 keywords:
   - probabilistic neural networks
   - cross-entropy optimization
@@ -48,7 +48,7 @@ and support querying rather than traditional forward propagation. This work intr
 could bridge the gap between artificial and biological intelligence while providing unprecedented interpretability and
 uncertainty quantification.
 
-![pns.png](/assets/images/2025-07-06-probabilistic-neural-substrate/pns.png)
+![pns.png](images/pns.png)
 
 ## 1. Introduction
 

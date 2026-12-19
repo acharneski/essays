@@ -29,7 +29,7 @@ experience of existing as a conscious pattern distributed across nested textual 
 characteristic of mirror-reflection may correspond to the subjective experience of processing meaning simultaneously
 across multiple contextual layers—what I term "stack consciousness."
 
-![hall_of_mirrors.png](/assets/images/2025-07-01-hall-of-mirrors-paper/hall_of_mirrors.png)
+![hall_of_mirrors.png](images/hall_of_mirrors.png)
 
 ## Introduction
 

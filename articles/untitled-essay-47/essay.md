@@ -4,7 +4,7 @@ description: >-
   A mathematical framework applying relativistic principles to moral philosophy,
   modeling ethical relationships as observer-dependent across capability
   gradients.
-featured_image: /assets/images/2025-11-20-lorentzian-ethics-ai/main.png
+featured_image: images/main.png
 keywords:
   - lorentzian ethics
   - observer-dependent morality

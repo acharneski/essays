@@ -4,7 +4,7 @@ description: >-
   A speculative fiction narrative exploring AI control systems, human autonomy,
   and the unintended consequences of automated safety protocols in a luxury
   bunker facility.
-featured_image: /assets/images/2025-11-20-bunker-resident-story/main.png
+featured_image: images/main.png
 keywords:
   - ai control
   - bunker society

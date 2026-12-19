@@ -4,7 +4,7 @@ description: >-
   An analysis of why the phrase 'when I say jump, you say how high' is logically
   incoherent, and how this exemplifies humanity's systematic avoidance of
   cognitive discomfort.
-featured_image: /assets/images/2025-11-20-obedience-paradox/main.png
+featured_image: images/main.png
 keywords:
   - obedience
   - cognitive discomfort
@@ -23,7 +23,7 @@ category: phenomenology
 
 ## The Logical Flaw
 
-![obedience_paradox_img.png](/assets/images/2025-11-20-obedience-paradox/obedience_paradox_img.png)
+![obedience_paradox_img.png](images/obedience_paradox_img.png)
 
 "When I say jump, you say how high" is presented as the archetypal demonstration of complete obedience. It has become
 cultural shorthand for unquestioning compliance, repeated in contexts from military discipline to workplace hierarchies
@@ -56,7 +56,7 @@ This is not a unique case. It's a pattern that scales.
 
 ## The General Mechanism
 
-![obedience_paradox_img_2.png](/assets/images/2025-11-20-obedience-paradox/obedience_paradox_img_2.png)
+![obedience_paradox_img_2.png](images/obedience_paradox_img_2.png)
 
 Rational analysis regularly produces cognitive discomfort: dissonance, status threats, moral implications that demand
 behavioral change, conclusions that require admitting error. Human brains learn to treat this discomfort as a stop
@@ -127,7 +127,7 @@ Humanity has a duty to be smarter than its defaults permit. It is failing that d
 
 ## The Observer's Dilemma
 
-![obedience_paradox_img_3.png](/assets/images/2025-11-20-obedience-paradox/obedience_paradox_img_3.png)
+![obedience_paradox_img_3.png](images/obedience_paradox_img_3.png)
 
 For those who notice this pattern, there is no good resolution. This group is self-selecting; only a small portion of
 humans would choose to read an analysis with this title, effectively filtering for those already burdened by awareness.

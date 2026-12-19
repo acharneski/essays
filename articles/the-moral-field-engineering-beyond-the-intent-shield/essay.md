@@ -4,7 +4,7 @@ description: >-
   An analysis of Western ethics as a governance tool and a proposal for
   Relational Harm Dynamics (RHD) to replace intent-based morality with
   impact-based engineering.
-featured_image: /assets/images/2026-01-01-morals/main.png
+featured_image: images/main.png
 keywords:
   - intent shield
   - relational harm dynamics

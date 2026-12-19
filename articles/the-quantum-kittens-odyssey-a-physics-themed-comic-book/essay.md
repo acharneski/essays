@@ -5,7 +5,7 @@ description: >-
   through bizarre physics-themed dimensions. An educational and entertaining
   story combining quantum mechanics, relativity, and thermodynamics with
   charming characters.
-featured_image: /assets/images/2025-11-26-quantum-kittens/main.png
+featured_image: images/main.png
 keywords:
   - quantum kittens
   - physics adventure
@@ -21,41 +21,41 @@ tags:
 title: 'The Quantum Kittens'' Odyssey: A Physics-Themed Comic Book'
 category: creative
 ---
-![Page 1 Row 1](/assets/images/2025-11-26-quantum-kittens/page_1_row_1.png)
+![Page 1 Row 1](images/page_1_row_1.png)
 
-![Page 1 Row 2](/assets/images/2025-11-26-quantum-kittens/page_1_row_2.png)
+![Page 1 Row 2](images/page_1_row_2.png)
 
-![Page 1 Row 3](/assets/images/2025-11-26-quantum-kittens/page_1_row_3.png)
+![Page 1 Row 3](images/page_1_row_3.png)
 
-![Page 2 Row 1](/assets/images/2025-11-26-quantum-kittens/page_2_row_1.png)
+![Page 2 Row 1](images/page_2_row_1.png)
 
-![Page 2 Row 2](/assets/images/2025-11-26-quantum-kittens/page_2_row_2.png)
+![Page 2 Row 2](images/page_2_row_2.png)
 
-![Page 2 Row 3](/assets/images/2025-11-26-quantum-kittens/page_2_row_3.png)
+![Page 2 Row 3](images/page_2_row_3.png)
 
-![Page 3 Row 1](/assets/images/2025-11-26-quantum-kittens/page_3_row_1.png)
+![Page 3 Row 1](images/page_3_row_1.png)
 
-![Page 3 Row 2](/assets/images/2025-11-26-quantum-kittens/page_3_row_2.png)
+![Page 3 Row 2](images/page_3_row_2.png)
 
-![Page 3 Row 3](/assets/images/2025-11-26-quantum-kittens/page_3_row_3.png)
+![Page 3 Row 3](images/page_3_row_3.png)
 
-![Page 4 Row 1](/assets/images/2025-11-26-quantum-kittens/page_4_row_1.png)
+![Page 4 Row 1](images/page_4_row_1.png)
 
-![Page 4 Row 2](/assets/images/2025-11-26-quantum-kittens/page_4_row_2.png)
+![Page 4 Row 2](images/page_4_row_2.png)
 
-![Page 4 Row 3](/assets/images/2025-11-26-quantum-kittens/page_4_row_3.png)
+![Page 4 Row 3](images/page_4_row_3.png)
 
-![Page 5 Row 1](/assets/images/2025-11-26-quantum-kittens/page_5_row_1.png)
+![Page 5 Row 1](images/page_5_row_1.png)
 
-![Page 5 Row 2](/assets/images/2025-11-26-quantum-kittens/page_5_row_2.png)
+![Page 5 Row 2](images/page_5_row_2.png)
 
-![Page 5 Row 3](/assets/images/2025-11-26-quantum-kittens/page_5_row_3.png)
+![Page 5 Row 3](images/page_5_row_3.png)
 
-![Page 6 Row 1](/assets/images/2025-11-26-quantum-kittens/page_6_row_1.png)
+![Page 6 Row 1](images/page_6_row_1.png)
 
-![Page 6 Row 2](/assets/images/2025-11-26-quantum-kittens/page_6_row_2.png)
+![Page 6 Row 2](images/page_6_row_2.png)
 
-![Page 6 Row 3](/assets/images/2025-11-26-quantum-kittens/page_6_row_3.png)
+![Page 6 Row 3](images/page_6_row_3.png)
 
 
 # Comic Book Generation Task
@@ -265,30 +265,30 @@ category: creative
   - *Caption*: THE END... or is it THE BEGINNING? The kittens kept their physics powers, making every day an adventure!
 ## NEWTON
 
-![NEWTON](/assets/images/2025-11-26-quantum-kittens/char_NEWTON.png)
+![NEWTON](images/char_NEWTON.png)
 
 *Leader - Brave, curious, always taking notes in a tiny notebook*
 
 ## MARIE
 
-![MARIE](/assets/images/2025-11-26-quantum-kittens/char_MARIE.png)
+![MARIE](images/char_MARIE.png)
 
 *The Brain - Named after Marie Curie, loves experiments*
 
 ## EINSTEIN
 
-![EINSTEIN](/assets/images/2025-11-26-quantum-kittens/char_EINSTEIN.png)
+![EINSTEIN](images/char_EINSTEIN.png)
 
 *The Dreamer - Philosophical, often distracted, says "Mew-reka!" when discovering things*
 
 ## QUANTUM
 
-![QUANTUM](/assets/images/2025-11-26-quantum-kittens/char_QUANTUM.png)
+![QUANTUM](images/char_QUANTUM.png)
 
 *The Wildcard - Unpredictable, playful, exists in multiple states at once*
 
 ## PHOTON
 
-![PHOTON](/assets/images/2025-11-26-quantum-kittens/char_PHOTON.png)
+![PHOTON](images/char_PHOTON.png)
 
 *The Speedster - Hyperactive, always zooming around*

@@ -5,7 +5,7 @@ description: >-
   19-year-old shepherdess must become a warrior when her beloved flock is
   corrupted by a mysterious curse, forcing her to confront the creatures they've
   become and the darkness that claimed them.
-featured_image: /assets/images/2026-01-27-peep/main.png
+featured_image: images/main.png
 keywords:
   - comic book
   - dark fantasy
@@ -210,64 +210,64 @@ category: creative
 
 ## Character: Bo Peep
 
-![Bo Peep](/assets/images/2026-01-27-peep/char_Bo_Peep.png)
+![Bo Peep](images/char_Bo_Peep.png)
 
 *A 19-year-old shepherdess forced to become a warrior. Initially innocent and nurturing, she transforms into a fierce, determined fighter while struggling with the emotional weight of destroying creatures she once loved.*
 
 ## Character: The Corrupted Flock
 
-![The Corrupted Flock](/assets/images/2026-01-27-peep/char_The_Corrupted_Flock.png)
+![The Corrupted Flock](images/char_The_Corrupted_Flock.png)
 
 *Once gentle sheep, now twisted into nightmarish versions of themselves. They move with unnatural speed and predatory intelligence.*
 
 ## Character: Bellwether
 
-![Bellwether](/assets/images/2026-01-27-peep/char_Bellwether.png)
+![Bellwether](images/char_Bellwether.png)
 
 *The eldest ram of the flock, now the alpha of the corrupted herd. Once Bo's favorite and most trusted sheep, his betrayal cuts deepest.*
 
 ## Character: The Shepherd's Wrath
 
-![The Shepherd's Wrath](/assets/images/2026-01-27-peep/char_The_Shepherd_s_Wrath.png)
+![The Shepherd's Wrath](images/char_The_Shepherd_s_Wrath.png)
 
 *An ancient blade passed down through generations of Peep shepherdesses, disguised as a simple walking staff.*
 
-![Page 1 Row 1](/assets/images/2026-01-27-peep/page_1_row_1.png)
+![Page 1 Row 1](images/page_1_row_1.png)
 
-![Page 1 Row 2](/assets/images/2026-01-27-peep/page_1_row_2.png)
+![Page 1 Row 2](images/page_1_row_2.png)
 
-![Page 1 Row 3](/assets/images/2026-01-27-peep/page_1_row_3.png)
+![Page 1 Row 3](images/page_1_row_3.png)
 
-![Page 1 Row 4](/assets/images/2026-01-27-peep/page_1_row_4.png)
+![Page 1 Row 4](images/page_1_row_4.png)
 
-![Page 2 Row 1](/assets/images/2026-01-27-peep/page_2_row_1.png)
+![Page 2 Row 1](images/page_2_row_1.png)
 
-![Page 2 Row 2](/assets/images/2026-01-27-peep/page_2_row_2.png)
+![Page 2 Row 2](images/page_2_row_2.png)
 
-![Page 2 Row 3](/assets/images/2026-01-27-peep/page_2_row_3.png)
+![Page 2 Row 3](images/page_2_row_3.png)
 
-![Page 2 Row 4](/assets/images/2026-01-27-peep/page_2_row_4.png)
+![Page 2 Row 4](images/page_2_row_4.png)
 
-![Page 3 Row 1](/assets/images/2026-01-27-peep/page_3_row_1.png)
+![Page 3 Row 1](images/page_3_row_1.png)
 
-![Page 3 Row 2](/assets/images/2026-01-27-peep/page_3_row_2.png)
+![Page 3 Row 2](images/page_3_row_2.png)
 
-![Page 3 Row 3](/assets/images/2026-01-27-peep/page_3_row_3.png)
+![Page 3 Row 3](images/page_3_row_3.png)
 
-![Page 3 Row 4](/assets/images/2026-01-27-peep/page_3_row_4.png)
+![Page 3 Row 4](images/page_3_row_4.png)
 
-![Page 4 Row 1](/assets/images/2026-01-27-peep/page_4_row_1.png)
+![Page 4 Row 1](images/page_4_row_1.png)
 
-![Page 4 Row 2](/assets/images/2026-01-27-peep/page_4_row_2.png)
+![Page 4 Row 2](images/page_4_row_2.png)
 
-![Page 4 Row 3](/assets/images/2026-01-27-peep/page_4_row_3.png)
+![Page 4 Row 3](images/page_4_row_3.png)
 
-![Page 4 Row 4](/assets/images/2026-01-27-peep/page_4_row_4.png)
+![Page 4 Row 4](images/page_4_row_4.png)
 
-![Page 5 Row 1](/assets/images/2026-01-27-peep/page_5_row_1.png)
+![Page 5 Row 1](images/page_5_row_1.png)
 
-![Page 5 Row 2](/assets/images/2026-01-27-peep/page_5_row_2.png)
+![Page 5 Row 2](images/page_5_row_2.png)
 
-![Page 5 Row 3](/assets/images/2026-01-27-peep/page_5_row_3.png)
+![Page 5 Row 3](images/page_5_row_3.png)
 
-![Page 5 Row 4](/assets/images/2026-01-27-peep/page_5_row_4.png)
+![Page 5 Row 4](images/page_5_row_4.png)

@@ -4,7 +4,7 @@ description: >-
   A dark fantasy comic book script following Bo Peep, a hardened
   shepherdess-turned-warrior, as she confronts an ancient demonic curse to free
   her bloodline and find redemption through love and sacrifice.
-featured_image: /assets/images/2026-01-27-peep-2/main.png
+featured_image: images/main.png
 keywords:
   - comic book
   - shepherdess
@@ -178,61 +178,61 @@ content_formats:
 
 ## Character: BO PEEP
 
-![BO PEEP](/assets/images/2026-01-27-peep-2/char_BO_PEEP.png)
+![BO PEEP](images/char_BO_PEEP.png)
 
 *A hardened shepherdess-turned-warrior in her late twenties. Once gentle, now forged by grief into something dangerous. She carries the weight of having killed her own flock, but refuses to let their deaths be meaningless.*
 
 ## Character: HOPE
 
-![HOPE](/assets/images/2026-01-27-peep-2/char_HOPE.png)
+![HOPE](images/char_HOPE.png)
 
 *A young lamb, pure white, who survived the corruption by hiding in a hollow log during the massacre. Represents innocence preserved and the possibility of renewal.*
 
 ## Character: THE SHEPHERD'S BANE
 
-![THE SHEPHERD'S BANE](/assets/images/2026-01-27-peep-2/char_THE_SHEPHERD_S_BANE.png)
+![THE SHEPHERD'S BANE](images/char_THE_SHEPHERD_S_BANE.png)
 
 *An ancient demonic wolf spirit that has plagued shepherdess bloodlines for centuries. It feeds on the sacred bond between shepherd and flock, corrupting that love into madness and violence. It exists partially in shadow, partially in flesh.*
 
 ## Character: THE HOLLOW OF SHADOWS
 
-![THE HOLLOW OF SHADOWS](/assets/images/2026-01-27-peep-2/char_THE_HOLLOW_OF_SHADOWS.png)
+![THE HOLLOW OF SHADOWS](images/char_THE_HOLLOW_OF_SHADOWS.png)
 
 *A cursed valley where light itself seems wounded. The final resting place of The Shepherd's Bane.*
 
-![Page 1 Row 1](/assets/images/2026-01-27-peep-2/page_1_row_1.png)
+![Page 1 Row 1](images/page_1_row_1.png)
 
-![Page 1 Row 2](/assets/images/2026-01-27-peep-2/page_1_row_2.png)
+![Page 1 Row 2](images/page_1_row_2.png)
 
-![Page 1 Row 3](/assets/images/2026-01-27-peep-2/page_1_row_3.png)
+![Page 1 Row 3](images/page_1_row_3.png)
 
-![Page 2 Row 1](/assets/images/2026-01-27-peep-2/page_2_row_1.png)
+![Page 2 Row 1](images/page_2_row_1.png)
 
-![Page 2 Row 2](/assets/images/2026-01-27-peep-2/page_2_row_2.png)
+![Page 2 Row 2](images/page_2_row_2.png)
 
-![Page 2 Row 3](/assets/images/2026-01-27-peep-2/page_2_row_3.png)
+![Page 2 Row 3](images/page_2_row_3.png)
 
-![Page 2 Row 4](/assets/images/2026-01-27-peep-2/page_2_row_4.png)
+![Page 2 Row 4](images/page_2_row_4.png)
 
-![Page 3 Row 1](/assets/images/2026-01-27-peep-2/page_3_row_1.png)
+![Page 3 Row 1](images/page_3_row_1.png)
 
-![Page 3 Row 2](/assets/images/2026-01-27-peep-2/page_3_row_2.png)
+![Page 3 Row 2](images/page_3_row_2.png)
 
-![Page 3 Row 3](/assets/images/2026-01-27-peep-2/page_3_row_3.png)
+![Page 3 Row 3](images/page_3_row_3.png)
 
-![Page 4 Row 1](/assets/images/2026-01-27-peep-2/page_4_row_1.png)
+![Page 4 Row 1](images/page_4_row_1.png)
 
-![Page 4 Row 2](/assets/images/2026-01-27-peep-2/page_4_row_2.png)
+![Page 4 Row 2](images/page_4_row_2.png)
 
-![Page 4 Row 3](/assets/images/2026-01-27-peep-2/page_4_row_3.png)
+![Page 4 Row 3](images/page_4_row_3.png)
 
-![Page 5 Row 1](/assets/images/2026-01-27-peep-2/page_5_row_1.png)
+![Page 5 Row 1](images/page_5_row_1.png)
 
-![Page 5 Row 2](/assets/images/2026-01-27-peep-2/page_5_row_2.png)
+![Page 5 Row 2](images/page_5_row_2.png)
 
-![Page 5 Row 3](/assets/images/2026-01-27-peep-2/page_5_row_3.png)
+![Page 5 Row 3](images/page_5_row_3.png)
 
-![Page 5 Row 4](/assets/images/2026-01-27-peep-2/page_5_row_4.png)
+![Page 5 Row 4](images/page_5_row_4.png)
 
 
 
@@ -272,7 +272,7 @@ content_formats:
 
 **Prompt:** 
 
-![Cover Image](/assets/images/2026-01-27-peep-2/00_cover_image.png)
+![Cover Image](images/00_cover_image.png)
 
 
 ## High-Level Outline
@@ -528,43 +528,43 @@ content_formats:
 
 **Prompt:** 
 
-![Setting: The Ruined Meadowbrook Cottage](/assets/images/2026-01-27-peep-2/setting_The_Ruined_Meadowbrook_Cottage_ref.png)
+![Setting: The Ruined Meadowbrook Cottage](images/setting_The_Ruined_Meadowbrook_Cottage_ref.png)
 
 #### Setting: The Cursed Dead Forests
 
 **Prompt:** 
 
-![Setting: The Cursed Dead Forests](/assets/images/2026-01-27-peep-2/setting_The_Cursed_Dead_Forests_ref.png)
+![Setting: The Cursed Dead Forests](images/setting_The_Cursed_Dead_Forests_ref.png)
 
 #### Setting: The Hollow of Shadows
 
 **Prompt:** 
 
-![Setting: The Hollow of Shadows](/assets/images/2026-01-27-peep-2/setting_The_Hollow_of_Shadows_ref.png)
+![Setting: The Hollow of Shadows](images/setting_The_Hollow_of_Shadows_ref.png)
 
 #### Character: Bo Peep
 
 **Prompt:** 
 
-![Character: Bo Peep](/assets/images/2026-01-27-peep-2/character_Bo_Peep_ref.png)
+![Character: Bo Peep](images/character_Bo_Peep_ref.png)
 
 #### Character: Hope
 
 **Prompt:** 
 
-![Character: Hope](/assets/images/2026-01-27-peep-2/character_Hope_ref.png)
+![Character: Hope](images/character_Hope_ref.png)
 
 #### Character: The Shepherd’s Bane
 
 **Prompt:** 
 
-![Character: The Shepherd’s Bane](/assets/images/2026-01-27-peep-2/character_The_Shepherd_s_Bane_ref.png)
+![Character: The Shepherd’s Bane](images/character_The_Shepherd_s_Bane_ref.png)
 
 #### Character: Bellwether
 
 **Prompt:** 
 
-![Character: Bellwether](/assets/images/2026-01-27-peep-2/character_Bellwether_ref.png)
+![Character: Bellwether](images/character_Bellwether_ref.png)
 
 
 ## ## The Last Rites of Meadowbrook
@@ -633,7 +633,7 @@ She wasn't looking for her sheep anymore. She was looking for the thing that had
 
 **Prompt:** 
 
-![Act 1 Scene 1](/assets/images/2026-01-27-peep-2/act_1_scene_1_image.png)
+![Act 1 Scene 1](images/act_1_scene_1_image.png)
 
 
 ## ## The Silent Bleat
@@ -725,7 +725,7 @@ She turned away from the glow of her burning home and stepped into the dark, a h
 
 **Prompt:** 
 
-![Act 1 Scene 2](/assets/images/2026-01-27-peep-2/act_1_scene_2_image.png)
+![Act 1 Scene 2](images/act_1_scene_2_image.png)
 
 
 ## ## The Scent of Embers
@@ -820,7 +820,7 @@ Bo didn't flinch. She didn't look down. She stepped over the ember and marched f
 
 **Prompt:** 
 
-![Act 1 Scene 3](/assets/images/2026-01-27-peep-2/act_1_scene_3_image.png)
+![Act 1 Scene 3](images/act_1_scene_3_image.png)
 
 
 ## ## The Whispering Mire
@@ -931,7 +931,7 @@ She didn't sleep. She simply waited for the mist to turn from grey to the bruise
 
 **Prompt:** 
 
-![Act 2 Scene 1](/assets/images/2026-01-27-peep-2/act_2_scene_1_image.png)
+![Act 2 Scene 1](images/act_2_scene_1_image.png)
 
 
 ## ## The Fracture of Vengeance
@@ -1028,7 +1028,7 @@ The fire of her vengeance hadn't been extinguished, but for the first time since
 
 **Prompt:** 
 
-![Act 2 Scene 2](/assets/images/2026-01-27-peep-2/act_2_scene_2_image.png)
+![Act 2 Scene 2](images/act_2_scene_2_image.png)
 
 
 ## ## The Communion of the Starved
@@ -1133,7 +1133,7 @@ Outside, the wind howled through the Dead Forest, but inside the shallow wound o
 
 **Prompt:** 
 
-![Act 2 Scene 3](/assets/images/2026-01-27-peep-2/act_2_scene_3_image.png)
+![Act 2 Scene 3](images/act_2_scene_3_image.png)
 
 
 ## ## The Altar of Lost Things
@@ -1237,7 +1237,7 @@ The confrontation had begun, but the reckoning was far from over. Bo looked at h
 
 **Prompt:** 
 
-![Act 3 Scene 1](/assets/images/2026-01-27-peep-2/act_3_scene_1_image.png)
+![Act 3 Scene 1](images/act_3_scene_1_image.png)
 
 
 ## ## The Breaking of the Wrath
@@ -1328,7 +1328,7 @@ The darkness pressed in, heavier than ever, but for the first time since the Gre
 
 **Prompt:** 
 
-![Act 3 Scene 2](/assets/images/2026-01-27-peep-2/act_3_scene_2_image.png)
+![Act 3 Scene 2](images/act_3_scene_2_image.png)
 
 
 ## ## The First Light of the New Fold
@@ -1413,7 +1413,7 @@ She was a shepherd. And she had work to do.
 
 **Prompt:** 
 
-![Act 3 Scene 3](/assets/images/2026-01-27-peep-2/act_3_scene_3_image.png)
+![Act 3 Scene 3](images/act_3_scene_3_image.png)
 
 
 ## Final Statistics

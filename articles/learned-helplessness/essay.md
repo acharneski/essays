@@ -4,7 +4,7 @@ description: >-
   An exploration of the psychological phenomenon of learned helplessness, its
   origins in behavioral research, and its implications for mental health and
   motivation.
-featured_image: /assets/images/2026-02-20-Learned-Helplessness/main.png
+featured_image: images/main.png
 keywords:
   - learned helplessness
   - psychology

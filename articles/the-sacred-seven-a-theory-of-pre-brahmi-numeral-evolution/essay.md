@@ -4,7 +4,7 @@ description: >-
   Exploring why the numeral 7 has a distinctly angular design compared to 6, 8,
   and 9 in pre-Brahmi numeral systems through base-5 promotion theory and
   cultural reverence.
-featured_image: /assets/images/2025-11-20-numeral-evolution-theory/main.png
+featured_image: images/main.png
 keywords:
   - pre-brahmi numerals
   - numeral evolution
@@ -24,7 +24,7 @@ category: phenomenology
 
 ## The Visual Puzzle
 
-![A morphological comparison highlighting the fluid curves of numerals 6, 8, and 9 versus the distinct angularity of the numeral 7 in early Brahmi script.](/assets/images/2025-11-20-numeral-evolution-theory/brahmi_numeral_morphology_comparison.png)
+![A morphological comparison highlighting the fluid curves of numerals 6, 8, and 9 versus the distinct angularity of the numeral 7 in early Brahmi script.](images/brahmi_numeral_morphology_comparison.png)
 
 Why do 6, 8, and 9 all share curved, flowing forms while 7 stands alone with its angular, geometric design? This pattern
 suggests a deeper story about how our numeral system developed during the crucial pre-Brahmi period (6th-3rd century
@@ -34,7 +34,7 @@ BCE).
 
 ### Stage 1: The 1-5 Foundation
 
-![Reconstruction of the Kharosthi quinary (base-5) system, demonstrating how higher numbers were originally constructed using the base symbol for 4 plus additional tally marks.](/assets/images/2025-11-20-numeral-evolution-theory/kharosthi_quinary_counting_chart.png)
+![Reconstruction of the Kharosthi quinary (base-5) system, demonstrating how higher numbers were originally constructed using the base symbol for 4 plus additional tally marks.](images/kharosthi_quinary_counting_chart.png)
 
 Early counting systems were naturally quinary (base-5), developed from finger counting on one hand. Archaeological
 evidence shows:
@@ -46,7 +46,7 @@ evidence shows:
 
 ### Stage 2: The 5-9 Promotion
 
-![The Acrophonic Mechanism: A theoretical model showing how Sanskrit number names influenced the selection of specific Kharosthi letters to represent numerals 5 through 9.](/assets/images/2025-11-20-numeral-evolution-theory/acrophonic_numeral_derivation_process.png)
+![The Acrophonic Mechanism: A theoretical model showing how Sanskrit number names influenced the selection of specific Kharosthi letters to represent numerals 5 through 9.](images/acrophonic_numeral_derivation_process.png)
 
 When expansion to higher single digits was needed, the proven 1-5 symbol set was systematically promoted to represent
 5-9:
@@ -65,7 +65,7 @@ When expansion to higher single digits was needed, the proven 1-5 symbol set was
 
 ### Cultural Reverence
 
-![Artistic interpretation of the "Sacred Seven" in Vedic cosmology, representing the 14 realms, the Saptarishis, and the spiritual significance that likely influenced the numeral's unique design.](/assets/images/2025-11-20-numeral-evolution-theory/vedic_sacred_seven_cosmology.png)
+![Artistic interpretation of the "Sacred Seven" in Vedic cosmology, representing the 14 realms, the Saptarishis, and the spiritual significance that likely influenced the numeral's unique design.](images/vedic_sacred_seven_cosmology.png)
 
 Ancient Indian culture held deep reverence for the number 7, established in the earliest Vedic texts:
 
@@ -84,7 +84,7 @@ When pre-Brahmi designers were creating the 5-9 set, they made a deliberate choi
 
 ## Supporting Evidence
 
-![The chronological context: The distinct design of the numeral 7 likely emerged during the "missing" formative period between the oral Vedic traditions and the first written Brahmi inscriptions.](/assets/images/2025-11-20-numeral-evolution-theory/pre_brahmi_evolution_timeline.png)
+![The chronological context: The distinct design of the numeral 7 likely emerged during the "missing" formative period between the oral Vedic traditions and the first written Brahmi inscriptions.](images/pre_brahmi_evolution_timeline.png)
 
 ### Archaeological Timeline
 

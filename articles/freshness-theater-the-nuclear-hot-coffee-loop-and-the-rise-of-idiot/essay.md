@@ -3,7 +3,7 @@ date: '"2026-01-01T00:00:00.000Z"'
 description: >-
   An analysis of 'Freshness Theater' and 'Idiot Culture,' exploring how
   institutions use sensory proxies and narrative flipping to externalize risk.
-featured_image: /assets/images/2026-01-01-freshness-theater/main.png
+featured_image: images/main.png
 keywords:
   - freshness theater
   - idiot culture
@@ -253,7 +253,7 @@ It is the perfect temperature for a culture that has forgotten who the coffee is
 
 **Prompt:** 
 
-![Cover Image](/assets/images/2026-01-01-freshness-theater/00_cover_image.png)
+![Cover Image](images/00_cover_image.png)
 
 
 ## High-Level Outline
@@ -458,31 +458,31 @@ It is the perfect temperature for a culture that has forgotten who the coffee is
 
 **Prompt:** 
 
-![Setting: The Apex (Corporate HQ)](/assets/images/2026-01-01-freshness-theater/setting_The_Apex__Corporate_HQ__ref.png)
+![Setting: The Apex (Corporate HQ)](images/setting_The_Apex__Corporate_HQ__ref.png)
 
 #### Setting: Unit 734 (The Retail Outlet)
 
 **Prompt:** 
 
-![Setting: Unit 734 (The Retail Outlet)](/assets/images/2026-01-01-freshness-theater/setting_Unit_734__The_Retail_Outlet__ref.png)
+![Setting: Unit 734 (The Retail Outlet)](images/setting_Unit_734__The_Retail_Outlet__ref.png)
 
 #### Character: Elias Thorne
 
 **Prompt:** 
 
-![Character: Elias Thorne](/assets/images/2026-01-01-freshness-theater/character_Elias_Thorne_ref.png)
+![Character: Elias Thorne](images/character_Elias_Thorne_ref.png)
 
 #### Character: Veronica Vane
 
 **Prompt:** 
 
-![Character: Veronica Vane](/assets/images/2026-01-01-freshness-theater/character_Veronica_Vane_ref.png)
+![Character: Veronica Vane](images/character_Veronica_Vane_ref.png)
 
 #### Character: Kevin
 
 **Prompt:** 
 
-![Character: Kevin](/assets/images/2026-01-01-freshness-theater/character_Kevin_ref.png)
+![Character: Kevin](images/character_Kevin_ref.png)
 
 
 ## ## The Thermodynamics of Delight
@@ -551,7 +551,7 @@ For a second, the nerve endings screamed. It was a sharp, clarifying shock that 
 
 **Prompt:** 
 
-![Act 1 Scene 1](/assets/images/2026-01-01-freshness-theater/act_1_scene_1_image.png)
+![Act 1 Scene 1](images/act_1_scene_1_image.png)
 
 
 ## ## Friction Coefficients at Unit 734
@@ -630,7 +630,7 @@ Elias didn't move. He aimed the laser at the puddle.
 
 **Prompt:** 
 
-![Act 1 Scene 2](/assets/images/2026-01-01-freshness-theater/act_1_scene_2_image.png)
+![Act 1 Scene 2](images/act_1_scene_2_image.png)
 
 
 ## ## The Melting Point of Compliance
@@ -756,7 +756,7 @@ Elias checked the box on his screen: *Cross-Sell Conversion: Successful.*
 
 **Prompt:** 
 
-![Act 2 Scene 1](/assets/images/2026-01-01-freshness-theater/act_2_scene_1_image.png)
+![Act 2 Scene 1](images/act_2_scene_1_image.png)
 
 
 ## ## Optimizing the Scream Index
@@ -849,7 +849,7 @@ He turned and walked out of Conference Room Velocity. The automatic doors hissed
 
 **Prompt:** 
 
-![Act 2 Scene 2](/assets/images/2026-01-01-freshness-theater/act_2_scene_2_image.png)
+![Act 2 Scene 2](images/act_2_scene_2_image.png)
 
 
 ## ## The Sublimation Event
@@ -987,7 +987,7 @@ As he dragged the sobbing barista toward the back room, Elias looked back at the
 
 **Prompt:** 
 
-![Act 3 Scene 1](/assets/images/2026-01-01-freshness-theater/act_3_scene_1_image.png)
+![Act 3 Scene 1](images/act_3_scene_1_image.png)
 
 
 ## ## The Phoenix Pivot
@@ -1096,7 +1096,7 @@ He was just ambient temperature.
 
 **Prompt:** 
 
-![Act 3 Scene 2](/assets/images/2026-01-01-freshness-theater/act_3_scene_2_image.png)
+![Act 3 Scene 2](images/act_3_scene_2_image.png)
 
 
 ## Final Statistics

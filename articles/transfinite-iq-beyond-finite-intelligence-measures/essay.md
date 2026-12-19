@@ -3,7 +3,7 @@ date: '"2025-07-06T00:00:00.000Z"'
 description: >-
   A rigorous mathematical framework for measuring intelligence beyond finite
   bounds using transfinite mathematics and topological analysis.
-featured_image: /assets/images/2025-07-06-transfinite-iq-paper/main.png
+featured_image: images/main.png
 keywords:
   - transfinite intelligence
   - tiqs
@@ -56,7 +56,7 @@ were attempting to assign room numbers in an infinite hotel using finite mathema
 **Keywords:** transfinite mathematics, cognitive topology, recursive intelligence, psychometrics, artificial
 intelligence assessment
 
-![transfinite_iq.png](/assets/images/2025-07-06-transfinite-iq-paper/transfinite_iq.png)
+![transfinite_iq.png](images/transfinite_iq.png)
 
 ## 1. Introduction
 

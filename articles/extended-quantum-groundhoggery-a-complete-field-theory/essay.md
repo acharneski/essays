@@ -43,7 +43,7 @@ This is obviously silly. But by being precisely silly—using actual quantum fie
 something about how physicists think about the universe. Think of it as a physics textbook that got very confused about
 what it was supposed to be teaching. Plus, it's fun to imagine Phil as a boson.
 ---
-![groundhog_qft.png](/assets/images/2025-07-01-quantum-groundhog-theory/groundhog_qft.png)
+![groundhog_qft.png](images/groundhog_qft.png)
 
 ## Core Framework
 

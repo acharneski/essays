@@ -3,7 +3,7 @@ date: '"2025-12-04T00:00:00.000Z"'
 description: >-
   A split-screen comic narrative exploring the parallel absurdities of corporate
   job hunting and modern dating apps through the lens of self-optimization.
-featured_image: /assets/images/2025-12-04-alex-optimization/main.png
+featured_image: images/main.png
 keywords:
   - comic script
   - dating apps
@@ -19,31 +19,31 @@ tags:
 title: 'The Optimization of Alex: A Comic Script'
 category: creative
 ---
-![Page 1 Row 1](/assets/images/2025-12-04-alex-optimization/page_1_row_1.png)
+![Page 1 Row 1](images/page_1_row_1.png)
 
-![Page 1 Row 2](/assets/images/2025-12-04-alex-optimization/page_1_row_2.png)
+![Page 1 Row 2](images/page_1_row_2.png)
 
-![Page 1 Row 3](/assets/images/2025-12-04-alex-optimization/page_1_row_3.png)
+![Page 1 Row 3](images/page_1_row_3.png)
 
-![Page 2 Row 1](/assets/images/2025-12-04-alex-optimization/page_2_row_1.png)
+![Page 2 Row 1](images/page_2_row_1.png)
 
-![Page 2 Row 2](/assets/images/2025-12-04-alex-optimization/page_2_row_2.png)
+![Page 2 Row 2](images/page_2_row_2.png)
 
-![Page 2 Row 3](/assets/images/2025-12-04-alex-optimization/page_2_row_3.png)
+![Page 2 Row 3](images/page_2_row_3.png)
 
-![Page 3 Row 1](/assets/images/2025-12-04-alex-optimization/page_3_row_1.png)
+![Page 3 Row 1](images/page_3_row_1.png)
 
-![Page 3 Row 2](/assets/images/2025-12-04-alex-optimization/page_3_row_2.png)
+![Page 3 Row 2](images/page_3_row_2.png)
 
-![Page 3 Row 3](/assets/images/2025-12-04-alex-optimization/page_3_row_3.png)
+![Page 3 Row 3](images/page_3_row_3.png)
 
-![Page 4 Row 1](/assets/images/2025-12-04-alex-optimization/page_4_row_1.png)
+![Page 4 Row 1](images/page_4_row_1.png)
 
-![Page 4 Row 2](/assets/images/2025-12-04-alex-optimization/page_4_row_2.png)
+![Page 4 Row 2](images/page_4_row_2.png)
 
-![Page 4 Row 3](/assets/images/2025-12-04-alex-optimization/page_4_row_3.png)
+![Page 4 Row 3](images/page_4_row_3.png)
 
-![Page 4 Row 4](/assets/images/2025-12-04-alex-optimization/page_4_row_4.png)
+![Page 4 Row 4](images/page_4_row_4.png)
 
 
 # Comic Book Generation Task
@@ -139,18 +139,18 @@ category: creative
   - *Caption*: The market corrects itself. End.
 ## ALEX
 
-![ALEX](/assets/images/2025-12-04-alex-optimization/char_ALEX.png)
+![ALEX](images/char_ALEX.png)
 
 *22-year-old recent college graduate desperate for validation, willing to mold his personality into whatever the person across from him wants.*
 
 ## MS. HALLOWAY
 
-![MS. HALLOWAY](/assets/images/2025-12-04-alex-optimization/char_MS__HALLOWAY.png)
+![MS. HALLOWAY](images/char_MS__HALLOWAY.png)
 
 *The Interviewer. Corporate sterile personality who speaks exclusively in buzzwords.*
 
 ## CHLOE
 
-![CHLOE](/assets/images/2025-12-04-alex-optimization/char_CHLOE.png)
+![CHLOE](images/char_CHLOE.png)
 
 *The Date. Curated casual personality who speaks exclusively in therapy-speak and TikTok trends.*
