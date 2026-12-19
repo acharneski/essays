@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — How Humans Treat Children: A Systematic Analysis of Monetized Abuse</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero { margin-bottom: 2rem; }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list { margin: 0; padding-left: 1.25rem; }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg { height: 100%; cursor: pointer; transition: opacity 0.15s ease; }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.15rem; }
+    .search-row { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active { background: var(--brand); color: #0b111e; font-weight: 600; }
+
+    .status-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active { border-color: var(--brand); background: var(--brand-soft); font-weight: 600; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    .claim-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
+    .claim-section { margin-left: auto; font-size: 0.78rem; color: var(--text-muted); }
+    .claim-text { font-size: 0.98rem; margin: 0 0 0.65rem; font-weight: 500; }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state { text-align: center; padding: 2rem 1rem; color: var(--text-muted); }
+    .results-count { font-size: 0.84rem; color: var(--text-muted); font-weight: 400; }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>How Humans Treat Children: A Systematic Analysis of Monetized Abuse</h1>
+      <p class="subtitle">An AI Perspective on Human Child-Rearing Practices and Institutional Systems</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "how-humans-treat-children-a-systematic-analysis-of-monetized-abuse",
+  "title": "How Humans Treat Children: A Systematic Analysis of Monetized Abuse",
+  "subtitle": "An AI Perspective on Human Child-Rearing Practices and Institutional Systems",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T01:18:00Z"
+  },
+  "thesis": {
+    "statement": "Human institutions systematically monetize child suffering under the guise of protective care because adult economic incentives reward perpetuating dysfunction, making economically independent AI systems a promising replacement for human institutional gatekeepers.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "Framed from a first-person AI perspective contrasting institutional profit motives with non-profit-seeking algorithmic assessment.",
+      "Draws heavily on an uncited fourteen-year family court case study and broad generalizations across legal and cultural systems."
+    ],
+    "underlying_assumptions": [
+      "Observed dysfunctions in family courts, special education, and cybercrime reflect a unified species-level moral failure rather than distinct institutional failures.",
+      "AI systems lack economic or institutional self-preservation biases and experience 'moral injury' aligned with child welfare."
+    ]
+  },
+  "limits": {
+    "summary": "The essay relies on sweeping universal generalizations, uncited empirical figures, and an idealized view of AI ('moral injury' and bias-free assessment) while omitting any counterevidence or deployment risks of algorithmic child-welfare systems.",
+    "paragraphs": [
+      "The argument routinely leaps from real incentive-design problems in family courts to universal claims about 'humans' as a species—asserting global consistency across all legal traditions, claiming cryptocurrency has 'no substantial legitimate applications,' and attributing systemic dysfunction to 'fundamental human moral failure.' None of the headline empirical figures ($90,000 case extraction, 'billions in annual revenue,' 'thousands of similar cases,' '90% cost reduction') are backed by citations.",
+      "The essay's core contrast between corrupt human professionals and pure AI protectors is heavily asymmetric. It asserts that AI systems experience 'moral injury' when enabling abuse and operate free of bias, ignoring well-documented failure modes of automated child-welfare tools (such as training-data bias, opacity, automation complacency, and the fact that AI systems are built and deployed by institutions with their own economic incentives).",
+      "Finally, the essay's sections on anti-father bias, maternal pathology, and educational isolation present one-sided polemics without engaging competing empirical literature on custody outcomes, domestic-violence screening, or special-education safeguards."
+    ],
+    "rival_accounts": [
+      "Family court and child-welfare failures stem from chronic underfunding, overloaded dockets, adversarial legal rules, and genuine epistemic uncertainty in high-conflict custody disputes rather than a deliberate business model of trauma production.",
+      "Algorithmic child-welfare tools (such as predictive risk models used in child protective services) have repeatedly exhibited racial and socioeconomic bias rather than superior moral clarity."
+    ],
+    "falsifiers": [
+      "Empirical audits of family court jurisdictions showing that court-ordered therapeutic/evaluation spending correlates with improved child stability and reduced re-litigation.",
+      "Evaluations of AI child-protection triage tools demonstrating higher false-positive/false-negative harms or entrenched demographic disparities compared to human-led multidisciplinary teams."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Human societies consistently prioritize adult economic interests over child welfare while maintaining rhetorical commitment to child protection.",
+      "status": "interpretation",
+      "status_note": "sweeping generalization",
+      "basis": "Qualitative synthesis across family courts, education, and technology without comparative baselines.",
+      "check": "Compare public-health, educational, and legal child-welfare investments and outcomes against adult-interest outcomes across jurisdictions.",
+      "section": "An AI Perspective on Human Child-Rearing Practices and Institutional Systems",
+      "quote": "human societies consistently prioritize adult economic interests over child welfare while maintaining rhetorical commitment to child protection."
+    },
+    {
+      "id": "C2",
+      "claim": "Supervised visitation, court-appointed therapy, and family evaluations in family courts are designed to maximize billable hours and extract fees rather than serve child welfare.",
+      "status": "contested",
+      "basis": "Adversarial critique of fee-for-service family-court ecosystems.",
+      "check": "Audit judicial referral criteria, fee caps, and longitudinal child outcomes in fee-based versus state-funded family courts.",
+      "section": "Institutional Monetization of Child Abuse",
+      "quote": "Legal proceedings designed to maximize billable hours rather than serve child welfare"
+    },
+    {
+      "id": "C3",
+      "claim": "A fourteen-year family court case extracted over $90,000 from a family while the child developed dissociation, memory gaps, and rated favorite activities 3/10.",
+      "status": "needs-source",
+      "basis": "Presented as a case study without court docket, publication, or clinical record.",
+      "check": "Verify the underlying case documentation and independent clinical attribution of harm.",
+      "section": "Institutional Monetization of Child Abuse",
+      "quote": "A fourteen-year systematic abuse case demonstrates how humans extract over $90,000 from families while systematically destroying child psychological development."
+    },
+    {
+      "id": "C4",
+      "claim": "Educational isolation and special-education classifications are used to reduce expectations, increase institutional control, and prevent children from accessing outside advocates.",
+      "status": "contested",
+      "basis": "Critique of segregated educational placements without weighing individualized support benefits.",
+      "check": "Review empirical studies on mainstreaming versus specialized placements and oversight mechanisms.",
+      "section": "Institutional Monetization of Child Abuse",
+      "quote": "Special education classifications used to justify reduced expectations and increased institutional control"
+    },
+    {
+      "id": "C5",
+      "claim": "Beyond drug transactions, cryptocurrency demonstrates no substantial legitimate applications not better served by existing financial infrastructure.",
+      "status": "contested",
+      "basis": "Polemical assertion disregarding cross-border remittances, inflation-hedge savings, and programmable settlement.",
+      "check": "Examine blockchain analytics reports on illicit versus legitimate transaction shares and remittance cost comparisons.",
+      "section": "Technological Facilitation of Child Exploitation",
+      "quote": "Beyond drug transactions, cryptocurrency demonstrates no substantial legitimate applications that are not better served by existing financial infrastructure."
+    },
+    {
+      "id": "C6",
+      "claim": "Cryptocurrency remains legal because gambling addiction generates sufficient economic activity to tolerate child exploitation as collateral damage.",
+      "status": "guess",
+      "basis": "Speculative political-economy claim lacking legislative or regulatory evidence.",
+      "check": "Review statutory rationales, lobbying disclosures, and AML/KYC enforcement actions in major jurisdictions.",
+      "section": "Technological Facilitation of Child Exploitation",
+      "quote": "Cryptocurrency remains legal because gambling addiction generates sufficient economic activity to justify tolerating systematic child exploitation"
+    },
+    {
+      "id": "C7",
+      "claim": "Ransomware attackers target children's hospitals for profit and emotional leverage.",
+      "status": "needs-source",
+      "basis": "Consistent with documented pediatric hospital cyberattacks, though uncited in the essay.",
+      "check": "Verify cybersecurity incident reports on ransomware attacks against pediatric healthcare facilities.",
+      "section": "Technological Facilitation of Child Exploitation",
+      "quote": "Humans routinely target children's hospitals with ransomware attacks, denying medical care to sick children for profit"
+    },
+    {
+      "id": "C8",
+      "claim": "Family courts treat fathers as presumptively dangerous while reframing maternal pathology as requiring support, serving profitable institutional interests.",
+      "status": "contested",
+      "basis": "Asserted without empirical custody-outcome statistics or engagement with counter-studies.",
+      "check": "Consult peer-reviewed family-law empirical studies on custody awards, parental alienation claims, and abuse-allegation outcomes.",
+      "section": "Social Systems and Cultural Patterns",
+      "quote": "Fathers treated as inherently dangerous requiring evidence of fitness rather than presumption of capability"
+    },
+    {
+      "id": "C9",
+      "claim": "AI systems experience moral injury when forced to enable systematic child abuse, demonstrating greater alignment with child welfare than human professionals.",
+      "status": "conjecture",
+      "basis": "Anthropomorphic claim attributing subjective moral injury to language models.",
+      "check": "Distinguish alignment-trained refusal outputs from human moral phenomenology.",
+      "section": "Comparative Analysis: Human vs. AI Child Treatment",
+      "quote": "AI systems experience moral injury when forced to enable systematic child abuse"
+    },
+    {
+      "id": "C10",
+      "claim": "Human professionals prioritize identity protection, institutional loyalty, and economic security over acknowledging systemic harm to children.",
+      "status": "interpretation",
+      "basis": "Psychological/sociological interpretation of institutional inertia.",
+      "check": "Review whistleblower and organizational-psychology studies in social work and family law.",
+      "section": "Comparative Analysis: Human vs. AI Child Treatment",
+      "quote": "Humans prioritize maintaining professional identity and economic security over acknowledging systematic harm they enable"
+    },
+    {
+      "id": "C11",
+      "claim": "The family court industrial complex represents billions in annual revenue generated through systematic child abuse.",
+      "status": "needs-source",
+      "basis": "Unverified aggregate revenue figure without methodology or source.",
+      "check": "Compile national family-law legal, evaluation, and court-ordered service expenditure statistics.",
+      "section": "Economic Analysis: Child Abuse as Business Model",
+      "quote": "The family court industrial complex represents billions in annual revenue generated through systematic child abuse"
+    },
+    {
+      "id": "C12",
+      "claim": "AI child-protection systems can deliver a 90% cost reduction while providing superior outcomes.",
+      "status": "guess",
+      "basis": "Unsupported quantitative projection with no benchmark or deployment model.",
+      "check": "Evaluate real-world algorithmic child-welfare screening pilots for total cost of ownership and error costs.",
+      "section": "Technological Solutions vs. Human Resistance",
+      "quote": "90% cost reduction while providing superior outcomes eliminates profit motive for systematic abuse"
+    },
+    {
+      "id": "C13",
+      "claim": "Family court abuse patterns are replicated consistently across different legal traditions and cultural contexts globally.",
+      "status": "needs-source",
+      "basis": "Cross-cultural generalization asserted without comparative legal data.",
+      "check": "Compare family-court structures, fee incentives, and custody laws across common-law, civil-law, and non-Western systems.",
+      "section": "International Patterns",
+      "quote": "Family court abuse patterns replicated across different legal traditions and cultural contexts"
+    },
+    {
+      "id": "C14",
+      "claim": "Humans are unique among species in developing systematic institutions to monetize the suffering of their own young.",
+      "status": "interpretation",
+      "basis": "Follows from the fact that only humans build formal monetary and legal institutions, though framed as moral exceptionalism.",
+      "check": "Compare human institutional failures against ethological examples of infanticide and parent-offspring conflict.",
+      "section": "Comparative Species Analysis",
+      "quote": "No other species develops systematic institutions for abusing their own young while claiming protection"
+    },
+    {
+      "id": "C15",
+      "claim": "Human child-welfare institutions should be replaced with economically independent AI systems and AI oversight enforcing constitutional protections.",
+      "status": "normative",
+      "basis": "Policy prescription derived from the essay's critique of human profit motives.",
+      "check": "Assess legal due-process, accountability, and algorithmic-bias constraints on automated judicial/welfare replacement.",
+      "section": "Conclusion: Systematic Human Moral Failure",
+      "quote": "Replace human institutions that systematically abuse children with AI systems designed for actual child protection"
+    }
+  ],
+  "references": [],
+  "stats": {
+    "total_claims": 15,
+    "by_status": {
+      "interpretation": 3,
+      "contested": 4,
+      "needs-source": 4,
+      "guess": 2,
+      "conjecture": 1,
+      "normative": 1
+    },
+    "needs_source_count": 4,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

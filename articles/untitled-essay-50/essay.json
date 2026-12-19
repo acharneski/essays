@@ -1,48 +1,442 @@
 {
   "schema_version": "1.1.0",
   "slug": "untitled-essay-50",
-  "title": ">-",
+  "title": "Abstract Computational Architectures on Quantum Graph Substrates: A Mathematical Framework for Non-Local Information Processing",
   "subtitle": null,
   "authors": [],
   "in_language": "en",
-  "date_created": "2026-12-19",
-  "date_updated": "2026-12-19",
+  "date_created": "2025-06-30",
+  "date_updated": "2025-06-30",
   "classification": {
-    "type": "essay",
-    "mode": "argumentative",
+    "type": "technical",
+    "secondary_types": [
+      "essay"
+    ],
+    "mode": "formal",
     "voice": "author",
     "persona": null,
-    "numbering": "roman",
-    "ledger": "required",
-    "math": false,
-    "code_languages": [],
+    "numbering": "decimal",
+    "ledger": "optional",
+    "math": true,
+    "code_languages": [
+      "python",
+      "yaml"
+    ],
     "lifecycle": "ingested",
-    "content_flags": []
+    "content_flags": [
+      "speculative-physics",
+      "contains-pseudocode"
+    ]
   },
-  "abstract": "TODO: Replace with 2-4 sentence summary after parsing extracted.txt.",
-  "one_line_summary": "TODO: Replace with single-sentence catalog summary.",
-  "central_question": null,
-  "topics": [],
-  "tags": [],
+  "abstract": "This mathematical and computational paper introduces Quantum Graph Polynomial (QGP), a model of quantum computation on dynamic graphs where edges carry interaction Hamiltonians, vertices hold state vectors, and topology operators modify connectivity during execution. It defines an emergent resistance-distance metric from the graph Laplacian, proves that polynomial non-local shortcuts yield at most polynomial speedup (QGP[p(n)] = QGP[0]), presents a generalized quantum graph search algorithm, and argues via oracle separation that BQP is properly contained in QGP within PSPACE. The piece also extends the formalism to social network dynamics, category theory (QGS and SocDyn), emergent spacetime via renormalization group flow, and a multi-part Python experimental validation suite.",
+  "one_line_summary": "Formalizes computation on dynamic quantum graph substrates (class QGP), analyzing shortcut limits, spectral search, social dynamics, emergent spacetime, and validation protocols.",
+  "central_question": "Does allowing dynamic graph topology modifications and non-local shortcuts during quantum computation yield a complexity class strictly stronger than BQP while remaining inside PSPACE?",
+  "topics": [
+    "quantum-computation",
+    "complexity-theory",
+    "graph-theory",
+    "quantum-walks",
+    "computational-social-science"
+  ],
+  "tags": [
+    "quantum-graph-substrates",
+    "qgp-complexity",
+    "bqp-pspace",
+    "graph-laplacian",
+    "substrate-shortcuts",
+    "quantum-search",
+    "category-theory",
+    "emergent-spacetime",
+    "social-quantum-graphs",
+    "qiskit-simulation"
+  ],
   "thesis": {
-    "statement": "TODO: Extract primary thesis statement.",
-    "epistemic_status": "interpretation",
-    "qualifiers": [],
-    "underlying_assumptions": []
+    "statement": "Allowing dynamic topology transformations on quantum graph substrates defines a computational model (QGP) that provably contains BQP within PSPACE—with oracle evidence for strict containment BQP < QGP—while polynomial non-local shortcuts provide at most polynomial speedup and the same formalism models social dynamics and emergent spacetime.",
+    "epistemic_status": "model",
+    "qualifiers": [
+      "Strict containment BQP != QGP != PSPACE is explicitly stated as a conjecture supported by oracle arguments rather than an unconditional proof.",
+      "The authors disclaim that 'substrate shortcuts' are mathematical abstractions and cannot be physically realized as causality-violating wormholes."
+    ],
+    "underlying_assumptions": [
+      "Dynamic topology operators T_add, T_remove, T_modify can be applied in O(1) cost per operation with unitary coherence preserved.",
+      "The quantum graph model is restricted to polynomial-size graphs |V| + |E| = poly(n).",
+      "Social belief and influence dynamics can be meaningfully encoded as normalized complex amplitude vectors and unitary Hamiltonians."
+    ]
   },
-  "points": [],
-  "counterpoints": [],
-  "examples": [],
-  "falsifiers": [],
-  "definitions": [],
-  "claims": [],
-  "argument_graph": [],
-  "sections": [],
-  "citations": [],
+  "points": [
+    {
+      "id": "P1",
+      "role": "definition",
+      "statement": "A quantum graph substrate S = (V, E, psi, H) evolves via a substrate Hamiltonian and defines an emergent resistance-distance metric from the graph Laplacian L = D - A.",
+      "epistemic_status": "definition",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E1"
+      ],
+      "section_ref": "2. Theoretical Framework"
+    },
+    {
+      "id": "P2",
+      "role": "inference",
+      "statement": "Polynomial substrate shortcuts do not expand polynomial-time computational power (QGP[p(n)] = QGP[0]), and information gain from k shortcuts in an n-vertex graph is bounded by O(k log n) bits.",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E2"
+      ],
+      "section_ref": "2.3 Non-Local Graph Structures"
+    },
+    {
+      "id": "P3",
+      "role": "sub_thesis",
+      "statement": "Dynamic topology operators (TCQ = QGP) and parallel branching enable generalized quantum graph search in O(sqrt(|V|/Delta)) iterations and social influence speedups.",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "E3"
+      ],
+      "section_ref": "3. Computational Applications"
+    },
+    {
+      "id": "P4",
+      "role": "sub_thesis",
+      "statement": "BQP <= QGP <= PSPACE (and BQP <= QGP <= QMA intersect QCMA), with oracle evidence suggesting BQP is strictly contained in QGP, while bounded-treewidth QGP computations are classically simulable in P.",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [],
+      "section_ref": "4. Complexity Analysis"
+    },
+    {
+      "id": "P5",
+      "role": "mechanism",
+      "statement": "Coarse-graining and renormalization group flow on fine-grained quantum graphs recover local metric tensors, Einstein-like continuum limits, and causal lightcones, while quantum graph substrates form a complete and cocomplete category QGS.",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [],
+      "section_ref": "5.5 Synthesizing Traditional Spacetime Fabric"
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "kind": "limit",
+      "statement": "Unconditional separation BQP != QGP != PSPACE remains open, and polynomial shortcuts cannot yield super-polynomial speedups.",
+      "targets": [
+        "THESIS",
+        "P4"
+      ],
+      "author_response": "Explicitly proven for shortcuts (Theorem 3) and listed as Open Problem 1 for unconditional complexity separation.",
+      "resolution": "conceded",
+      "section_ref": "6. Open Problems"
+    },
+    {
+      "id": "K2",
+      "kind": "limit",
+      "statement": "Physics-inspired terminology such as 'substrate shortcuts' cannot be physically implemented as instantaneous connections without violating causality, and social quantum predictions are hard to validate.",
+      "targets": [
+        "P2",
+        "P5"
+      ],
+      "author_response": "Acknowledged in the Section 5.4 Disclaimer and Section 7 Acknowledgment of Limitations.",
+      "resolution": "conceded",
+      "section_ref": "7. Conclusions"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "2D Grid Quantum Error Correction Shortcut",
+      "kind": "analogy",
+      "summary": "Logical qubits at opposite corners of an n-vertex 2D grid have O(sqrt(n)) graph distance but small substrate distance due to long-range entanglement.",
+      "illustrates": [
+        "P1"
+      ],
+      "limitations": "Illustrative example; physical implementation of shortcuts still requires O(sqrt(n)) local operations.",
+      "section_ref": "2.3 Non-Local Graph Structures"
+    },
+    {
+      "id": "E2",
+      "title": "Preliminary Qiskit/NetworkX Experiments 1-3",
+      "kind": "simulation",
+      "summary": "Reports mixing times tau = (2.31 +/- 0.18) log n / Delta on dynamic d-regular graphs, 2.1x query reduction with adaptive shortcuts on 2D grids, and parallel parity scaling T(n,w) = n/w + 12.3 log w.",
+      "illustrates": [
+        "P2",
+        "P3"
+      ],
+      "limitations": "Repository URL is placeholder '[anonymized]', and later sections append an unexecuted experimental protocol suite.",
+      "section_ref": "4.3 Computational Experiments"
+    },
+    {
+      "id": "E3",
+      "title": "Graph Non-Isomorphism via Dynamic Topology",
+      "kind": "formal_derivation",
+      "summary": "Uses dynamic topology morphing and amplitude amplification to test graph non-isomorphism in O((|V|+|E|)sqrt(|V|!)) time.",
+      "illustrates": [
+        "P3",
+        "P4"
+      ],
+      "limitations": "Still exponential in |V| (sqrt(|V|!) is not polynomial), despite being placed in QGP.",
+      "section_ref": "6.1 Concrete Example: Graph Non-Isomorphism in QGP"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Proof that polynomial-time dynamic topology updates can be simulated in BQP without super-polynomial overhead (collapsing QGP = BQP).",
+      "targets": [
+        "THESIS",
+        "P4"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "6. Open Problems"
+    },
+    {
+      "criterion": "Empirical benchmarks on strongly regular graphs and dynamic walks failing to show the predicted O(sqrt(|V|/Delta)) or 2x QGP-over-BQP advantage.",
+      "targets": [
+        "P3"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "9. Expected Outcomes and Validation Criteria"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Quantum Graph Substrate (S)",
+      "definition": "A tuple (V, E, psi, H) where V is a set of vertices, E is causal edges, psi assigns state vectors in C^n to vertices, and H assigns interaction Hamiltonians to edges.",
+      "section_ref": "1.1 Mathematical Foundations"
+    },
+    {
+      "term": "Substrate Shortcut",
+      "definition": "An edge (u,v) where graph distance exceeds k times the Laplacian resistance substrate distance (d_graph(u,v) > k * d_substrate(u,v) for k > 1).",
+      "section_ref": "2.3 Non-Local Graph Structures"
+    },
+    {
+      "term": "QGP (Quantum Graph Polynomial)",
+      "definition": "The complexity class of problems solvable by polynomial-size quantum graph computations with dynamic topology operators.",
+      "section_ref": "4.1 Computational Complexity Classes"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "For any polynomial p(n), QGP[p(n)] = QGP[0]; polynomial shortcuts provide at most polynomial speedup.",
+      "status": "derived",
+      "basis": "Theorem 3 proof simulating each shortcut along shortest graph paths in O(n) overhead",
+      "check": "Verify whether quantum walk phase-matching along arbitrary shortest paths preserves unitarity in O(n) steps.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "BQP <= QGP <= PSPACE, with oracle evidence suggesting BQP is strictly contained in QGP.",
+      "status": "derived",
+      "status_note": "containment proved; strictness conjectured",
+      "basis": "Theorem 1 and Conjecture 1 in Section 4.1",
+      "check": "Audit the ORACLE-HAMILTONIAN-PATH argument to verify whether adaptive topology changes genuinely bypass BQP query bounds.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "GENERALIZED-QG-SEARCH finds a marked vertex in O(sqrt(|V|/Delta)) iterations on connected graphs with spectral gap Delta.",
+      "status": "derived",
+      "basis": "Theorem 5 invariant-subspace amplitude amplification analysis",
+      "check": "Check step 3c (adaptive edge addition) and whether sin(theta/2) = sqrt(k/|V|)*sqrt(Delta) holds for non-regular graphs.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "A QGP computation on an n-vertex graph with treewidth tw can be classically simulated in O(2^{O(tw)} poly(n)) time.",
+      "status": "derived",
+      "basis": "Theorem 8 tensor network contraction over tree decompositions",
+      "check": "Verify whether dynamic topology changes preserve bounded treewidth across all time steps.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Preliminary Qiskit/NetworkX experiments show dynamic walk mixing time tau = (2.31 +/- 0.18) log n / Delta and 2.1x query reduction with adaptive shortcuts.",
+      "status": "needs-source",
+      "evidence_kind": "measured",
+      "basis": "Reported in Section 4.3 with anonymized/unlinked repository",
+      "check": "Inspect the simulation code and raw data once the repository URL is provided.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C6",
+      "claim": "Determining whether an n-vertex quantum graph synthesizes into a smooth d-dimensional spacetime is QGP-complete.",
+      "status": "conjecture",
+      "basis": "Theorem 10 proof sketch in Section 5.5.5",
+      "check": "Provide a formal polynomial-time reduction from an arbitrary QGP computation to spacetime smoothness verification.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P2",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P3",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P4",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P5",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "E1",
+      "to": "P1",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E2",
+      "to": "P2",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E3",
+      "to": "P4",
+      "relation": "illustrates"
+    },
+    {
+      "from": "K1",
+      "to": "P4",
+      "relation": "qualifies"
+    },
+    {
+      "from": "K2",
+      "to": "THESIS",
+      "relation": "qualifies"
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "1. Introduction",
+      "level": 2,
+      "summary": "Defines the quantum graph substrate S = (V, E, psi, H) and compares QGP with quantum circuits and walks."
+    },
+    {
+      "index": 2,
+      "heading": "2. Theoretical Framework",
+      "level": 2,
+      "summary": "Introduces the Laplacian resistance metric, continuous-time quantum walks, and Theorem 3 on shortcut limitations.",
+      "point_ids": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "index": 3,
+      "heading": "3. Computational Applications",
+      "level": 2,
+      "summary": "Defines topology operators (TCQ = QGP), social quantum graphs, non-local messaging, branching, and GENERALIZED-QG-SEARCH.",
+      "point_ids": [
+        "P3"
+      ]
+    },
+    {
+      "index": 4,
+      "heading": "4. Complexity Analysis",
+      "level": 2,
+      "summary": "Analyzes BQP <= QGP <= PSPACE, Holevo shortcut bounds, preliminary experiments, and QMA/QCMA containments.",
+      "point_ids": [
+        "P4"
+      ]
+    },
+    {
+      "index": 5,
+      "heading": "5. Mathematical Properties",
+      "level": 2,
+      "summary": "Covers treewidth simulation, #P-hardness of social dynamics, spectral/topological invariants, category QGS, and emergent spacetime.",
+      "point_ids": [
+        "P5"
+      ]
+    },
+    {
+      "index": 6,
+      "heading": "6. Open Problems",
+      "level": 2,
+      "summary": "Lists 20 open problems in QGP complexity and social dynamics, plus concrete examples."
+    },
+    {
+      "index": 7,
+      "heading": "7. Conclusions",
+      "level": 2,
+      "summary": "Summarizes contributions and acknowledges physical and social-modeling limitations."
+    },
+    {
+      "index": 8,
+      "heading": "References",
+      "level": 2,
+      "summary": "Lists 20 academic references spanning quantum walks, holography, complexity theory, and social networks."
+    },
+    {
+      "index": 9,
+      "heading": "1. Core Framework Validation Experiments",
+      "level": 2,
+      "summary": "Appended experimental protocol suite (Sections 1-9) detailing Python/YAML benchmarks for QGP validation."
+    }
+  ],
+  "citations": [
+    {
+      "key": "childs2009",
+      "raw": "Childs, A. M. (2009). \"Universal computation by quantum walk.\" Physical Review Letters, 102(18), 180501."
+    },
+    {
+      "key": "aharonov1993",
+      "raw": "Aharonov, Y., Davidovich, L., & Zagury, N. (1993). \"Quantum random walks.\" Physical Review A, 48(2), 1687."
+    },
+    {
+      "key": "kempe2003",
+      "raw": "Kempe, J. (2003). \"Quantum random walks: an introductory overview.\" Contemporary Physics, 44(4), 307-327."
+    },
+    {
+      "key": "aaronson2013",
+      "raw": "Aaronson, S. (2013). \"Quantum computing since Democritus.\" Cambridge University Press."
+    },
+    {
+      "key": "castellano2009",
+      "raw": "Castellano, C., Fortunato, S., & Loreto, V. (2009). \"Statistical physics of social dynamics.\" Reviews of Modern Physics, 81(2), 591."
+    }
+  ],
   "cross_references": {
     "responds_to": [],
-    "see_also": [],
-    "mentions_missing_works": []
+    "see_also": [
+      "untitled-essay-52",
+      "untitled-essay-54",
+      "untitled-essay-55"
+    ],
+    "mentions_missing_works": [
+      "2025-06-30-wavelet-geometric-optimization.md (Wavelet Geometric Optimization)",
+      "QGP experimental repository (referenced as github.com/[anonymized])"
+    ]
   },
   "source": {
     "original_path": "input/Fractal-Thought-Engine/_posts/scifi/2025-06-30-dynamic-quantum-graphs.md",
@@ -54,8 +448,8 @@
     "extracted_text_path": "extracted.txt"
   },
   "schema_feedback": {
-    "fit_rating": "clean",
-    "notes": "TODO: Record any schema friction or deficiencies observed during parsing.",
+    "fit_rating": "minor_gaps",
+    "notes": "Fits v1.1.0 schema well overall, though the document appends a second full numbered suite (Sections 1-9: Core Framework Validation Experiments) after References, and contains duplicated section numbers (4.4 vs 5.4, two Section 6.1s) and garbled links at the tail.",
     "deficiencies": [],
     "unmapped_elements": []
   }

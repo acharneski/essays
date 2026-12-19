@@ -5,43 +5,299 @@
   "subtitle": null,
   "authors": [],
   "in_language": "en",
-  "date_created": "2026-12-19",
+  "date_created": "2025-07-03",
   "date_updated": "2026-12-19",
   "classification": {
-    "type": "essay",
-    "mode": "argumentative",
+    "type": "technical",
+    "secondary_types": ["essay"],
+    "mode": "expository",
     "voice": "author",
     "persona": null,
-    "numbering": "roman",
-    "ledger": "required",
-    "math": false,
-    "code_languages": [],
+    "numbering": "decimal",
+    "ledger": "none",
+    "math": true,
+    "code_languages": ["julia"],
     "lifecycle": "ingested",
     "content_flags": []
   },
-  "abstract": "TODO: Replace with 2-4 sentence summary after parsing extracted.txt.",
-  "one_line_summary": "TODO: Replace with single-sentence catalog summary.",
-  "central_question": null,
-  "topics": [],
-  "tags": [],
+  "abstract": "As automation, AI, and prospective energy breakthroughs approach material post-scarcity, conventional scarcity-based economics lacks tools to analyze the resulting equilibria and transitions. This research proposal outlines a multi-scale computational modeling framework—combining Julia-based agent-based modeling, game-theoretic submodels, and evolutionary institutional dynamics—to study six persistent non-material constraints (thermodynamic, spatial/temporal, cognitive/attention, coordination/information, social/preference, and information/reality). It specifies a three-year validation and robustness program benchmarking against historical transitions, UBI pilots, and laboratory economies.",
+  "one_line_summary": "A three-year computational research proposal combining agent-based modeling, game theory, and evolutionary dynamics to study post-scarcity economic equilibria.",
+  "central_question": "What stable economic equilibria and institutional arrangements can emerge under material post-scarcity when thermodynamic, cognitive, spatial, coordination, and status constraints remain binding?",
+  "topics": [
+    "post-scarcity-economics",
+    "computational-economics",
+    "agent-based-modeling",
+    "game-theory",
+    "institutional-evolution"
+  ],
+  "tags": [
+    "automation",
+    "universal-basic-income",
+    "persistent-constraints",
+    "status-competition",
+    "nk-fitness-landscapes",
+    "replicator-dynamics",
+    "ostrom-iad",
+    "julia",
+    "sensitivity-analysis",
+    "transition-dynamics"
+  ],
   "thesis": {
-    "statement": "TODO: Extract primary thesis statement.",
-    "epistemic_status": "interpretation",
-    "qualifiers": [],
-    "underlying_assumptions": []
+    "statement": "Even under material abundance, economic organization remains governed by persistent non-material constraints—thermodynamic, spatial-temporal, cognitive, coordination, status, and information constraints—whose equilibria and transition pathways can be systematically mapped via multi-scale agent-based, game-theoretic, and evolutionary modeling.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Presented as an unexecuted three-year research proposal rather than completed empirical or simulation results.",
+      "Assumes material abundance is approached via automation, AI, or novel energy synthesis without specifying exact macroeconomic timelines."
+    ],
+    "underlying_assumptions": [
+      "Boundedly rational agent-based models (MCTS, PPO, Bayesian updating) can meaningfully approximate human and institutional adaptation across 100-year horizons.",
+      "Historical economic transitions (e.g., agricultural-to-industrial) and UBI pilots provide valid calibration anchors for post-scarcity dynamics."
+    ]
   },
-  "points": [],
-  "counterpoints": [],
-  "examples": [],
-  "falsifiers": [],
-  "definitions": [],
-  "claims": [],
-  "argument_graph": [],
-  "sections": [],
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Existing post-scarcity analyses fail by neglecting persistent binding constraints, equilibrium stability properties, and path-dependent transition dynamics.",
+      "role": "premise",
+      "epistemic_status": "interpretation",
+      "supports": ["THESIS"],
+      "section_ref": "1. Introduction and Motivation"
+    },
+    {
+      "id": "P2",
+      "statement": "Six classes of constraints—thermodynamic, spatial/temporal, cognitive/attention, coordination/information, social/preference, and information/reality—remain binding even when material goods are abundant.",
+      "role": "sub_thesis",
+      "epistemic_status": "interpretation",
+      "supports": ["THESIS"],
+      "section_ref": "2.1 Persistent Constraints in Post-Scarcity Systems"
+    },
+    {
+      "id": "P3",
+      "statement": "Post-scarcity societies can settle into distinct equilibrium regimes—labor-leisure, status competition, innovation-driven, or curated reality—depending on which constraints and institutions dominate.",
+      "role": "inference",
+      "epistemic_status": "model",
+      "supports": ["THESIS"],
+      "section_ref": "2.2 Potential Equilibrium Configurations"
+    },
+    {
+      "id": "P4",
+      "statement": "Coupling micro-level bounded rationality (MCTS, PPO, Bayesian belief updating), meso-level game-theoretic submodels (status tournaments, Ostrom IAD coordination, innovation races), and macro-level evolutionary dynamics (replicator dynamics, NK landscapes) captures cross-scale institutional emergence.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E1"],
+      "section_ref": "3.1 Agent-Based Modeling Framework"
+    },
+    {
+      "id": "P5",
+      "statement": "Historical benchmarking (Maddison, Clio Infra), UBI field pilots, online oTree experiments, and global sensitivity analysis (Sobol, Latin Hypercube, Gaussian Process metamodels) can validate speculative post-scarcity models.",
+      "role": "warrant",
+      "epistemic_status": "hypothesis",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E2"],
+      "section_ref": "6. Validation and Robustness"
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Historical transitions (agricultural-to-industrial, planned-to-market) still occurred under material scarcity, so calibrating post-scarcity models against them may mis-specify regime shifts.",
+      "kind": "undercutter",
+      "targets": ["P5"],
+      "author_response": "Pairs historical pattern-oriented modeling with UBI pilot data, oTree lab experiments, and adversarial validation with intentionally misspecified models.",
+      "resolution": "partially_conceded",
+      "section_ref": "6. Validation and Robustness"
+    },
+    {
+      "id": "K2",
+      "statement": "High-dimensional ABM + PPO + MCTS + NK-landscape architectures with 10^6 agents and 10^6 parameter sweeps risk severe overparameterization and computational intractability.",
+      "kind": "limit",
+      "targets": ["P4"],
+      "author_response": null,
+      "resolution": "unaddressed",
+      "section_ref": "3.1 Agent-Based Modeling Framework"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Relative-position status utility function",
+      "kind": "formal_derivation",
+      "summary": "Models positional goods competition via U(x_i, x_j) = alpha*v(x_i) - beta*r(x_i, x_j), pairing absolute consumption value v() with relative rank r() in Tullock contests.",
+      "illustrates": ["P2", "P3", "P4"],
+      "limitations": "Stylized functional form; parameters alpha and beta are not empirically estimated in the proposal.",
+      "section_ref": "3.2 Game-Theoretic Submodels"
+    },
+    {
+      "id": "E2",
+      "title": "UBI pilot and historical database validation benchmarks",
+      "kind": "empirical",
+      "summary": "Proposes calibrating model parameters against Maddison Project/Clio Infra time series and field data from GiveDirectly and Stockton SEED UBI pilots.",
+      "illustrates": ["P5"],
+      "limitations": "UBI pilots are small-scale and time-bounded within scarcity economies rather than full post-scarcity equilibria.",
+      "section_ref": "6. Validation and Robustness"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Empirical or simulation evidence showing that when material scarcity is relaxed, status and attention inequalities vanish rather than intensifying.",
+      "targets": ["P2", "P3"],
+      "outcome_status": "untested",
+      "section_ref": "4. Research Questions"
+    },
+    {
+      "criterion": "Cross-model validation showing that alternative system-dynamics implementations produce qualitatively opposite equilibrium stability from the proposed ABM.",
+      "targets": ["P4", "P5"],
+      "outcome_status": "untested",
+      "section_ref": "6. Validation and Robustness"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Post-scarcity economics",
+      "definition": "Economic conditions in which material goods become so abundant that traditional economic models predicated on material resource limitations break down.",
+      "section_ref": "1. Introduction and Motivation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Existing economic theory provides limited guidance for post-scarcity equilibrium conditions and transition dynamics.",
+      "status": "interpretation",
+      "basis": "Diagnostic framing of conventional scarcity-based economics.",
+      "check": "Survey macroeconomic and computational-economics literature on automation and post-scarcity equilibria.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "Recent physics research in quantum-coherent nuclear fusion suggests material abundance via novel energy and matter synthesis may arrive sooner than anticipated.",
+      "status": "conjecture",
+      "basis": "Cross-references an internal speculative sci-fi proposal rather than peer-reviewed fusion literature.",
+      "check": "Check peer-reviewed plasma/fusion physics status on quantum-coherent nuclear fusion feasibility.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "Thermodynamic, spatial/temporal, cognitive/attention, coordination/information, social/preference, and information/reality constraints remain binding even under material abundance.",
+      "status": "interpretation",
+      "basis": "Physical and cognitive bounds derived from thermodynamics, human lifespan/attention limits, and social theory.",
+      "check": "Evaluate whether any proposed technological path relaxes cognitive, spatial, or thermodynamic limits simultaneously.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Meso-level market clearing using double auction mechanisms can be implemented with O(log n) matching algorithms and network operations with O(n log n) complexity.",
+      "status": "derived",
+      "basis": "Standard algorithmic complexity bounds for priority-queue order books and sparse graph operations.",
+      "check": "Verify worst-case vs. amortized complexity of the chosen double-auction and GraphBLAS routines.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Historical benchmarking against Maddison/Clio Infra data and UBI pilots (GiveDirectly, Stockton SEED) can validate speculative post-scarcity transition models.",
+      "status": "hypothesis",
+      "basis": "Methodological assumption that scarcity-era transitions and cash-transfer pilots constrain post-scarcity parameters.",
+      "check": "Test out-of-sample predictive accuracy of calibrated models across distinct historical regime shifts.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "P5", "to": "THESIS", "relation": "supports" },
+    { "from": "E1", "to": "P4", "relation": "illustrates" },
+    { "from": "E2", "to": "P5", "relation": "illustrates" },
+    { "from": "K1", "to": "P5", "relation": "undercuts" },
+    { "from": "K2", "to": "P4", "relation": "qualifies" }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "1. Introduction and Motivation",
+      "level": 2,
+      "voice": "author",
+      "summary": "Motivates post-scarcity modeling amid AI/automation and identifies three gaps in existing analyses.",
+      "point_ids": ["P1"]
+    },
+    {
+      "index": 2,
+      "heading": "2. Theoretical Framework",
+      "level": 2,
+      "voice": "author",
+      "summary": "Catalogs six persistent non-material constraints and four candidate equilibrium configurations.",
+      "point_ids": ["P2", "P3"]
+    },
+    {
+      "index": 3,
+      "heading": "3.1 Agent-Based Modeling Framework",
+      "level": 3,
+      "voice": "author",
+      "summary": "Specifies the Julia/GraphBLAS/CUDA ABM architecture, bounded-rationality decision models, game-theoretic submodels, evolutionary dynamics, and multi-scale integration.",
+      "point_ids": ["P4"]
+    },
+    {
+      "index": 4,
+      "heading": "4. Research Questions",
+      "level": 2,
+      "voice": "author",
+      "summary": "Lists six core research questions covering constraints, stability, transitions, convergence, inequality, and innovation incentives.",
+      "point_ids": []
+    },
+    {
+      "index": 5,
+      "heading": "5. Expected Outcomes",
+      "level": 2,
+      "voice": "author",
+      "summary": "Outlines expected theoretical, policy, and methodological contributions.",
+      "point_ids": []
+    },
+    {
+      "index": 6,
+      "heading": "6. Validation and Robustness",
+      "level": 2,
+      "voice": "author",
+      "summary": "Details historical benchmarking, UBI/oTree experimental validation, Sobol/LHS sensitivity analysis, and HPC infrastructure.",
+      "point_ids": ["P5"]
+    },
+    {
+      "index": 7,
+      "heading": "7. Timeline and Milestones",
+      "level": 2,
+      "voice": "author",
+      "summary": "Presents a three-year execution roadmap from framework build to manuscript preparation.",
+      "point_ids": []
+    },
+    {
+      "index": 8,
+      "heading": "8. Broader Impacts",
+      "level": 2,
+      "voice": "author",
+      "summary": "Discusses policy utility for navigating automation, inequality, and technological displacement.",
+      "point_ids": []
+    }
+  ],
   "citations": [],
   "cross_references": {
     "responds_to": [],
-    "see_also": [],
+    "see_also": [
+      {
+        "label": "superfluid_fusion_proposal.md",
+        "relation": "cites_energy_premise",
+        "section_ref": "1. Introduction and Motivation"
+      },
+      {
+        "label": "managed_reality_paper.md",
+        "relation": "builds_on",
+        "section_ref": "2.1 Persistent Constraints in Post-Scarcity Systems"
+      }
+    ],
     "mentions_missing_works": []
   },
   "source": {
@@ -55,7 +311,7 @@
   },
   "schema_feedback": {
     "fit_rating": "clean",
-    "notes": "TODO: Record any schema friction or deficiencies observed during parsing.",
+    "notes": "Research proposal structure maps cleanly to technical/expository essay fields. Note that source essay.md omits a top-level '## 3.' heading (jumping from 2.2 to 3.1) and contains two empty bold subheadings (**Agent Types**, **Environmental Dynamics**) and corrupted link text.",
     "deficiencies": [],
     "unmapped_elements": []
   }

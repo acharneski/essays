@@ -5,44 +5,610 @@
   "subtitle": null,
   "authors": [],
   "in_language": "en",
-  "date_created": "2026-12-19",
+  "date_created": "2025-07-08",
   "date_updated": "2026-12-19",
   "classification": {
-    "type": "essay",
+    "type": "technical",
+    "secondary_types": [
+      "essay"
+    ],
     "mode": "argumentative",
     "voice": "author",
     "persona": null,
-    "numbering": "roman",
+    "audience": "theoretical physicists and speculative physics readers",
+    "framing_device": "speculative theoretical physics paper (scifi category)",
+    "numbering": "decimal",
     "ledger": "required",
-    "math": false,
-    "code_languages": [],
+    "math": true,
+    "code_languages": [
+      "cpp"
+    ],
     "lifecycle": "ingested",
-    "content_flags": []
+    "content_flags": [
+      "speculative-physics",
+      "sci-fi-worldbuilding"
+    ]
   },
-  "abstract": "TODO: Replace with 2-4 sentence summary after parsing extracted.txt.",
-  "one_line_summary": "TODO: Replace with single-sentence catalog summary.",
-  "central_question": null,
-  "topics": [],
-  "tags": [],
+  "abstract": "This speculative physics paper proposes reformulating gravity as retarded field interactions in flat Minkowski spacetime rather than spacetime curvature, aiming to eliminate the need to quantize geometry itself. By treating gravitational potentials h_mu_nu analogously to electromagnetic retarded potentials and quantizing them via standard canonical QFT, the author argues that power-counting renormalizability, force unification, and black hole unitarity follow naturally without extra dimensions or discrete geometry. The paper predicts testable deviations from General Relativity in gravitational lensing, GPS timing, and planetary ephemerides, and outlines C++ pseudocode sketches for lensing and field quantization.",
+  "one_line_summary": "Proposes replacing curved-spacetime General Relativity with quantized retarded gravitational fields in flat Minkowski space to bypass geometric quantum gravity.",
+  "central_question": "Can gravitational phenomena and quantum gravity be formulated consistently as retarded field interactions in flat Minkowski spacetime without quantizing spacetime geometry?",
+  "topics": [
+    "quantum-gravity",
+    "retarded-field-theory",
+    "general-relativity",
+    "quantum-field-theory",
+    "gravitational-lensing",
+    "speculative-physics"
+  ],
+  "tags": [
+    "retarded-potentials",
+    "flat-spacetime",
+    "field-quantization",
+    "graviton-propagator",
+    "gravitational-lensing",
+    "information-paradox",
+    "unification",
+    "dark-matter",
+    "dark-energy"
+  ],
   "thesis": {
-    "statement": "TODO: Extract primary thesis statement.",
-    "epistemic_status": "interpretation",
-    "qualifiers": [],
-    "underlying_assumptions": []
+    "statement": "Reformulating gravity as retarded field interactions in flat Minkowski spacetime eliminates the need to quantize geometry, enabling standard quantum field theory quantization, force unification in 3+1 dimensions, and testable lensing and orbital deviations from General Relativity.",
+    "epistemic_status": "conjecture",
+    "qualifiers": [
+      "Categorized under scifi in source front matter; builds on an unverified companion orbital-mechanics paper.",
+      "Linearized flat-space wave equations omit non-linear gravitational self-coupling and two-loop UV divergences."
+    ],
+    "underlying_assumptions": [
+      "All gravitational phenomena, including strong-field regimes and light deflection, can be reproduced by retarded fields on a fixed flat Minkowski background.",
+      "Retarded propagation naturally regulates ultraviolet divergences and preserves power-counting renormalizability.",
+      "Photons respond to gravitational force fields rather than following null geodesics of an effective metric."
+    ]
   },
-  "points": [],
-  "counterpoints": [],
-  "examples": [],
-  "falsifiers": [],
-  "definitions": [],
-  "claims": [],
-  "argument_graph": [],
-  "sections": [],
-  "citations": [],
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Attempts to quantize curved spacetime directly (such as canonical quantum GR, LQG, and string theory) suffer from non-renormalizability, background dependence, or extra-dimensional compactification problems.",
+      "role": "premise",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [],
+      "section_ref": "1. Introduction",
+      "source_quote": "Einstein's geometric formulation requires quantizing spacetime curvature itself—a task that has proven mathematically intractable [1,2]."
+    },
+    {
+      "id": "P2",
+      "statement": "Gravity can be formulated in flat Minkowski spacetime via a retarded tensor potential h_mu_nu obeying a wave equation sourced by T_mu_nu, allowing canonical QFT quantization with graviton creation and annihilation operators.",
+      "role": "sub_thesis",
+      "epistemic_status": "conjecture",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "P1"
+      ],
+      "section_ref": "2. Theoretical Foundation",
+      "source_quote": "Gravitons become quantum excitations of retarded gravitational fields rather than fluctuations of spacetime geometry."
+    },
+    {
+      "id": "P3",
+      "statement": "Because photons experience force-based dynamics rather than geometric geodesics, retarded field theory predicts frequency-dependent and time-varying gravitational lensing deviations (delta theta / theta ~ 10^-6 to 10^-4) from Einstein's formula.",
+      "role": "inference",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "P2"
+      ],
+      "section_ref": "3. Experimental Predictions and Tests",
+      "source_quote": "This fundamental difference produces measurably different lensing predictions."
+    },
+    {
+      "id": "P4",
+      "statement": "Flat-spacetime retarded field theory allegedly achieves power-counting renormalizability and loop convergence because finite propagation speed regulates UV divergences.",
+      "role": "mechanism",
+      "epistemic_status": "conjecture",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "P2"
+      ],
+      "section_ref": "4. Quantum Field Theory Formulation",
+      "source_quote": "Retardation naturally regulates UV divergences through finite propagation speed."
+    },
+    {
+      "id": "P5",
+      "statement": "All four fundamental interactions share the same retarded wave-equation structure in 3+1 flat spacetime and unify at high energy without extra dimensions.",
+      "role": "sub_thesis",
+      "epistemic_status": "conjecture",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "P2"
+      ],
+      "section_ref": "5. Unification of Fundamental Interactions",
+      "source_quote": "All fundamental interactions share the same mathematical structure"
+    },
+    {
+      "id": "P6",
+      "statement": "Reinterpreting gravity as flat-space retarded fields eliminates event horizons and firewall paradoxes, preserves unitarity during collapse, and accounts for galactic rotation curves and dark energy without exotic components.",
+      "role": "inference",
+      "epistemic_status": "conjecture",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "P2"
+      ],
+      "section_ref": "6. Cosmological Implications",
+      "source_quote": "Without geometric horizons, firewall paradoxes become moot—strong field regions create smooth physics transitions."
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "In standard QFT, a massless spin-2 field h_mu_nu coupled to T_mu_nu with coupling G/c^4 has a dimensionful coupling (mass dimension -1) and is perturbatively non-renormalizable regardless of whether the background is flat Minkowski space.",
+      "kind": "rebuttal",
+      "targets": [
+        "P4",
+        "THESIS"
+      ],
+      "author_response": null,
+      "resolution": "unaddressed",
+      "section_ref": "4. Quantum Field Theory Formulation"
+    },
+    {
+      "id": "K2",
+      "statement": "If photons experience a Newtonian-like force rather than metric null geodesics, or if gravitational self-energy is omitted, the framework must reproduce the well-tested factor-of-2 light-bending, Shapiro delay, and equivalence-principle measurements; Appendix A.2's C++ stub uses 2GM/(c^2 b) instead of 4GM/(c^2 b).",
+      "kind": "undercutter",
+      "targets": [
+        "P3"
+      ],
+      "author_response": null,
+      "resolution": "unaddressed",
+      "section_ref": "Appendix A: Detailed Lensing Calculations"
+    },
+    {
+      "id": "K3",
+      "statement": "Standard electromagnetic potentials and linearized GR already propagate at c via retarded Green's functions, so retardation alone does not eliminate UV divergences or explain galactic rotation curves without modifying the underlying force law.",
+      "kind": "rival_account",
+      "targets": [
+        "P2",
+        "P6"
+      ],
+      "author_response": null,
+      "resolution": "unaddressed",
+      "section_ref": "6. Cosmological Implications"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Einstein vs. Retarded Lensing C++ Functions",
+      "kind": "pseudocode",
+      "summary": "Compares calculateEinsteinDeflection and calculateRetardedDeflection C++ pseudocode functions in Appendix A.",
+      "illustrates": [
+        "P3"
+      ],
+      "limitations": "calculateRetardedDeflection uses base_deflection = 2*G*mass/(c^2*b) (half of Einstein's 4GM/(c^2 b)) and calls undefined helper functions.",
+      "section_ref": "Appendix A: Detailed Lensing Calculations"
+    },
+    {
+      "id": "E2",
+      "title": "Flat-Spacetime Graviton Quantization Class",
+      "kind": "pseudocode",
+      "summary": "Sketches a C++ QuantizedGravitationalField class and interaction Hamiltonian builder in Appendix B.",
+      "illustrates": [
+        "P2"
+      ],
+      "limitations": "Illustrative pseudocode omitting gauge-fixing, ghost fields, and spin-2 polarization constraints.",
+      "section_ref": "Appendix B: Quantum Field Theory Framework"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "High-precision gravitational lensing measurements match Einstein's geometric prediction with zero frequency-dependent or retardation corrections down to 10^-6 relative precision.",
+      "targets": [
+        "P3",
+        "THESIS"
+      ],
+      "outcome_status": "untested",
+      "evidence": null,
+      "section_ref": "Appendix A: Detailed Lensing Calculations"
+    },
+    {
+      "criterion": "GPS timing, planetary ephemerides, and spacecraft ranging show zero deviations from General Relativity attributable to flat-space retarded corrections.",
+      "targets": [
+        "P3"
+      ],
+      "outcome_status": "untested",
+      "evidence": null,
+      "section_ref": "3. Experimental Predictions and Tests"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Retarded Gravitational Field (h_mu_nu)",
+      "definition": "A tensor field on flat Minkowski spacetime satisfying the wave equation Box h_mu_nu = -(16*pi*G/c^4) T_mu_nu with retarded time t_ret = t - |x - x'|/c.",
+      "section_ref": "2. Theoretical Foundation"
+    },
+    {
+      "term": "Retarded Green's Function (G_ret)",
+      "definition": "The causal flat-space propagator G_ret(x - x') = -theta(t - t') delta((x - x')^2) / (2*pi).",
+      "section_ref": "10. Mathematical Framework"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Attempts to quantize Einstein's curved-spacetime geometry have led to non-renormalizable theories requiring infinite counterterms.",
+      "status": "fact",
+      "basis": "Established result in perturbative quantum gravity (DeWitt 1967, Weinberg 1979, Goroff-Sagnotti 1986).",
+      "check": "Verify against references [1] and [2] cited in Section 1.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "Retarded gravitational interactions in flat spacetime provide superior numerical properties and explain galactic rotation curves without dark matter.",
+      "status": "secondhand",
+      "basis": "Attributed to an unpublished/companion post-url paper [3] not included in this repository.",
+      "check": "Inspect the companion paper 'Retarded-Time Relativistic Dynamics for Practical Orbital Mechanics'.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "In flat Minkowski spacetime, gravitational lensing follows force-based dynamics differing from Einstein's geodesic deflection by delta theta / theta ~ 10^-6 to 10^-4.",
+      "status": "hypothesis",
+      "basis": "Asserted in Section 3.1 and Appendix A.3 without deriving alpha(v/c, omega_light).",
+      "check": "Compare against VLBI radio-interferometric deflection tests of GR (currently consistent with GR at ~10^-4 precision).",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Retarded field theory in flat spacetime is power-counting renormalizable because retardation naturally regulates UV divergences.",
+      "status": "conjecture",
+      "basis": "Asserted in Section 4.2 without addressing the negative mass dimension of G/c^4.",
+      "check": "Perform superficial degree-of-divergence power counting on L_grav and matter-graviton vertices.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Without geometric event horizons, gravitational collapse preserves quantum unitarity and eliminates firewall paradoxes.",
+      "status": "conjecture",
+      "basis": "Conceptual claim in Section 7 without solving strong-field nonlinear collapse equations.",
+      "check": "Compare against EHT shadow observations and LIGO/Virgo ringdown tests of horizonless compact objects.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Intractability of geometric quantization motivates a flat-space alternative."
+    },
+    {
+      "from": "P2",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Retarded potentials allow standard canonical QFT quantization."
+    },
+    {
+      "from": "P3",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Force-based lensing yields testable deviations from GR."
+    },
+    {
+      "from": "P4",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Claims UV finiteness via causal retardation."
+    },
+    {
+      "from": "P5",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Unifies all forces under a shared retarded wave structure."
+    },
+    {
+      "from": "K1",
+      "to": "P4",
+      "relation": "attacks",
+      "warrant": "Dimensionful coupling G/c^4 remains non-renormalizable in flat space."
+    },
+    {
+      "from": "K2",
+      "to": "P3",
+      "relation": "undercuts",
+      "warrant": "Appendix A.2 omits the factor of 2 in deflection and leaves correction terms undefined."
+    },
+    {
+      "from": "E1",
+      "to": "P3",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "E2",
+      "to": "P2",
+      "relation": "illustrates",
+      "warrant": null
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "pseudocode",
+      "title": "Appendix A: Einstein vs. Retarded Lensing C++ Stubs",
+      "language": "cpp",
+      "summary": "C++ functions comparing geometric Schwarzschild deflection against a retarded-field deflection stub.",
+      "runnable": false,
+      "section_ref": "Appendix A: Detailed Lensing Calculations"
+    },
+    {
+      "kind": "pseudocode",
+      "title": "Appendix B: QuantizedGravitationalField C++ Stub",
+      "language": "cpp",
+      "summary": "C++ class and interaction Hamiltonian sketch for canonical quantization of h_mu_nu in flat spacetime.",
+      "runnable": false,
+      "section_ref": "Appendix B: Quantum Field Theory Framework"
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "Abstract",
+      "level": 2,
+      "summary": "Summarizes the flat-spacetime retarded-field approach to quantum gravity.",
+      "point_ids": [
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "index": 2,
+      "heading": "1. Introduction",
+      "level": 2,
+      "summary": "Contrasts geometric quantum gravity obstacles with the retarded-field alternative.",
+      "point_ids": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "index": 3,
+      "heading": "2. Theoretical Foundation",
+      "level": 2,
+      "summary": "Writes the retarded wave equation for h_mu_nu, force-based light propagation, and canonical quantization.",
+      "point_ids": [
+        "P2"
+      ]
+    },
+    {
+      "index": 4,
+      "heading": "3. Experimental Predictions and Tests",
+      "level": 2,
+      "summary": "Lists lensing, GPS, and planetary ephemeris tests distinguishing retarded fields from GR.",
+      "point_ids": [
+        "P3"
+      ]
+    },
+    {
+      "index": 5,
+      "heading": "4. Quantum Field Theory Formulation",
+      "level": 2,
+      "summary": "Sketches the Lagrangian density, claimed renormalizability, and graviton propagator.",
+      "point_ids": [
+        "P4"
+      ]
+    },
+    {
+      "index": 6,
+      "heading": "5. Unification of Fundamental Interactions",
+      "level": 2,
+      "summary": "Presents a shared retarded wave structure for EM, gravity, weak, and strong forces in 3+1D.",
+      "point_ids": [
+        "P5"
+      ]
+    },
+    {
+      "index": 7,
+      "heading": "6. Cosmological Implications",
+      "level": 2,
+      "summary": "Reinterprets cosmic expansion, dark energy, dark matter, and the horizon problem in flat spacetime.",
+      "point_ids": [
+        "P6"
+      ]
+    },
+    {
+      "index": 8,
+      "heading": "7. Information Theory and Black Holes",
+      "level": 2,
+      "summary": "Claims elimination of event horizons and firewalls via strong retarded fields.",
+      "point_ids": [
+        "P6"
+      ]
+    },
+    {
+      "index": 9,
+      "heading": "8. Experimental Roadmap",
+      "level": 2,
+      "summary": "Outlines near-, medium-, and long-term experimental validation milestones.",
+      "point_ids": [
+        "P3"
+      ]
+    },
+    {
+      "index": 10,
+      "heading": "9. Technological Applications",
+      "level": 2,
+      "summary": "Speculates on graviton lasers, gravitational computing, and retarded field drives.",
+      "point_ids": []
+    },
+    {
+      "index": 11,
+      "heading": "10. Mathematical Framework",
+      "level": 2,
+      "summary": "States the retarded Green's function, perturbative expansion, and non-perturbative methods.",
+      "point_ids": [
+        "P2"
+      ]
+    },
+    {
+      "index": 12,
+      "heading": "11. Philosophical Implications",
+      "level": 2,
+      "summary": "Argues spacetime is a flat background arena and curvature is emergent.",
+      "point_ids": [
+        "P2"
+      ]
+    },
+    {
+      "index": 13,
+      "heading": "12. Comparison with Alternative Approaches",
+      "level": 2,
+      "summary": "Contrasts retarded field theory with LQG, string theory, and causal sets.",
+      "point_ids": [
+        "P1"
+      ]
+    },
+    {
+      "index": 14,
+      "heading": "13. Outstanding Questions and Future Directions",
+      "level": 2,
+      "summary": "Notes strong-field nonlinearity, quantum loops, and cosmological constant challenges.",
+      "point_ids": []
+    },
+    {
+      "index": 15,
+      "heading": "14. Conclusions",
+      "level": 2,
+      "summary": "Recapitulates the flat-spacetime quantum gravity program.",
+      "point_ids": [
+        "P2",
+        "P3",
+        "P5"
+      ]
+    },
+    {
+      "index": 16,
+      "heading": "Appendix A: Detailed Lensing Calculations",
+      "level": 2,
+      "summary": "Provides C++ pseudocode comparing Einstein and retarded lensing and states a 10^-6 to 10^-4 precision target.",
+      "point_ids": [
+        "P3"
+      ]
+    },
+    {
+      "index": 17,
+      "heading": "Appendix B: Quantum Field Theory Framework",
+      "level": 2,
+      "summary": "Provides C++ pseudocode for graviton quantization and Feynman rules.",
+      "point_ids": [
+        "P2"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "key": "1",
+      "authors": [
+        "DeWitt, B.S."
+      ],
+      "title": "Quantum Theory of Gravity",
+      "year": 1967,
+      "publisher": "Physical Review, 160(5):1113-1148",
+      "raw": "[1] DeWitt, B.S. \"Quantum Theory of Gravity.\" Physical Review, 160(5):1113-1148, 1967."
+    },
+    {
+      "key": "2",
+      "authors": [
+        "Weinberg, S."
+      ],
+      "title": "Ultraviolet Divergences in Quantum Theories of Gravitation",
+      "year": 1979,
+      "publisher": "Cambridge University Press",
+      "raw": "[2] Weinberg, S. \"Ultraviolet Divergences in Quantum Theories of Gravitation.\" In General Relativity: An Einstein Centenary Survey, pp. 790-831. Cambridge University Press, 1979."
+    },
+    {
+      "key": "3",
+      "authors": [],
+      "title": "Retarded-Time Relativistic Dynamics for Practical Orbital Mechanics: A Novel Framework for High-Precision Space Mission Design",
+      "year": 2025,
+      "raw": "[3] \"Retarded-Time Relativistic Dynamics for Practical Orbital Mechanics: A Novel Framework for High-Precision Space Mission Design.\" 2025."
+    },
+    {
+      "key": "4",
+      "authors": [
+        "Rovelli, C."
+      ],
+      "title": "Quantum Gravity",
+      "year": 2004,
+      "publisher": "Cambridge University Press",
+      "raw": "[4] Rovelli, C. \"Quantum Gravity.\" Cambridge University Press, 2004."
+    },
+    {
+      "key": "5",
+      "authors": [
+        "Green, M.B.",
+        "Schwarz, J.H.",
+        "Witten, E."
+      ],
+      "title": "Superstring Theory",
+      "year": 1987,
+      "publisher": "Cambridge University Press",
+      "raw": "[5] Green, M.B., Schwarz, J.H., and Witten, E. \"Superstring Theory.\" Cambridge University Press, 1987."
+    },
+    {
+      "key": "11",
+      "authors": [
+        "Will, C.M."
+      ],
+      "title": "The Confrontation between General Relativity and Experiment",
+      "year": 2014,
+      "publisher": "Living Reviews in Relativity, 17(1):4",
+      "raw": "[11] Will, C.M. \"The Confrontation between General Relativity and Experiment.\" Living Reviews in Relativity, 17(1):4, 2014."
+    },
+    {
+      "key": "12",
+      "authors": [
+        "Hawking, S.W."
+      ],
+      "title": "Particle Creation by Black Holes",
+      "year": 1975,
+      "publisher": "Communications in Mathematical Physics, 43(3):199-220",
+      "raw": "[12] Hawking, S.W. \"Particle Creation by Black Holes.\" Communications in Mathematical Physics, 43(3):199-220, 1975."
+    },
+    {
+      "key": "13",
+      "authors": [
+        "Almheiri, A."
+      ],
+      "title": "Black Holes: Complementarity or Firewalls?",
+      "year": 2013,
+      "publisher": "Journal of High Energy Physics, 2013(2):62",
+      "raw": "[13] Almheiri, A., et al. \"Black Holes: Complementarity or Firewalls?\" Journal of High Energy Physics, 2013(2):62, 2013."
+    }
+  ],
   "cross_references": {
     "responds_to": [],
     "see_also": [],
-    "mentions_missing_works": []
+    "mentions_missing_works": [
+      {
+        "label": "Retarded-Time Relativistic Dynamics for Practical Orbital Mechanics",
+        "relation": "builds_on",
+        "section_ref": "1. Introduction"
+      }
+    ]
   },
   "source": {
     "original_path": "input/Fractal-Thought-Engine/_posts/scifi/2025-07-08-quantum-gravity-paper.md",
@@ -55,7 +621,7 @@
   },
   "schema_feedback": {
     "fit_rating": "clean",
-    "notes": "TODO: Record any schema friction or deficiencies observed during parsing.",
+    "notes": "Schema v1.1.0 captures the sections, C++ pseudocode artifacts, citations, and missing companion-paper reference cleanly.",
     "deficiencies": [],
     "unmapped_elements": []
   }

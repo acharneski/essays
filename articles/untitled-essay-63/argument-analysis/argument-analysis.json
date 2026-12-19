@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "untitled-essay-63",
+  "title": "Ideatic Dynamics in Small Group Systems: An Experimental Framework for Understanding Belief Evolution in 3-5 Agent Configurations",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T01:10:00Z"
+  },
+  "thesis": {
+    "statement": "The 3-5 agent regime constitutes a distinct dynamical phase in ideatic dynamics—characterized by intransitive influence loops, coalition mathematics, and pivot-agent dynamics within a 4±1 cognitive-tractability bound—and can be systematically studied using controlled LLM-agent experiments.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Proposed experimental protocol without executed runs or empirical results reported in this paper.",
+      "Validity of LLM agents as proxies for human small-group deliberation remains to be established via human baseline comparisons."
+    ],
+    "underlying_assumptions": [
+      "Working-memory capacity limits (4±1 items) govern how many peers' belief states an individual can strategically model.",
+      "LLM agents exhibit stable, non-sycophantic, strategically realistic deliberation rather than RLHF-induced consensus bias.",
+      "Content-dependent belief evolution can be meaningfully represented by a continuous vector b_i(t)."
+    ]
+  },
+  "limits": {
+    "summary": "The paper is an unexecuted experimental proposal whose abstract claims to 'demonstrate empirically' results that have not yet been run, and it overlooks well-known LLM sycophancy/consensus biases and a large existing literature on small-group coalitions.",
+    "paragraphs": [
+      "First, there is a tension between the abstract and the body: the abstract states 'to demonstrate empirically that the 3-5 agent regime constitutes a distinct phase,' whereas Sections 3–5 describe an unexecuted experimental design with 'Predicted Outcomes' and 'Expected Contributions.' Readers should treat all empirical claims about oscillation, betrayal cascades, and inflection points as untested hypotheses rather than observed findings.",
+      "Second, the methodological claim that LLM agents offer 'perfect reproducibility' and 'complete observability of internal states' overstates current LLM behavior. Stochastic decoding, prompt sensitivity, and RLHF-trained agreeableness (sycophancy) can artificially force premature consensus or suppress genuine strategic betrayal, distorting the very intransitive loops and coalition dynamics the experiments aim to measure.",
+      "Third, the theoretical claim that 3-5 agent dynamics are 'underexplored' overlooks classic social-choice, game-theory, and small-group sociology work (e.g., Simmel on triads, Caplow on coalition formation in triads/tetrads, Shapley-Shubik power indices for pivot voters, and jury deliberation studies). Moreover, Cowan's (2001) 4±1 limit applies to chunked short-term visual/verbal items, so extrapolating it directly to the number of peers an agent can model in multi-round deliberation is an untested bridge hypothesis."
+    ],
+    "rival_accounts": [
+      "RLHF consensus-bias artifact: LLM-agent groups may converge or oscillate based on prompt/temperature artifacts and sycophancy rather than genuine human-like coalition or intransitive dynamics.",
+      "Smooth-scaling / social-choice account: coalition and pivot-voter effects follow standard Shapley-Shubik / Banzhaf power-index combinatorics rather than a sharp cognitive-tractability phase transition at n=5.",
+      "Topic-structure account: whether beliefs oscillate or converge depends more on issue dimensionality and polarization structure than on group size 3-5."
+    ],
+    "falsifiers": [
+      "Executing the 2-8 agent cross-scale sweep and observing monotonic scaling without a qualitative inflection point at n=3..5.",
+      "Human-subject baseline runs failing to reproduce the oscillation or betrayal-cascade patterns observed in LLM-agent runs.",
+      "Varying LLM model families or decoding temperatures reversing the observed coalition stability or convergence outcomes."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Existing opinion-dynamics research (DeGroot 1974; Hegselmann & Krause 2002; Deffuant et al. 2000) has predominantly focused on dyadic interactions and large-scale networks, leaving the 3-5 agent regime underexplored.",
+      "status": "interpretation",
+      "basis": "Accurate for mathematical DeGroot/bounded-confidence physics models, though sociology and cooperative game theory have studied 3-5 actor coalitions extensively.",
+      "check": "Survey opinion-dynamics vs. social-choice/coalition-game-theory literature for n=3..5 studies.",
+      "section": "1. Introduction",
+      "quote": "existing research has predominantly focused on two limiting cases: dyadic interactions... and large-scale networks"
+    },
+    {
+      "id": "C2",
+      "claim": "The 3-5 agent regime represents a distinct phase characterized by strategic interdependence, manageable cognitive load, and preserved individual agency.",
+      "status": "hypothesis",
+      "basis": "Central theoretical hypothesis of the paper; untested.",
+      "check": "Test via the proposed 2-8 agent cross-scale experiment.",
+      "section": "1. Introduction",
+      "quote": "We argue that this intermediate scale represents a distinct phase in ideatic systems"
+    },
+    {
+      "id": "C3",
+      "claim": "Unlike human subjects, LLM agents can maintain consistent personas across extended interactions while providing full observability of belief evolution.",
+      "status": "contested",
+      "basis": "LLMs expose text outputs and can be probed, but latent internal states remain opaque and personas often drift or exhibit sycophancy.",
+      "check": "Audit persona consistency and stated-vs-latent belief alignment across multi-round LLM logs.",
+      "section": "1. Introduction",
+      "quote": "Unlike human subjects, LLM agents can maintain consistent personas across extended interactions while providing full observability of belief evolution."
+    },
+    {
+      "id": "C4",
+      "claim": "Traditional DeGroot (1974) models assume agents average opinions with neighbors, whereas ideatic dynamics incorporates content-dependent persuasive power based on logical structure and compatibility.",
+      "status": "fact",
+      "basis": "DeGroot (1974) defines linear weighted averaging; Hegselmann & Krause (2002) introduce bounded-confidence thresholds.",
+      "check": "Verify DeGroot (1974) linear consensus formulation.",
+      "section": "2. Theoretical Framework",
+      "quote": "While traditional models assume that agents simply average their opinions with neighbors (DeGroot, 1974)"
+    },
+    {
+      "id": "C5",
+      "claim": "In dyadic systems (n=2), interactions are symmetric, leading to either convergence or persistent oscillation, while large systems (n >> 5) exhibit mean-field behavior.",
+      "status": "model",
+      "basis": "Standard dynamical-systems idealization of opinion models.",
+      "check": "Verify behavior of 2-agent vs. N-agent DeGroot and bounded-confidence systems.",
+      "section": "2. Theoretical Framework",
+      "quote": "In dyadic systems (n=2), interactions are necessarily symmetric in structure, leading to either convergence or persistent oscillation."
+    },
+    {
+      "id": "C6",
+      "claim": "Triadic systems permit intransitive influence loops (A->B->C->A) that sustain stable cycles of belief evolution without equilibrium convergence.",
+      "status": "hypothesis",
+      "basis": "Mathematically possible in non-symmetric or bounded-confidence/content-dependent graphs; untested for LLM agents.",
+      "check": "Run Experiment 1 and test for non-decaying oscillatory belief trajectories.",
+      "section": "2. Theoretical Framework",
+      "quote": "creating stable cycles of belief evolution without equilibrium convergence."
+    },
+    {
+      "id": "C7",
+      "claim": "With four or more agents, strategic coalition formation, dissolution, and reorganization become possible, and in odd-numbered groups pivot agents can wield disproportionate swing influence.",
+      "status": "derived",
+      "basis": "Follows from elementary cooperative game theory and majority-voting combinatorics.",
+      "check": "Verify via simple majority-game coalition counts for n=3,4,5.",
+      "section": "2. Theoretical Framework",
+      "quote": "In odd-numbered groups, individual agents can achieve disproportionate influence by positioning themselves as swing votes"
+    },
+    {
+      "id": "C8",
+      "claim": "Agents can maintain detailed models of 4±1 other agents' belief states due to working-memory capacity limits (Miller 1956; Cowan 2001), beyond which factional heuristics emerge.",
+      "status": "hypothesis",
+      "basis": "Miller (1956) and Cowan (2001) establish 7±2 and ~4 chunk limits in short-term memory; mapping chunks to modeled peers is an untested extrapolation.",
+      "check": "Test whether human and LLM-agent theory-of-mind tracking accuracy drops sharply above 4-5 peers.",
+      "section": "2. Theoretical Framework",
+      "quote": "we hypothesize that agents can maintain detailed models of 4±1 other agents' belief states"
+    },
+    {
+      "id": "C9",
+      "claim": "Experiment 1's circular communication topology (A->B->C->A) will produce non-convergent belief trajectories and quasi-periodic oscillations.",
+      "status": "hypothesis",
+      "basis": "Predicted outcome of an unexecuted experimental design.",
+      "check": "Execute Experiment 1 across multiple topic prompts and random seeds.",
+      "section": "4. Experimental Designs",
+      "quote": "we expect to observe: (1) non-convergent belief trajectories despite continued interaction, (2) periodic or quasi-periodic oscillations"
+    },
+    {
+      "id": "C10",
+      "claim": "Experiment 2's tetradic design with 2-2 and 3-1 coalition opportunities will produce 'betrayal cascades' and meta-strategic reasoning about coalition stability.",
+      "status": "hypothesis",
+      "basis": "Predicted outcome of an unexecuted experimental design.",
+      "check": "Execute Experiment 2 and measure coalition-switching frequency.",
+      "section": "4. Experimental Designs",
+      "quote": "We hypothesize: (1) initial coalition formation based on ideological similarity, (2) strategic coalition switching"
+    },
+    {
+      "id": "C11",
+      "claim": "Experiment 3's pentadic sequential-vote design will identify pivot agents who determine outcomes despite not being most persuasive in direct argumentation.",
+      "status": "hypothesis",
+      "basis": "Predicted outcome of an unexecuted experimental design.",
+      "check": "Execute Experiment 3 and compare persuasiveness scores against Shapley-Shubik / win-rate influence.",
+      "section": "4. Experimental Designs",
+      "quote": "We expect to identify: (1) agents who consistently determine outcomes despite not being most influential in direct persuasion"
+    },
+    {
+      "id": "C12",
+      "claim": "LLM agents provide perfect reproducibility and unlimited availability for computational social science experiments.",
+      "status": "contested",
+      "basis": "Availability is high, but API/model updates, hardware non-determinism, and temperature sampling prevent strict 'perfect reproducibility' across time.",
+      "check": "Test exact bit-level and statistical reproducibility across fixed seeds and model versions.",
+      "section": "5. Expected Contributions",
+      "quote": "LLM agents provide perfect reproducibility, complete observability of internal states, and unlimited availability"
+    },
+    {
+      "id": "C13",
+      "claim": "Supreme Court deliberations, corporate boards, peer review panels, and policy committees operate in the 3-5 agent regime.",
+      "status": "estimate",
+      "basis": "True for many subcommittees and panels, though the US Supreme Court has 9 justices and corporate boards often have 7-12 members.",
+      "check": "Check typical sizes of Supreme Court (9), corporate boards (median ~9-11), and NSF/NIH review panels.",
+      "section": "5. Expected Contributions",
+      "quote": "Supreme Court dynamics, corporate board deliberations, scientific peer review panels, and policy committees all operate in the 3-5 agent regime."
+    },
+    {
+      "id": "C14",
+      "claim": "Understanding small-group ideatic dynamics is a practical necessity for effective governance and institutional design.",
+      "status": "normative",
+      "basis": "Value judgment motivating the research program.",
+      "check": "Assess whether empirical findings from small-group models translate into actionable institutional rules.",
+      "section": "7. Conclusion",
+      "quote": "a practical necessity for effective governance and collaboration."
+    }
+  ],
+  "references": [
+    {
+      "key": "cowan2001",
+      "citation": "Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. Behavioral and Brain Sciences, 24(1), 87-114."
+    },
+    {
+      "key": "deffuant2000",
+      "citation": "Deffuant, G., Neau, D., Amblard, F., & Weisbuch, G. (2000). Mixing beliefs among interacting agents. Advances in Complex Systems, 3(01n04), 87-98."
+    },
+    {
+      "key": "degroot1974",
+      "citation": "DeGroot, M. H. (1974). Reaching a consensus. Journal of the American Statistical Association, 69(345), 118-121."
+    },
+    {
+      "key": "hegselmann2002",
+      "citation": "Hegselmann, R., & Krause, U. (2002). Opinion dynamics and bounded confidence models, analysis, and simulation. Journal of Artificial Societies and Social Simulation, 5(3)."
+    },
+    {
+      "key": "miller1956",
+      "citation": "Miller, G. A. (1956). The magical number seven, plus or minus two: Some limits on our capacity for processing information. Psychological Review, 63(2), 81-97."
+    }
+  ],
+  "stats": {
+    "total_claims": 14,
+    "by_status": {
+      "interpretation": 1,
+      "hypothesis": 6,
+      "contested": 2,
+      "fact": 1,
+      "model": 1,
+      "derived": 1,
+      "estimate": 1,
+      "normative": 1
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}

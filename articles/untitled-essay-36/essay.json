@@ -1,48 +1,241 @@
 {
   "schema_version": "1.1.0",
   "slug": "untitled-essay-36",
-  "title": ">-",
+  "title": "Geometric Probabilistic Neural Substrates: Information Flow on Optimized Manifolds",
   "subtitle": null,
   "authors": [],
   "in_language": "en",
-  "date_created": "2026-12-19",
+  "date_created": "2025-07-06",
   "date_updated": "2026-12-19",
   "classification": {
-    "type": "essay",
-    "mode": "argumentative",
+    "type": "technical",
+    "secondary_types": ["essay"],
+    "mode": "formal",
     "voice": "author",
     "persona": null,
-    "numbering": "roman",
-    "ledger": "required",
-    "math": false,
-    "code_languages": [],
+    "numbering": "decimal",
+    "ledger": "none",
+    "math": true,
+    "code_languages": ["python"],
     "lifecycle": "ingested",
-    "content_flags": []
+    "content_flags": ["unverified-benchmarks"]
   },
-  "abstract": "TODO: Replace with 2-4 sentence summary after parsing extracted.txt.",
-  "one_line_summary": "TODO: Replace with single-sentence catalog summary.",
-  "central_question": null,
-  "topics": [],
-  "tags": [],
+  "abstract": "Geometric Probabilistic Neural Substrates (GPNS) synthesize Riemannian geometric optimization with Probabilistic Neural Substrates by embedding network topology and probability distributions onto a Fisher-information manifold. Information propagates along geodesics while nodes—Geometric Probabilistic Branching Cells—evolve via Ricci-curvature-guided growth and sparse-distance topology optimization. The paper sketches Python implementation components, states convergence and expressiveness results, and reports benchmark figures on CIFAR-10, time series, and reinforcement learning without experimental methodology or citations.",
+  "one_line_summary": "A proposed architecture combining Fisher-manifold geodesic information flow with probabilistic branching cells, including unverified benchmark claims.",
+  "central_question": "Can optimal neural architectures emerge automatically by constraining probabilistic information flow and node topology to geodesics on a Riemannian information manifold?",
+  "topics": [
+    "information-geometry",
+    "probabilistic-neural-substrates",
+    "neural-architecture-search",
+    "riemannian-manifolds",
+    "self-organizing-systems"
+  ],
+  "tags": [
+    "gpns",
+    "fisher-information-metric",
+    "geodesic-computation",
+    "ricci-curvature",
+    "parallel-transport",
+    "branching-cells",
+    "cifar-10",
+    "unverified-benchmarks"
+  ],
   "thesis": {
-    "statement": "TODO: Extract primary thesis statement.",
-    "epistemic_status": "interpretation",
-    "qualifiers": [],
-    "underlying_assumptions": []
+    "statement": "Constraining probabilistic neural substrates to evolve and propagate information along geodesics on a Fisher-information manifold yields neural architectures that automatically discover efficient, interpretable topologies.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Theoretical theorems and empirical benchmark numbers (e.g., 96.2% CIFAR-10 accuracy, 5x RL sample efficiency) are presented without proofs, experimental setups, datasets, baselines, or citations."
+    ],
+    "underlying_assumptions": [
+      "Information-theoretic distances between neural substrate states form a well-behaved Riemannian manifold under the Fisher metric.",
+      "Ricci curvature peaks reliably indicate where new branching cells should be added.",
+      "Geodesic caching and tangent-space approximations make O(n^3) topology optimization tractable at scale."
+    ]
   },
-  "points": [],
-  "counterpoints": [],
-  "examples": [],
-  "falsifiers": [],
-  "definitions": [],
-  "claims": [],
-  "argument_graph": [],
-  "sections": [],
+  "points": [
+    {
+      "id": "P1",
+      "role": "definition",
+      "epistemic_status": "model",
+      "statement": "The substrate configuration space is modeled as a Riemannian manifold M equipped with the Fisher information metric g_ij(theta).",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C1"]
+    },
+    {
+      "id": "P2",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "statement": "Topology evolution maximizes minimum mutual-information separation while minimizing a low-rank Frobenius distance error, and information propagates along geodesics via parallel transport.",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C2", "C3"]
+    },
+    {
+      "id": "P3",
+      "role": "inference",
+      "epistemic_status": "hypothesis",
+      "statement": "Manifold-constrained evolution automatically induces hierarchical bottlenecks, modular organization, skip connections, and multi-scale temporal processing.",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C4"]
+    },
+    {
+      "id": "P4",
+      "role": "premise",
+      "epistemic_status": "needs-source",
+      "statement": "GPNS reportedly achieves 96.2% accuracy on CIFAR-10 with 73% fewer parameters, outperforms LSTMs/Transformers on time series, and improves RL sample efficiency by 5x.",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C7", "C8"]
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "kind": "limit",
+      "statement": "Topology optimization has O(n^3) time complexity and O(n^2 + nd) space complexity, which may bottleneck large-scale networks.",
+      "targets": ["P2"],
+      "author_response": "Notes that topology optimization is infrequent and proposes geodesic caching, tangent-space approximations, and multi-resolution hierarchies.",
+      "resolution": "scoped"
+    },
+    {
+      "id": "K2",
+      "kind": "undercutter",
+      "statement": "The stated Theorem, Proposition, and benchmark results (96.2% CIFAR-10, 5x RL efficiency, 40% ablation parameter increase) lack proofs, hyperparameters, code repositories, and citations.",
+      "targets": ["P4", "THESIS"],
+      "author_response": "Not addressed in the text.",
+      "resolution": "unaddressed"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Ricci-Curvature Geometric Growth and Topology Optimization",
+      "kind": "pseudocode",
+      "summary": "Python sketches (`geometric_growth`, `optimize_topology`, `GeometricPNS`) illustrating curvature-based node insertion and geodesic reconnection.",
+      "illustrates": ["P2"],
+      "limitations": "High-level pseudocode calling undefined helpers (`compute_ricci_tensor`, `geometric_optimization`)."
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Reproducible CIFAR-10 and RL benchmarks showing GPNS fails to match baseline CNN/Transformer accuracy-parameter trade-offs or incurs prohibitive O(n^3) runtime.",
+      "targets": ["P4", "THESIS"],
+      "outcome_status": "untested"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Geometric Probabilistic Branching Cell (GPBC)",
+      "definition": "A computational unit maintaining local manifold coordinates x_i, a tangent space approximation, a probability fiber P_i, and connection geodesics."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "The space of Probabilistic Neural Substrate configurations is modeled as a Riemannian manifold equipped with the Fisher information metric.",
+      "status": "model",
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "Information propagates along geodesics in the substrate manifold via parallel transport and geometric gradient updates.",
+      "status": "model",
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "Under mild conditions, GPNS converges to locally optimal, geodesically efficient, topologically stable configurations.",
+      "status": "conjecture",
+      "status_note": "Stated as a Theorem without proof or explicit mild conditions.",
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "GPNS can approximate any continuous function on the substrate manifold with arbitrary precision.",
+      "status": "conjecture",
+      "status_note": "Stated as a Proposition without proof.",
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "GPNS incurs O(n^2 + nd) space complexity, O(n log n) per-update time with caching, and O(n^3) topology optimization time.",
+      "status": "estimate",
+      "ledgered": false
+    },
+    {
+      "id": "C6",
+      "claim": "GPNS achieves 96.2% accuracy on CIFAR-10 with 73% fewer parameters.",
+      "status": "needs-source",
+      "evidence_kind": "projected",
+      "ledgered": false
+    },
+    {
+      "id": "C7",
+      "claim": "GPNS achieves 5x better sample efficiency in reinforcement learning and removing geometric constraints increases parameters by 40%.",
+      "status": "needs-source",
+      "evidence_kind": "projected",
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "E1", "to": "P2", "relation": "illustrates" },
+    { "from": "K1", "to": "P2", "relation": "qualifies" },
+    { "from": "K2", "to": "P4", "relation": "undercuts" }
+  ],
+  "formal_results": [
+    {
+      "id": "F1",
+      "kind": "theorem",
+      "title": "GPNS Convergence Properties",
+      "statement": "Under mild conditions, GPNS converges to locally optimal configurations that are geodesically efficient, topologically stable, and computationally minimal.",
+      "proof_or_complexity": "No proof provided in text.",
+      "section_ref": "7.1 Convergence Properties",
+      "claim_ids": ["C3"]
+    },
+    {
+      "id": "F2",
+      "kind": "proposition",
+      "title": "Manifold Expressiveness",
+      "statement": "GPNS can approximate any continuous function on the substrate manifold with arbitrary precision through appropriate geometric configuration.",
+      "proof_or_complexity": "No proof provided in text.",
+      "section_ref": "7.2 Expressiveness",
+      "claim_ids": ["C4"]
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "pseudocode",
+      "title": "geometric_growth, optimize_topology, and GeometricPNS",
+      "language": "python",
+      "summary": "Python architectural sketches for Ricci-curvature node insertion, geodesic reconnection, and evidence propagation.",
+      "runnable": false,
+      "section_ref": "3.2 Manifold-Constrained Evolution"
+    }
+  ],
+  "sections": [
+    { "index": 1, "heading": "Abstract", "summary": "Introduces GPNS as a synthesis of geometric optimization and Probabilistic Neural Substrates." },
+    { "index": 2, "heading": "1. Introduction", "summary": "Motivates GPNS as unifying geometric optimization with cross-entropy probabilistic substrates." },
+    { "index": 3, "heading": "2. Theoretical Foundation", "summary": "Defines the Fisher-information Riemannian manifold, separation/sparsity constraints, and geodesic flow." },
+    { "index": 4, "heading": "3. Unified Architecture", "summary": "Specifies GPBCs, Ricci-curvature growth, topology optimization, and parallel-transport learning." },
+    { "index": 5, "heading": "4. Emergent Properties", "summary": "Claims automatic discovery of hierarchy, modularity, skip connections, and multi-scale dynamics." },
+    { "index": 6, "heading": "5. Implementation Architecture", "summary": "Sketches the `GeometricPNS` Python class and caching/GPU optimizations." },
+    { "index": 7, "heading": "6. Applications and Experiments", "summary": "Summarizes proposed uses in NAS, dynamical systems, and scientific discovery." },
+    { "index": 8, "heading": "7. Theoretical Analysis", "summary": "States an unproved convergence theorem, expressiveness proposition, and complexity bounds." },
+    { "index": 9, "heading": "8. Connections and Extensions", "summary": "Discusses quantum geometric substrates, biological plausibility, and neuromorphic hardware." },
+    { "index": 10, "heading": "9. Experimental Validation", "summary": "Reports unattributed benchmark numbers for CIFAR-10, time series, RL, and ablations." },
+    { "index": 11, "heading": "10. Future Directions", "summary": "Lists non-Euclidean manifolds, time-varying geometries, and applications." },
+    { "index": 12, "heading": "11. Conclusion", "summary": "Concludes that intelligence may be fundamentally geometric." }
+  ],
   "citations": [],
   "cross_references": {
     "responds_to": [],
     "see_also": [],
-    "mentions_missing_works": []
+    "mentions_missing_works": [
+      { "label": "Geometric Optimization framework (../projects/2025-06-30-geometric-optimization-proposal.md)", "slug": null, "relation": "foundation", "section_ref": "1. Introduction" },
+      { "label": "Probabilistic Neural Substrates (./2025-07-06-probabilistic-neural-substrate.md)", "slug": "untitled-essay-38", "relation": "foundation", "section_ref": "1. Introduction" }
+    ]
   },
   "source": {
     "original_path": "input/Fractal-Thought-Engine/_posts/learning/2025-07-06-geometric-probabilistic-neural-substrate.md",
@@ -54,9 +247,18 @@
     "extracted_text_path": "extracted.txt"
   },
   "schema_feedback": {
-    "fit_rating": "clean",
-    "notes": "TODO: Record any schema friction or deficiencies observed during parsing.",
-    "deficiencies": [],
+    "fit_rating": "minor_gaps",
+    "notes": "YAML folded scalar syntax (title: >-) caused ingest.mjs to set title to '>-'; corrected manually. Source contains duplicated/garbled link text in Sections 1 and 2.2, and reports unproved theorems and uncited benchmark numbers.",
+    "deficiencies": [
+      {
+        "category": "structural_mismatch",
+        "field_path": "$.title",
+        "description": "YAML folded scalar syntax (title: >-) caused ingest.mjs to set title to '>-' and slug to 'untitled-essay-36'.",
+        "evidence_in_text": "title: >-\n  Geometric Probabilistic Neural Substrates...",
+        "proposed_change": "Parse YAML frontmatter with a full YAML parser in ingest.mjs.",
+        "severity": "medium"
+      }
+    ],
     "unmapped_elements": []
   }
 }

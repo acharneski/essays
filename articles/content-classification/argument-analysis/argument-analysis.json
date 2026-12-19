@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "content-classification",
+  "title": "Mamba-Based Neural Knowledge Graph Integration: A Research Proposal",
+  "subtitle": null,
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T01:00:00Z"
+  },
+  "thesis": {
+    "statement": "Embedding document knowledge as cached semantic transforms within Mamba structured state spaces enables persistent, selective knowledge activation with linear scaling, avoiding the quadratic scaling limits of attention-based approaches.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "The file is an abstract-only stub (a single paragraph following extensive YAML frontmatter); no equations, implementation, or experiments are included."
+    ],
+    "underlying_assumptions": [
+      "External document knowledge can be compiled into cached semantic transforms compatible with Mamba state space dynamics.",
+      "Fixed-size or bounded structured state spaces can store and selectively recall large knowledge repositories without severe capacity interference."
+    ]
+  },
+  "limits": {
+    "summary": "This document is an unfinished draft containing only a one-paragraph abstract after extensive metadata, so every architectural and performance claim remains unsubstantiated.",
+    "paragraphs": [
+      "The primary limitation of this piece is structural: despite frontmatter metadata declaring 4,200 words, mathematics, and code, the body consists of a single 60-word paragraph. Neither 'cached semantic transforms' nor the mechanism for embedding knowledge graphs into Mamba state spaces is defined.",
+      "Substantively, selective state space models like Mamba achieve linear time complexity by compressing history into a fixed-size recurrent state, which creates a well-known recall bottleneck for exact or high-capacity associative retrieval compared to full attention or external vector/graph indexes. Claiming 'near-instantaneous access to vast knowledge repositories' without addressing state capacity limits is an untested leap."
+    ],
+    "rival_accounts": [
+      "Retrieval-augmented generation (RAG) over external vector or graph databases already scales sub-linearly in generation context while preserving exact factual recall without compressing the knowledge base into recurrent state.",
+      "Hybrid attention-SSM architectures (e.g., Jamba, Zamba) may be required to combine linear sequence processing with precise associative recall."
+    ],
+    "falsifiers": [
+      "Benchmarks showing that Mamba state capacity saturates or suffers severe interference as external knowledge repository size grows.",
+      "Head-to-head evaluations where cached state-space transforms underperform standard RAG or KV-cached attention on knowledge-intensive QA."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "A Mamba-based architecture can persistently integrate external knowledge through cached semantic transforms embedded directly in structured state spaces.",
+      "status": "hypothesis",
+      "basis": "Core proposal stated in the abstract; no architectural specification is provided.",
+      "check": "Write down the formal state-space update for cached semantic transforms and test persistence across long contexts.",
+      "section": "Abstract",
+      "quote": "We propose a novel Mamba-based architecture that enables persistent integration of external knowledge through cached semantic transforms embedded directly in structured state spaces."
+    },
+    {
+      "id": "C2",
+      "claim": "Mamba architectures exhibit linear scaling with sequence length and use selective state mechanisms.",
+      "status": "fact",
+      "basis": "Established property of the Mamba (S6) selective state space architecture (Gu & Dao, 2023).",
+      "check": "Verify time and memory complexity of Mamba's selective scan with respect to sequence length L.",
+      "section": "Abstract",
+      "quote": "By leveraging Mamba's linear scaling and selective state mechanisms"
+    },
+    {
+      "id": "C3",
+      "claim": "Document knowledge can be transformed into dynamic state representations that are efficiently maintained and selectively activated during generation.",
+      "status": "hypothesis",
+      "basis": "Proposed mechanism in the abstract without implementation or ablation.",
+      "check": "Measure retrieval precision and generation latency when activating cached document states on multi-document QA.",
+      "section": "Abstract",
+      "quote": "this approach transforms document knowledge into dynamic state representations that can be efficiently maintained and selectively activated during generation"
+    },
+    {
+      "id": "C4",
+      "claim": "Attention-based approaches suffer from quadratic scaling limitations.",
+      "status": "fact",
+      "basis": "Standard self-attention computes O(L^2) pairwise token interactions in sequence length L.",
+      "check": "Inspect the complexity of standard scaled dot-product attention QK^T.",
+      "section": "Abstract",
+      "quote": "without the quadratic scaling limitations of attention-based approaches."
+    },
+    {
+      "id": "C5",
+      "claim": "The proposed Mamba-based approach achieves near-instantaneous access to vast knowledge repositories.",
+      "status": "guess",
+      "basis": "Strong performance claim in an abstract-only stub with no benchmarks or capacity analysis.",
+      "check": "Benchmark query latency and recall accuracy as repository size scales from thousands to millions of documents.",
+      "section": "Abstract",
+      "quote": "achieving near-instantaneous access to vast knowledge repositories"
+    }
+  ],
+  "references": [],
+  "stats": {
+    "total_claims": 5,
+    "by_status": {
+      "hypothesis": 2,
+      "fact": 2,
+      "guess": 1
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}

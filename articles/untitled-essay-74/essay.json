@@ -1,47 +1,326 @@
 {
   "schema_version": "1.1.0",
   "slug": "untitled-essay-74",
-  "title": ">-",
+  "title": "The Mask-Wearing Decision Protocol: A Game-Theoretic Analysis of Public Health Coordination",
   "subtitle": null,
   "authors": [],
   "in_language": "en",
-  "date_created": "2026-12-19",
+  "date_created": "2025-07-07",
   "date_updated": "2026-12-19",
   "classification": {
     "type": "essay",
     "mode": "argumentative",
     "voice": "author",
     "persona": null,
-    "numbering": "roman",
-    "ledger": "required",
-    "math": false,
+    "numbering": "decimal",
+    "ledger": "none",
+    "math": true,
     "code_languages": [],
     "lifecycle": "ingested",
     "content_flags": []
   },
-  "abstract": "TODO: Replace with 2-4 sentence summary after parsing extracted.txt.",
-  "one_line_summary": "TODO: Replace with single-sentence catalog summary.",
-  "central_question": null,
-  "topics": [],
-  "tags": [],
+  "abstract": "Applying a conditional-ethics and game-theoretic framework originally developed for traffic merging, this essay analyzes mask-wearing during pandemics as a condition-dependent coordination problem. It introduces the HEALTH protocol—a six-step decision tree contingent on local disease prevalence, personal and local vulnerability, community adoption rates, and exposure duration—to balance individual autonomy against collective welfare. By specifying critical adoption thresholds and robustness mechanisms against free-riding and polarization, the essay argues that condition-responsive policies and communication can dissolve false dichotomies in public health governance.",
+  "one_line_summary": "A game-theoretic proposal (the HEALTH protocol) that resolves mask-wearing debates by making public health recommendations contingent on epidemiological conditions.",
+  "central_question": "How can a condition-dependent decision protocol balance individual autonomy and collective welfare in public health mask-wearing coordination?",
+  "topics": [
+    "public-health",
+    "game-theory",
+    "coordination-problems",
+    "conditional-ethics",
+    "pandemic-policy"
+  ],
+  "tags": [
+    "mask-wearing",
+    "health-protocol",
+    "nash-equilibrium",
+    "free-rider-problem",
+    "adoption-thresholds",
+    "traffic-merging-analogy",
+    "crisis-communication",
+    "adaptive-regulation",
+    "autonomy-vs-welfare"
+  ],
   "thesis": {
-    "statement": "TODO: Extract primary thesis statement.",
-    "epistemic_status": "interpretation",
-    "qualifiers": [],
-    "underlying_assumptions": []
+    "statement": "Mask-wearing during public health crises is a condition-dependent coordination problem whose ethical tension between individual autonomy and collective welfare can be resolved through explicit, epidemiologically triggered protocols like the HEALTH decision tree.",
+    "epistemic_status": "normative",
+    "qualifiers": [
+      "Assumes reliable, real-time local epidemiological and adoption data are available to individuals and policymakers.",
+      "Quantitative thresholds (e.g., >50 cases/100k weekly, >60% adoption, alpha* ranges) are illustrative design parameters rather than empirically calibrated constants."
+    ],
+    "underlying_assumptions": [
+      "Public health mask-wearing payoffs resemble traffic-merging coordination games closely enough for conditional ethics to transfer.",
+      "Clear condition-based triggers can reduce political polarization and non-compliance."
+    ]
   },
-  "points": [],
-  "counterpoints": [],
-  "examples": [],
-  "falsifiers": [],
-  "definitions": [],
-  "claims": [],
-  "argument_graph": [],
-  "sections": [],
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Public health mask mandates pit individual autonomy (bodily choice, comfort, skepticism of mandates) against collective welfare (transmission reduction, protecting the vulnerable, hospital capacity).",
+      "role": "premise",
+      "epistemic_status": "interpretation",
+      "supports": ["THESIS"],
+      "section_ref": "2. The Ethical Tension"
+    },
+    {
+      "id": "P2",
+      "statement": "Just as traffic conditions determine optimal merging strategies, empirical epidemiological conditions should determine whether masking is optional, recommended, or required.",
+      "role": "warrant",
+      "epistemic_status": "normative",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E1"],
+      "section_ref": "2. The Ethical Tension"
+    },
+    {
+      "id": "P3",
+      "statement": "The HEALTH decision tree operationalizes conditional ethics using sequential thresholds for local prevalence (>50 cases/100k weekly), personal/local vulnerability, community adoption (>60%), and indoor exposure duration (>15 minutes).",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": ["THESIS"],
+      "section_ref": "3. The HEALTH Protocol"
+    },
+    {
+      "id": "P4",
+      "statement": "Under high prevalence, universal masking is a Nash equilibrium because protection benefits outweigh comfort costs; under low prevalence, non-masking is the Nash equilibrium; transition periods create unstable mixed equilibria.",
+      "role": "inference",
+      "epistemic_status": "model",
+      "supports": ["P3", "THESIS"],
+      "section_ref": "4.2 Equilibrium Analysis"
+    },
+    {
+      "id": "P5",
+      "statement": "Partial adoption is vulnerable to health free-riders and political social exploiters, requiring risk-adjusted thresholds, transparent prevalence data, and graduated policy responses.",
+      "role": "mechanism",
+      "epistemic_status": "interpretation",
+      "supports": ["THESIS"],
+      "section_ref": "5. Stability Under Partial Adoption"
+    },
+    {
+      "id": "P6",
+      "statement": "Condition-based communication ('masks work when conditions X, Y, Z are met') avoids false dichotomies like 'freedom vs. safety' and preserves trust during policy shifts.",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "supports": ["THESIS"],
+      "section_ref": "6. Implementation Lessons"
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Public health decisions involve life-and-death stakes and deeply held bodily autonomy beliefs that make them far more charged than traffic merging.",
+      "kind": "limit",
+      "targets": ["P2"],
+      "author_response": "Acknowledges life-and-death stakes and autonomy beliefs explicitly in the introduction, while arguing the structural coordination logic still transfers.",
+      "resolution": "partially_conceded",
+      "section_ref": "Abstract"
+    },
+    {
+      "id": "K2",
+      "statement": "Strategic non-compliance for political signaling ('social exploiters') can break coordination even when empirical thresholds clearly call for masking.",
+      "kind": "undercutter",
+      "targets": ["P4", "P6"],
+      "author_response": "Proposes raising adoption requirements proportionally to the exploitation rate and pairing transparent data with graduated mandates.",
+      "resolution": "scoped",
+      "section_ref": "5.1 Exploitation Dynamics"
+    },
+    {
+      "id": "K3",
+      "statement": "The specific numerical cutoffs in the HEALTH protocol (50 cases/100k, 60% adoption, 15 minutes, alpha* ranges) are uncalibrated heuristics without empirical validation or sensitivity analysis.",
+      "kind": "limit",
+      "targets": ["P3", "P4"],
+      "author_response": null,
+      "resolution": "unaddressed",
+      "section_ref": "3. The HEALTH Protocol"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Traffic merging vs. public health coordination",
+      "kind": "analogy",
+      "summary": "Compares late-merge traffic coordination (efficiency vs. fairness, lane cutting, speed/density triggers) with public health masking (autonomy vs. welfare, free-riding, prevalence/vulnerability triggers).",
+      "illustrates": ["P2", "P5"],
+      "limitations": "Traffic merging lacks life-and-death asymmetry, ideological identity signaling, and invisible transmission lags.",
+      "section_ref": "7. Comparison with Traffic Merging"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Empirical trials showing condition-dependent mask messaging produces equal or greater polarization and lower compliance than uniform mandates or pure voluntary guidance.",
+      "targets": ["P6", "THESIS"],
+      "outcome_status": "untested",
+      "section_ref": "6.1 Communication Strategy"
+    },
+    {
+      "criterion": "Epidemiological data demonstrating that the >50 cases/100k weekly or >15-minute indoor thresholds fail to separate high-risk from low-risk transmission regimes for airborne pathogens.",
+      "targets": ["P3"],
+      "outcome_status": "untested",
+      "section_ref": "3. The HEALTH Protocol"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "HEALTH protocol",
+      "definition": "A six-stage conditional decision tree—Hazard assessment, Exposure duration, Adoption rates, Local vulnerability, Transmission risk, Health decision—governing whether masking is optional, recommended, or required.",
+      "section_ref": "3. The HEALTH Protocol"
+    },
+    {
+      "term": "Health exploiters",
+      "definition": "Non-maskers who free-ride on the transmission reduction provided by others' masking, generating disproportionate negative externalities in vulnerable communities.",
+      "section_ref": "5.1 Exploitation Dynamics"
+    },
+    {
+      "term": "Social exploiters",
+      "definition": "Individuals engaging in strategic non-compliance for political signaling, undermining community trust and coordination.",
+      "section_ref": "5.1 Exploitation Dynamics"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Public health mask-wearing creates a coordination problem structurally analogous to traffic merging, where optimal behavior depends on empirical conditions.",
+      "status": "model",
+      "basis": "Structural analogy drawn between payoff matrices of traffic flow and disease transmission.",
+      "check": "Compare equilibrium structures and externalized costs in empirical traffic studies versus epidemiological mask-adoption models.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "Under high disease prevalence, universal masking is a Nash equilibrium because individual protection benefits outweigh comfort and social costs.",
+      "status": "model",
+      "evidence_kind": "illustrative",
+      "basis": "Qualitative payoff analysis without an explicit mathematical payoff matrix.",
+      "check": "Formalize the payoff function with empirical infection probabilities and mask disutility to verify whether universal masking is strictly dominant at high prevalence.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "Critical adoption thresholds are approximately alpha* = 0.4-0.5 in high-risk conditions, 0.6-0.7 in medium-risk conditions, and 0.8-0.9 in low-risk conditions.",
+      "status": "guess",
+      "evidence_kind": "illustrative",
+      "basis": "Stated as approximate ranges without derivation, simulation, or empirical citation.",
+      "check": "Run agent-based or SIR-coupled game-theoretic simulations to determine whether critical adoption thresholds match these ranges.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Traffic merging exhibits critical adoption thresholds of 30-70% while public health masking exhibits thresholds of 40-90%.",
+      "status": "needs-source",
+      "basis": "Presented in the comparison table without citation to empirical traffic or epidemiological studies.",
+      "check": "Check cited or external literature on late-merge compliance thresholds and mask-mandate tipping points.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Condition-based public health messaging and automatic prevalence triggers reduce polarization while balancing individual autonomy and collective welfare.",
+      "status": "hypothesis",
+      "basis": "Theoretical expectation from conditional ethics and adaptive regulation.",
+      "check": "Test condition-based versus uniform messaging in randomized survey experiments or comparative municipal policy evaluations.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "E1", "to": "P2", "relation": "illustrates" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "P3", "relation": "supports" },
+    { "from": "P5", "to": "THESIS", "relation": "supports" },
+    { "from": "P6", "to": "THESIS", "relation": "supports" },
+    { "from": "K1", "to": "P2", "relation": "qualifies" },
+    { "from": "K2", "to": "P4", "relation": "undercuts" },
+    { "from": "K3", "to": "P3", "relation": "qualifies" }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "Abstract",
+      "level": 2,
+      "voice": "author",
+      "summary": "Summarizes the conditional-ethics approach to mask-wearing and introduces the HEALTH protocol and cross-references.",
+      "point_ids": []
+    },
+    {
+      "index": 2,
+      "heading": "2. The Ethical Tension",
+      "level": 2,
+      "voice": "author",
+      "summary": "Contrasts the individual autonomy and collective welfare perspectives and proposes a condition-dependent resolution.",
+      "point_ids": ["P1", "P2"]
+    },
+    {
+      "index": 3,
+      "heading": "3. The HEALTH Protocol",
+      "level": 2,
+      "voice": "author",
+      "summary": "Presents the six-step ASCII decision tree mapping prevalence, vulnerability, adoption, and exposure duration to mask rules.",
+      "point_ids": ["P3"]
+    },
+    {
+      "index": 4,
+      "heading": "4. Game-Theoretic Analysis",
+      "level": 2,
+      "voice": "author",
+      "summary": "Outlines wearer/non-wearer payoffs, high/low/mixed equilibria, and critical adoption threshold ranges.",
+      "point_ids": ["P4"]
+    },
+    {
+      "index": 5,
+      "heading": "5. Stability Under Partial Adoption",
+      "level": 2,
+      "voice": "author",
+      "summary": "Examines health and social exploitation dynamics and proposes risk-adjusted thresholds, transparency, and graduated responses.",
+      "point_ids": ["P5"]
+    },
+    {
+      "index": 6,
+      "heading": "6. Implementation Lessons",
+      "level": 2,
+      "voice": "author",
+      "summary": "Recommends condition-based messaging, health apps/sensors, and adaptive regulations with sunset clauses.",
+      "point_ids": ["P6"]
+    },
+    {
+      "index": 7,
+      "heading": "7. Comparison with Traffic Merging",
+      "level": 2,
+      "voice": "author",
+      "summary": "Tabulates structural parallels between traffic merging and public health coordination, plus governance/communication takeaways.",
+      "point_ids": ["P2"]
+    },
+    {
+      "index": 8,
+      "heading": "9. Conclusion",
+      "level": 2,
+      "voice": "author",
+      "summary": "Concludes that condition-dependent protocols can dissolve apparent conflicts between individual rights and collective responsibilities.",
+      "point_ids": []
+    }
+  ],
   "citations": [],
   "cross_references": {
     "responds_to": [],
-    "see_also": [],
+    "see_also": [
+      {
+        "label": "The Late Merge Problem",
+        "relation": "builds_on",
+        "section_ref": "Abstract"
+      },
+      {
+        "label": "The Climate Action Decision Protocol",
+        "relation": "complements",
+        "section_ref": "Abstract"
+      },
+      {
+        "label": "The Evolution of Social Compassion",
+        "relation": "related_game_theory",
+        "section_ref": "7. Comparison with Traffic Merging"
+      }
+    ],
     "mentions_missing_works": []
   },
   "source": {
@@ -55,7 +334,7 @@
   },
   "schema_feedback": {
     "fit_rating": "clean",
-    "notes": "TODO: Record any schema friction or deficiencies observed during parsing.",
+    "notes": "Fits the essay schema cleanly. Note that the source essay.md has corrupted section headings around lines 35 and 245-247 (missing '## 1. Introduction' and '## 8. Policy Implications' due to broken inline link text) and was left untouched per ingest rules.",
     "deficiencies": [],
     "unmapped_elements": []
   }

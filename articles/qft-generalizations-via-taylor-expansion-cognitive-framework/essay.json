@@ -5,39 +5,480 @@
   "subtitle": null,
   "authors": [],
   "in_language": "en",
-  "date_created": "2026-12-19",
+  "date_created": "2025-07-03",
   "date_updated": "2026-12-19",
   "classification": {
-    "type": "essay",
-    "mode": "argumentative",
+    "type": "technical",
+    "secondary_types": [
+      "essay",
+      "reference"
+    ],
+    "mode": "expository",
     "voice": "author",
     "persona": null,
+    "audience": "particle physicists and scientific ML practitioners",
+    "framing_device": null,
     "numbering": "roman",
     "ledger": "required",
-    "math": false,
-    "code_languages": [],
+    "math": true,
+    "code_languages": [
+      "python"
+    ],
     "lifecycle": "ingested",
     "content_flags": []
   },
-  "abstract": "TODO: Replace with 2-4 sentence summary after parsing extracted.txt.",
-  "one_line_summary": "TODO: Replace with single-sentence catalog summary.",
-  "central_question": null,
-  "topics": [],
-  "tags": [],
+  "abstract": "This technical exposition organizes generalizations of quantum field theory through a Taylor-expansion taxonomy, contrasting established frameworks (Effective Field Theory, Higgs EFT, and Chiral Perturbation Theory) with speculative extensions such as non-commutative QFT. It reviews power-counting domains, experimental bounds from LHC Run 2 and low-energy meson physics, and Wilson-coefficient correlation structures in SMEFT. Finally, it outlines how neural-network amplitude regression, Gaussian-process global fits, and symbolic regression accelerate high-dimensional EFT parameter inference while noting extrapolation and interpretability risks.",
+  "one_line_summary": "A systematic survey of QFT generalizations as power-series expansions, pairing established EFT and ChPT bounds with speculative non-commutative QFT and ML fitting workflows.",
+  "central_question": "How can established and speculative extensions of quantum field theory be systematically classified by their expansion parameters, convergence domains, experimental constraints, and machine-learning inference workflows?",
+  "topics": [
+    "quantum-field-theory",
+    "effective-field-theory",
+    "particle-physics",
+    "machine-learning",
+    "non-commutative-geometry"
+  ],
+  "tags": [
+    "qft",
+    "effective-field-theory",
+    "smeft",
+    "higgs-eft",
+    "chiral-perturbation-theory",
+    "wilson-coefficients",
+    "non-commutative-qed",
+    "moyal-product",
+    "neural-network-regression",
+    "gaussian-processes"
+  ],
   "thesis": {
-    "statement": "TODO: Extract primary thesis statement.",
+    "statement": "Viewing quantum field theory extensions through a systematic Taylor-expansion framework clarifies their domains of validity, experimental constraints, and correlation structures, while machine learning accelerates global Wilson-coefficient inference without replacing convergence and physical grounding.",
     "epistemic_status": "interpretation",
-    "qualifiers": [],
-    "underlying_assumptions": []
+    "qualifiers": [
+      "Asymptotic series (such as perturbative QED/QCD and large-N expansions) do not converge in the strict Taylor sense.",
+      "Not all physics can be captured by local Taylor expansions; non-perturbative and UV-complete effects lie outside the expansion radius."
+    ],
+    "underlying_assumptions": [
+      "Low-energy physics below a cutoff scale Lambda can be organized by local operator dimensions or small dimensionless ratios.",
+      "Experimental precision measurements can meaningfully constrain correlated subsets of Wilson coefficients."
+    ]
   },
-  "points": [],
-  "counterpoints": [],
-  "examples": [],
-  "falsifiers": [],
-  "definitions": [],
-  "claims": [],
-  "argument_graph": [],
-  "sections": [],
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Effective Field Theory systematically extends the Standard Model Lagrangian with higher-dimension operators suppressed by powers of a new-physics scale Lambda, valid for E << Lambda.",
+      "role": "premise",
+      "epistemic_status": "fact",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [],
+      "section_ref": "I. Mathematical Framework and Established Physics",
+      "source_quote": "The Standard Model Lagrangian can be systematically extended with higher-dimension operators"
+    },
+    {
+      "id": "P2",
+      "statement": "QFT expansions fall into distinct convergence classes—asymptotic coupling series, derivative expansions, and 1/N expansions—each with a characteristic breakdown scale.",
+      "role": "definition",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "P1"
+      ],
+      "section_ref": "I. Mathematical Framework and Established Physics",
+      "source_quote": "Not all physics can be captured by Taylor expansions, and convergence must be carefully analyzed in each case."
+    },
+    {
+      "id": "P3",
+      "statement": "Higgs EFT and Chiral Perturbation Theory demonstrate the empirical power of systematic operator expansions, with LHC Run 2 constraining dimension-6 Higgs operators to the TeV scale and ChPT matching pion scattering lengths to sub-percent precision.",
+      "role": "sub_thesis",
+      "epistemic_status": "fact",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "P1"
+      ],
+      "section_ref": "II. Concrete Example 1: Higgs Effective Field Theory (Established)",
+      "source_quote": "EFT and χPT demonstrate the power of systematic expansions with clear convergence properties and experimental validation."
+    },
+    {
+      "id": "P4",
+      "statement": "Speculative frameworks such as non-commutative QFT fit into the same expansion taxonomy via the Moyal star-product expansion in theta, though they currently lack experimental evidence.",
+      "role": "sub_thesis",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "P2"
+      ],
+      "section_ref": "IV. Concrete Example 3: Non-Commutative QFT (Plausible/Speculative)",
+      "source_quote": "Theoretically motivated by string theory, but no experimental evidence."
+    },
+    {
+      "id": "P5",
+      "statement": "Because gauge symmetries, flavor symmetries, and shared observables induce strong correlations among SMEFT Wilson coefficients, global multi-channel fits are required to disentangle individual operators.",
+      "role": "mechanism",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "P3"
+      ],
+      "section_ref": "VII. Comparative Analysis and Summary",
+      "source_quote": "Individual extraction requires multiple channels"
+    },
+    {
+      "id": "P6",
+      "statement": "Neural-network amplitude regression and Gaussian-process Bayesian optimization can reduce global EFT fit evaluations by two orders of magnitude, provided training data quality and extrapolation bounds are controlled.",
+      "role": "prescription",
+      "epistemic_status": "estimate",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "P5"
+      ],
+      "section_ref": "VII. Comparative Analysis and Summary",
+      "source_quote": "Traditional χ² fit: ~10⁴ likelihood evaluations; ML-enhanced fit: ~10² likelihood evaluations"
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Perturbative QED, QCD, and large-N expansions are asymptotic series rather than convergent Taylor series, so 'Taylor expansion' is only a loose organizing metaphor.",
+      "kind": "limit",
+      "targets": [
+        "THESIS",
+        "P2"
+      ],
+      "author_response": "The text explicitly distinguishes asymptotic series from convergent derivative expansions in Section 1.2 and notes convergence limitations in Section VI.",
+      "resolution": "conceded",
+      "section_ref": "I. Mathematical Framework and Established Physics"
+    },
+    {
+      "id": "K2",
+      "statement": "Quantitative experimental bounds, LHC/FCC projections, and ML speedup figures are presented without bibliographic citations to specific ATLAS/CMS, PDG, or ML-EFT papers.",
+      "kind": "limit",
+      "targets": [
+        "P3",
+        "P6"
+      ],
+      "author_response": null,
+      "resolution": "unaddressed",
+      "section_ref": "II. Concrete Example 1: Higgs Effective Field Theory (Established)"
+    },
+    {
+      "id": "K3",
+      "statement": "Machine-learning surrogates for EFT fitting face dangerous extrapolation errors outside the training region, interpretability trade-offs, and unquantified systematic uncertainties.",
+      "kind": "limit",
+      "targets": [
+        "P6"
+      ],
+      "author_response": "The author lists training data quality, interpretability, systematic uncertainty, and extrapolation as explicit challenges in Section 7.4.",
+      "resolution": "conceded",
+      "section_ref": "VII. Comparative Analysis and Summary"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Higgs EFT Dimension-6 Self-Coupling Shift",
+      "kind": "case_study",
+      "summary": "Shows how O_H shifts the trilinear Higgs self-coupling by 3 c_H v^2 / Lambda^2 (~17% for c_H=1, Lambda=1 TeV) relative to HL-LHC and FCC-hh sensitivities.",
+      "illustrates": [
+        "P3"
+      ],
+      "limitations": "Tree-level parameterization without NLO SMEFT loop corrections.",
+      "section_ref": "II. Concrete Example 1: Higgs Effective Field Theory (Established)"
+    },
+    {
+      "id": "E2",
+      "title": "Chiral Perturbation Theory Pion-Pion Scattering",
+      "kind": "empirical",
+      "summary": "Compares NNLO ChPT prediction a_0^0 = 0.219(3) against experimental pion-pion scattering length 0.220(5) below the rho-meson scale.",
+      "illustrates": [
+        "P3"
+      ],
+      "limitations": "Breaks down near sqrt(s) ~ 1.2 GeV.",
+      "section_ref": "III. Concrete Example 2: Chiral Perturbation Theory (Established)"
+    },
+    {
+      "id": "E3",
+      "title": "Non-Commutative QED Moyal Expansion",
+      "kind": "formal_derivation",
+      "summary": "Expands the Moyal star-product in theta^{mu nu} to obtain a vertex correction in NC-QED and compares against Lamb-shift and synchrotron bounds.",
+      "illustrates": [
+        "P4"
+      ],
+      "limitations": "Assumes theta^{0i} = 0 and predicts an unobservably small g-2 shift (~10^-24).",
+      "section_ref": "IV. Concrete Example 3: Non-Commutative QFT (Plausible/Speculative)"
+    },
+    {
+      "id": "E4",
+      "title": "SMEFTAnalyzer Python Pseudocode",
+      "kind": "pseudocode",
+      "summary": "Sketches a Python class combining a trained neural-network amplitude surrogate with a Gaussian-process Bayesian optimizer for global Wilson-coefficient fits.",
+      "illustrates": [
+        "P6"
+      ],
+      "limitations": "Illustrative pseudocode stub, not a runnable implementation.",
+      "section_ref": "VII. Comparative Analysis and Summary"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Observation of new resonances or non-local dynamics below scale Lambda where the local operator expansion fails to converge.",
+      "targets": [
+        "P1"
+      ],
+      "outcome_status": "untested",
+      "evidence": null,
+      "section_ref": "I. Mathematical Framework and Established Physics"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Wilson Coefficients (c_i^(d))",
+      "definition": "Dimensionless couplings multiplying higher-dimension operators O_i^(d) / Lambda^(d-4) in an effective field theory Lagrangian.",
+      "section_ref": "I. Mathematical Framework and Established Physics"
+    },
+    {
+      "term": "Moyal Star-Product",
+      "definition": "Non-commutative product f * g = f exp((i/2) d_mu theta^{mu nu} d_nu) g used to formulate QFT on non-commutative spacetime.",
+      "section_ref": "IV. Concrete Example 3: Non-Commutative QFT (Plausible/Speculative)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Current LHC constraints place the new-physics scale Lambda >= 1-10 TeV for most SMEFT operators.",
+      "status": "needs-source",
+      "basis": "Standard collider-phenomenology range cited without a specific global-fit reference.",
+      "check": "Verify against recent ATLAS/CMS Run 2 SMEFT global-fit papers.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "LHC Run 2 (139 fb^-1) bounds |c_H/Lambda^2| < 0.15 TeV^-2, |c_HW/Lambda^2| < 0.05 TeV^-2, and |c_HB/Lambda^2| < 0.08 TeV^-2.",
+      "status": "needs-source",
+      "basis": "Specific numerical bounds stated without citation to an experimental combination.",
+      "check": "Check ATLAS/CMS Run 2 Higgs coupling combination papers.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "Chiral Perturbation Theory predicts pion-pion scattering length a_0^0 = 0.219(3) at NNLO, matching the experimental value 0.220(5).",
+      "status": "needs-source",
+      "basis": "Well-known ChPT benchmark quoted without citation (e.g., Colangelo, Gasser, Leutwyler).",
+      "check": "Verify against published NNLO ChPT and E865/NA48 experimental results.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Non-commutative QFT is theoretically motivated by string theory but currently has no experimental evidence.",
+      "status": "fact",
+      "basis": "Accurate characterization of the phenomenological status of non-commutative spacetime.",
+      "check": "Review PDG and precision-QED searches for Lorentz/non-commutative violation.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Neural-network amplitude regression speeds up EFT evaluation by 10^3-10^4x and reduces global fit evaluations from ~10^4 to ~10^2.",
+      "status": "estimate",
+      "evidence_kind": "illustrative",
+      "basis": "Order-of-magnitude benchmark estimate without specifying the underlying process or dimensionality.",
+      "check": "Benchmark surrogate vs. Monte Carlo evaluation counts on a concrete SMEFT likelihood.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Operator-dimension expansion provides the core organizing principle."
+    },
+    {
+      "from": "P2",
+      "to": "THESIS",
+      "relation": "defines",
+      "warrant": "Classifies expansions by parameter and convergence behavior."
+    },
+    {
+      "from": "P3",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Higgs EFT and ChPT provide empirical validation."
+    },
+    {
+      "from": "P4",
+      "to": "THESIS",
+      "relation": "supports",
+      "warrant": "Shows the taxonomy extends to speculative BSM frameworks."
+    },
+    {
+      "from": "P5",
+      "to": "P6",
+      "relation": "supports",
+      "warrant": "Correlated high-dimensional parameter spaces motivate ML surrogates."
+    },
+    {
+      "from": "K1",
+      "to": "THESIS",
+      "relation": "qualifies",
+      "warrant": "Asymptotic series are not convergent Taylor series."
+    },
+    {
+      "from": "E1",
+      "to": "P3",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "E2",
+      "to": "P3",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "E3",
+      "to": "P4",
+      "relation": "illustrates",
+      "warrant": null
+    },
+    {
+      "from": "E4",
+      "to": "P6",
+      "relation": "illustrates",
+      "warrant": null
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "diagram",
+      "title": "Flowchart: Systematic EFT Construction",
+      "language": null,
+      "summary": "Six-step ASCII flowchart from identifying degrees of freedom and symmetries through power counting, operator basis construction, UV matching, observable calculation, and experimental fitting.",
+      "runnable": false,
+      "section_ref": "VII. Comparative Analysis and Summary"
+    },
+    {
+      "kind": "pseudocode",
+      "title": "SMEFTAnalyzer ML Fitting Class",
+      "language": "python",
+      "summary": "Python pseudocode stub pairing a trained neural network for fast amplitude prediction with a Gaussian process for Bayesian global fitting.",
+      "runnable": false,
+      "section_ref": "VII. Comparative Analysis and Summary"
+    }
+  ],
+  "tables": [
+    {
+      "title": "Summary Table: QFT Expansion Frameworks",
+      "columns": [
+        "Framework",
+        "Expansion Parameter",
+        "Convergence Radius",
+        "Current Experimental Status",
+        "Key Observable"
+      ],
+      "summary": "Compares 8 QFT expansion frameworks (QED, QCD, ChPT, HQET, Higgs EFT, SMEFT, Non-commutative QFT, Large-N QCD) by parameter, convergence, bounds, and observables.",
+      "row_count": 8,
+      "section_ref": "VII. Comparative Analysis and Summary"
+    }
+  ],
+  "procedures": [
+    {
+      "title": "Systematic EFT Construction",
+      "mode_or_level": "research workflow",
+      "steps": [
+        "Identify degrees of freedom and symmetries.",
+        "Choose power-counting scheme by identifying small parameters and scaling dimensions.",
+        "Construct operator basis and remove redundancies via equations of motion and integration by parts.",
+        "Match to UV theory to calculate Wilson coefficients and run to low energy scale.",
+        "Compute observables organized by power counting including loop corrections.",
+        "Fit to experimental data to extract low-energy constants and assess convergence."
+      ],
+      "section_ref": "VII. Comparative Analysis and Summary"
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "I. Mathematical Framework and Established Physics",
+      "level": 2,
+      "summary": "Introduces the SMEFT Lagrangian expansion and classifies perturbative, derivative, and large-N expansions.",
+      "point_ids": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "index": 2,
+      "heading": "II. Concrete Example 1: Higgs Effective Field Theory (Established)",
+      "level": 2,
+      "summary": "Reviews dimension-6 Higgs operators, LHC Run 2 bounds, HL-LHC/FCC projections, and Higgs self-coupling shifts.",
+      "point_ids": [
+        "P3"
+      ]
+    },
+    {
+      "index": 3,
+      "heading": "III. Concrete Example 2: Chiral Perturbation Theory (Established)",
+      "level": 2,
+      "summary": "Presents low-energy QCD expansion, pion-pion scattering amplitude breakdown at ~1.2 GeV, and precision tests.",
+      "point_ids": [
+        "P3"
+      ]
+    },
+    {
+      "index": 4,
+      "heading": "IV. Concrete Example 3: Non-Commutative QFT (Plausible/Speculative)",
+      "level": 2,
+      "summary": "Expands the Moyal star-product in theta, derives NC-QED vertex corrections, and summarizes experimental bounds.",
+      "point_ids": [
+        "P4"
+      ]
+    },
+    {
+      "index": 5,
+      "heading": "V. Systematic Classification of QFT Extensions",
+      "level": 2,
+      "summary": "Categorizes QFT extensions into established, plausible, and highly speculative tiers.",
+      "point_ids": [
+        "P2",
+        "P4"
+      ]
+    },
+    {
+      "index": 6,
+      "heading": "VI. Conclusions",
+      "level": 2,
+      "summary": "Summarizes empirical successes, future collider prospects, and convergence limitations of Taylor-style expansions.",
+      "point_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "index": 7,
+      "heading": "VII. Comparative Analysis and Summary",
+      "level": 2,
+      "summary": "Provides an 8-framework comparison table, EFT construction flowchart, Higgs-gauge correlation matrix, and ML fitting overview.",
+      "point_ids": [
+        "P5",
+        "P6"
+      ]
+    }
+  ],
   "citations": [],
   "cross_references": {
     "responds_to": [],
@@ -55,7 +496,7 @@
   },
   "schema_feedback": {
     "fit_rating": "clean",
-    "notes": "TODO: Record any schema friction or deficiencies observed during parsing.",
+    "notes": "The v1.1.0 tables, artifacts, and procedures fields map the EFT comparison table, ASCII flowchart, Python pseudocode, and 6-step construction workflow cleanly.",
     "deficiencies": [],
     "unmapped_elements": []
   }

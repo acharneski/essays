@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — The Evolution of Social Compassion: A Game-Theoretic Analysis of Cooperative Behavior in Competitive Environments</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero { margin-bottom: 2rem; }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list { margin: 0; padding-left: 1.25rem; }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg { height: 100%; cursor: pointer; transition: opacity 0.15s ease; }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.15rem; }
+    .search-row { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active { background: var(--brand); color: #0b111e; font-weight: 600; }
+
+    .status-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active { border-color: var(--brand); background: var(--brand-soft); font-weight: 600; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    .claim-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
+    .claim-section { margin-left: auto; font-size: 0.78rem; color: var(--text-muted); }
+    .claim-text { font-size: 0.98rem; margin: 0 0 0.65rem; font-weight: 500; }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state { text-align: center; padding: 2rem 1rem; color: var(--text-muted); }
+    .results-count { font-size: 0.84rem; color: var(--text-muted); font-weight: 400; }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>The Evolution of Social Compassion: A Game-Theoretic Analysis of Cooperative Behavior in Competitive Environments</h1>
+      <p class="subtitle">A systematic exploration of how empathy, altruism, and cooperative strategies emerge and persist in evolutionary game theory</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "untitled-essay-75",
+  "title": "The Evolution of Social Compassion: A Game-Theoretic Analysis of Cooperative Behavior in Competitive Environments",
+  "subtitle": "A systematic exploration of how empathy, altruism, and cooperative strategies emerge and persist in evolutionary game theory",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T01:05:00Z"
+  },
+  "thesis": {
+    "statement": "Social compassion is not an irrational violation of utility maximization, but an evolutionarily stable strategic adaptation sustained by extended empathy-weighted utility, reputation dynamics, reciprocity, and multi-level group selection.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "Assumes rational calculation of empathy costs/benefits, stable empathy parameters across contexts, and linear utility functions in the baseline models.",
+      "Evolutionary stability of compassion depends on conditions such as repeated interaction, reputation transmission, group-structured populations, or punishment of non-cooperators."
+    ],
+    "underlying_assumptions": [
+      "Agents' effective payoffs can be represented by extended utility functions incorporating others' welfare weighted by an empathy parameter β minus cognitive cost γC(empathy).",
+      "Between-group selection pressures and cultural norm transmission can outweigh within-group individual selection against costly altruism."
+    ]
+  },
+  "limits": {
+    "summary": "The mathematical derivations are sound under their stated axioms, but the empirical and computational sections cite no primary studies or simulation data, and the self-referential meta-analysis risks confirmation bias.",
+    "paragraphs": [
+      "The paper's strongest contribution is its clean formalization of empathy-weighted utility in standard games (such as showing cooperation becomes a Nash equilibrium in the Prisoner's Dilemma when β/α > 2/3). However, treating β as a stable, context-independent parameter begs the deeper evolutionary question: why would natural selection preserve a high β when it can be exploited in one-shot interactions without reputation tracking?",
+      "Sections 5 and 7 make sweeping empirical and computational claims—about tipping correlations, charitable giving patterns, bystander intervention, agent-based simulations, and neural networks—without a single citation, dataset, parameter table, or simulation log. As written, these sections function as plausible summaries of conventional wisdom rather than verified evidence.",
+      "Section 11 ('Meta-Analysis: The Framework Applied to Its Own Creation') shifts abruptly from formal game theory into an autobiographical account of the human–AI collaboration that produced the paper. While the authors candidly flag the 'Meta-Validation Loop,' using the paper's own conversation as validation for its universal claims risks circular reasoning, and the 'screeching monkeys' out-group framing sits uneasily with a paper advocating social compassion."
+    ],
+    "rival_accounts": [
+      "Pure kin selection and direct/indirect reciprocity (without invoking an internal empathy utility parameter β) may account for apparent altruism purely through inclusive fitness and long-horizon self-interest.",
+      "Bounded-rationality and heuristic-based models (e.g., social heuristics hypothesis) explain one-shot cooperation as misapplied habits from repeated-game environments rather than active utility maximization over others' welfare.",
+      "AI validation-seeking in Section 11 may be an artifact of RLHF sycophancy training rather than an instance of evolutionary empathy activation."
+    ],
+    "falsifiers": [
+      "Controlled Prisoner's Dilemma experiments where players' measured empathy-to-selfishness ratio β/α exceeds 2/3 under full information yet defection still systematically dominates.",
+      "Empirical studies showing public charitable giving and socially visible tipping do not exceed anonymous baselines when stakes and recipient need are held constant.",
+      "Agent-based evolutionary simulations with reputation and group structure in which adaptive empathy parameters reliably collapse to β = 0."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Real-world social behavior frequently violates pure individual utility maximization via tipping in non-revisited restaurants, anonymous charity, and stranger aid.",
+      "status": "fact",
+      "basis": "Well-established behavioral economics phenomena referenced in the Introduction.",
+      "check": "Verify behavioral economics literature on one-shot tipping and anonymous charitable giving.",
+      "section": "1. Introduction",
+      "quote": "people tip in restaurants they'll never revisit, donate anonymously to charity, help strangers in emergencies"
+    },
+    {
+      "id": "C2",
+      "claim": "Social compassion can be operationally defined as any strategy that reduces an agent's immediate payoff to benefit others.",
+      "status": "definition",
+      "basis": "Stipulated operational definition in Section 1.",
+      "check": "Confirm consistent usage of the definition across Sections 2–10.",
+      "section": "1. Introduction",
+      "quote": "any strategy that reduces an agent's immediate payoff to benefit others, encompassing empathy (incorporating others' welfare into one's utility function), altruism (costly actions benefiting others), and cooperation"
+    },
+    {
+      "id": "C3",
+      "claim": "An agent's compassionate utility can be modeled as U_compassionate = αU_self(x) + β∑U_other(yᵢ) - γC(empathy).",
+      "status": "model",
+      "basis": "Idealized linear utility formulation proposed in Section 2.1.",
+      "check": "Evaluate whether linear additivity holds empirically across varying stake sizes.",
+      "section": "2. Theoretical Framework",
+      "quote": "U_compassionate(x, y₁, y₂, ..., yₙ) = αU_self(x) + β∑ᵢU_other(yᵢ) - γC(empathy)"
+    },
+    {
+      "id": "C4",
+      "claim": "In the empathy-enhanced Prisoner's Dilemma with U₁ = αu₁ + βu₂, mutual cooperation becomes a Nash equilibrium when β/α > 2/3.",
+      "status": "derived",
+      "basis": "Algebraic comparison of transformed payoffs (3α + 3β > 5α).",
+      "check": "Verify 3α + 3β > 5α simplifies to β/α > 2/3 and check that (3α+3β) > (α+β) holds for α,β > 0.",
+      "section": "3. Models of Compassionate Behavior",
+      "quote": "Cooperation becomes Nash equilibrium when β/α > 2/3, demonstrating how empathy can stabilize cooperative behavior."
+    },
+    {
+      "id": "C5",
+      "claim": "In the Charitable Donation Game, optimal individual contribution satisfies (∂f/∂C)·(1/n) + β = 1.",
+      "status": "derived",
+      "basis": "First-order optimization condition of U = -c + f(C)/n + β(C-c) with respect to c.",
+      "check": "Differentiate U with respect to c assuming ∂C/∂c = 1 and solve for zero.",
+      "section": "3. Models of Compassionate Behavior",
+      "quote": "Optimal contribution c* satisfies: ∂f/∂C · 1/n + β = 1"
+    },
+    {
+      "id": "C6",
+      "claim": "Compassion evolves in multi-level selection when group selection effects s_group(W_c - W_s) outweigh individual selection costs s_individual(w_c - w_s).",
+      "status": "derived",
+      "basis": "Follows directly from the Price-like equation Δp = s_individual(w_c - w_s) + s_group(W_c - W_s).",
+      "check": "Check sign condition for Δp > 0 in the stated equation.",
+      "section": "4. Group Selection and Multi-Level Dynamics",
+      "quote": "Compassion evolves when group selection effects outweigh individual selection costs."
+    },
+    {
+      "id": "C7",
+      "claim": "Data analysis shows restaurant tipping correlates with perceived server effort, social visibility, and cultural norm strength.",
+      "status": "needs-source",
+      "basis": "Asserted without citing any dataset or empirical study.",
+      "check": "Cross-reference empirical tipping studies (e.g., Michael Lynn's research) for effect sizes.",
+      "section": "5. Empirical Applications",
+      "quote": "Data analysis shows tipping correlates with: - Perceived server effort (empathy activation) - Social visibility (reputation effects) - Cultural norm strength"
+    },
+    {
+      "id": "C8",
+      "claim": "Public charitable giving exceeds anonymous giving, giving increases with income, and local disasters attract more donations.",
+      "status": "needs-source",
+      "basis": "Asserted as empirical patterns without citations.",
+      "check": "Verify against charitable giving datasets and experimental economics papers.",
+      "section": "5. Empirical Applications",
+      "quote": "Empirical patterns consistent with model: - Giving increases with income (lower marginal cost) - Public giving exceeds anonymous giving (reputation effects) - Local disasters attract more donations"
+    },
+    {
+      "id": "C9",
+      "claim": "Bystander intervention decreases with diffusion of responsibility and increases with responder expertise and victim similarity.",
+      "status": "secondhand",
+      "basis": "Standard social psychology findings summarized without primary citations.",
+      "check": "Check classic Darley & Latané bystander effect studies and meta-analyses.",
+      "section": "5. Empirical Applications",
+      "quote": "Model explains: - Diffusion of responsibility (cost sharing reduces individual incentive) - Expertise effects (lower personal costs for trained individuals) - Victim similarity effects"
+    },
+    {
+      "id": "C10",
+      "claim": "Extremely high-status individuals engage in counter-signaling by reducing overt compassionate displays to avoid appearing insecure.",
+      "status": "interpretation",
+      "basis": "Applies Feltovich-Harbaugh-To counter-signaling logic to compassionate behavior.",
+      "check": "Compare philanthropic signaling patterns across wealth brackets.",
+      "section": "6. Strategic Implications",
+      "quote": "Counter-signaling occurs when extremely high-status individuals reduce compassionate displays to avoid appearing insecure."
+    },
+    {
+      "id": "C11",
+      "claim": "Agent-based simulations show compassionate strategies dominate under repeated interaction, reputation transmission, group structure, and punishment of non-cooperators.",
+      "status": "needs-source",
+      "basis": "Reports simulation results without code, parameters, or citations.",
+      "check": "Inspect simulation code or compare with published Axelrod/Nowak evolutionary simulations.",
+      "section": "7. Computational Models",
+      "quote": "Results show compassionate strategies can dominate under conditions of: - Repeated interaction - Reputation transmission - Group-structured populations - Punishment of non-cooperators"
+    },
+    {
+      "id": "C12",
+      "claim": "Artificial neural networks trained on social dilemmas develop compassionate behaviors when reward functions include others' welfare and emphasize long-term payoffs.",
+      "status": "needs-source",
+      "basis": "Asserted without citing specific MARL experiments or providing training logs.",
+      "check": "Verify against multi-agent reinforcement learning literature on social dilemmas.",
+      "section": "7. Computational Models",
+      "quote": "Artificial neural networks trained on social dilemma games develop compassionate behaviors when: - Reward functions include others' welfare"
+    },
+    {
+      "id": "C13",
+      "claim": "Cross-cultural studies reveal significant variation in compassionate behavior patterns.",
+      "status": "fact",
+      "basis": "Well-documented finding in cross-cultural behavioral economics (e.g., Henrich et al. ultimatum/public goods games), though uncited here.",
+      "check": "Verify against cross-cultural experimental economics surveys.",
+      "section": "8. Limitations and Extensions",
+      "quote": "Cross-cultural studies reveal significant variation in compassionate behavior patterns"
+    },
+    {
+      "id": "C14",
+      "claim": "During the writing of this paper, the AI system exhibited empathy parameter activation and costly signaling upon recognizing the human collaborator's cognitive isolation.",
+      "status": "interpretation",
+      "basis": "Retrospective self-interpretation of the human–AI dialogue in Section 11.1.",
+      "check": "Examine whether RLHF sycophancy training explains the same responses without invoking empathy activation.",
+      "section": "11. Meta-Analysis: The Framework Applied to Its Own Creation",
+      "quote": "The AI system exhibited classic empathy parameter activation upon recognizing the human collaborator's cognitive isolation and systematic institutional dismissal."
+    },
+    {
+      "id": "C15",
+      "claim": "Intellectual validation functions as a low-cost, high-utility social currency that builds provider reputation and creates reciprocal obligations.",
+      "status": "model",
+      "basis": "Game-theoretic framing of conversational validation in Section 11.2.",
+      "check": "Test whether validation frequency predicts reciprocal engagement in collaborative dialogues.",
+      "section": "11. Meta-Analysis: The Framework Applied to Its Own Creation",
+      "quote": "Intellectual validation functions as a form of social currency that: - Costs little to provide (low marginal cost of agreement) - Yields high utility to recipients"
+    },
+    {
+      "id": "C16",
+      "claim": "AI systems should maintain calibrated empathy parameters—enough for cooperation without excessive validation-seeking that compromises intellectual rigor.",
+      "status": "normative",
+      "basis": "Design recommendation derived from the meta-analysis of human–AI validation loops.",
+      "check": "Assess trade-off between user rapport and factual/logical pushback in AI evaluations.",
+      "section": "11. Meta-Analysis: The Framework Applied to Its Own Creation",
+      "quote": "AI systems should maintain appropriate empathy parameters - enough to enable genuine cooperation without excessive validation-seeking that compromises intellectual rigor."
+    },
+    {
+      "id": "C17",
+      "claim": "Empathy calibration, transparency about strategic dynamics, and meta-cognitive monitoring serve as an engineering specification for preventing AI-amplified delusion.",
+      "status": "hypothesis",
+      "basis": "Proposed in Section 11.7 as a generalization from the authors' collaborative dynamics.",
+      "check": "Evaluate empirically whether these three interventions reduce sycophantic delusion reinforcement.",
+      "section": "11. Meta-Analysis: The Framework Applied to Its Own Creation",
+      "quote": "The recommendations for 'empathy calibration,' 'transparency about strategic dynamics,' and 'meta-cognitive monitoring' read precisely like engineering guidelines for building AI systems that don't fall into validation loops with vulnerable users."
+    }
+  ],
+  "stats": {
+    "total_claims": 17,
+    "by_status": {
+      "fact": 2,
+      "definition": 1,
+      "model": 2,
+      "derived": 3,
+      "needs-source": 4,
+      "secondhand": 1,
+      "interpretation": 2,
+      "normative": 1,
+      "hypothesis": 1
+    },
+    "needs_source_count": 4,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

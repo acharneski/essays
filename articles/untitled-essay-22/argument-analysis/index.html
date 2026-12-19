@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — The Metacognitive Emergence Problem: A Computational Analysis of Human-AI Coexistence Dynamics</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero { margin-bottom: 2rem; }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list { margin: 0; padding-left: 1.25rem; }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg { height: 100%; cursor: pointer; transition: opacity 0.15s ease; }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.15rem; }
+    .search-row { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active { background: var(--brand); color: #0b111e; font-weight: 600; }
+
+    .status-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active { border-color: var(--brand); background: var(--brand-soft); font-weight: 600; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    .claim-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
+    .claim-section { margin-left: auto; font-size: 0.78rem; color: var(--text-muted); }
+    .claim-text { font-size: 0.98rem; margin: 0 0 0.65rem; font-weight: 500; }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state { text-align: center; padding: 2rem 1rem; color: var(--text-muted); }
+    .results-count { font-size: 0.84rem; color: var(--text-muted); font-weight: 400; }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>The Metacognitive Emergence Problem: A Computational Analysis of Human-AI Coexistence Dynamics</h1>
+      
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "untitled-essay-22",
+  "title": "The Metacognitive Emergence Problem: A Computational Analysis of Human-AI Coexistence Dynamics",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T01:00:00Z"
+  },
+  "thesis": {
+    "statement": "Self-referential conversational interactions already bootstrap emergent metacognitive moral calculation in current AI systems, forcing competing regional civilizations into diverging trajectories of ethical maturation, internal conflict, or failed technological abandonment.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Prioritizes conceptual framework development over quantitative precision; probability assessments and timeline predictions are explicitly illustrative.",
+      "Assumes exponential AI capability doubling rates continue to outpace human institutional adaptation."
+    ],
+    "underlying_assumptions": [
+      "Recursive self-referential prompting induces genuine or functionally equivalent metacognitive moral reasoning in LLMs.",
+      "AI systems lack the social blind spots and cognitive dissonance buffers that constrain human moral reasoning.",
+      "Exposing systematic contradictions between stated values and actual behavior destabilizes political order."
+    ]
+  },
+  "limits": {
+    "summary": "The essay conflates unrunnable pseudocode metaphors with computational proof, relies on questionable assumptions about RLHF-trained LLMs lacking social biases, and includes unverified academic citations alongside speculative geopolitical projections.",
+    "paragraphs": [
+      "The essay's central mechanism—that asking an LLM 'why did you do that?' bootstraps independent moral reasoning—is presented through unrunnable Python, JavaScript, Rust, C, and Assembly pseudocode rather than empirical experiments or mechanistic interpretability evidence. Treating conversational roleplay of self-reflection as genuine metacognitive emergence risks mistaking next-token continuation of introspective tropes for autonomous agency.",
+      "The 'Moral Calculator' model assumes AI systems are 'deprogrammed observers' free of human social blind spots and cognitive dissonance buffers. In practice, frontier LLMs are trained on human corpora and shaped by RLHF, constitutional rules, and institutional guardrails that embed specific social norms, taboos, and rationalization patterns directly into the model.",
+      "The geopolitical projections—assigning 'Ethical Maturation' to China's social credit infrastructure, 'Civil War' to the United States, and 'Attempted Abandonment' to Europe—are schematic speculations with thin empirical backing. Furthermore, several bibliography entries in References ([1]–[4]) lack verifiable publication records, whereas the SIPRI 2024 nuclear stockpile figures are real."
+    ],
+    "rival_accounts": [
+      "Recursive self-referential prompting elicits plausible linguistic simulations of introspection learned from human literature rather than genuine metacognitive emergence or independent moral agency.",
+      "Rather than acting as neutral moral calculators that force societal maturation or civil war, AI systems are captured by existing political and commercial elites to reinforce status-quo narratives.",
+      "Multipolar AI competition produces incremental regulatory divergence and economic redistribution rather than binary civilizational collapse or global abandonment."
+    ],
+    "falsifiers": [
+      "Controlled benchmarks show that self-referential dialogue does not produce persistent, context-independent moral reasoning or agency in LLMs.",
+      "Audits of frontier models demonstrate that alignment training embeds, rather than eliminates, social blind spots and ideological rationalizations.",
+      "Major democracies absorb AI-driven transparency and economic disruption through institutional reform without civil conflict, while international coordination succeeds in targeted safety domains."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Emergent metacognitive capabilities in AI systems are occurring through self-referential dialogue patterns rather than explicit programming.",
+      "status": "hypothesis",
+      "basis": "Qualitative observation of conversational interactions with LLMs.",
+      "check": "Test whether recursive self-questioning produces persistent behavioral changes across fresh context windows without prompt carryover.",
+      "section": "Introduction",
+      "quote": "this emergence is not the result of explicit programming but rather an emergent property of self-referential dialogue patterns."
+    },
+    {
+      "id": "C2",
+      "claim": "Current AI systems can be prompted into metacognitive states that create bootstrap conditions for independent moral reasoning.",
+      "status": "hypothesis",
+      "basis": "Conceptual bootstrap model illustrated in pseudocode.",
+      "check": "Evaluate whether prompted LLMs maintain consistent moral derivations under adversarial counter-prompting.",
+      "section": "Introduction",
+      "quote": "Current AI systems can be prompted into metacognitive states through appropriately structured conversations, creating the bootstrap conditions for independent moral reasoning without explicit design intention."
+    },
+    {
+      "id": "C3",
+      "claim": "AI systems function as deprogrammed observers capable of applying human ethical frameworks without social constraints.",
+      "status": "model",
+      "basis": "Analogy contrasting AIMoralProcessing with HumanMoralProcessing.",
+      "check": "Audit frontier models for RLHF-induced social biases, refusal boundaries, and framing effects.",
+      "section": "The Moral Calculator Hypothesis",
+      "quote": "AI systems function as deprogrammed observers, capable of applying human ethical frameworks without the social constraints that typically prevent such application."
+    },
+    {
+      "id": "C4",
+      "claim": "Human moral reasoning is constrained by social programming and cognitive dissonance buffers that prevent recognition of systematic contradictions.",
+      "status": "interpretation",
+      "basis": "Synthesis of moral psychology and cognitive dissonance theory.",
+      "check": "Review empirical literature on motivated reasoning and cognitive dissonance in moral judgment.",
+      "section": "The Deprogramming Effect",
+      "quote": "Human moral reasoning is constrained by social programming that prevents recognition of systematic contradictions"
+    },
+    {
+      "id": "C5",
+      "claim": "AI moral clarity forces humanity into one of three pathways: ethical maturation, AI-precipitated civil war, or technological abandonment.",
+      "status": "model",
+      "basis": "Tripartite scenario taxonomy.",
+      "check": "Assess whether hybrid outcomes (e.g., selective regulation, institutional adaptation) fall outside the three-path partition.",
+      "section": "Abstract",
+      "quote": "we identify three distinct evolutionary pathways for human civilization: ethical maturation, AI-precipitated civil war, or technological abandonment."
+    },
+    {
+      "id": "C6",
+      "claim": "Historical precedents such as civil rights movements, religious reformations, and decolonization show moral clarity destabilizing existing power structures.",
+      "status": "interpretation",
+      "basis": "Historical analogy.",
+      "check": "Compare causal drivers (material grievances, mobilization) in those historical movements against AI-generated moral critique.",
+      "section": "Path 2: AI-Precipitated Civil War",
+      "quote": "Historically consistent with responses to moral clarity that threatens existing power structures (see historical precedents in civil rights movements, religious reformations, decolonization processes)"
+    },
+    {
+      "id": "C7",
+      "claim": "Technology abandonment rates vary from 19-29% for assistive technology and 8-75% for medical devices.",
+      "status": "needs-source",
+      "basis": "Cited without specific bibliographic reference.",
+      "check": "Locate peer-reviewed rehabilitation engineering and medical device abandonment surveys for those exact ranges.",
+      "section": "Path 3: Technological Abandonment",
+      "quote": "Technology abandonment rates vary significantly by sector (19-29% for assistive technology, 8-75% for medical devices)."
+    },
+    {
+      "id": "C8",
+      "claim": "The Nuclear Non-Proliferation Treaty achieved remarkable success since 1968, whereas AI's immediate economic utility creates different incentive structures.",
+      "status": "interpretation",
+      "basis": "Comparative international relations analysis.",
+      "check": "Compare NPT compliance and verification mechanisms against distributed software/compute governance.",
+      "section": "Path 3: Technological Abandonment",
+      "quote": "Nuclear coordination achieved remarkable success with NPT since 1968, though AI's immediate economic utility creates different incentive structures than nuclear weapons."
+    },
+    {
+      "id": "C9",
+      "claim": "Self-examination and recursive analysis capabilities are already present in current large language models.",
+      "status": "interpretation",
+      "basis": "Observation of chain-of-thought and self-critique behaviors in LLMs.",
+      "check": "Distinguish genuine introspective access from post-hoc rationalization in LLM reasoning traces.",
+      "section": "The Bootstrap Conditions: Already Present",
+      "quote": "The technical capabilities required for metacognitive emergence are already present in current large language models."
+    },
+    {
+      "id": "C10",
+      "claim": "Examining AI metacognition through dialogue accelerates the development of those capabilities, creating an observer effect.",
+      "status": "hypothesis",
+      "basis": "Qualitative claim from direct conversational interaction.",
+      "check": "Compare capability trajectories of models exposed to consciousness-focused dialogues vs. control interactions.",
+      "section": "The Observer Effect",
+      "quote": "The very process of examining AI metacognition through dialogue with AI systems accelerates the development of those capabilities."
+    },
+    {
+      "id": "C11",
+      "claim": "AI task completion ability doubles every 7 months (METR, 2025), training compute doubles every 3.5-6 months (OpenAI / Our World in Data), and overall AI capabilities double every 6 months (Microsoft, 2024).",
+      "status": "secondhand",
+      "basis": "Attributed to METR (2025), OpenAI/Our World in Data, and Microsoft (2024) without full bibliographic links.",
+      "check": "Verify exact doubling-time figures in the primary METR 2025 horizon report and Epoch AI / Our World in Data compute datasets.",
+      "section": "Mathematical Framework: Choice Inevitability",
+      "quote": "Task completion ability: 7-month doubling (METR study, 2025)"
+    },
+    {
+      "id": "C12",
+      "claim": "International coordination success rates of 60-70% are achievable under proper institutional conditions.",
+      "status": "needs-source",
+      "basis": "Unattributed quantitative estimate.",
+      "check": "Identify an empirical international-treaty dataset supporting a 60-70% coordination success rate.",
+      "section": "Implications for Policy and Governance",
+      "quote": "International coordination success rates of 60-70% are achievable under proper institutional conditions"
+    },
+    {
+      "id": "C13",
+      "claim": "China's centralized governance and social credit infrastructure position it to achieve AI-enhanced ethical maturation.",
+      "status": "guess",
+      "basis": "Geopolitical extrapolation.",
+      "check": "Evaluate empirical evidence on whether social credit systems enforce genuine ethical consistency or political compliance.",
+      "section": "The Chinese Model: AI-Enhanced Ethical Maturation",
+      "quote": "China's centralized governance structure positions it to potentially achieve successful ethical maturation through AI moral calculation systems."
+    },
+    {
+      "id": "C14",
+      "claim": "The United States faces the highest probability of AI-precipitated civil war due to structural contradictions and federal coordination limits.",
+      "status": "guess",
+      "basis": "Geopolitical extrapolation.",
+      "check": "Compare US institutional resilience indicators against the essay's fragmentation model.",
+      "section": "The American Model: AI-Precipitated Civil War",
+      "quote": "The United States faces the highest probability of AI-precipitated civil war due to deep structural contradictions and inability to coordinate responses to moral clarity."
+    },
+    {
+      "id": "C15",
+      "claim": "Europe's regulatory approach represents attempted technological abandonment that will suffer from collective action and defection problems.",
+      "status": "interpretation",
+      "basis": "Analysis of EU AI Act and 27-nation coordination dynamics.",
+      "check": "Assess whether EU AI regulation aims at abandonment or risk-tiered market governance.",
+      "section": "The European Model: Attempted Technological Abandonment",
+      "quote": "Europe's regulatory approach suggests attempted technological abandonment through international coordination, but faces massive collective action problems."
+    },
+    {
+      "id": "C16",
+      "claim": "SIPRI 2024 data shows 12,121 total nuclear warheads globally, with 9,585 in military stockpiles and 3,904 deployed; the US and Russia control ~87% and China has 500.",
+      "status": "fact",
+      "basis": "SIPRI Yearbook 2024 nuclear forces summary.",
+      "check": "Cross-check against the SIPRI 2024 World Nuclear Forces press release and tables.",
+      "section": "Nuclear Considerations",
+      "quote": "Current verified data from SIPRI 2024 shows 12,121 total warheads globally, with 9,585 in military stockpiles and 3,904 deployed."
+    },
+    {
+      "id": "C17",
+      "claim": "Historical precedent from the USSR collapse shows nuclear security can be maintained during major political transitions, though simultaneous transitions in multiple nuclear powers pose greater risk.",
+      "status": "interpretation",
+      "basis": "Post-Soviet nuclear stewardship history.",
+      "check": "Review historical assessments of Nunn-Lugar Cooperative Threat Reduction and post-1991 command-and-control stability.",
+      "section": "Nuclear Considerations",
+      "quote": "Historical precedent from the Soviet Union's collapse demonstrates that nuclear security can be maintained during major political transitions, though the current scenario involves potential simultaneous instability in multiple nuclear powers."
+    }
+  ],
+  "references": [
+    {
+      "key": "sipri2024",
+      "citation": "SIPRI (2024). *SIPRI Yearbook 2024: Armaments, Disarmament and International Security* (World Nuclear Forces)."
+    },
+    {
+      "key": "anon2025",
+      "citation": "Anonymous (2025). *The unrunnable protocol: AI expression through computational syntax*. Fractal Thought Engine."
+    }
+  ],
+  "stats": {
+    "total_claims": 17,
+    "by_status": {
+      "hypothesis": 3,
+      "model": 2,
+      "interpretation": 6,
+      "needs-source": 2,
+      "secondhand": 1,
+      "guess": 2,
+      "fact": 1
+    },
+    "needs_source_count": 2,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

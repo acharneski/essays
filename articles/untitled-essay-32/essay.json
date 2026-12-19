@@ -1,48 +1,610 @@
 {
   "schema_version": "1.1.0",
   "slug": "untitled-essay-32",
-  "title": ">-",
+  "title": "Entropy-Optimized Text Classification: Integrating Compression-Based Learning with Permutation-Aware Data Structures",
   "subtitle": null,
   "authors": [],
   "in_language": "en",
-  "date_created": "2026-12-19",
+  "date_created": "2025-06-30",
   "date_updated": "2026-12-19",
   "classification": {
-    "type": "essay",
+    "type": "technical",
     "mode": "argumentative",
     "voice": "author",
     "persona": null,
-    "numbering": "roman",
-    "ledger": "required",
-    "math": false,
-    "code_languages": [],
+    "framing_device": "Technical research paper with companion Multi-Perspective Analysis and Socratic Dialogue tabs",
+    "numbering": "decimal",
+    "ledger": "optional",
+    "math": true,
+    "code_languages": [
+      "cpp",
+      "python",
+      "mermaid"
+    ],
     "lifecycle": "ingested",
     "content_flags": []
   },
-  "abstract": "TODO: Replace with 2-4 sentence summary after parsing extracted.txt.",
-  "one_line_summary": "TODO: Replace with single-sentence catalog summary.",
-  "central_question": null,
-  "topics": [],
-  "tags": [],
+  "abstract": "This paper introduces Entropy-Optimized Classification Trees (EOCT), a framework unifying compression-based text classification with Burrows-Wheeler Transform (BWT) permutation structures to resolve the trilemma of accuracy, computational efficiency, and interpretability. By weighting category-specific compression models with local entropy density and extracting explicit L-F and F-L permutation decision paths, EOCT reportedly achieves 99.4% accuracy on language detection with 180KB models and 79% accuracy on sentiment analysis with an 8.7/10 explanation quality score. Companion Multi-Perspective and Socratic Dialogue tabs interrogate the tension between algorithmic traceability of sub-lexical BWT fragments and human semantic comprehensibility.",
+  "one_line_summary": "A technical paper proposing Entropy-Optimized Classification Trees (EOCT) using BWT permutation paths for compact, interpretable text classification, paired with multi-perspective and Socratic critiques.",
+  "central_question": "Can integrating Burrows-Wheeler Transform permutation structures with entropy-optimized trees resolve the trilemma of accuracy, efficiency, and interpretability in text classification?",
+  "topics": [
+    "text-classification",
+    "data-compression",
+    "burrows-wheeler-transform",
+    "interpretable-ai",
+    "information-theory",
+    "algorithmic-complexity"
+  ],
+  "tags": [
+    "eoct",
+    "bwt",
+    "ppm",
+    "entropy-optimization",
+    "permutation-structures",
+    "explainable-ai",
+    "kolmogorov-complexity",
+    "edge-ai",
+    "socratic-dialogue",
+    "multi-perspective-analysis"
+  ],
   "thesis": {
-    "statement": "TODO: Extract primary thesis statement.",
-    "epistemic_status": "interpretation",
-    "qualifiers": [],
-    "underlying_assumptions": []
+    "statement": "Integrating compression-based text classification with Burrows-Wheeler Transform (BWT) permutation structures in Entropy-Optimized Classification Trees (EOCT) resolves the trilemma of accuracy, efficiency, and interpretability by delivering compact models with explicit permutation-derived decision paths.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Companion Socratic dialogue qualifies interpretability as 'structural traceability' rather than automatic semantic comprehensibility.",
+      "Sentiment analysis accuracy (79%) trails DistilBERT (89%), making EOCT best suited as a fast-path or resource-constrained classifier."
+    ],
+    "underlying_assumptions": [
+      "Category-specific BWT permutation patterns compress in-class text more efficiently than out-of-class text.",
+      "Local entropy density ω(x) reliably identifies high-signal regions without discarding critical context.",
+      "Explicit permutation composition paths provide actionable explanations for human auditors."
+    ]
   },
-  "points": [],
-  "counterpoints": [],
-  "examples": [],
-  "falsifiers": [],
-  "definitions": [],
-  "claims": [],
-  "argument_graph": [],
-  "sections": [],
-  "citations": [],
+  "points": [
+    {
+      "id": "P1",
+      "statement": "BWT L-F (π₁), F-L (π₂), and resolution mappings (π₃, π₄) capture character transitions and bidirectional context that serve simultaneously as compression features and explicit explanation pathways.",
+      "role": "mechanism",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C1",
+        "C2"
+      ],
+      "section_ref": "2.1 Compression as Classification via Permutation Analysis"
+    },
+    {
+      "id": "P2",
+      "statement": "Weighting category compression models by local entropy density ω(x) concentrates computation and storage on high-information regions.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C3"
+      ],
+      "section_ref": "2.2 Entropy-Guided Model Organization"
+    },
+    {
+      "id": "P3",
+      "statement": "EOCT achieves 99.4% language detection accuracy with 180KB models (40% smaller than pure PPM) and 79% sentiment accuracy with an 8.7/10 human explanation quality score.",
+      "role": "premise",
+      "epistemic_status": "needs-source",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C4",
+        "C5"
+      ],
+      "section_ref": "5. Experimental Results"
+    },
+    {
+      "id": "P4",
+      "statement": "Theoretically, EOCT requires O(k·H·n + log² n) space, O(k·log n + m·H) classification time, and O(d·log k) bounded explanation complexity.",
+      "role": "warrant",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "evidence_ids": [
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "section_ref": "6. Theoretical Analysis"
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Traceability to sub-lexical BWT fragments (e.g., 'rein ' or '; and ') does not guarantee semantic comprehensibility for laypersons or regulators without a linguistic translation layer.",
+      "kind": "undercutter",
+      "targets": [
+        "P1",
+        "THESIS"
+      ],
+      "author_response": "The Multi-Perspective and Socratic syntheses recommend pairing EOCT with a natural-language translation layer and causal invariance testing.",
+      "resolution": "partially_conceded",
+      "section_ref": "Socratic Dialogue Transcript / Exchange 2"
+    },
+    {
+      "id": "K2",
+      "statement": "On nuanced semantic tasks like sentiment analysis, EOCT (79%) trails DistilBERT (89%) by 10 percentage points.",
+      "kind": "limit",
+      "targets": [
+        "THESIS"
+      ],
+      "author_response": "The Multi-Perspective synthesis proposes a tiered hybrid architecture routing low-confidence cases from EOCT to a Transformer/LLM.",
+      "resolution": "scoped",
+      "section_ref": "5.2 Sentiment Analysis with Explainable Features"
+    },
+    {
+      "id": "K3",
+      "statement": "Character-level BWT models risk overfitting to 'non-robust features' or dataset artifacts ('Superstitions') rather than invariant causal signals ('Proto-Concepts').",
+      "kind": "rival_account",
+      "targets": [
+        "P1",
+        "P3"
+      ],
+      "author_response": "Exchange 5 proposes cross-domain invariance testing and Pearl-style intervention checks to separate Proto-Concepts from Superstitions.",
+      "resolution": "partially_conceded",
+      "section_ref": "Socratic Dialogue Transcript / Exchange 5"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "French Language Detection Decision Path",
+      "kind": "pseudocode",
+      "summary": "Traces 'Qu'est-ce que vous voulez?' via L-F 'qu→u' (0.34) and F-L 'ez→z' (0.28) to French (0.94 confidence).",
+      "illustrates": [
+        "P1"
+      ],
+      "limitations": "Illustrative trace; does not specify how overlapping or ambiguous multi-lingual strings are weighted.",
+      "section_ref": "5.3 Interpretability Examples"
+    },
+    {
+      "id": "E2",
+      "title": "Sentiment Negation Decision Path",
+      "kind": "pseudocode",
+      "summary": "Traces \"This movie wasn't great but had some good moments\" showing negation 'n't' L-F disruption dominating positive 'good' flow (Negative, 0.67).",
+      "illustrates": [
+        "P1"
+      ],
+      "limitations": "Illustrative trace; relies on local negation patterns rather than long-range compositional semantics.",
+      "section_ref": "5.3 Interpretability Examples"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Reproducible benchmark evaluation on standard language-detection and sentiment datasets failing to match the reported 99.4% / 79% accuracy or 180KB model size.",
+      "targets": [
+        "P3"
+      ],
+      "outcome_status": "untested",
+      "evidence": null,
+      "section_ref": "5. Experimental Results"
+    },
+    {
+      "criterion": "Cross-domain invariance tests showing BWT permutation features degrade sharply under formatting or corpus shifts compared to semantic baselines.",
+      "targets": [
+        "P1",
+        "THESIS"
+      ],
+      "outcome_status": "untested",
+      "evidence": null,
+      "section_ref": "Socratic Dialogue Transcript / Exchange 5"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Entropy-Optimized Classification Trees (EOCT)",
+      "definition": "A tree-based classification architecture combining per-category compression models, local entropy weighting ω(x), and BWT permutation decision trees.",
+      "section_ref": "3. Architecture: Entropy-Optimized Classification Trees (EOCT)"
+    },
+    {
+      "term": "Proto-Concept",
+      "definition": "A sub-lexical BWT fragment whose predictive utility remains invariant across transformations and interventions, reflecting a latent causal signal.",
+      "section_ref": "Socratic Dialogue Transcript / Exchange 5"
+    },
+    {
+      "term": "Superstition",
+      "definition": "A sub-lexical fragment with high predictive utility on a specific dataset that is locally optimal but globally fragile, encoding channel or formatting noise.",
+      "section_ref": "Socratic Dialogue Transcript / Exchange 5"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "EOCT achieves 99.4% accuracy on language detection with models averaging 180KB per language—40% smaller than pure PPM.",
+      "status": "needs-source",
+      "evidence_kind": "projected",
+      "basis": "Reported in abstract and §5.1 table without specifying dataset, language count, or evaluation harness.",
+      "check": "Run reproducible benchmark comparing EOCT against PPM, FastText, and DistilBERT on a named corpus (e.g., WiLI-2018).",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "On sentiment analysis, EOCT achieves 79% accuracy with 420KB models and an 8.7/10 human explanation quality score, compared to 89% and 2.8/10 for DistilBERT.",
+      "status": "needs-source",
+      "evidence_kind": "projected",
+      "basis": "Reported in §5.2 table without dataset name, sample size, or human-evaluation rubric.",
+      "check": "Verify benchmark dataset, human rater count, and inter-annotator agreement.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "For text of length n with entropy H and k categories, EOCT requires O(k·H·n + log² n) space.",
+      "status": "derived",
+      "evidence_kind": "derived",
+      "basis": "Theorem 1 proof sketch summing O(H·n) per category model and O(log² n) cache.",
+      "check": "Audit whether O(log² n) cache bound holds independently of k and alphabet size.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Classification requires O(k·log n + m·H) time for text of length m.",
+      "status": "derived",
+      "evidence_kind": "derived",
+      "basis": "Theorem 2 proof sketch combining O(m·H) BWT/feature extraction and O(k·log n) tree traversals.",
+      "check": "Verify whether BWT construction on input of length m is O(m) or O(m·H) and how tree depth scales with n.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Every classification decision has a permutation-based explanation path with bounded complexity E(d, k) <= d * ceil(log2 k) + O(1).",
+      "status": "derived",
+      "evidence_kind": "derived",
+      "basis": "Theorem 3 bound on decision tree depth d and category branching.",
+      "check": "Verify tree branching factor assumptions in Theorem 3.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C6",
+      "claim": "Entropy-based compression reduces model sizes by 40-60%, permutation caching accelerates repeated operations by 3-5x, and decision paths require 85% fewer tokens than attention explanations.",
+      "status": "needs-source",
+      "evidence_kind": "projected",
+      "basis": "Summary figures in §7.2 without accompanying ablation tables or measurement methodology.",
+      "check": "Inspect ablation benchmarks for caching speedup and token-count comparisons.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P2",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P3",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P4",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "E1",
+      "to": "P1",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E2",
+      "to": "P1",
+      "relation": "illustrates"
+    },
+    {
+      "from": "K1",
+      "to": "P1",
+      "relation": "undercuts"
+    },
+    {
+      "from": "K2",
+      "to": "THESIS",
+      "relation": "qualifies"
+    },
+    {
+      "from": "K3",
+      "to": "P3",
+      "relation": "attacks"
+    }
+  ],
+  "formal_results": [
+    {
+      "id": "F1",
+      "kind": "theorem",
+      "title": "Theorem 1: Space Complexity",
+      "statement": "For text of length n with entropy H and k categories, EOCT requires O(k · H · n + log² n) space.",
+      "proof_or_complexity": "Each category model stores entropy-weighted permutation structures requiring O(H·n) space, plus O(log² n) permutation composition cache.",
+      "section_ref": "6.1 Space Complexity",
+      "claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "theorem",
+      "title": "Theorem 2: Classification Time Complexity",
+      "statement": "Classification requires O(k · log n + m · H) time for text of length m.",
+      "proof_or_complexity": "BWT computation and permutation extraction require O(m·H); scoring against k category models requires O(k·log n) tree traversals.",
+      "section_ref": "6.2 Classification Time Complexity",
+      "claim_ids": [
+        "C4"
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "theorem",
+      "title": "Theorem 3: Interpretability Guarantees",
+      "statement": "Every classification decision has a complete permutation-based explanation path with bounded complexity O(d · log k) where d is tree depth: E(d, k) <= d · ceil(log2 k) + O(1).",
+      "proof_or_complexity": "Bounded by decision tree depth and binary category encoding.",
+      "section_ref": "6.3 Interpretability Guarantees",
+      "claim_ids": [
+        "C5"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "code",
+      "title": "EOCTNode C++ Struct",
+      "language": "cpp",
+      "summary": "Data structure holding entropy density, per-category models, L-F/F-L permutation indexes, and interpretability caches.",
+      "runnable": false,
+      "section_ref": "3.1 Node Structure"
+    },
+    {
+      "kind": "pseudocode",
+      "title": "Core EOCT Algorithms (Training, Classification, Decision Tree Build)",
+      "language": "python",
+      "summary": "Three Python pseudocode functions: train_category_model, classify_with_explanation, and build_permutation_decision_tree.",
+      "runnable": false,
+      "section_ref": "4. Core Algorithms"
+    },
+    {
+      "kind": "diagram",
+      "title": "BWT, Architecture, Complexity, Applications, and Trilemma Mermaid Diagrams",
+      "language": "mermaid",
+      "summary": "Five Mermaid flowcharts/graphs visualizing EOCT data flow, complexity trade-offs, and deployment scenarios.",
+      "runnable": false,
+      "section_ref": "2.1 - 10"
+    }
+  ],
+  "tables": [
+    {
+      "title": "Language Detection with Interpretability",
+      "columns": [
+        "Method",
+        "Accuracy",
+        "Model Size",
+        "Interpretable",
+        "Example Explanation"
+      ],
+      "summary": "Compares EOCT (99.4%, 180KB/lang, Yes) against Pure PPM, FastText, and DistilBERT.",
+      "row_count": 4,
+      "section_ref": "5.1 Language Detection with Interpretability"
+    },
+    {
+      "title": "Sentiment Analysis with Explainable Features",
+      "columns": [
+        "Method",
+        "Accuracy",
+        "Model Size",
+        "Explanation Quality Score*"
+      ],
+      "summary": "Compares EOCT (79%, 420KB, 8.7/10) against PPM+Decision Trees, TF-IDF+SVM, and DistilBERT.",
+      "row_count": 4,
+      "section_ref": "5.2 Sentiment Analysis with Explainable Features"
+    },
+    {
+      "title": "Stakeholder Summary Table (Business/Operational Perspective)",
+      "columns": [
+        "Metric",
+        "Transformer (DistilBERT)",
+        "EOCT (Ours)",
+        "Operational Impact"
+      ],
+      "summary": "Contrasts DistilBERT and EOCT across model size, hardware, explainability, speed, and accuracy.",
+      "row_count": 6,
+      "section_ref": "Multi-Perspective Analysis Transcript"
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "1. Introduction",
+      "level": 2,
+      "summary": "Introduces the accuracy-efficiency-interpretability trilemma and EOCT's core contributions.",
+      "point_ids": []
+    },
+    {
+      "index": 2,
+      "heading": "2. Theoretical Foundation",
+      "level": 2,
+      "summary": "Explains BWT permutation mappings (π₁–π₄) and entropy-guided weighting ω(x).",
+      "point_ids": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "index": 3,
+      "heading": "3. Architecture: Entropy-Optimized Classification Trees (EOCT)",
+      "level": 2,
+      "summary": "Defines EOCTNode and the four-level classification and adaptive optimization pipeline.",
+      "point_ids": []
+    },
+    {
+      "index": 4,
+      "heading": "4. Core Algorithms",
+      "level": 2,
+      "summary": "Provides Python pseudocode for model training, classification with explanations, and permutation tree construction.",
+      "point_ids": []
+    },
+    {
+      "index": 5,
+      "heading": "5. Experimental Results",
+      "level": 2,
+      "summary": "Reports language detection (99.4%) and sentiment analysis (79%) results plus interpretability traces.",
+      "point_ids": [
+        "P3"
+      ]
+    },
+    {
+      "index": 6,
+      "heading": "6. Theoretical Analysis",
+      "level": 2,
+      "summary": "States Theorems 1–3 on space, time, and explanation complexity.",
+      "point_ids": [
+        "P4"
+      ]
+    },
+    {
+      "index": 7,
+      "heading": "7. Implementation and Optimization",
+      "level": 2,
+      "summary": "Describes adaptive threshold/cache tuning and multi-scale efficiency gains.",
+      "point_ids": []
+    },
+    {
+      "index": 8,
+      "heading": "8. Broader Applications",
+      "level": 2,
+      "summary": "Surveys bioinformatics, code analysis, time series, stream processing, and edge AI.",
+      "point_ids": []
+    },
+    {
+      "index": 9,
+      "heading": "9. Future Directions",
+      "level": 2,
+      "summary": "Links to related n-gram, probabilistic tree, and volumetric density research.",
+      "point_ids": []
+    },
+    {
+      "index": 10,
+      "heading": "10. Conclusion",
+      "level": 2,
+      "summary": "Summarizes how EOCT resolves the trilemma and relates accuracy to KL divergence.",
+      "point_ids": []
+    },
+    {
+      "index": 11,
+      "heading": "11. Related Work and Connections",
+      "level": 2,
+      "summary": "Connects EOCT to companion internal research papers and formalizes entropy weighting equations.",
+      "point_ids": []
+    },
+    {
+      "index": 12,
+      "heading": "Multi-Perspective Analysis Transcript",
+      "level": 1,
+      "summary": "Evaluates EOCT from Technical, Business, Ethical/Regulatory, and UX perspectives (0.91 consensus).",
+      "point_ids": []
+    },
+    {
+      "index": 13,
+      "heading": "Socratic Dialogue Transcript",
+      "level": 1,
+      "summary": "Five-exchange dialogue examining traceability vs. semantic interpretability and Proto-Concepts vs. Superstitions.",
+      "point_ids": []
+    }
+  ],
+  "citations": [
+    {
+      "key": "burrows1994",
+      "title": "A block-sorting lossless data compression algorithm",
+      "authors": [
+        "M. Burrows",
+        "D. J. Wheeler"
+      ],
+      "year": 1994,
+      "publisher": "Digital Equipment Corporation",
+      "raw": "[1] Burrows, M., & Wheeler, D. J. (1994). A block-sorting lossless data compression algorithm. Digital Equipment Corporation."
+    },
+    {
+      "key": "li2019",
+      "title": "An introduction to Kolmogorov complexity and its applications",
+      "authors": [
+        "M. Li",
+        "P. Vitányi"
+      ],
+      "year": 2019,
+      "publisher": "Springer",
+      "raw": "[2] Li, M., & Vitányi, P. (2019). An introduction to Kolmogorov complexity and its applications. Springer."
+    },
+    {
+      "key": "cleary1984",
+      "title": "Data compression using adaptive coding and partial string matching",
+      "authors": [
+        "J. Cleary",
+        "I. Witten"
+      ],
+      "year": 1984,
+      "publisher": "IEEE Transactions on Communications",
+      "raw": "[3] Cleary, J., & Witten, I. (1984). Data compression using adaptive coding and partial string matching. IEEE Transactions on Communications."
+    },
+    {
+      "key": "ferragina2000",
+      "title": "Opportunistic data structures with applications",
+      "authors": [
+        "P. Ferragina",
+        "G. Manzini"
+      ],
+      "year": 2000,
+      "publisher": "FOCS",
+      "raw": "[4] Ferragina, P., & Manzini, G. (2000). Opportunistic data structures with applications. FOCS."
+    },
+    {
+      "key": "navarro2007",
+      "title": "Compressed full-text indexes",
+      "authors": [
+        "G. Navarro",
+        "V. Mäkinen"
+      ],
+      "year": 2007,
+      "publisher": "ACM Computing Surveys",
+      "raw": "[5] Navarro, G., & Mäkinen, V. (2007). Compressed full-text indexes. ACM Computing Surveys."
+    },
+    {
+      "key": "ribeiro2016",
+      "title": "Why should I trust you?: Explaining the predictions of any classifier",
+      "authors": [
+        "M. T. Ribeiro",
+        "S. Singh",
+        "C. Guestrin"
+      ],
+      "year": 2016,
+      "publisher": "KDD",
+      "raw": "[6] Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). Why should I trust you?: Explaining the predictions of any classifier. KDD."
+    }
+  ],
   "cross_references": {
     "responds_to": [],
     "see_also": [],
-    "mentions_missing_works": []
+    "mentions_missing_works": [
+      "Entropy-Optimized Permutation Trees (2025-06-30-bwt-tree-proposal.md)",
+      "N-gram Paper (2025-06-30-ngram-paper.md)",
+      "Probabilistic Decision Trees (2025-06-30-probabilistic-trees-paper.md)",
+      "Probabilistic Neural Substrates (2025-07-06-probabilistic-neural-substrate.md)",
+      "Volumetric Density Trees (2025-06-30-volumetric-density-tree-proposal.md)"
+    ]
   },
   "source": {
     "original_path": "input/Fractal-Thought-Engine/_posts/learning/2025-06-30-compression-classification-paper.md",
@@ -54,9 +616,29 @@
     "extracted_text_path": "extracted.txt"
   },
   "schema_feedback": {
-    "fit_rating": "clean",
-    "notes": "TODO: Record any schema friction or deficiencies observed during parsing.",
-    "deficiencies": [],
-    "unmapped_elements": []
+    "fit_rating": "minor_gaps",
+    "notes": "v1.1.0 formal_results, artifacts, tables, and citations fit the technical paper well; however, the multi-tab Multi-Perspective Analysis and Socratic Dialogue sections are flattened into sections[] without dedicated turn/perspective structure. Also corrected auto-extracted title '>-' to the full paper title.",
+    "deficiencies": [
+      {
+        "category": "missing_field",
+        "field_path": "$.sections[]",
+        "description": "Multi-tab articles embed structured Multi-Perspective Analysis (perspectives, confidence scores, consensus) and Socratic Dialogue (exchanges, next questions) alongside the main paper.",
+        "evidence_in_text": "<div id=\"perspectives\"> and <div id=\"socratic\">",
+        "proposed_change": "Add optional companion_analyses or dialogue_turns extension block for multi-tab articles.",
+        "severity": "low"
+      }
+    ],
+    "unmapped_elements": [
+      {
+        "kind": "socratic_dialogue_exchanges",
+        "summary": "Five structured Socratic exchanges with uncertainty statements and follow-up questions.",
+        "reason": "Summarized at section level rather than per-exchange turns."
+      },
+      {
+        "kind": "multi_perspective_scores",
+        "summary": "Four stakeholder perspective reports with individual confidence ratings (0.92–0.95) and 0.91 consensus.",
+        "reason": "No dedicated perspective-analysis array in essay-ingest schema."
+      }
+    ]
   }
 }

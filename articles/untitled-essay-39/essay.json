@@ -1,43 +1,253 @@
 {
   "schema_version": "1.1.0",
   "slug": "untitled-essay-39",
-  "title": ">-",
+  "title": "Differentiable Basis Transform Trust-Region Dropout: A Universal Framework for Adaptive Regularization",
   "subtitle": null,
-  "authors": [],
+  "authors": [
+    {
+      "name": "Andrew Simms",
+      "role": "author"
+    },
+    {
+      "name": "AI Co-Author (Pipeline Transcripts)",
+      "role": "ai-co-author",
+      "disclosure": "Includes a mathematical paper plus appended Brainstorm, Multi-Perspective Analysis, and PyTorch Tutorial tabs."
+    }
+  ],
   "in_language": "en",
-  "date_created": "2026-12-19",
-  "date_updated": "2026-12-19",
+  "date_created": "2025-07-09",
+  "date_updated": "2025-07-09",
   "classification": {
-    "type": "essay",
-    "mode": "argumentative",
+    "type": "technical",
+    "secondary_types": ["essay", "guide"],
+    "mode": "formal",
     "voice": "author",
     "persona": null,
-    "numbering": "roman",
-    "ledger": "required",
-    "math": false,
-    "code_languages": [],
+    "framing_device": "Tabbed multi-format bundle combining a mathematical ML paper, brainstorming transcript, multi-perspective analysis, and PyTorch implementation tutorial.",
+    "numbering": "decimal",
+    "ledger": "optional",
+    "math": true,
+    "code_languages": ["Python"],
     "lifecycle": "ingested",
     "content_flags": []
   },
-  "abstract": "TODO: Replace with 2-4 sentence summary after parsing extracted.txt.",
-  "one_line_summary": "TODO: Replace with single-sentence catalog summary.",
-  "central_question": null,
-  "topics": [],
-  "tags": [],
+  "abstract": "This technical paper proposes Differentiable Basis Transform Trust-Region Dropout (DBT-TRD), a regularization framework that couples differentiable orthogonal/semi-orthogonal transforms (FFT, DCT, PCA, wavelets) with trust-region optimization to adaptively anneal dropout rates toward zero. Coefficient energies E_k = |c_k|^2 parameterize per-coefficient dropout probabilities p_k(t) constrained by ||p(t+1) - p(t)||_2 <= Delta(t) to preserve stability during near-zero dropout decay. The bundle also explores signal demultiplexing applications alongside a brainstorming session, multi-perspective review, and a PyTorch tutorial.",
+  "one_line_summary": "Proposes combining differentiable basis transforms (FFT, DCT, PCA, wavelets) with trust-region optimization for stable, signal-aware adaptive dropout.",
+  "central_question": "How can dropout regularization be made structurally aware of underlying signal representations while remaining stable as dropout rates anneal toward zero?",
+  "topics": [
+    "machine-learning",
+    "regularization",
+    "trust-region-optimization",
+    "signal-processing",
+    "dropout"
+  ],
+  "tags": [
+    "dbt-trd",
+    "differentiable-transforms",
+    "wavelet-transform",
+    "fourier-transform",
+    "dct",
+    "pca",
+    "signal-demultiplexing",
+    "pytorch",
+    "convergence-theory",
+    "compressed-sensing"
+  ],
   "thesis": {
-    "statement": "TODO: Extract primary thesis statement.",
-    "epistemic_status": "interpretation",
-    "qualifiers": [],
-    "underlying_assumptions": []
+    "statement": "Integrating differentiable basis transforms with trust-region optimization yields a transform-agnostic adaptive dropout mechanism that aligns regularization with signal energy structure and remains stable as dropout approaches zero.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Theoretical theorems (Global Convergence and Near-Zero Stability) are stated under Lipschitz and bounded-gradient assumptions without written proofs or empirical benchmarks in the paper.",
+      "Practical scalability depends on approximating the O(d^2) Hessian in the trust-region subproblem."
+    ],
+    "underlying_assumptions": [
+      "Signal energy |c_k|^2 in a chosen differentiable basis reliably distinguishes informative components from noise.",
+      "Trust-region step constraints on dropout probabilities p(t) prevent training instability when regularization is annealed toward zero."
+    ]
   },
-  "points": [],
-  "counterpoints": [],
-  "examples": [],
-  "falsifiers": [],
-  "definitions": [],
-  "claims": [],
-  "argument_graph": [],
-  "sections": [],
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Standard dropout uses fixed or heuristic schedules blind to signal structure and can destabilize training when reduced near zero.",
+      "role": "premise",
+      "epistemic_status": "interpretation",
+      "supports": ["THESIS"],
+      "evidence_ids": [],
+      "section_ref": "1. Introduction",
+      "source_quote": "conventional dropout suffers from several theoretical and practical limitations: (1) the dropout rate is typically fixed or follows simple scheduling heuristics, (2) dropout decisions are made independently of the underlying signal structure, and (3) reducing dropout to very low values often leads to training instability"
+    },
+    {
+      "id": "P2",
+      "statement": "Transforming activations via c = T_theta(x) exposes coefficient energies E_k = |c_k|^2 that parameterize per-coefficient dropout probabilities p_k(t).",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": ["THESIS"],
+      "evidence_ids": ["E1"],
+      "section_ref": "2.1 General Differentiable Transform Framework",
+      "source_quote": "these coefficients encode structural information about the signal that can provide a principled foundation for adaptive regularization."
+    },
+    {
+      "id": "P3",
+      "statement": "Constraining ||p(t+1) - p(t)||_2 <= Delta(t) with an adaptive trust-region radius based on actual-to-predicted reduction ratio rho_k stabilizes dropout evolution.",
+      "role": "mechanism",
+      "epistemic_status": "hypothesis",
+      "supports": ["THESIS"],
+      "evidence_ids": [],
+      "section_ref": "3. Trust-Region Optimization for Dropout Control",
+      "source_quote": "This adaptive mechanism ensures that the dropout evolution remains stable while allowing rapid progress when the quadratic model is accurate."
+    },
+    {
+      "id": "P4",
+      "statement": "Under L-Lipschitz transforms and bounded-below trust-region radius, the framework converges to a stationary point and exhibits contraction near p*.",
+      "role": "warrant",
+      "epistemic_status": "conjecture",
+      "supports": ["THESIS"],
+      "evidence_ids": [],
+      "section_ref": "5. Universal Convergence Theory",
+      "source_quote": "Within the near-zero region N_epsilon, the trust-region method with transform-informed regularization maintains a contraction property"
+    },
+    {
+      "id": "P5",
+      "statement": "Transform-informed dropout can be applied to multi-domain signal demultiplexing across wireless communications, biomedical signals, and audio.",
+      "role": "sub_thesis",
+      "epistemic_status": "hypothesis",
+      "supports": ["THESIS"],
+      "evidence_ids": [],
+      "section_ref": "8. Signal Demultiplexing: A Primary Application Domain",
+      "source_quote": "Signal demultiplexing represents one of the most compelling applications of the proposed framework"
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Constructing and storing the Hessian for the trust-region subproblem requires O(d^2) memory and compute, which is intractable for large layers without Hessian-free or K-FAC approximations.",
+      "kind": "limit",
+      "targets": ["THESIS", "P3"],
+      "author_response": "Acknowledged in Section 11.3; the Multi-Perspective Analysis recommends K-FAC or Hessian-vector products.",
+      "resolution": "open",
+      "section_ref": "11.3 Memory Requirements"
+    },
+    {
+      "id": "K2",
+      "statement": "Differentiable PCA gradients via eigendecomposition/SVD become unstable or undefined when eigenvalues are degenerate.",
+      "kind": "undercutter",
+      "targets": ["P2"],
+      "author_response": "Acknowledged under numerical stability (Section 11.2) and flagged in the Multi-Perspective review.",
+      "resolution": "scoped",
+      "section_ref": "11.2 Numerical Stability"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "PyTorch BasisTransformTrustRegionDropout tutorial on synthetic data",
+      "kind": "simulation",
+      "summary": "Implements a PyTorch module with FFT/DCT spectral masking, dropout decay logging, and synthetic noise training loop.",
+      "illustrates": ["P2"],
+      "limitations": "Demonstrated on synthetic random noise rather than real benchmarks or signal-demultiplexing datasets.",
+      "section_ref": "Tutorial"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Empirical benchmarks on audio, EEG, or vision tasks show DBT-TRD fails to outperform cosine/linear dropout annealing or standard L2/weight decay at matched compute.",
+      "targets": ["THESIS", "P5"],
+      "outcome_status": "untested",
+      "section_ref": "12. Conclusion"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Near-zero region (N_epsilon)",
+      "definition": "The set of dropout probability vectors p satisfying ||p||_infinity < epsilon for small epsilon > 0.",
+      "section_ref": "5.2 Near-Zero Dropout Stability"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "For FFT and DCT, per-iteration transform complexity is O(n log n), while PCA is O(n^2) amortized and the trust-region subproblem is O(d^2).",
+      "status": "derived",
+      "evidence_kind": "derived",
+      "basis": "Standard algorithmic complexity of FFT/DCT, dense EVD, and dense quadratic subproblems.",
+      "check": "Verify operation counts for 1D FFT, dense covariance EVD, and d-dimensional Hessian model.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "Theorem 1: If Delta_min > 0 and T_theta is L-Lipschitz continuous, {p_k} converges to a stationary point of the regularized objective.",
+      "status": "conjecture",
+      "status_note": "stated as theorem without proof",
+      "basis": "Stated by analogy to standard trust-region convergence; no proof is given and T_theta with learnable theta/PCA may violate global Lipschitzness.",
+      "check": "Provide formal proof verifying bounded Hessian and Lipschitz continuity of T_theta.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "Theorem 2: Within the near-zero region N_epsilon, the trust-region method maintains a contraction ||p_{k+1} - p*||_2 <= rho ||p_k - p*||_2 with rho < 1.",
+      "status": "conjecture",
+      "status_note": "stated as theorem without proof",
+      "basis": "Stated without proof; requires local strong convexity around p* which is not established for general non-convex neural losses.",
+      "check": "Verify conditions under which the objective in p is strongly convex near p*.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "P5", "to": "THESIS", "relation": "supports" },
+    { "from": "E1", "to": "P2", "relation": "illustrates" },
+    { "from": "K1", "to": "P3", "relation": "qualifies" },
+    { "from": "K2", "to": "P2", "relation": "undercuts" }
+  ],
+  "formal_results": [
+    {
+      "id": "F1",
+      "kind": "theorem",
+      "title": "Theorem 1: Global Convergence of Transform-Informed Trust-Region Dropout",
+      "statement": "If the trust-region radius is bounded below by Delta_min > 0 and T_theta is L-Lipschitz continuous, {p_k} converges to a stationary point.",
+      "proof_or_complexity": "Unproven in text; relies on standard trust-region assumptions.",
+      "section_ref": "5.1 General Convergence Properties",
+      "claim_ids": ["C2"]
+    },
+    {
+      "id": "F2",
+      "kind": "theorem",
+      "title": "Theorem 2: Near-Zero Contraction Property",
+      "statement": "Within N_epsilon = {p : ||p||_inf < epsilon}, ||p_{k+1} - p*||_2 <= rho ||p_k - p*||_2 for rho < 1.",
+      "proof_or_complexity": "Unproven in text.",
+      "section_ref": "5.2 Near-Zero Dropout Stability",
+      "claim_ids": ["C3"]
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "code",
+      "title": "BasisTransformTrustRegionDropout PyTorch Module & Training Loop",
+      "language": "Python",
+      "summary": "PyTorch implementation of differentiable spectral dropout with trust-region logging and synthetic noise visualization.",
+      "runnable": true,
+      "section_ref": "Tutorial"
+    }
+  ],
+  "sections": [
+    { "index": 1, "heading": "Abstract", "level": 2, "summary": "Summarizes the DBT-TRD framework.", "point_ids": [] },
+    { "index": 2, "heading": "1. Introduction", "level": 2, "summary": "Identifies three limitations of heuristic dropout and motivates transform + trust-region integration.", "point_ids": ["P1"] },
+    { "index": 3, "heading": "2. Universal Theoretical Foundation", "level": 2, "summary": "Defines T_theta(x), coefficient energy E_k, probability parameterization, and effective regularization.", "point_ids": ["P2"] },
+    { "index": 4, "heading": "3. Trust-Region Optimization for Dropout Control", "level": 2, "summary": "Formulates the trust-region subproblem, Cauchy point, and adaptive radius update.", "point_ids": ["P3"] },
+    { "index": 5, "heading": "4. Transform-Specific Dropout Strategies", "level": 2, "summary": "Specializes p_k for FFT, DCT, PCA, and multi-scale wavelets.", "point_ids": [] },
+    { "index": 6, "heading": "5. Universal Convergence Theory", "level": 2, "summary": "States Theorem 1 (global convergence), Theorem 2 (near-zero contraction), and regularization path properties.", "point_ids": ["P4"] },
+    { "index": 7, "heading": "6. Universal Algorithmic Framework", "level": 2, "summary": "Outlines the 3-phase algorithm and per-iteration complexity.", "point_ids": [] },
+    { "index": 8, "heading": "7. Universal Theoretical Implications", "level": 2, "summary": "Sketches generalization bounds, mutual information, and compressed sensing links.", "point_ids": [] },
+    { "index": 9, "heading": "8. Signal Demultiplexing: A Primary Application Domain", "level": 2, "summary": "Applies DBT-TRD to wireless, biomedical, and audio source separation.", "point_ids": ["P5"] },
+    { "index": 10, "heading": "9-12. Extensions, Comparative Analysis, Implementation & Conclusion", "level": 2, "summary": "Covers tensor transforms, learnable bases, numerical stability, and conclusions.", "point_ids": [] },
+    { "index": 11, "heading": "Brainstorm / Multi-Perspective / Tutorial Tabs", "level": 1, "summary": "Appends brainstorming ideas, academic & strategic reviews, and a PyTorch implementation guide.", "point_ids": [] }
+  ],
   "citations": [],
   "cross_references": {
     "responds_to": [],
@@ -55,7 +265,7 @@
   },
   "schema_feedback": {
     "fit_rating": "clean",
-    "notes": "TODO: Record any schema friction or deficiencies observed during parsing.",
+    "notes": "Corrected auto-ingested title from '>-' (multi-line YAML folded scalar) to the full H1 title. Note also that essay.md has two sections numbered '9.' (9. Transform-Specific Applications and 9. Mathematical Extensions).",
     "deficiencies": [],
     "unmapped_elements": []
   }

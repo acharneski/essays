@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — Scale-Invariant Intelligence: From Texture Synthesis to the Structure of Reality</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #0b111e;
+      font-weight: 600;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .claim-section {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .claim-text {
+      font-size: 0.98rem;
+      margin: 0 0 0.65rem;
+      font-weight: 500;
+    }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>Scale-Invariant Intelligence: From Texture Synthesis to the Structure of Reality</h1>
+      <p class="subtitle">A Research Discussion Paper</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "untitled-essay-13",
+  "title": "Scale-Invariant Intelligence: From Texture Synthesis to the Structure of Reality",
+  "subtitle": "A Research Discussion Paper",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T01:00:00Z"
+  },
+  "thesis": {
+    "statement": "Intelligence—whether biological or artificial—emerges by operating at the edge of chaos to discover and apply hierarchical, scale-invariant compression schemes that mirror the multi-scale constraints of physical reality.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "Proposed as a unifying theoretical framework extrapolated from convolutional texture synthesis experiments rather than a formally proved theorem.",
+      "Connections to quantum gravity and observer-dependent spacetime emergence are explicitly framed as speculative directions for deeper investigation."
+    ],
+    "underlying_assumptions": [
+      "Physical processes in nature couple across spatial and temporal scales in ways that permit hierarchical compression.",
+      "Convolutional neural network feature correlations (Gram matrices) capture structural principles analogous to biological perceptual organization.",
+      "Computationally rich systems require a critical regime ('edge of chaos') between rigid geometric order and scale-incoherent randomness."
+    ]
+  },
+  "limits": {
+    "summary": "The essay extrapolates a grand theory of general intelligence, consciousness, and quantum spacetime from narrow visual CNN texture synthesis experiments without formal proofs or empirical benchmarks beyond static imagery.",
+    "paragraphs": [
+      "The central leap from convolutional texture synthesis to general intelligence and consciousness rests on analogy rather than empirical demonstration. While Gram matrices capture spatial correlations in static 2D images, the paper provides no experimental evidence that temporal reasoning, language, or agency operate via the same scale-invariant compression mechanisms.",
+      "Several empirical claims about biological brains—such as power-law neural avalanches and criticality as the substrate of consciousness—are asserted without citations, and the speculative bridge to quantum gravity and observer-dependent spacetime emergence relies on an internal cross-reference to a sci-fi post rather than peer-reviewed physics.",
+      "The author's own Open Questions (Section 8) candidly expose a tension at the heart of the thesis: it remains unclear whether maximal compression equals maximal understanding, or whether current neural networks merely rediscover surface statistics rather than fundamental organizational principles."
+    ],
+    "rival_accounts": [
+      "CNN texture synthesis succeeds by exploiting local statistical regularities specific to natural image datasets and convolutional inductive biases, rather than tapping into a universal law of intelligence or reality.",
+      "Human perceptual discomfort with scale-incoherent 'impossible objects' reflects evolutionary priors of the primate visual cortex rather than a universal computational boundary of physical reality.",
+      "General intelligence may rely on discrete symbolic composition, causal intervention, or goal-directed search that cannot be reduced to hierarchical scale-invariant compression."
+    ],
+    "falsifiers": [
+      "High-performing artificial or biological intelligences are shown to operate reliably far from criticality without multi-scale hierarchical compression.",
+      "Enforcing multi-scale coherence and geometric constraints during training fails to improve out-of-distribution generalization compared to unconstrained or single-scale architectures.",
+      "Controlled experiments demonstrate a systematic tradeoff where higher compression degrades semantic understanding or causal reasoning."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Intelligence emerges through hierarchical compression of reality into scale-invariant patterns.",
+      "status": "interpretation",
+      "basis": "Core organizing thesis generalized from deep texture synthesis and symmetric pattern generation.",
+      "check": "Operationalize hierarchical scale-invariant compression and test whether it predicts intelligence across non-visual domains.",
+      "section": "### Abstract",
+      "quote": "We present a unified framework for understanding intelligence as emerging through hierarchical compression of reality into scale-invariant patterns."
+    },
+    {
+      "id": "C2",
+      "claim": "Gram matrix texture synthesis works because it captures feature correlations at each network layer, encoding how patterns at one scale constrain patterns at others.",
+      "status": "fact",
+      "basis": "Standard property of Gatys-style CNN Gram matrix representations across convolutional layers.",
+      "check": "Inspect the mathematical definition of layer-wise Gram matrices in convolutional neural texture synthesis.",
+      "section": "### 2. The Genesis: Deep Texture Synthesis and Scale Context",
+      "quote": "The Gram matrix approach we employed in texture synthesis works precisely because it captures feature correlations at each network layer, implicitly encoding how patterns at one scale constrain patterns at others."
+    },
+    {
+      "id": "C3",
+      "claim": "Multi-scale coherence in texture synthesis reflects how physical processes such as erosion, biological growth, and crystallization couple across scales.",
+      "status": "interpretation",
+      "basis": "Structural correspondence between natural texture formation and multi-layer CNN representations.",
+      "check": "Compare scale-coupling metrics in physical simulations of erosion or morphogenesis against CNN texture feature correlations.",
+      "section": "### 2. The Genesis: Deep Texture Synthesis and Scale Context",
+      "quote": "This multi-scale coherence requirement isn't an artifact of our visual system—it reflects how physical processes actually generate textures in nature."
+    },
+    {
+      "id": "C4",
+      "claim": "Attempting to generate textures with 5-fold rotational symmetry on a flat surface failed during gradient-descent optimization.",
+      "status": "fact",
+      "basis": "Observed experimental outcome from the author's symmetric texture generation work.",
+      "check": "Re-run the cited symmetric texture optimization with 5-fold Euclidean symmetry constraints.",
+      "section": "### 3. The Kaleidoscope Experiments: When Constraints Reveal Structure",
+      "quote": "When we attempted to generate textures with 5-fold rotational symmetry on a flat surface, the optimization failed."
+    },
+    {
+      "id": "C5",
+      "claim": "The failure of 5-fold Euclidean texture optimization is a computational verification of the mathematical impossibility of regular pentagonal tiling in Euclidean space.",
+      "status": "interpretation",
+      "basis": "Maps optimization non-convergence to a known theorem of Euclidean geometry.",
+      "check": "Verify whether non-convergence holds across optimizers and initializations rather than being an artifact of a specific loss landscape.",
+      "section": "### 3. The Kaleidoscope Experiments: When Constraints Reveal Structure",
+      "quote": "This wasn't a limitation of our algorithm—it was a computational verification of the mathematical impossibility of regular pentagonal tiling in Euclidean space."
+    },
+    {
+      "id": "C6",
+      "claim": "Hyperbolic symmetric texture optimization produced a self-referential arrangement exhibiting unexpected visual humor.",
+      "status": "interpretation",
+      "basis": "Author's subjective reading of an experimental output image.",
+      "check": "Inspect the generated hyperbolic texture output in the cited repository.",
+      "section": "### 3. The Kaleidoscope Experiments: When Constraints Reveal Structure",
+      "quote": "including one memorable hyperbolic rendering that arranged its geometric elements into what can only be described as a mathematically perfect circle of self-reference."
+    },
+    {
+      "id": "C7",
+      "claim": "Recursive superresolution encoding independent information at each zoom level produces perceptually disturbing 'impossible objects'.",
+      "status": "interpretation",
+      "basis": "Qualitative perceptual observation from author's recursive superresolution experiments.",
+      "check": "Replicate multi-scale independent encoding and measure human perceptual discomfort ratings against control images.",
+      "section": "### 4. Scale-Invariant Information Encoding: Breaking Reality",
+      "quote": "These experiments produced deeply disturbing perceptual artifacts precisely because they violate the scale coherence our visual system—and reality itself—depends upon."
+    },
+    {
+      "id": "C8",
+      "claim": "Scale-incoherent digital images exist beyond the edge of chaos and could not arise from any physical process.",
+      "status": "conjecture",
+      "basis": "Extrapolation from physical scale-coupling to universal physical impossibility.",
+      "check": "Test whether contrived physical systems (e.g., metamaterials or layered holograms) can realize independent multi-scale encodings.",
+      "section": "### 4. Scale-Invariant Information Encoding: Breaking Reality",
+      "quote": "Breaking these relationships doesn't just confuse perception; it creates structures that couldn't arise from any physical process."
+    },
+    {
+      "id": "C9",
+      "claim": "Intelligence operates at the edge of chaos, where reality is plastic enough to support computation but stable enough to maintain scale-invariant patterns.",
+      "status": "model",
+      "basis": "Conceptual synthesis of rigid geometric constraint experiments and scale-breaking chaos experiments.",
+      "check": "Evaluate whether the edge-of-chaos metaphor yields quantitative predictions for neural network generalization.",
+      "section": "### 5. The Theoretical Framework: Intelligence at the Edge of Chaos",
+      "quote": "Intelligence emerges not simply through hierarchical compression, but by operating at the edge of chaos—the critical zone where reality is plastic enough to support computation but stable enough to maintain scale-invariant patterns."
+    },
+    {
+      "id": "C10",
+      "claim": "The brain maintains neural criticality where avalanches of activity follow power-law distributions, with consciousness emerging between seizures and noise.",
+      "status": "needs-source",
+      "basis": "Asserted without citation to empirical neuroscience literature (e.g., Beggs & Plenz 2003).",
+      "check": "Cite peer-reviewed literature on neural avalanches and criticality, noting ongoing debates on power-law fitting.",
+      "section": "### 5. The Theoretical Framework: Intelligence at the Edge of Chaos",
+      "quote": "The brain itself exemplifies this principle, maintaining neural criticality where avalanches of activity follow power-law distributions."
+    },
+    {
+      "id": "C11",
+      "claim": "AI systems that maintain consistent relationships across scales will generalize better than systems operating at single scales.",
+      "status": "hypothesis",
+      "basis": "Design prediction derived from the hierarchical compression framework.",
+      "check": "Benchmark multi-scale coherent architectures against single-scale baselines on out-of-distribution generalization tasks.",
+      "section": "### 6. Implications for Artificial Intelligence",
+      "quote": "Systems that maintain consistent relationships across scales will generalize better than those operating at single scales."
+    },
+    {
+      "id": "C12",
+      "claim": "Imposing mathematical constraints during training helps AI systems discover fundamental patterns rather than surface statistics.",
+      "status": "hypothesis",
+      "basis": "Extrapolation from kaleidoscope texture optimization experiments.",
+      "check": "Compare feature robustness and invariance of geometrically constrained vs. unconstrained models.",
+      "section": "### 6. Implications for Artificial Intelligence",
+      "quote": "imposing mathematical constraints during training can help systems discover fundamental patterns rather than surface statistics."
+    },
+    {
+      "id": "C13",
+      "claim": "The layered structure of visual cortex mirrors the hierarchical structure of the visual world.",
+      "status": "needs-source",
+      "basis": "Well-known neuroscientific hypothesis stated without citation.",
+      "check": "Cite foundational visual neuroscience studies (e.g., Hubel & Wiesel, hierarchical receptive fields).",
+      "section": "### 7. Implications for Understanding Natural Intelligence",
+      "quote": "The layered structure of visual cortex, with cells responsive to increasingly complex features, mirrors the hierarchical structure of the visual world."
+    },
+    {
+      "id": "C14",
+      "claim": "Metaphorical thinking is the core mechanism of intelligence rather than a cognitive quirk.",
+      "status": "hypothesis",
+      "basis": "Derived from viewing transfer learning as cross-domain application of scale-invariant patterns.",
+      "check": "Test whether analogical/metaphorical transfer benchmarks correlate with general problem-solving capability.",
+      "section": "### 7. Implications for Understanding Natural Intelligence",
+      "quote": "The ability to apply patterns across domains and scales isn't a cognitive quirk—it's the core mechanism of intelligence."
+    },
+    {
+      "id": "C15",
+      "claim": "Unified conscious experience might emerge from integrating information across multiple scales simultaneously.",
+      "status": "conjecture",
+      "basis": "Speculative extension of multi-scale coherence to phenomenology.",
+      "check": "Operationalize multi-scale integration and compare against existing theories of consciousness (e.g., IIT, GNW).",
+      "section": "### 7. Implications for Understanding Natural Intelligence",
+      "quote": "The unified experience of consciousness might emerge from successfully integrating information across multiple scales simultaneously."
+    },
+    {
+      "id": "C16",
+      "claim": "Edge-of-chaos dynamics in neural networks mirror critical dynamics in quantum foam theories of observer-dependent spacetime emergence.",
+      "status": "conjecture",
+      "basis": "Speculative analogy referencing an internal sci-fi paper on quantum spacetime.",
+      "check": "Formulate a formal mathematical correspondence between RG/criticality in neural networks and quantum gravity models.",
+      "section": "### 8. Open Questions and Future Directions",
+      "quote": "The \"edge of chaos\" dynamics we observe in neural networks mirror the critical dynamics proposed in quantum foam theories, where spacetime emerges through observer-dependent projections of an atemporal quantum structure."
+    },
+    {
+      "id": "C17",
+      "claim": "Intelligence is reality's way of modeling itself using the same hierarchical compression principles that govern physical organization.",
+      "status": "conjecture",
+      "basis": "Philosophical synthesis bridging materialism and consciousness-centered accounts.",
+      "check": "Evaluate as a philosophical interpretation rather than a directly falsifiable empirical claim.",
+      "section": "### 9. Philosophical Implications",
+      "quote": "Intelligence isn't separate from the physical world—it's reality's way of modeling itself, using the same hierarchical compression principles that govern physical organization."
+    }
+  ],
+  "references": [
+    {
+      "key": "symmetric_textures",
+      "citation": "SimiaCryptus. Symmetric Texture Generation. https://simiacryptus.github.io/Science/ai/symmetric_textures_rewrite.html"
+    },
+    {
+      "key": "deepartist_examples",
+      "citation": "SimiaCryptus. DeepArtist Examples Repository. https://github.com/SimiaCryptus/examples.deepartist.org"
+    }
+  ],
+  "stats": {
+    "total_claims": 17,
+    "by_status": {
+      "interpretation": 5,
+      "fact": 2,
+      "conjecture": 4,
+      "model": 1,
+      "needs-source": 2,
+      "hypothesis": 3
+    },
+    "needs_source_count": 2,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      // Theme sync (cognotik:theme + ?theme=)
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      // KPIs
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      // Distribution bar
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      // Thesis
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      // Limits
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      // Status filter pills
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      // Ledger rendering
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      // Unnumbered tags
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      // References
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

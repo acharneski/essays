@@ -3,42 +3,433 @@
   "slug": "kinematic-voxel-carving-a-framework-for-procedural-mechanism-synthesis",
   "title": "Kinematic Voxel Carving: A Framework for Procedural Mechanism Synthesis",
   "subtitle": null,
-  "authors": [],
+  "authors": [
+    {
+      "name": "Andrew",
+      "role": "author"
+    },
+    {
+      "name": "AI Multi-Perspective & Tutorial Agents",
+      "role": "ai-co-author",
+      "disclosure": "Includes AI-generated Multi-Perspective Analysis Transcript and Python/Open3D implementation tutorial."
+    }
+  ],
   "in_language": "en",
-  "date_created": "2026-12-19",
+  "date_created": "2025-11-24",
   "date_updated": "2026-12-19",
   "classification": {
-    "type": "essay",
-    "mode": "argumentative",
+    "type": "technical",
+    "mode": "expository",
     "voice": "author",
     "persona": null,
-    "numbering": "roman",
-    "ledger": "required",
-    "math": false,
-    "code_languages": [],
+    "numbering": "decimal",
+    "ledger": "optional",
+    "math": true,
+    "code_languages": [
+      "python"
+    ],
     "lifecycle": "ingested",
-    "content_flags": []
+    "content_flags": [
+      "ai-coauthored",
+      "tutorial",
+      "multi-perspective-analysis"
+    ]
   },
-  "abstract": "TODO: Replace with 2-4 sentence summary after parsing extracted.txt.",
-  "one_line_summary": "TODO: Replace with single-sentence catalog summary.",
-  "central_question": null,
-  "topics": [],
-  "tags": [],
+  "abstract": "A technical framework, multi-perspective engineering critique, and Python/Open3D tutorial for Kinematic Voxel Carving (KVC)—a procedural mechanism synthesis method that replaces analytical CAD gear geometry with space-time voxel subtraction. By simulating 4x4 transformation paths over a cylindrical voxel grid, applying a center-of-mass-biased maximally-filled heuristic, refining surface interaction zones via multigrid subdivision, and pruning debris with Cellular Automata rules, the system discovers non-standard, variable-ratio, and print-in-place linkages. The accompanying multi-perspective analysis identifies key limitations in stair-stepping transmission error, physics-unaware tooth-root stress, cylindrical voxel volume bias, and O(T*N*B) scaling, recommending SDFs, swept-volume pruning, and NURBS export.",
+  "one_line_summary": "A computational framework, multi-perspective engineering critique, and Python/Open3D tutorial for synthesizing 3D mechanical linkages via kinematic voxel subtraction.",
+  "central_question": "Can space-time voxel subtraction combined with multigrid refinement and Cellular Automata structural rules replace analytical CAD curves for synthesizing functional, 3D-printable mechanical linkages?",
+  "topics": [
+    "computational-design",
+    "procedural-mechanism-synthesis",
+    "voxel-geometry",
+    "digital-fabrication",
+    "topology-optimization"
+  ],
+  "tags": [
+    "voxel-carving",
+    "kinematic-synthesis",
+    "gears",
+    "cellular-automata",
+    "print-in-place",
+    "open3d",
+    "python",
+    "marching-cubes",
+    "dual-contouring",
+    "cylindrical-voxel-grid",
+    "multigrid-refinement",
+    "mechanical-engineering"
+  ],
   "thesis": {
-    "statement": "TODO: Extract primary thesis statement.",
-    "epistemic_status": "interpretation",
-    "qualifiers": [],
-    "underlying_assumptions": []
+    "statement": "Treating mechanical linkage design as a space-time kinematic subtraction and volume-maximization problem over a multigrid voxel space—stabilized by Cellular Automata connectivity rules—enables automated synthesis of non-standard and print-in-place mechanisms without analytical gear-profile mathematics.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Suited for low-to-medium load applications such as 3D-printed mechanisms, robotics, and non-circular transmissions rather than high-speed aerospace or automotive ground gears.",
+      "Requires surface smoothing, Dual Contouring, or NURBS fitting to mitigate voxel stair-stepping and transmission error."
+    ],
+    "underlying_assumptions": [
+      "Non-interpenetration over a discretized motion cycle T(t) is sufficient to define functional meshing geometry.",
+      "Maximizing remaining volume with a center-of-mass bias produces mechanically viable teeth and hubs.",
+      "Local Cellular Automata neighbor rules preserve structural integrity without explicit finite-element stress analysis."
+    ]
   },
-  "points": [],
-  "counterpoints": [],
-  "examples": [],
-  "falsifiers": [],
-  "definitions": [],
-  "claims": [],
-  "argument_graph": [],
-  "sections": [],
-  "citations": [],
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Implicitly defining motion trajectories T(t) and bounding volumes allows gear teeth and couplings to emerge from kinematic subtraction rather than explicit analytical involute equations.",
+      "role": "sub_thesis",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "2. Core Philosophy"
+    },
+    {
+      "id": "P2",
+      "statement": "A cylindrical voxel grid (r, theta, z) aligns discretization with rotational motion and reduces path-of-travel aliasing compared to a Cartesian grid.",
+      "role": "mechanism",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "3.2. The Voxel Grid"
+    },
+    {
+      "id": "P3",
+      "statement": "Deleting colliding peripheral voxels with a center-of-mass bias and radial symmetry mirroring preserves a solid hub while carving meshing teeth or intentional locking stops.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "4.2. Optimization Strategy (Maximally-Filled)"
+    },
+    {
+      "id": "P4",
+      "statement": "A three-phase multigrid approach (coarse solve, surface/interaction-zone detection, 2x2x2 subdivision) concentrates resolution at contact interfaces to make fine-scale carving tractable.",
+      "role": "mechanism",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "5. Iterative Resolution & Refinement"
+    },
+    {
+      "id": "P5",
+      "statement": "Cellular Automata neighbor rules (Island, Strut, Smoothing, and Axis Anchor) eliminate floating debris and enforce connectivity back to the rotation axis.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "6. Cellular Automata (CA) & Structural Integrity"
+    },
+    {
+      "id": "P6",
+      "statement": "Adding a buffer-voxel gap tolerance during subtraction enables pre-assembled, print-in-place mechanisms as well as non-parallel hypoid and variable-ratio non-circular gears.",
+      "role": "inference",
+      "epistemic_status": "hypothesis",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "7. Potential Applications"
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Voxel discretization introduces stair-stepping and time-step scalloping that violate conjugate action, causing transmission error, vibration, friction, and premature surface fatigue.",
+      "kind": "undercutter",
+      "targets": [
+        "THESIS",
+        "P1",
+        "P2"
+      ],
+      "author_response": "Multi-perspective synthesis recommends Signed Distance Fields (SDFs), Dual Contouring, temporal anti-aliasing, and Voxel-to-NURBS surface fitting.",
+      "resolution": "conceded",
+      "section_ref": "Mechanical Engineer Perspective"
+    },
+    {
+      "id": "K2",
+      "statement": "Neighbor-count Cellular Automata rules and center-of-mass bias are physics-unaware: they ignore cantilevered tooth-root bending stress, Hertzian contact stress, and 3D-print Z-axis anisotropy.",
+      "kind": "limit",
+      "targets": [
+        "P3",
+        "P5"
+      ],
+      "author_response": "Synthesis proposes vector-based load-path CA rules, Medial Axis Transform (MAT) root thickness preservation, and 45-degree overhang constraints.",
+      "resolution": "conceded",
+      "section_ref": "Mechanical Engineer Perspective"
+    },
+    {
+      "id": "K3",
+      "statement": "Cylindrical voxels have non-uniform physical volume (dV = r dr dtheta dz) and oversample near r=0, biasing neighbor-count CA rules; naive dense grids scale as O(T*N*B) and exceed workstation RAM at 1024^3.",
+      "kind": "rebuttal",
+      "targets": [
+        "P2",
+        "P4"
+      ],
+      "author_response": "Software Architect recommends volume-weighted kernels, logarithmic radial scaling, Sparse Voxel DAGs, and bounding swept-volume pruning.",
+      "resolution": "conceded",
+      "section_ref": "Software Architect Perspective"
+    },
+    {
+      "id": "K4",
+      "statement": "Raw voxel meshes lack CAD/CAM NURBS/STEP interoperability and standard involute metrology benchmarks, limiting factory adoption.",
+      "kind": "limit",
+      "targets": [
+        "THESIS",
+        "P6"
+      ],
+      "author_response": "Synthesis proposes hybrid Voxel-to-NURBS export and digital-twin CMM inspection.",
+      "resolution": "open",
+      "section_ref": "Manufacturing Engineer Perspective"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Non-Parallel Axis Hypoid and Bevel Gears",
+      "kind": "thought_experiment",
+      "summary": "Setting Axis A vertical and Axis B tilted 45 degrees causes the solver to carve bevel or hypoid geometries without analytical gear math.",
+      "illustrates": [
+        "P1",
+        "P6"
+      ],
+      "limitations": "Conceptual specification in the article; not empirically benchmarked for torque or transmission error.",
+      "section_ref": "7. Potential Applications"
+    },
+    {
+      "id": "E2",
+      "title": "Variable-Ratio Sinusoidal Non-Circular Gears",
+      "kind": "thought_experiment",
+      "summary": "Driving Body A at constant angular velocity and Body B with a sinusoidal speed profile yields elliptical or nautilus-style variable-ratio gears.",
+      "illustrates": [
+        "P1",
+        "P6"
+      ],
+      "limitations": "Described conceptually without load or binding verification.",
+      "section_ref": "7. Potential Applications"
+    },
+    {
+      "id": "E3",
+      "title": "Python and Open3D Cartesian Voxel Carving Prototype",
+      "kind": "simulation",
+      "summary": "Six-step Python/NumPy/Open3D tutorial implementing VoxelBody, cylinder blank generation, kinematic subtraction, and Marching Cubes STL export.",
+      "illustrates": [
+        "P1",
+        "P4"
+      ],
+      "limitations": "Uses a dense Cartesian NumPy grid rather than the cylindrical voxel grid or multigrid subdivision described in the main specification.",
+      "section_ref": "Tutorial Steps"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Voxel-carved gears printed at 0.1mm resolution exhibit unacceptable binding, transmission error, or tooth-root shear under nominal robotic torque compared to parametric involute equivalents.",
+      "targets": [
+        "THESIS",
+        "P5"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "Mechanical Engineer Perspective"
+    },
+    {
+      "criterion": "Multigrid surface refinement combined with swept-volume pruning fails to fit within standard workstation memory and interactive iteration times for practical 3D-printable gear pairs.",
+      "targets": [
+        "P4"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "Software Architect Perspective"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Kinematic Subtraction over Time",
+      "definition": "Iterative removal of solid voxels from one moving body whenever its 4x4 transformation T(t) places them in collision with another body at any time step t.",
+      "section_ref": "2. Core Philosophy"
+    },
+    {
+      "term": "Cylindrical Voxel Grid",
+      "definition": "A rotational discretization in (r, theta, z) coordinates where each voxel is a sector frustum storing SOLID, EMPTY, or UNKNOWN state.",
+      "section_ref": "3.2. The Voxel Grid"
+    },
+    {
+      "term": "Constraint Violation",
+      "definition": "Event recorded when a voxel in Body A transformed into World Space and then into Body B's local space lands inside a SOLID voxel of Body B.",
+      "section_ref": "4.1. The Constraint Matrix"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Kinematic Voxel Carving generates functional non-standard gears and locking linkages by solving space-time non-interpenetration constraints rather than analytical involute curves.",
+      "status": "hypothesis",
+      "basis": "Proposed framework architecture in Sections 1-4; not empirically validated on physical prints in the text.",
+      "check": "Implement the solver, export carved gears, and test physical meshing and torque transmission.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "A cylindrical voxel grid (r, theta, z) reduces discretization error along rotational paths compared to a Cartesian grid.",
+      "status": "interpretation",
+      "basis": "Grid axes align with circular motion trajectories, as endorsed in the Mechanical Engineer and Software Architect analyses.",
+      "check": "Compare surface stepping error between cylindrical and Cartesian grids at equal voxel counts.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "Naive dense kinematic collision checking scales as O(T * N * B), exceeding 10^11 operations for a 1024^3 grid over 360 rotation steps.",
+      "status": "derived",
+      "basis": "Direct product of time steps T=360, grid size N=1024^3 (~1.07e9), and body pairs B.",
+      "check": "Multiply T * N * B for 360 * 1024^3 * 1.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Cylindrical voxel volume grows linearly with radius (dV = r dr dtheta dz), which biases unweighted neighbor-count Cellular Automata rules.",
+      "status": "derived",
+      "basis": "Standard cylindrical volume element calculus noted in the Software Architect perspective.",
+      "check": "Evaluate dV = r dr dtheta dz across inner vs. outer radial shells.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Print-in-place FDM assemblies require approximately 0.2mm to 0.4mm clearance to prevent layer fusion.",
+      "status": "needs-source",
+      "basis": "Asserted as standard maker rule of thumb in the Industrial Designer/Maker perspective without citation.",
+      "check": "Benchmark FDM clearance test prints across standard nozzle sizes and materials.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P2",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P3",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P4",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P5",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P6",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "K1",
+      "to": "THESIS",
+      "relation": "undercuts"
+    },
+    {
+      "from": "K2",
+      "to": "P5",
+      "relation": "qualifies"
+    },
+    {
+      "from": "K3",
+      "to": "P2",
+      "relation": "attacks"
+    },
+    {
+      "from": "E3",
+      "to": "P1",
+      "relation": "illustrates"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "code",
+      "language": "python",
+      "title": "VoxelBody and Kinematic Carving Tutorial Pipeline",
+      "summary": "Python/NumPy/Open3D implementation creating cylindrical blanks, applying 4x4 kinematic subtraction, and extracting STL meshes via Marching Cubes.",
+      "section_ref": "Tutorial Steps"
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "Kinematic Voxel Carving: A Framework for Procedural Mechanism Synthesis",
+      "level": 1,
+      "summary": "Core 9-section technical specification covering cylindrical voxel grids, constraint solver, multigrid refinement, Cellular Automata rules, applications, and implementation roadmap.",
+      "point_ids": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ]
+    },
+    {
+      "index": 2,
+      "heading": "Multi-Perspective Analysis Transcript",
+      "level": 1,
+      "summary": "Four-perspective engineering review (Mechanical Engineer, Software Architect, Industrial Designer/Maker, Manufacturing Engineer) plus unified synthesis.",
+      "point_ids": []
+    },
+    {
+      "index": 3,
+      "heading": "Kinematic Voxel Carving: Generating Custom 3D-Printable Gears with Python and Open3D",
+      "level": 1,
+      "summary": "Six-step Python/NumPy/Open3D tutorial, troubleshooting guide, and next-steps roadmap.",
+      "point_ids": []
+    }
+  ],
+  "citations": [
+    {
+      "title": "Open3D",
+      "url": "https://pypi.org/project/open3d/",
+      "raw": "Open3D — https://pypi.org/project/open3d/"
+    },
+    {
+      "title": "Generating Complex Procedural Terrains Using the GPU (Marching Cubes)",
+      "url": "https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-1-generating-complex-procedural-terrains-using-gpu",
+      "raw": "NVIDIA GPU Gems 3, Chapter 1: Marching Cubes"
+    },
+    {
+      "title": "Distance Functions",
+      "authors": [
+        "Inigo Quilez"
+      ],
+      "url": "https://iquilezles.org/articles/distfunctions/",
+      "raw": "Inigo Quilez’s Distance Functions — https://iquilezles.org/articles/distfunctions/"
+    },
+    {
+      "title": "OpenVDB Documentation",
+      "url": "https://www.openvdb.org/",
+      "raw": "OpenVDB Documentation — https://www.openvdb.org/"
+    },
+    {
+      "title": "Design of Machinery",
+      "authors": [
+        "Robert Norton"
+      ],
+      "url": "https://www.amazon.com/Design-Machinery-Robert-Norton/dp/007742171X",
+      "raw": "Design of Machinery by Robert Norton"
+    }
+  ],
   "cross_references": {
     "responds_to": [],
     "see_also": [],
@@ -54,9 +445,24 @@
     "extracted_text_path": "extracted.txt"
   },
   "schema_feedback": {
-    "fit_rating": "clean",
-    "notes": "TODO: Record any schema friction or deficiencies observed during parsing.",
-    "deficiencies": [],
-    "unmapped_elements": []
+    "fit_rating": "minor_gaps",
+    "notes": "Technical spec, multi-perspective critiques, and Python tutorial map well to thesis/points/counterpoints/artifacts, though the HTML tab-nav layout and internal spec-vs-tutorial divergence (cylindrical vs. Cartesian grid) require narrative notes.",
+    "deficiencies": [
+      {
+        "category": "missing_field",
+        "field_path": "$.sections[]",
+        "description": "Multi-tab Jekyll posts bundle distinct formats (spec, multi-perspective transcript, tutorial) in HTML <div class='tab-content'> blocks without a tab/format discriminator on sections[].",
+        "evidence_in_text": "<div id='article'>, <div id='perspectives'>, <div id='tutorial'>",
+        "proposed_change": "Add optional sections[].format_role ('article' | 'perspectives' | 'tutorial' | 'transcript').",
+        "severity": "low"
+      }
+    ],
+    "unmapped_elements": [
+      {
+        "kind": "html-tab-navigation",
+        "summary": "HTML tab-nav buttons switching between Article, Multi-Perspective, and Tutorial views.",
+        "reason": "Presentation wrapper outside Markdown section hierarchy."
+      }
+    ]
   }
 }

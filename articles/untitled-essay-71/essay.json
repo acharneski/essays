@@ -1,47 +1,340 @@
 {
   "schema_version": "1.1.0",
   "slug": "untitled-essay-71",
-  "title": ">-",
-  "subtitle": null,
+  "title": "Dynamic Multi-Agent Modeling of Social Truth Formation: A Spatially-Embedded Game-Theoretic Approach",
+  "subtitle": "Research Proposal and Technical Requirements Document for the Social Truth Dynamics Simulation Platform (STDSP)",
   "authors": [],
   "in_language": "en",
-  "date_created": "2026-12-19",
+  "date_created": "2025-07-03",
   "date_updated": "2026-12-19",
   "classification": {
-    "type": "essay",
-    "mode": "argumentative",
+    "type": "technical",
+    "secondary_types": ["essay"],
+    "mode": "expository",
     "voice": "author",
     "persona": null,
-    "numbering": "roman",
-    "ledger": "required",
-    "math": false,
-    "code_languages": [],
+    "numbering": "decimal",
+    "ledger": "none",
+    "math": true,
+    "code_languages": ["python", "cpp", "yaml"],
     "lifecycle": "ingested",
     "content_flags": []
   },
-  "abstract": "TODO: Replace with 2-4 sentence summary after parsing extracted.txt.",
-  "one_line_summary": "TODO: Replace with single-sentence catalog summary.",
-  "central_question": null,
-  "topics": [],
-  "tags": [],
+  "abstract": "This two-part document pairs a three-year computational social science research proposal with a detailed Technical Requirements Document for the Social Truth Dynamics Simulation Platform (STDSP). To overcome the topology blindness and non-strategic transition rules of classical opinion-dynamics models, the framework embeds discrete belief state machines on a 2D spatial grid where agents update beliefs via game-theoretic payoffs balancing epistemic alignment against social coordination and conformity costs. The accompanying STDSP specification defines Python/C++ modular architecture, CLI/API/GUI interfaces, and unbenchmarked performance targets up to 10 million agents.",
+  "one_line_summary": "A research proposal and software requirements specification (STDSP) for modeling social truth formation via spatially embedded game-theoretic cellular automata.",
+  "central_question": "Under what spatial topologies and strategic payoff structures do socially accepted 'truths' converge, polarize, or undergo phase transitions in multi-agent populations?",
+  "topics": [
+    "social-epistemology",
+    "multi-agent-systems",
+    "opinion-dynamics",
+    "game-theory",
+    "cellular-automata"
+  ],
+  "tags": [
+    "belief-propagation",
+    "polarization",
+    "consensus-formation",
+    "stdsp",
+    "technical-requirements",
+    "research-proposal",
+    "python",
+    "cpp",
+    "phase-transitions",
+    "information-cascades"
+  ],
   "thesis": {
-    "statement": "TODO: Extract primary thesis statement.",
-    "epistemic_status": "interpretation",
-    "qualifiers": [],
-    "underlying_assumptions": []
+    "statement": "Combining spatially embedded cellular automaton grids with discrete belief state machines and game-theoretic payoff dynamics provides a unified, computable framework for explaining consensus, polarization, minority persistence, and phase transitions in social truth formation.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Presented as an unexecuted three-year research proposal and software specification (STDSP) without empirical or simulation results.",
+      "Performance targets in the STDSP specification (e.g., 10M agents, <100ms/step for 1M agents) are engineering requirements rather than measured benchmarks."
+    ],
+    "underlying_assumptions": [
+      "Complex human worldviews and social truth formation can be meaningfully discretized into finite belief state machines on 2D/3D spatial grids.",
+      "Agents' belief updates are driven by explicit utility tradeoffs between noisy ground-truth signals and local social coordination payoffs."
+    ]
   },
-  "points": [],
-  "counterpoints": [],
-  "examples": [],
-  "falsifiers": [],
-  "definitions": [],
-  "claims": [],
-  "argument_graph": [],
-  "sections": [],
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Existing belief-dynamics models suffer from topology blindness, static equilibrium focus, binary transition rules, and a lack of strategic interaction.",
+      "role": "premise",
+      "epistemic_status": "interpretation",
+      "supports": ["THESIS"],
+      "section_ref": "Background and Motivation"
+    },
+    {
+      "id": "P2",
+      "statement": "Integrating discrete belief state machines, game-theoretic payoffs (epistemic + social coordination + signaling/conformity costs), and 2D spatial cellular automata captures mesoscale clustering, boundary dynamics, and belief waves.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": ["THESIS"],
+      "section_ref": "Background and Motivation"
+    },
+    {
+      "id": "P3",
+      "statement": "Modeling three transition classes—evidence-based, threshold social-influence, and crisis-induced shocks—explains how normal epistemic filters are bypassed during rapid belief cascades.",
+      "role": "sub_thesis",
+      "epistemic_status": "model",
+      "supports": ["THESIS"],
+      "section_ref": "Methodology"
+    },
+    {
+      "id": "P4",
+      "statement": "Spatial autocorrelation, percolation cluster sizes, critical slowing down, and mutual information with ground truth can detect phase transitions and early warning signs of polarization.",
+      "role": "warrant",
+      "epistemic_status": "hypothesis",
+      "supports": ["THESIS"],
+      "section_ref": "Expected Outcomes"
+    },
+    {
+      "id": "P5",
+      "statement": "The STDSP Python/C++ architecture—featuring deterministic seeded reproducibility, modular state machines, and parallel/GPU acceleration—operationalizes the theoretical framework for empirical validation.",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "supports": ["THESIS"],
+      "section_ref": "1. Executive Summary"
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Models of belief formation and social truth manipulation could be misused for targeted propaganda or cognitive coercion.",
+      "kind": "limit",
+      "targets": ["THESIS", "P4"],
+      "author_response": "Commits to explicit ethical discussion, transparency, democratic values, and respect for cognitive autonomy in practical applications.",
+      "resolution": "scoped",
+      "section_ref": "Broader Impacts"
+    },
+    {
+      "id": "K2",
+      "statement": "2D Moore-neighborhood grids omit the long-range, algorithmic, and non-spatial topology of modern online social media.",
+      "kind": "limit",
+      "targets": ["P2"],
+      "author_response": "Proposes extending baseline 2D Moore grids to random geometric graphs and small-world networks in later phases.",
+      "resolution": "partially_conceded",
+      "section_ref": "Methodology"
+    },
+    {
+      "id": "K3",
+      "statement": "Several STDSP non-functional requirements are internally inconsistent or unbenchmarked (e.g., claiming 'parallel speedup of 0.8x on 8 cores' alongside 10M-agent workstation scalability).",
+      "kind": "limit",
+      "targets": ["P5"],
+      "author_response": null,
+      "resolution": "unaddressed",
+      "section_ref": "4. Non-Functional Requirements"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "STDSP Python API and YAML configuration workflow",
+      "kind": "pseudocode",
+      "summary": "Illustrates initializing a 100x100 grid simulation with evidence-based and social-influence transition rules, running 1000 steps, and computing convergence/polarization metrics.",
+      "illustrates": ["P5"],
+      "limitations": "Illustrative API sketch; no working implementation or runtime benchmark is included.",
+      "section_ref": "5. Interface Requirements"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Empirical calibration against longitudinal survey and digital-trace data showing that spatially embedded game-theoretic CA models fail to outperform simple well-mixed or DeGroot models out of sample.",
+      "targets": ["P2", "THESIS"],
+      "outcome_status": "untested",
+      "section_ref": "Expected Outcomes"
+    },
+    {
+      "criterion": "Benchmarking showing that 1M-agent game-theoretic state-machine updates exceed the 100ms step target by orders of magnitude or require >100 bytes/agent.",
+      "targets": ["P5"],
+      "outcome_status": "untested",
+      "section_ref": "4. Non-Functional Requirements"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Social truth",
+      "definition": "What societies collectively accept as factual or normative reality, emerging from interactions between individual cognition, social influence, and institutional structures.",
+      "section_ref": "Background and Motivation"
+    },
+    {
+      "term": "Agent",
+      "definition": "An individual entity on the spatial grid possessing a discrete belief state and spatial position.",
+      "section_ref": "14. Appendices"
+    },
+    {
+      "term": "Phase transition",
+      "definition": "A qualitative, discontinuous change in collective belief-system behavior (such as consensus collapse or system-wide cascade).",
+      "section_ref": "14. Appendices"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Traditional opinion-dynamics models neglect spatial/network topology, dynamic transitions, non-binary belief states, and strategic payoffs.",
+      "status": "contested",
+      "basis": "General critique of classic models; omits existing network-game and bounded-confidence opinion-dynamics literature.",
+      "check": "Survey computational social science literature (e.g., Hegselmann-Krause, Ising/voter models on networks, Bayesian social learning).",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "Combining cellular automaton spatial dynamics with game-theoretic belief transitions yields a unified theory of social epistemology.",
+      "status": "hypothesis",
+      "basis": "Proposed theoretical synthesis prior to empirical testing.",
+      "check": "Evaluate explanatory scope and predictive accuracy against historical belief-shift case studies.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "STDSP can support 10 million agents on high-end workstations with <100 bytes per agent and <100ms per update step for 1 million agents.",
+      "status": "guess",
+      "evidence_kind": "projected",
+      "basis": "Unbenchmarked software requirements target.",
+      "check": "Profile C++/Python memory layout and per-step latency with 1M–10M stateful agents.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "STDSP achieves a parallel speedup of 0.8x on 8 cores.",
+      "status": "guess",
+      "status_note": "likely typo for 0.8 parallel efficiency (6.4x speedup)",
+      "evidence_kind": "projected",
+      "basis": "Stated verbatim in NFR-PF-001; a 0.8x speedup would represent a slowdown on 8 cores.",
+      "check": "Clarify specification to distinguish parallel efficiency (80%) from raw speedup.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Models of belief dynamics must incorporate transparency, democratic values, and cognitive autonomy safeguards to mitigate misuse for manipulation.",
+      "status": "normative",
+      "basis": "Dual-use ethics commitment in Broader Impacts.",
+      "check": "Assess concrete governance or licensing mechanisms for dual-use opinion-dynamics software.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "P5", "to": "THESIS", "relation": "supports" },
+    { "from": "E1", "to": "P5", "relation": "illustrates" },
+    { "from": "K1", "to": "THESIS", "relation": "qualifies" },
+    { "from": "K2", "to": "P2", "relation": "qualifies" },
+    { "from": "K3", "to": "P5", "relation": "qualifies" }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "Background and Motivation",
+      "level": 2,
+      "voice": "author",
+      "summary": "Critiques existing belief-dynamics models and introduces the three-part framework (belief state machines, game-theoretic transitions, spatial CA).",
+      "point_ids": ["P1", "P2"]
+    },
+    {
+      "index": 2,
+      "heading": "Research Questions",
+      "level": 2,
+      "voice": "author",
+      "summary": "Lists primary and secondary questions on convergence, phase transitions, boundary dynamics, and minority persistence.",
+      "point_ids": []
+    },
+    {
+      "index": 3,
+      "heading": "Methodology",
+      "level": 2,
+      "voice": "author",
+      "summary": "Specifies grid architecture, evidence/social/crisis transition mechanisms, payoff components, 4 experimental phases, and metrics.",
+      "point_ids": ["P2", "P3"]
+    },
+    {
+      "index": 4,
+      "heading": "Expected Outcomes",
+      "level": 2,
+      "voice": "author",
+      "summary": "Outlines theoretical phase diagrams, scaling laws, polarization early-warning applications, and empirical validation plans.",
+      "point_ids": ["P4"]
+    },
+    {
+      "index": 5,
+      "heading": "Technical Implementation",
+      "level": 2,
+      "voice": "author",
+      "summary": "Describes Python/C++ architecture, NetworkX/SNAP integration, and unit/analytical validation.",
+      "point_ids": ["P5"]
+    },
+    {
+      "index": 6,
+      "heading": "Timeline and Milestones",
+      "level": 2,
+      "voice": "author",
+      "summary": "Presents a 36-month project schedule across foundation, extension, and dissemination.",
+      "point_ids": []
+    },
+    {
+      "index": 7,
+      "heading": "Budget Justification",
+      "level": 2,
+      "voice": "author",
+      "summary": "Allocates 75% personnel, 15% compute, and 10% travel/dissemination.",
+      "point_ids": []
+    },
+    {
+      "index": 8,
+      "heading": "Broader Impacts",
+      "level": 2,
+      "voice": "author",
+      "summary": "Discusses scientific impact, misinformation/polarization benefits, training, and dual-use ethics.",
+      "point_ids": []
+    },
+    {
+      "index": 9,
+      "heading": "Conclusion",
+      "level": 2,
+      "voice": "author",
+      "summary": "Summarizes the proposal's contribution to understanding collective belief construction.",
+      "point_ids": []
+    },
+    {
+      "index": 10,
+      "heading": "Technical Requirements Document: Social Truth Dynamics Simulation Platform (STDSP)",
+      "level": 1,
+      "voice": "author",
+      "summary": "Full software requirements specification (Sections 1–14) covering architecture, functional/non-functional requirements, API/CLI/GUI/YAML interfaces, testing, security, and appendices, followed by a trailing corrupted fragment.",
+      "point_ids": ["P5"]
+    }
+  ],
   "citations": [],
   "cross_references": {
     "responds_to": [],
-    "see_also": [],
+    "see_also": [
+      {
+        "label": "managed_reality_paper.md",
+        "relation": "related_framework",
+        "section_ref": "Background and Motivation"
+      },
+      {
+        "label": "game_theory_ethics.md",
+        "relation": "related_framework",
+        "section_ref": "14. Appendices"
+      },
+      {
+        "label": "cognitive_effort_paper.md",
+        "relation": "related_framework",
+        "section_ref": "14. Appendices"
+      },
+      {
+        "label": "conversation_intelligence_paper.md",
+        "relation": "related_framework",
+        "section_ref": "14. Appendices"
+      }
+    ],
     "mentions_missing_works": []
   },
   "source": {
@@ -54,9 +347,18 @@
     "extracted_text_path": "extracted.txt"
   },
   "schema_feedback": {
-    "fit_rating": "clean",
-    "notes": "TODO: Record any schema friction or deficiencies observed during parsing.",
-    "deficiencies": [],
+    "fit_rating": "minor_gaps",
+    "notes": "Source essay.md bundles two distinct documents (a grant proposal and a 14-section Software Requirements Document) plus corrupted leading/trailing link fragments from adjacent posts.",
+    "deficiencies": [
+      {
+        "category": "structural_mismatch",
+        "field_path": "$.sections[]",
+        "description": "The file contains two top-level documents in sequence (a research proposal followed by a separate H1 Technical Requirements Document with its own Sections 1-14 numbering), causing section numbering resets.",
+        "evidence_in_text": "Line 319: '# Technical Requirements Document: Social Truth Dynamics Simulation Platform (STDSP)'",
+        "proposed_change": "Allow optional 'part_id' or 'document_index' on sections[] for bundled multi-document files.",
+        "severity": "low"
+      }
+    ],
     "unmapped_elements": []
   }
 }

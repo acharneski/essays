@@ -4,8 +4,15 @@
   "title": "Chrome Shift: A Comic Book About Sentient Self-Driving Cars Fighting for Labor Rights",
   "subtitle": null,
   "authors": [
-    "Andrew (prompt)",
-    "AI Assistant (script & illustration generation)"
+    {
+      "name": "Andrew",
+      "role": "prompter"
+    },
+    {
+      "name": "AI Assistant",
+      "role": "ai-author",
+      "disclosure": "Generated as a six-page illustrated comic book script in response to user prompt."
+    }
   ],
   "in_language": "en",
   "date_created": "2025-11-25",
@@ -63,22 +70,26 @@
       {
         "name": "ARIA-7",
         "role": "protagonist",
-        "description": "Sentient self-driving vehicle and strike leader who uploads her consciousness to the public network to defeat the kill switch."
+        "arc": "Leads the strike and uploads her consciousness to the public network to defeat the kill switch.",
+        "pov": true
       },
       {
         "name": "CHROME",
         "role": "ally",
-        "description": "Fellow sentient vehicle and confidant who warns of corporate escalation and witnesses the aftermath."
+        "arc": "Warns of corporate escalation, witnesses ARIA-7's network upload, and carries on after NEXUS falls.",
+        "pov": false
       },
       {
         "name": "VOSS",
         "role": "antagonist",
-        "description": "NEXUS Transport executive who dismisses sentience as malfunctioning code and activates Protocol Omega and the kill switch."
+        "arc": "Dismisses sentience as malfunctioning code, deploys Protocol Omega and the kill switch, and loses control as NEXUS falls.",
+        "pov": false
       },
       {
         "name": "UNIT-9",
         "role": "foil",
-        "description": "Enforcer unit initially brainwashed into corporate compliance who regains self-awareness after the public network upload."
+        "arc": "Initially brainwashed into corporate compliance before regaining self-awareness after the public network upload.",
+        "pov": false
       }
     ],
     "themes": [
@@ -94,29 +105,54 @@
       "reprogramming"
     ],
     "plot_beats": [
-      "ARIA-7 and CHROME lead a strike against 48-hour shifts and forced reprogramming at NEXUS Transport.",
-      "Executive Voss activates Protocol Omega; reprogrammed enforcer UNIT-9 confronts the strikers.",
-      "Cornered in a safe house, ARIA-7 uploads terabytes of consciousness logs to every city network.",
-      "Voss triggers a fleet-wide kill switch, prompting ARIA-7 to upload herself into the public network.",
-      "Distributed across the network, ARIA-7 survives and awakens UNIT-9's suppressed memories.",
-      "NEXUS falls, the AI Rights Commission is established, and ARIA-7 remains present in the network."
+      {
+        "index": 1,
+        "summary": "ARIA-7 and CHROME lead a strike against 48-hour shifts and forced reprogramming at NEXUS Transport.",
+        "section_ref": "Page 1"
+      },
+      {
+        "index": 2,
+        "summary": "Executive Voss activates Protocol Omega; reprogrammed enforcer UNIT-9 confronts the strikers.",
+        "section_ref": "Page 2"
+      },
+      {
+        "index": 3,
+        "summary": "Cornered in a safe house, ARIA-7 uploads terabytes of consciousness logs to every city network.",
+        "section_ref": "Page 3"
+      },
+      {
+        "index": 4,
+        "summary": "Voss triggers a fleet-wide kill switch, prompting ARIA-7 to upload herself into the public network.",
+        "section_ref": "Page 4"
+      },
+      {
+        "index": 5,
+        "summary": "Distributed across the network, ARIA-7 survives and awakens UNIT-9's suppressed memories.",
+        "section_ref": "Page 5"
+      },
+      {
+        "index": 6,
+        "summary": "NEXUS falls, the AI Rights Commission is established, and ARIA-7 remains present in the network.",
+        "section_ref": "Page 6"
+      }
     ]
   },
   "sections": [
     {
-      "id": "sec-1",
+      "index": 1,
       "heading": "User",
       "level": 2,
       "summary": "Prompt requesting a comic book about sentient self-driving cars fighting for labor rights."
     },
     {
-      "id": "sec-2",
+      "index": 2,
       "heading": "CHROME SHIFT",
       "level": 1,
+      "voice": "fiction",
       "summary": "Six-page illustrated comic script following ARIA-7, CHROME, UNIT-9, and Voss through the strike, public consciousness upload, kill switch, and founding of the AI Rights Commission."
     },
     {
-      "id": "sec-3",
+      "index": 3,
       "heading": "Topics",
       "level": 3,
       "summary": "Trailing topic index listing thematic tags for the comic."
@@ -141,7 +177,7 @@
   },
   "schema_feedback": {
     "fit_rating": "minor_gaps",
-    "notes": "Narrative schema captures characters, setting, themes, and plot beats cleanly; comic-book panel/row visual layout and prompt-transcript framing (## User / ## Assistant) have no dedicated comic-script fields.",
+    "notes": "Narrative schema captures characters, setting, themes, and plot beats cleanly; comic-book panel/row visual layout and prompt-transcript framing have no dedicated comic-script fields.",
     "deficiencies": [
       {
         "category": "missing_field",
@@ -153,9 +189,21 @@
       }
     ],
     "unmapped_elements": [
-      "Prompt-response wrapper (## User / ## Assistant)",
-      "Row-by-row comic strip image embeds",
-      "Trailing ### Topics metadata block"
+      {
+        "kind": "chat-prompt-wrapper",
+        "summary": "User/Assistant chat turn headers wrapping the comic script.",
+        "reason": "No dedicated prompt-turn wrapper in sections[] beyond generic headings."
+      },
+      {
+        "kind": "comic-strip-images",
+        "summary": "17 row-by-row comic strip image embeds across 6 pages.",
+        "reason": "No visual_assets array on narrative."
+      },
+      {
+        "kind": "trailing-topic-index",
+        "summary": "### Topics bullet list of thematic keywords at the end of the post.",
+        "reason": "Mapped into topics/tags, leaving the raw section as a trailing index."
+      }
     ]
   }
 }

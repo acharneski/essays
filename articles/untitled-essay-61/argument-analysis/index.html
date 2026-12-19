@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — Cross-Synthesis: AI Justice Reform and Institutional Capture - A Unified Theory of Systemic Transformation</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero { margin-bottom: 2rem; }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list { margin: 0; padding-left: 1.25rem; }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg { height: 100%; cursor: pointer; transition: opacity 0.15s ease; }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.15rem; }
+    .search-row { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active { background: var(--brand); color: #0b111e; font-weight: 600; }
+
+    .status-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active { border-color: var(--brand); background: var(--brand-soft); font-weight: 600; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    .claim-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
+    .claim-section { margin-left: auto; font-size: 0.78rem; color: var(--text-muted); }
+    .claim-text { font-size: 0.98rem; margin: 0 0 0.65rem; font-weight: 500; }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state { text-align: center; padding: 2rem 1rem; color: var(--text-muted); }
+    .results-count { font-size: 0.84rem; color: var(--text-muted); font-weight: 400; }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>Cross-Synthesis: AI Justice Reform and Institutional Capture - A Unified Theory of Systemic Transformation</h1>
+      
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "untitled-essay-61",
+  "title": "Cross-Synthesis: AI Justice Reform and Institutional Capture - A Unified Theory of Systemic Transformation",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T01:05:00Z"
+  },
+  "thesis": {
+    "statement": "The same scarcity-driven perverse incentives that generate institutional capture and manufactured professional complexity also guarantee rapid, inevitable disruption by AI systems that eliminate information asymmetries and enable post-scarcity institutional design.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "Synthesizes two companion papers without presenting primary empirical data.",
+      "Leaves open whether the resulting transformation will be equitable or exploitative, democratic or authoritarian."
+    ],
+    "underlying_assumptions": [
+      "Institutional complexity in law, healthcare, education, and IT is predominantly manufactured rent-seeking rather than irreducible domain complexity.",
+      "AI systems will optimize for logical consistency and human outcomes rather than replicating capture on behalf of platform owners.",
+      "Market and competitive pressure will reliably defeat professional regulatory capture."
+    ]
+  },
+  "limits": {
+    "summary": "The synthesis treats complex professional domains as purely manufactured rent-seeking, underestimates the durability of regulatory capture and liability regimes, and assumes AI systems will dissolve rather than reconcentrate power.",
+    "paragraphs": [
+      "The core premise that 'complexity is not inherent to the problems being solved—it is manufactured to create employment and extract resources' overgeneralizes across law, healthcare, education, and IT. While rent-seeking and procedural bloat are real, much complexity reflects genuine edge cases, adversarial actors, biological variability, and competing stakeholder rights; stripping away intermediation via formal logic risks brittle, unjust, or unsafe outcomes when reality resists clean formalization.",
+      "The 'Train Wreck Prophecy' assumes competitive pressure will rapidly sweep aside professional gatekeeping once AI demonstrates superiority. In practice, licensing laws, malpractice liability, accreditation monopolies, and statutory mandates in law and medicine have historically insulated incumbents from superior lower-cost alternatives for decades, making 'inevitable overnight abandonment' a strong empirical bet rather than a settled trajectory.",
+      "Although Section 10 flags power concentration and metric misalignment as open questions, the main argument repeatedly asserts that AI lacks professional identity investments and will shift power from institutions to individuals. Yet AI systems are built, hosted, and governed by concentrated corporate or state actors whose incentives may replace dispersed professional cartels with tighter algorithmic monopolies."
+    ],
+    "rival_accounts": [
+      "Baumol's cost disease / irreducible complexity account: rising complexity and cost in law, healthcare, and education reflect genuine diagnostic, evidentiary, and coordination demands rather than purely manufactured make-work.",
+      "Platform-capture account: AI eliminates traditional professional intermediaries only to concentrate rents and gatekeeping in a handful of foundation-model and legal-tech platform owners.",
+      "Hybrid augmentation equilibrium: regulatory, liability, and trust barriers keep licensed humans in the loop indefinitely, turning AI into a productivity tool for incumbents rather than an institutional solvent."
+    ],
+    "falsifiers": [
+      "Controlled deployments of AI legal or medical systems failing on adversarial, ambiguous, or multi-party cases at rates requiring substantial human professional oversight.",
+      "Multi-decade persistence of mandatory human licensing and liability shields in law and healthcare despite demonstrably cheaper AI alternatives.",
+      "Empirical concentration of legal/medical AI access behind proprietary paywalls and vendor lock-in rather than post-scarcity universal access."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "The same perverse incentives that create institutional dysfunction also create the conditions for their own disruption through AI.",
+      "status": "interpretation",
+      "basis": "Synthesis of the author's companion game-theoretic and AI-justice papers.",
+      "check": "Test whether high-dysfunction institutions adopt or succumb to AI faster than low-dysfunction ones.",
+      "section": "The Convergence: How AI Exposes and Resolves Institutional Pathologies",
+      "quote": "the same perverse incentives that create institutional dysfunction also create the conditions for their own disruption through AI."
+    },
+    {
+      "id": "C2",
+      "claim": "Legal systems exhibit deliberately arcane language, procedural requirements that multiply billable activities, and adversarial structures that escalate rather than resolve conflicts.",
+      "status": "interpretation",
+      "basis": "Structural critique of common-law/adversarial legal practice; no empirical citations provided in this synthesis.",
+      "check": "Compare empirical litigation cost/duration studies across adversarial vs. inquisitorial or simplified legal regimes.",
+      "section": "The Professional Complexity Paradox",
+      "quote": "Deliberately arcane language that requires interpretation"
+    },
+    {
+      "id": "C3",
+      "claim": "Complexity across law, healthcare, education, and IT is not inherent to the problems being solved, but is manufactured to create employment and extract resources.",
+      "status": "interpretation",
+      "basis": "Broad generalization across four sectors; contested by accounts emphasizing irreducible domain complexity.",
+      "check": "Audit what fraction of procedural/regulatory overhead in each sector is rent-seeking versus safety, edge-case, or rights protection.",
+      "section": "The Professional Complexity Paradox",
+      "quote": "The complexity is not inherent to the problems being solved—it is manufactured to create employment and extract resources."
+    },
+    {
+      "id": "C4",
+      "claim": "Formal logic systems force explicit articulation of rules, immediately reveal contradictions, and eliminate information asymmetries in law.",
+      "status": "hypothesis",
+      "basis": "Theoretical claim about formal legal encoding; open-textured legal concepts often resist complete formalization.",
+      "check": "Evaluate formal-logic legal expert systems on real statutory and appellate case corpora for ambiguity and contradiction handling.",
+      "section": "The Professional Complexity Paradox",
+      "quote": "Force explicit articulation of rules and relationships"
+    },
+    {
+      "id": "C5",
+      "claim": "Helping professions engage in 'moral hazard laundering,' using an institution's legitimate moral purpose to shield extractive practices from critique.",
+      "status": "definition",
+      "basis": "Coined analytical concept describing rhetorical defense of institutional dysfunction.",
+      "check": "Examine professional association responses to deregulation or automation proposals for conflation of guild interests with public mission.",
+      "section": "The Moral Authority Shield",
+      "quote": "This creates what we might call moral hazard laundering—using the legitimate moral purpose of an institution to legitimize practices that actively undermine that purpose."
+    },
+    {
+      "id": "C6",
+      "claim": "AI systems lack professional identity investments and can cut through moral hazard laundering by focusing purely on logical consistency and outcome optimization.",
+      "status": "hypothesis",
+      "basis": "Assumes AI deployment is aligned with end-user outcomes rather than deployer/vendor incentives.",
+      "check": "Audit deployed commercial legal/medical AI tools for vendor-incentive bias and regulatory compliance capture.",
+      "section": "The Moral Authority Shield",
+      "quote": "AI systems, lacking the professional identity investments that create these defensive reactions, can cut through this shield"
+    },
+    {
+      "id": "C7",
+      "claim": "Naive attempts to automate within existing institutional frameworks fail because the frameworks themselves are the problem.",
+      "status": "interpretation",
+      "basis": "Consistent with historical IT productivity paradoxes, though stated without empirical case citations here.",
+      "check": "Compare productivity and outcome gains in 'bolted-on' AI pilots versus greenfield AI-native workflows.",
+      "section": "The Train Wreck Prophecy: Why Both Analyses Predict Rapid Collapse",
+      "quote": "Attempts to use AI within existing frameworks fail because the frameworks themselves are the problem"
+    },
+    {
+      "id": "C8",
+      "claim": "AI disruption will follow a six-stage cascade ending in rapid, almost overnight abandonment of existing institutions once the public experiences superior AI services.",
+      "status": "hypothesis",
+      "basis": "Speculative dynamic model extrapolated from competitive market cascades.",
+      "check": "Track adoption curves in regulated vs. unregulated professional services over 5-10 years.",
+      "section": "The Train Wreck Prophecy: Why Both Analyses Predict Rapid Collapse",
+      "quote": "Existing institutions become obviously obsolete almost overnight"
+    },
+    {
+      "id": "C9",
+      "claim": "Scarcity-based economics is the root cause of perverse professional incentives to perpetuate problems rather than solve them.",
+      "status": "interpretation",
+      "basis": "Political-economic framing of principal-agent conflicts in fee-for-service professions.",
+      "check": "Compare problem-resolution rates under fee-for-service vs. capitated, salaried, or outcome-based compensation.",
+      "section": "The Scarcity Mindset as Root Cause",
+      "quote": "Professionals must justify their economic existence, creating incentives to perpetuate problems rather than solve them."
+    },
+    {
+      "id": "C10",
+      "claim": "AI enables post-scarcity institutional design where knowledge access, quality representation, and consistent judgment are universally available regardless of resources.",
+      "status": "hypothesis",
+      "basis": "Assumes marginal cost of AI expertise approaches zero and remains open-access.",
+      "check": "Measure cost, access, and outcome equity in public AI legal-aid deployments.",
+      "section": "The Scarcity Mindset as Root Cause",
+      "quote": "AI doesn't just offer better tools—it enables post-scarcity institutional design"
+    },
+    {
+      "id": "C11",
+      "claim": "Professionals become psychologically invested in dysfunctional systems via progressive moral accommodation, identity lock-in, sunk cost fallacies, and cognitive dissonance management.",
+      "status": "interpretation",
+      "basis": "Applies standard cognitive-dissonance and sunk-cost mechanisms to professional socialization.",
+      "check": "Test via longitudinal surveys of professional attitudes toward automation and institutional reform.",
+      "section": "The Psychology of Resistance and Adoption",
+      "quote": "professionals become psychologically invested in dysfunctional systems"
+    },
+    {
+      "id": "C12",
+      "claim": "Professionals will resist direct replacement while accepting 'AI assistance,' unknowingly participating in their own obsolescence.",
+      "status": "hypothesis",
+      "basis": "Behavioral prediction combining identity preservation with competitive adoption.",
+      "check": "Track whether 'copilot' adoption in law/medicine correlates with subsequent headcount or fee compression.",
+      "section": "The Psychology of Resistance and Adoption",
+      "quote": "Professionals will resist direct replacement but accept \"AI assistance,\" not realizing they're participating in their own obsolescence."
+    },
+    {
+      "id": "C13",
+      "claim": "An optimal implementation strategy begins with Phase 1 demonstration projects in small claims courts, protocolized medical procedures, simple certifications, and basic IT operations.",
+      "status": "normative",
+      "basis": "Strategic recommendation designed to prove superiority and build public demand.",
+      "check": "Evaluate pilot outcomes and regulatory feasibility in those four domains.",
+      "section": "Implementation Synthesis: The Parallel Path Strategy",
+      "quote": "Combining insights from both analyses suggests an optimal implementation strategy:"
+    },
+    {
+      "id": "C14",
+      "claim": "AI eliminates information asymmetries by making expertise universally accessible and explaining reasoning in plain language, shifting power from institutions to individuals.",
+      "status": "hypothesis",
+      "basis": "Conditional on open access and accurate, non-hallucinatory plain-language explanations.",
+      "check": "Audit whether AI tools measurably narrow outcome gaps between represented and unrepresented litigants.",
+      "section": "The Information Asymmetry Resolution",
+      "quote": "This represents a fundamental power shift from institutions to individuals"
+    },
+    {
+      "id": "C15",
+      "claim": "The transformation of institutions through AI is inevitable because competition will force it regardless of readiness.",
+      "status": "guess",
+      "basis": "Strong deterministic claim that economic competition overrides all political/regulatory friction.",
+      "check": "Monitor whether statutory monopolies successfully block competitive displacement in core public institutions.",
+      "section": "Conclusion: The Inevitable and the Intentional",
+      "quote": "the transformation of institutions through AI is not merely possible but inevitable."
+    },
+    {
+      "id": "C16",
+      "claim": "Society ought to shape the AI institutional transition intentionally toward human flourishing, equity, and democratic oversight rather than letting it unfold chaotically.",
+      "status": "normative",
+      "basis": "Value-based prescription in the conclusion.",
+      "check": "Assess policy proposals for transition support, open governance, and democratic accountability.",
+      "section": "Conclusion: The Inevitable and the Intentional",
+      "quote": "Our task is to shape that transformation toward human flourishing rather than merely allowing it to happen."
+    }
+  ],
+  "references": [],
+  "stats": {
+    "total_claims": 16,
+    "by_status": {
+      "interpretation": 6,
+      "hypothesis": 6,
+      "definition": 1,
+      "normative": 2,
+      "guess": 1
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

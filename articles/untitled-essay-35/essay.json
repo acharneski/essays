@@ -1,48 +1,201 @@
 {
   "schema_version": "1.1.0",
   "slug": "untitled-essay-35",
-  "title": ">-",
+  "title": "Dual-Constraint Training with Adaptive Anomaly Preservation: A Trust Region Approach for Protecting Intellectual Diversity in Neural Networks",
   "subtitle": null,
   "authors": [],
   "in_language": "en",
-  "date_created": "2026-12-19",
+  "date_created": "2025-07-06",
   "date_updated": "2026-12-19",
   "classification": {
-    "type": "essay",
-    "mode": "argumentative",
+    "type": "technical",
+    "secondary_types": ["essay"],
+    "mode": "expository",
     "voice": "author",
     "persona": null,
-    "numbering": "roman",
-    "ledger": "required",
+    "numbering": "none",
+    "ledger": "none",
     "math": false,
     "code_languages": [],
     "lifecycle": "ingested",
     "content_flags": []
   },
-  "abstract": "TODO: Replace with 2-4 sentence summary after parsing extracted.txt.",
-  "one_line_summary": "TODO: Replace with single-sentence catalog summary.",
-  "central_question": null,
-  "topics": [],
-  "tags": [],
+  "abstract": "This paper outlines a dual-constraint neural network training methodology designed to balance capability advancement with knowledge preservation. It pairs standard linear gradient optimization on new objectives with a perspective-based trust region constraint that prevents degradation on reference datasets, while adaptively classifying training examples into 'core' and 'anomalous' knowledge during later training rounds. By protecting statistically rare but intellectually valuable outlier patterns from being averaged away, the framework aims to mitigate catastrophic forgetting and preserve intellectual diversity in continual and multi-modal learning.",
+  "one_line_summary": "A proposed continual-learning training framework combining gradient optimization with perspective-based trust regions and adaptive core/anomaly data classification.",
+  "central_question": "How can neural networks advance on new training objectives without catastrophically forgetting rare, outlier insights that statistical averaging normally erases?",
+  "topics": [
+    "continual-learning",
+    "catastrophic-forgetting",
+    "trust-region-methods",
+    "anomaly-preservation",
+    "neural-networks"
+  ],
+  "tags": [
+    "dual-constraint-training",
+    "adaptive-anomaly-preservation",
+    "intellectual-diversity",
+    "perspective-based-trust-region",
+    "core-vs-anomalous-knowledge",
+    "research-archaeology",
+    "multi-modal-reasoning"
+  ],
   "thesis": {
-    "statement": "TODO: Extract primary thesis statement.",
-    "epistemic_status": "interpretation",
-    "qualifiers": [],
-    "underlying_assumptions": []
+    "statement": "Combining linear gradient optimization with a perspective-based trust region constraint and adaptive core-versus-anomaly data classification enables neural networks to learn continuously while protecting rare, valuable outlier knowledge from statistical averaging.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Presented as a high-level conceptual report on a proposed methodology; no mathematical equations, algorithms, or empirical benchmarks are included."
+    ],
+    "underlying_assumptions": [
+      "A neural network can reliably distinguish valuable intellectual anomalies from harmful noise or mislabeled outliers during training.",
+      "Reference training sets can be constructed to represent diverse intellectual perspectives without freezing plasticity.",
+      "Perspective-based trust region constraints can be enforced at acceptable computational cost."
+    ]
   },
-  "points": [],
-  "counterpoints": [],
-  "examples": [],
-  "falsifiers": [],
-  "definitions": [],
-  "claims": [],
-  "argument_graph": [],
-  "sections": [],
+  "points": [
+    {
+      "id": "P1",
+      "role": "premise",
+      "epistemic_status": "fact",
+      "statement": "Standard neural network optimization suffers from catastrophic forgetting and statistical averaging that erases rare outlier patterns in favor of common examples.",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C1"]
+    },
+    {
+      "id": "P2",
+      "role": "mechanism",
+      "epistemic_status": "hypothesis",
+      "statement": "Dual-constraint training simultaneously optimizes a linear gradient objective for new capabilities and a perspective-based trust region constraint enforcing non-degradation on reference sets.",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C2", "C3"]
+    },
+    {
+      "id": "P3",
+      "role": "mechanism",
+      "epistemic_status": "hypothesis",
+      "statement": "Adaptive data classification in later training rounds dynamically separates 'core knowledge' from 'anomalous knowledge' so rare but valuable insights receive targeted protection.",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C4"]
+    },
+    {
+      "id": "P4",
+      "role": "inference",
+      "epistemic_status": "hypothesis",
+      "statement": "Protecting anomalous patterns creates a feedback loop that supports continual learning, multi-modal reasoning, and 'research archaeology' of overlooked historical insights.",
+      "supports": ["THESIS"],
+      "evidence_ids": ["C5"]
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "kind": "limit",
+      "statement": "Monitoring reference sets, classifying core vs. anomalous examples, and enforcing trust regions adds computational overhead and hyperparameter sensitivity.",
+      "targets": ["P2", "P3"],
+      "author_response": "Explicitly acknowledged in Implementation Considerations; notes too-strong trust regions block learning while too-weak ones fail to preserve knowledge.",
+      "resolution": "conceded"
+    },
+    {
+      "id": "K2",
+      "kind": "undercutter",
+      "statement": "The text does not explain how the model distinguishes genuinely valuable intellectual anomalies from label noise, spurious correlations, or adversarial outliers.",
+      "targets": ["P3"],
+      "author_response": "Lists 'Classification Refinement' as a future research direction.",
+      "resolution": "open"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Historically Overlooked Ideas (Continental Drift, Network Effects)",
+      "kind": "analogy",
+      "summary": "Cites continental drift, probabilistic decision trees, and network effects as examples of initially unconventional ideas that later proved revolutionary.",
+      "illustrates": ["P1", "P4"],
+      "limitations": "Sociology-of-science analogy; does not demonstrate how gradient-based anomaly detection would identify analogous patterns in weights."
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Experiments showing that protecting high-loss or anomalous training examples degrades generalization by memorizing label noise.",
+      "targets": ["P3"],
+      "outcome_status": "untested"
+    },
+    {
+      "criterion": "Continual-learning benchmarks where dual-constraint training underperforms standard replay, EWC, or LoRA-based isolation at matched compute.",
+      "targets": ["THESIS"],
+      "outcome_status": "untested"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Core Knowledge",
+      "definition": "Patterns that appear consistently across a dataset, reinforce each other, and form foundational domain understanding."
+    },
+    {
+      "term": "Anomalous Knowledge",
+      "definition": "Statistically uncommon insights, edge cases, and outlier patterns that are intellectually valuable despite low frequency."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Optimizing neural networks for new performance causes catastrophic forgetting and tends to average away rare outlier patterns.",
+      "status": "fact",
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "Dual-constraint training combines linear gradient optimization with a perspective-based trust region enforcing non-degradation on reference sets.",
+      "status": "hypothesis",
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "Adaptive data classification allows a model to self-identify core versus anomalous knowledge without human curation.",
+      "status": "hypothesis",
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Surviving anomalies create a reinforcing feedback loop that improves the model's ability to recognize future valuable anomalies.",
+      "status": "conjecture",
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Preserving anomalous patterns can surface overlooked historical insights and democratize whose ideas are retained in AI systems.",
+      "status": "guess",
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    { "from": "P1", "to": "THESIS", "relation": "supports" },
+    { "from": "P2", "to": "THESIS", "relation": "supports" },
+    { "from": "P3", "to": "THESIS", "relation": "supports" },
+    { "from": "P4", "to": "THESIS", "relation": "supports" },
+    { "from": "E1", "to": "P1", "relation": "illustrates" },
+    { "from": "K1", "to": "P2", "relation": "qualifies" },
+    { "from": "K2", "to": "P3", "relation": "undercuts" }
+  ],
+  "sections": [
+    { "index": 1, "heading": "Introduction", "summary": "Frames catastrophic forgetting and outlier erasure as solvable via complementary dual constraints." },
+    { "index": 2, "heading": "Methodology", "summary": "Describes the linear gradient + trust region constraints and adaptive core/anomaly classification." },
+    { "index": 3, "heading": "Theoretical Foundations", "summary": "Discusses 'intellectual biodiversity preservation', emergent classification benefits, and feedback loops." },
+    { "index": 4, "heading": "Potential Applications", "summary": "Covers research archaeology, continual learning, and multi-modal reasoning." },
+    { "index": 5, "heading": "Implementation Considerations", "summary": "Notes reference set construction, computational overhead, and hyperparameter sensitivity." },
+    { "index": 6, "heading": "Implications for AI Development", "summary": "Explores knowledge preservation, democratization of ideas, and long-term learning." },
+    { "index": 7, "heading": "Future Directions", "summary": "Lists empirical validation, classification refinement, trust region optimization, and scaling studies." },
+    { "index": 8, "heading": "Conclusion", "summary": "Summarizes the dual-constraint approach as a conceptual shift toward preserving intellectual diversity." }
+  ],
   "citations": [],
   "cross_references": {
     "responds_to": [],
     "see_also": [],
-    "mentions_missing_works": []
+    "mentions_missing_works": [
+      { "label": "Trust Region Methods (../portfolio/2025-07-01-trust-regions.md)", "slug": null, "relation": "foundation", "section_ref": "Methodology" },
+      { "label": "QQN (../portfolio/2025-07-01-qqn-paper.md)", "slug": null, "relation": "similar-strategy", "section_ref": "Methodology" },
+      { "label": "Recursive Subspace Optimization (recursive_subspace_paper.md#emergent-regularization)", "slug": null, "relation": "complementary", "section_ref": "Potential Applications" },
+      { "label": "Co-Inverse Permutation Modifiers (coperm_paper.md#continual-learning-applications)", "slug": "untitled-essay-34", "relation": "complementary", "section_ref": "Potential Applications" }
+    ]
   },
   "source": {
     "original_path": "input/Fractal-Thought-Engine/_posts/learning/2025-07-06-dual-constraint-training-paper.md",
@@ -54,9 +207,18 @@
     "extracted_text_path": "extracted.txt"
   },
   "schema_feedback": {
-    "fit_rating": "clean",
-    "notes": "TODO: Record any schema friction or deficiencies observed during parsing.",
-    "deficiencies": [],
+    "fit_rating": "minor_gaps",
+    "notes": "YAML folded scalar syntax (title: >-) caused auto-ingester to set title to '>-'; corrected manually. Minor typo in source ('[QQN](...)ation strategy').",
+    "deficiencies": [
+      {
+        "category": "structural_mismatch",
+        "field_path": "$.title",
+        "description": "YAML folded scalar syntax (title: >-) caused ingest.mjs to set title to '>-' and slug to 'untitled-essay-35'.",
+        "evidence_in_text": "title: >-\n  Dual-Constraint Training with Adaptive Anomaly Preservation...",
+        "proposed_change": "Parse YAML frontmatter with a full YAML parser in ingest.mjs.",
+        "severity": "medium"
+      }
+    ],
     "unmapped_elements": []
   }
 }

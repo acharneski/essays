@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "slug": "the-architecture-of-resilience-moving-beyond-the-never-again-cycle",
-  "title": "The Architecture of Resilience: Moving Beyond the ''Never Again'' Cycle",
+  "title": "The Architecture of Resilience: Moving Beyond the 'Never Again' Cycle",
   "subtitle": null,
   "authors": [],
   "in_language": "en",
@@ -9,36 +9,508 @@
   "date_updated": "2026-12-19",
   "classification": {
     "type": "essay",
+    "secondary_types": [
+      "technical",
+      "dialogue"
+    ],
     "mode": "argumentative",
     "voice": "author",
     "persona": null,
-    "numbering": "roman",
-    "ledger": "required",
+    "framing_device": "multi-tab companion (Article, Game Theory, Socratic Dialog, State Machine)",
+    "numbering": "none",
+    "ledger": "none",
     "math": false,
     "code_languages": [],
     "lifecycle": "ingested",
-    "content_flags": []
+    "content_flags": [
+      "multi-tab-html",
+      "ai-transcript-appendix"
+    ]
   },
-  "abstract": "TODO: Replace with 2-4 sentence summary after parsing extracted.txt.",
-  "one_line_summary": "TODO: Replace with single-sentence catalog summary.",
-  "central_question": null,
-  "topics": [],
-  "tags": [],
+  "abstract": "This essay critiques the reactive 'Never Again' post-mortem mentality as a Safety-I strategy misapplied to complex distributed systems where failure is statistically inevitable. Drawing on Safety-II, resilience engineering, game theory, and Conway's Law, it argues that durable reliability requires restorative accountability, psychological safety to surface near misses, 'glass box' automation, high-cardinality observability, safe-to-fail boundaries, and shared KPIs such as error budgets. Rather than pursuing an impossible 100% uptime, organizations must treat resilience as an infinite game of graceful degradation and continuous organizational learning.",
+  "one_line_summary": "True resilience in complex systems requires replacing reactive 'Never Again' blame and rules with Safety-II adaptive capacity, observability, safe-to-fail boundaries, and incentive-aligned restorative accountability.",
+  "central_question": "Why do reactive 'Never Again' mandates fail in complex socio-technical systems, and what architectural and organizational principles produce genuine resilience?",
+  "topics": [
+    "resilience-engineering",
+    "systems-thinking",
+    "distributed-systems",
+    "organizational-design",
+    "game-theory"
+  ],
+  "tags": [
+    "safety-i",
+    "safety-ii",
+    "never-again-cycle",
+    "irony-of-automation",
+    "observability",
+    "technical-debt",
+    "safe-to-fail",
+    "conways-law",
+    "inverse-conway-maneuver",
+    "error-budgets",
+    "etto",
+    "restorative-accountability",
+    "nash-equilibrium",
+    "psychological-safety"
+  ],
   "thesis": {
-    "statement": "TODO: Extract primary thesis statement.",
+    "statement": "Reactive 'Never Again' mandates trap organizations in a brittle Safety-I cycle; durable resilience in complex socio-technical systems requires shifting to Safety-II adaptive capacity through observability, safe-to-fail boundaries, restorative accountability, and incentive-aligned organizational structures.",
     "epistemic_status": "interpretation",
-    "qualifiers": [],
-    "underlying_assumptions": []
+    "qualifiers": [
+      "Applies to modern, complex, distributed socio-technical systems where component failure is a statistical certainty rather than simple deterministic machinery.",
+      "Acknowledges that resilience is an economic trade-off (ETTO) rather than an absolute goal, requiring explicit error budgets rather than infinite redundancy."
+    ],
+    "underlying_assumptions": [
+      "In complex distributed systems, novel failure modes cannot be fully enumerated or prevented in advance.",
+      "Human operators act rationally within their local incentive and information structures.",
+      "Organizational communication topology constrains technical system architecture (Conway's Law)."
+    ]
   },
-  "points": [],
-  "counterpoints": [],
-  "examples": [],
-  "falsifiers": [],
-  "definitions": [],
-  "claims": [],
-  "argument_graph": [],
-  "sections": [],
-  "citations": [],
+  "points": [
+    {
+      "id": "P1",
+      "statement": "The 'Never Again' mentality applies a Safety-I strategy (absence of failure via trigger-specific prohibitions) to a Safety-II world where failure is statistically certain, increasing complexity and brittleness.",
+      "role": "premise",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "The Fallacy of \"Never Again\"",
+      "source_quote": "The \"Never Again\" mentality is a Safety-I strategy applied to a Safety-II world."
+    },
+    {
+      "id": "P2",
+      "statement": "Labeling 'human error' as a root cause is a signaling failure (the Blame Game) that suppresses near-miss reporting and destroys the feedback loops required for learning; restorative accountability and psychological safety are technical requirements.",
+      "role": "sub_thesis",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "Human Error as a System Symptom",
+      "source_quote": "In game-theoretic terms, the \"Blame Game\" is a signaling failure: by attributing incidents to individual error, leadership signals that the system is sound and only the person is flawed."
+    },
+    {
+      "id": "P3",
+      "statement": "Automation creates the 'Irony of Automation': automating routine tasks erodes operator manual skills and increases system opacity, making rare non-routine recoveries much harder unless automation is built as a 'glass box' paired with regular game-day practice.",
+      "role": "mechanism",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "The Irony of Automation",
+      "source_quote": "As we automate the easy parts of a job, the remaining tasks—the ones that cannot be easily automated—become significantly more complex and difficult."
+    },
+    {
+      "id": "P4",
+      "statement": "High-cardinality observability reduces information asymmetry between engineering and leadership, while unmanaged technical debt acts as a 'latent fragility' variable that creates non-linear failure conductors.",
+      "role": "mechanism",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "Architectural Principles: Observability and Technical Debt",
+      "source_quote": "Observability also serves a strategic function beyond incident response: it is the primary mechanism for reducing information asymmetry between engineering and leadership."
+    },
+    {
+      "id": "P5",
+      "statement": "Safe-to-fail boundaries (bulkheads, circuit breakers, cell-based architectures) make a 'Degraded' state a designed resilience feature that contains blast radius and prioritizes MTTR over impossible 100% MTBF.",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "Safe-to-Fail Boundaries",
+      "source_quote": "Crucially, the \"Degraded\" state—where a component has failed but safe-to-fail boundaries have contained the blast radius—is not a failure of resilience. It is resilience working as designed."
+    },
+    {
+      "id": "P6",
+      "statement": "Because safety benefits are invisible ('outages that didn't happen') while velocity gains are immediate, leadership and engineering settle into a sub-optimal Nash equilibrium ('Demand Velocity + Cut Corners') unless leading indicators and error budgets realign payoffs.",
+      "role": "mechanism",
+      "epistemic_status": "model",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "Quantifying Resilience and Economic Trade-offs",
+      "source_quote": "This is the \"Never Again\" cycle in its purest form—not a failure of individual will, but a structural trap created by misaligned incentives and information asymmetry."
+    },
+    {
+      "id": "P7",
+      "statement": "Via Conway's Law, siloed organizations impose a coordination tax that produces fragile seams; the Inverse Conway Maneuver and shared KPIs shift the organizational game from non-cooperative to cooperative.",
+      "role": "prescription",
+      "epistemic_status": "interpretation",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "Organizational Resilience and Conway's Law",
+      "source_quote": "Crucially, when management and engineering share the same KPIs—such as a shared error budget—the game shifts from non-cooperative to cooperative."
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "A culture of blamelessness risks removing individual accountability and creating moral hazard where engineers cut corners without consequence.",
+      "kind": "rebuttal",
+      "targets": [
+        "P2"
+      ],
+      "author_response": "Distinguishes blamelessness from lack of accountability by proposing restorative, asynchronous, proportional, and forward-looking accountability focused on systemic learning.",
+      "resolution": "rebutted",
+      "section_ref": "Human Error as a System Symptom"
+    },
+    {
+      "id": "K2",
+      "statement": "Every layer of redundancy, observability, and testing carries immediate capital and opportunity costs that can make a business uncompetitive against faster-moving rivals.",
+      "kind": "limit",
+      "targets": [
+        "P4",
+        "P5"
+      ],
+      "author_response": "Concedes that resilience is an economic trade-off (ETTO), not an absolute goal, and proposes error budgets as an explicit speed dial balancing velocity and reliability.",
+      "resolution": "conceded",
+      "section_ref": "Quantifying Resilience and Economic Trade-offs"
+    },
+    {
+      "id": "K3",
+      "statement": "Even with error budgets and shared KPIs, leadership may unilaterally override safety brakes under acute market or survival pressure.",
+      "kind": "limit",
+      "targets": [
+        "P6",
+        "P7"
+      ],
+      "author_response": "Acknowledges in the Game Theory Analysis that power asymmetry lets leadership define the accountability framework, though leading indicators make the cost legible.",
+      "resolution": "partially_conceded",
+      "section_ref": "Game Theory Analysis"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "Database Migration Manual Check Mandate",
+      "kind": "case_study",
+      "summary": "A trigger-focused 'Never Again' rule requiring manual checks before migrations adds friction without systemic safety, unlike automated canary analysis or circuit breaking.",
+      "illustrates": [
+        "P1"
+      ],
+      "section_ref": "The Fallacy of \"Never Again\""
+    },
+    {
+      "id": "E2",
+      "title": "Junior Engineer Taking Down Production",
+      "kind": "thought_experiment",
+      "summary": "If a single typo by a junior engineer takes down production, the cause is missing guardrails, peer review, and fragile interfaces rather than individual carelessness.",
+      "illustrates": [
+        "P2"
+      ],
+      "section_ref": "Human Error as a System Symptom"
+    },
+    {
+      "id": "E3",
+      "title": "Ship Bulkheads, Circuit Breakers, and Cell-Based Architectures",
+      "kind": "analogy",
+      "summary": "Physical ship bulkheads inspire software thread-pool isolation, circuit breakers, and cell-based architectures to contain blast radius.",
+      "illustrates": [
+        "P5"
+      ],
+      "section_ref": "Safe-to-Fail Boundaries"
+    },
+    {
+      "id": "E4",
+      "title": "The Resilience Dilemma Payoff Matrix",
+      "kind": "simulation",
+      "summary": "Game-theoretic payoff matrix in the companion tab modeling Leadership (Support Resilience vs. Demand Velocity) and Engineering (Build Robustly vs. Cut Corners) across one-shot and repeated games.",
+      "illustrates": [
+        "P6",
+        "P7"
+      ],
+      "limitations": "Stylized 2x2 payoff numbers serve as a conceptual model rather than empirically calibrated firm data.",
+      "section_ref": "Game Theory Analysis"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Empirical evidence across complex distributed software organizations showing that strict trigger-specific post-mortem rules and punitive individual accountability reduce total outage hours and increase near-miss reporting compared to blameless Safety-II practices.",
+      "targets": [
+        "P1",
+        "P2"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "Human Error as a System Symptom"
+    },
+    {
+      "criterion": "Data showing that adopting shared error budgets and cross-functional cell teams fails to shift engineering-management behavior away from corner-cutting under market pressure.",
+      "targets": [
+        "P6",
+        "P7"
+      ],
+      "outcome_status": "untested",
+      "section_ref": "Quantifying Resilience and Economic Trade-offs"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Safety-I vs. Safety-II",
+      "definition": "Safety-I defines safety as the absence of failures; Safety-II defines safety as the presence of adaptive capacity.",
+      "section_ref": "The Fallacy of \"Never Again\""
+    },
+    {
+      "term": "Observability",
+      "definition": "The measure of how well you can understand the internal state of a system solely by looking at its external outputs via high-cardinality logs, metrics, and traces.",
+      "section_ref": "Architectural Principles: Observability and Technical Debt"
+    },
+    {
+      "term": "Restorative Accountability",
+      "definition": "An asynchronous, proportional, and forward-looking accountability model focused on improving systemic capacity to handle unknown failures rather than assigning individual blame.",
+      "section_ref": "Human Error as a System Symptom"
+    },
+    {
+      "term": "Inverse Conway Maneuver",
+      "definition": "Intentionally evolving an organization's team and communication structure to mirror the desired decoupled technical architecture.",
+      "section_ref": "Organizational Resilience and Conway's Law"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "In modern distributed systems, component failure is a statistical certainty rather than a possibility to be eliminated.",
+      "status": "interpretation",
+      "basis": "Combinatorial probability across thousands of interacting hardware, network, and software components.",
+      "check": "Review reliability engineering literature on large-scale distributed systems failure rates.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C2",
+      "claim": "Punitive blame suppresses near-miss reporting, depriving organizations of free lessons in systemic vulnerability.",
+      "status": "interpretation",
+      "basis": "Safety science and signaling-game logic.",
+      "check": "Compare incident and near-miss reporting rates before and after adopting blameless post-mortems in aviation or SRE teams.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C3",
+      "claim": "Automating routine tasks erodes operators' manual skills while making remaining non-routine failures more opaque and harder to diagnose.",
+      "status": "secondhand",
+      "basis": "Draws on Lisanne Bainbridge's classic 'Ironies of Automation' (1983) without an explicit bibliographic citation in the text.",
+      "check": "Verify against Bainbridge (1983) and subsequent human-factors studies in aviation and SRE.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C4",
+      "claim": "Leadership prioritizing velocity while engineering cuts corners forms a mutually sub-optimal Nash equilibrium driven by invisible safety benefits and information asymmetry.",
+      "status": "model",
+      "basis": "2x2 game-theoretic idealization of management-engineering incentives.",
+      "check": "Test whether empirical post-mortem datasets show incentive-driven drift matching the modeled payoff structure.",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C5",
+      "claim": "Conway's Law constrains organizations to produce system designs that copy their communication structures.",
+      "status": "secondhand",
+      "basis": "Melvin Conway's 1968 thesis, referenced without a formal citation.",
+      "check": "Check Melvin Conway (1968) 'How Do Committees Invent?' and empirical studies of mirroring hypotheses (e.g., MacCormack et al.).",
+      "referenced_inline": false,
+      "ledgered": false
+    },
+    {
+      "id": "C6",
+      "claim": "Organizations ought to adopt restorative accountability, glass-box automation, safe-to-fail boundaries, and shared error budgets.",
+      "status": "normative",
+      "basis": "Prescriptive synthesis of Safety-II and SRE principles.",
+      "check": "Evaluate adoption outcomes and trade-offs across diverse engineering organizations.",
+      "referenced_inline": false,
+      "ledgered": false
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P2",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P3",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P4",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P5",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P6",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P7",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "K1",
+      "to": "P2",
+      "relation": "attacks"
+    },
+    {
+      "from": "K2",
+      "to": "P5",
+      "relation": "qualifies"
+    },
+    {
+      "from": "K3",
+      "to": "P6",
+      "relation": "qualifies"
+    },
+    {
+      "from": "E1",
+      "to": "P1",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E2",
+      "to": "P2",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E3",
+      "to": "P5",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E4",
+      "to": "P6",
+      "relation": "illustrates"
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "heading": "Introduction",
+      "heading_inferred": true,
+      "level": 1,
+      "voice": "author",
+      "summary": "Introduces the reactive 'Never Again' cycle and the need for proactive, systemic resilience.",
+      "point_ids": []
+    },
+    {
+      "index": 2,
+      "heading": "The Fallacy of \"Never Again\"",
+      "level": 2,
+      "voice": "author",
+      "summary": "Contrasts Safety-I and Safety-II, arguing for graceful degradation and minimizing MTTR over impossible 100% MTBF.",
+      "point_ids": [
+        "P1"
+      ]
+    },
+    {
+      "index": 3,
+      "heading": "Human Error as a System Symptom",
+      "level": 2,
+      "voice": "author",
+      "summary": "Frames human error as a system symptom, the Blame Game as a signaling failure, and psychological safety and restorative accountability as technical necessities.",
+      "point_ids": [
+        "P2"
+      ]
+    },
+    {
+      "index": 4,
+      "heading": "The Irony of Automation",
+      "level": 2,
+      "voice": "author",
+      "summary": "Explains how automation erodes manual skills and creates opacity, advocating glass-box systems and game-day practice.",
+      "point_ids": [
+        "P3"
+      ]
+    },
+    {
+      "index": 5,
+      "heading": "Architectural Principles: Observability and Technical Debt",
+      "level": 2,
+      "voice": "author",
+      "summary": "Distinguishes observability from monitoring and frames technical debt as latent fragility.",
+      "point_ids": [
+        "P4"
+      ]
+    },
+    {
+      "index": 6,
+      "heading": "Safe-to-Fail Boundaries",
+      "level": 2,
+      "voice": "author",
+      "summary": "Details bulkheads, circuit breakers, and cell-based architectures to contain blast radius in a designed degraded state.",
+      "point_ids": [
+        "P5"
+      ]
+    },
+    {
+      "index": 7,
+      "heading": "Quantifying Resilience and Economic Trade-offs",
+      "level": 2,
+      "voice": "author",
+      "summary": "Models the velocity-vs-safety Nash equilibrium and proposes leading indicators and error budgets to manage ETTO.",
+      "point_ids": [
+        "P6"
+      ]
+    },
+    {
+      "index": 8,
+      "heading": "Organizational Resilience and Conway's Law",
+      "level": 2,
+      "voice": "author",
+      "summary": "Connects Conway's Law to siloed coordination taxes and advocates the Inverse Conway Maneuver and shared KPIs.",
+      "point_ids": [
+        "P7"
+      ]
+    },
+    {
+      "index": 9,
+      "heading": "Conclusion: The Infinite Game of Resilience",
+      "level": 2,
+      "voice": "author",
+      "summary": "Defines asynchronous, proportional, forward-looking accountability and frames resilience as a continuous infinite game.",
+      "point_ids": []
+    },
+    {
+      "index": 10,
+      "heading": "Game Theory Analysis / Socratic Dialog / State Machine",
+      "level": 1,
+      "voice": "author",
+      "frame": "Multi-tab analytical companions modeling the Resilience Dilemma, payoff matrices, Socratic inquiry, and system state transitions.",
+      "summary": "Companion tabs providing formal game-theoretic equilibrium analysis, Socratic dialogue, and state-machine modeling of resilient vs. fragile states.",
+      "point_ids": [
+        "P6",
+        "P7"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "raw": "Conway's Law (Melvin Conway, 1968, referenced inline without formal citation)"
+    },
+    {
+      "raw": "Irony of Automation (Lisanne Bainbridge, 1983, referenced inline without formal citation)"
+    },
+    {
+      "raw": "Safety-I and Safety-II (Erik Hollnagel, referenced inline without formal citation)"
+    },
+    {
+      "raw": "Efficiency-Thoroughness Trade-Off / ETTO (Erik Hollnagel, referenced inline without formal citation)"
+    }
+  ],
   "cross_references": {
     "responds_to": [],
     "see_also": [],
@@ -54,9 +526,15 @@
     "extracted_text_path": "extracted.txt"
   },
   "schema_feedback": {
-    "fit_rating": "clean",
-    "notes": "TODO: Record any schema friction or deficiencies observed during parsing.",
+    "fit_rating": "minor_gaps",
+    "notes": "Main essay maps cleanly; companion HTML tabs bundle a full Game Theory Analysis, Socratic Dialog, and State Machine analysis.",
     "deficiencies": [],
-    "unmapped_elements": []
+    "unmapped_elements": [
+      {
+        "kind": "multi-tab-html-container",
+        "summary": "HTML tab navigation bundling Article, Game Theory, Socratic Dialog, and State Machine tabs.",
+        "reason": "sections[] has no tab_id or view container metadata."
+      }
+    ]
   }
 }

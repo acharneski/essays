@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "untitled-essay-50",
+  "title": "Abstract Computational Architectures on Quantum Graph Substrates: A Mathematical Framework for Non-Local Information Processing",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T01:22:00Z"
+  },
+  "thesis": {
+    "statement": "Allowing dynamic topology transformations on quantum graph substrates defines a computational model (QGP) that contains BQP within PSPACE—with oracle evidence for strict containment BQP < QGP—while polynomial non-local shortcuts yield at most polynomial speedup and the same formalism models social dynamics and emergent spacetime.",
+    "epistemic_status": "model",
+    "qualifiers": [
+      "Strict containment BQP != QGP != PSPACE is explicitly framed as an open conjecture (Conjecture 1) supported by oracle arguments.",
+      "Substrate shortcuts are mathematical abstractions for complexity analysis, not physically realizable causality-violating wormholes."
+    ],
+    "underlying_assumptions": [
+      "Dynamic topology operators (add, remove, modify edges) execute in O(1) cost per step while preserving global unitarity.",
+      "Graph size |V| + |E| remains polynomial in input size n.",
+      "Social belief states and spacetime metrics can be meaningfully modeled via Hilbert-space overlaps on dynamic graphs."
+    ]
+  },
+  "limits": {
+    "summary": "Several of the paper's formal proofs contain gaps or internal tensions—including an exponential-time example placed inside polynomial QGP, an unproved QGP-completeness reduction, and unverified simulation numbers alongside an appended unexecuted test suite.",
+    "paragraphs": [
+      "Several formal claims in Complexity Analysis and Open Problems conflict with standard complexity-theoretic definitions or with each other. In Section 6.1, the Graph Non-Isomorphism algorithm runs in O((|V|+|E|) sqrt(|V|!)) time—which is super-polynomial—yet the text asserts it lies in QGP ('Total complexity: O((|V|+|E|)sqrt(|V|!)) subseteq QGP'), contradicting QGP's definition as polynomial-size/time computation. Similarly, Theorem 7 asserts QGP subseteq QMA intersect QCMA via a two-sentence sketch, while Section 4.1's oracle separation relies on an oracle O deciding Hamiltonian Path (an NP-complete problem) without clarifying why BQP^O cannot also use binary search / self-reduction to reconstruct the path in polynomial queries.",
+      "Other theorems are proof sketches with missing technical steps: Theorem 5's O(sqrt(|V|/Delta)) search bound assumes U approx I on regular graphs and relies on ad-hoc runtime edge additions without proving how topology adaptation preserves the invariant subspace. Theorem 8's bounded-treewidth classical simulation overlooks that dynamic topology operators can increase treewidth mid-computation, and Theorem 10's claim that spacetime synthesis is 'QGP-complete' gives no explicit reduction.",
+      "Finally, Section 4.3 reports precise empirical simulation metrics (e.g., tau = (2.31 +/- 0.18) log n / Delta, R^2 = 0.998) pointing to 'github.com/[anonymized]', yet lines 998–1649 append a second, unexecuted experimental specification suite containing syntax-broken Python snippets (e.g., dict key:value pairs inside list brackets) and a stray diff fence. The social-dynamics extensions also apply quantum formalism metaphorically without empirical validation against classical agent-based models."
+    ],
+    "rival_accounts": [
+      "Quantum circuits (BQP) with classical control feedback (measurement-based or adaptive quantum circuits) already capture dynamic connectivity updates without requiring a new complexity class strictly above BQP.",
+      "Classical stochastic agent-based models, Ising/voter models, and graph neural networks explain opinion formation, echo chambers, and influence cascades without invoking quantum entanglement or Hilbert spaces.",
+      "Loop quantum gravity and causal dynamical triangulations derive continuum spacetime via spin-foam / Regge-calculus path integrals without needing dynamic complexity-theoretic shortcuts."
+    ],
+    "falsifiers": [
+      "Proof that polynomial-size dynamic quantum graph evolutions with classical topology control are efficiently simulable in BQP (collapsing QGP = BQP).",
+      "Demonstration that Hamiltonian-path self-reduction allows BQP^O to match QGP^O on ORACLE-HAMILTONIAN-PATH in polynomial queries.",
+      "Benchmarks on real social network datasets showing quantum social graph models offer no accuracy or sampling advantage over classical baselines."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "For any polynomial p(n), QGP[p(n)] = QGP[0], meaning polynomial non-local shortcuts provide at most polynomial speedup.",
+      "status": "derived",
+      "basis": "Theorem 3 proof simulating each shortcut via O(n) quantum-walk path traversal",
+      "check": "Verify that path-simulation phases match the direct shortcut Hamiltonian for arbitrary edge weights.",
+      "section": "2. Theoretical Framework",
+      "quote": "Theorem 3 (Shortcut Limitation): For any polynomial p(n), QGP[p(n)] = QGP[0]"
+    },
+    {
+      "id": "C2",
+      "claim": "The topology complexity class TCQ equals QGP for polynomial-size graphs.",
+      "status": "derived",
+      "basis": "Theorem 4 mutual simulation between topology operators and QGP evolution",
+      "check": "Verify that discrete edge-modify steps accurately approximate continuous-time Hamiltonian evolution.",
+      "section": "3. Computational Applications",
+      "quote": "Theorem 4: TCQ = QGP for polynomial-size graphs."
+    },
+    {
+      "id": "C3",
+      "claim": "GENERALIZED-QG-SEARCH finds a marked vertex with high probability in O(sqrt(|V|/Delta)) iterations for connected graphs with spectral gap Delta.",
+      "status": "derived",
+      "status_note": "proof assumes regular-graph mixing",
+      "basis": "Theorem 5 invariant-subspace amplitude amplification analysis",
+      "check": "Check whether sin(theta/2) = sqrt(k/|V|) sqrt(Delta) holds on irregular graphs with adaptive edge additions.",
+      "section": "3. Computational Applications",
+      "quote": "Theorem 5: GENERALIZED-QG-SEARCH finds a marked vertex with high probability in O(√|V|/√Δ) iterations"
+    },
+    {
+      "id": "C4",
+      "claim": "For influence maximization on social graphs with c communities, QGP achieves O(sqrt(n)/sqrt(c)) speedup.",
+      "status": "conjecture",
+      "basis": "Asserted theorem without proof in Section 3.2.1",
+      "check": "Compare with combinatorial k-subset search complexity O(sqrt(n choose k)) via Grover search.",
+      "section": "3. Computational Applications",
+      "quote": "Theorem (Quantum Advantage in Social Influence): For influence maximization on social graphs with community structure, QGP achieves O(√n/√c) speedup"
+    },
+    {
+      "id": "C5",
+      "claim": "BQP <= QGP <= PSPACE, with both containments conjectured to be proper.",
+      "status": "derived",
+      "status_note": "containment proved; properness conjectured",
+      "basis": "Theorem 1 circuit-to-graph and 2^n state-vector simulation proofs plus Conjecture 1",
+      "check": "Audit the oracle separation argument in Section 4.1 against standard self-reduction in BQP^O.",
+      "section": "4. Complexity Analysis",
+      "quote": "Theorem 1: BQP ⊆ QGP ⊆ PSPACE, and we conjecture both containments are proper."
+    },
+    {
+      "id": "C6",
+      "claim": "The information gain from k shortcuts in an n-vertex graph is bounded by O(k log n) bits.",
+      "status": "derived",
+      "basis": "Theorem 6 endpoint-specification bit count combined with Holevo's bound",
+      "check": "Verify whether constant-precision amplitude encoding suffices for arbitrary edge Hamiltonians.",
+      "section": "4. Complexity Analysis",
+      "quote": "Theorem 6 (Shortcut Information Bound): The information gain from k shortcuts in an n-vertex graph is bounded by O(k log n) bits."
+    },
+    {
+      "id": "C7",
+      "claim": "Preliminary Qiskit/NetworkX simulations show dynamic walk mixing time tau = (2.31 +/- 0.18) log n / Delta and 2.1x query reduction with adaptive shortcuts.",
+      "status": "needs-source",
+      "basis": "Reported in Section 4.3 with anonymized/unlinked repository",
+      "check": "Inspect the simulation source code, random seeds, and raw output logs.",
+      "section": "4. Complexity Analysis",
+      "quote": "Mixing time τ_mix (D < 0.1): τ = (2.31 ± 0.18) log n/Δ ... Query complexity reduction: 1.8× for strategic, 2.1× for adaptive"
+    },
+    {
+      "id": "C8",
+      "claim": "BQP <= QGP <= QMA intersect QCMA.",
+      "status": "hypothesis",
+      "basis": "Two-sentence proof sketch in Section 4.4",
+      "check": "Verify whether a classical verifier can check a sequence of dynamic quantum graph evolutions in QCMA.",
+      "section": "4.4 Relationship to Other Complexity Classes",
+      "quote": "Theorem 7: BQP ⊆ QGP ⊆ QMA ∩ QCMA"
+    },
+    {
+      "id": "C9",
+      "claim": "A QGP computation on an n-vertex graph with treewidth tw can be classically simulated in O(2^{O(tw)} poly(n)) time.",
+      "status": "derived",
+      "status_note": "holds if treewidth stays bounded",
+      "basis": "Theorem 8 tensor network contraction on tree decomposition",
+      "check": "Verify that dynamic topology modifications do not increase treewidth beyond tw.",
+      "section": "5. Mathematical Properties",
+      "quote": "Theorem 8 (Classical Simulation): A QGP computation on an n-vertex graph with treewidth tw can be classically simulated in time O(2^{O(tw)} poly(n))."
+    },
+    {
+      "id": "C10",
+      "claim": "Simulating social dynamics on scale-free networks with preferential attachment is #P-hard even for classical models.",
+      "status": "hypothesis",
+      "basis": "4-step reduction sketch from #SAT in Section 5.0.1",
+      "check": "Verify that preferential-attachment degree distributions can embed arbitrary #SAT gadgets.",
+      "section": "5. Mathematical Properties",
+      "quote": "Simulating social dynamics on scale-free networks with preferential attachment is #P-hard even for classical (non-quantum) models."
+    },
+    {
+      "id": "C11",
+      "claim": "The category QGS of quantum graph substrates has all small limits and colimits (complete and cocomplete).",
+      "status": "derived",
+      "basis": "Theorem 9 construction of products, coproducts, equalizers, and coequalizers",
+      "check": "Verify Hamiltonian compatibility H_2(f_E(e)) = f_psi o H_1(e) o f_psi^dagger under coequalizer quotients.",
+      "section": "5. Mathematical Properties",
+      "quote": "Theorem 9 (QGS is Complete and Cocomplete): The category QGS has all small limits and colimits."
+    },
+    {
+      "id": "C12",
+      "claim": "Determining whether an n-vertex quantum graph substrate synthesizes into a smooth d-dimensional spacetime is QGP-complete.",
+      "status": "conjecture",
+      "basis": "Informal proof sketch in Theorem 10 without explicit reduction",
+      "check": "Construct an explicit polynomial-time reduction from an arbitrary QGP language to spacetime synthesis.",
+      "section": "5.5 Synthesizing Traditional Spacetime Fabric",
+      "quote": "Theorem 10 (Spacetime Synthesis Complexity): Given a quantum graph substrate S with n vertices, determining whether it synthesizes into a smooth d-dimensional spacetime with prescribed properties is QGP-complete."
+    },
+    {
+      "id": "C13",
+      "claim": "Dynamic topology morphing solves Graph Non-Isomorphism in O((|V|+|E|)sqrt(|V|!)) time, which is claimed to be in QGP.",
+      "status": "contested",
+      "status_note": "super-polynomial complexity contradicts QGP definition",
+      "basis": "Complexity analysis in Section 6.1",
+      "check": "Note that sqrt(|V|!) is super-polynomial and therefore not in polynomial-time QGP.",
+      "section": "6.1 Concrete Example: Graph Non-Isomorphism in QGP",
+      "quote": "Total complexity: O((|V| + |E|)√|V|!) ⊆ QGP"
+    },
+    {
+      "id": "C14",
+      "claim": "Substrate shortcuts are mathematical abstractions and cannot be physically implemented as instantaneous connections without violating causality.",
+      "status": "interpretation",
+      "basis": "Explicit physical disclaimer in Section 5.4",
+      "check": "Consistent with relativistic no-signaling and photonic waveguide constraints.",
+      "section": "5.4 Physical Interpretation",
+      "quote": "The \"substrate shortcuts\" are a mathematical abstraction for our complexity analysis and cannot be physically implemented as instantaneous connections."
+    },
+    {
+      "id": "C15",
+      "claim": "Social networks often embed naturally in hyperbolic space with effective dimension d_eff ~ log n / log log n for scale-free networks.",
+      "status": "secondhand",
+      "basis": "Standard network-geometry claim stated in Section 5.5.6 without specific citation",
+      "check": "Check Krioukov et al. (2010) on hyperbolic geometry of complex networks.",
+      "section": "5.5 Synthesizing Traditional Spacetime Fabric",
+      "quote": "Social networks often embed naturally in hyperbolic space • Dimension: Effective dimension d_eff ≈ log n / log log n for scale-free networks"
+    }
+  ],
+  "references": [
+    {
+      "key": "childs2009",
+      "citation": "Childs, A. M. (2009). \"Universal computation by quantum walk.\" Physical Review Letters, 102(18), 180501."
+    },
+    {
+      "key": "aharonov1993",
+      "citation": "Aharonov, Y., Davidovich, L., & Zagury, N. (1993). \"Quantum random walks.\" Physical Review A, 48(2), 1687."
+    },
+    {
+      "key": "kempe2003",
+      "citation": "Kempe, J. (2003). \"Quantum random walks: an introductory overview.\" Contemporary Physics, 44(4), 307-327."
+    },
+    {
+      "key": "aaronson2013",
+      "citation": "Aaronson, S. (2013). \"Quantum computing since Democritus.\" Cambridge University Press."
+    },
+    {
+      "key": "castellano2009",
+      "citation": "Castellano, C., Fortunato, S., & Loreto, V. (2009). \"Statistical physics of social dynamics.\" Reviews of Modern Physics, 81(2), 591."
+    }
+  ],
+  "stats": {
+    "total_claims": 15,
+    "by_status": {
+      "derived": 7,
+      "conjecture": 2,
+      "needs-source": 1,
+      "hypothesis": 2,
+      "contested": 1,
+      "interpretation": 1,
+      "secondhand": 1
+    },
+    "needs_source_count": 1,
+    "unnumbered_tag_count": 0
+  }
+}

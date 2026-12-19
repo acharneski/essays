@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argument Analysis — Sensory Sociology</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1219;
+      --surface-1: #161b26;
+      --surface-2: #1e2536;
+      --border: #2e384d;
+      --text: #e8edf5;
+      --text-muted: #98a4bc;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface-1: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d4dce8;
+      --text: #161d2b;
+      --text-muted: #52607a;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+    }
+    [data-theme="warm"] {
+      --bg: #f7f3eb;
+      --surface-1: #fdfaf4;
+      --surface-2: #efe8da;
+      --border: #d8ccb8;
+      --text: #27211a;
+      --text-muted: #665a4b;
+      --brand: #b45309;
+      --brand-soft: rgba(180, 83, 9, 0.10);
+      --danger: #b91c1c;
+    }
+    [data-theme="nordic"] {
+      --bg: #1e2736;
+      --surface-1: #253042;
+      --surface-2: #2e3c52;
+      --border: #435570;
+      --text: #edf2f7;
+      --text-muted: #a6b7cc;
+      --brand: #67e8f9;
+      --brand-soft: rgba(103, 232, 249, 0.14);
+      --danger: #fca5a5;
+    }
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --surface-1: #073642;
+      --surface-2: #0d4554;
+      --border: #2a5d6b;
+      --text: #eee8d5;
+      --text-muted: #93a1a1;
+      --brand: #2aa198;
+      --brand-soft: rgba(42, 161, 152, 0.16);
+      --danger: #dc322f;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface-1: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #ffffff;
+      --text: #ffffff;
+      --text-muted: #d4d4d4;
+      --brand: #fde047;
+      --brand-soft: rgba(253, 224, 71, 0.18);
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); text-decoration: none; }
+    select.theme-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero { margin-bottom: 2rem; }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.warn { color: var(--danger); }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .prose p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .bullet-list { margin: 0; padding-left: 1.25rem; }
+    .bullet-list li { margin-bottom: 0.45rem; }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .dist-seg { height: 100%; cursor: pointer; transition: opacity 0.15s ease; }
+    .dist-seg:hover { opacity: 0.82; }
+
+    .filter-bar { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.15rem; }
+    .search-row { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+    .view-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .view-toggle button {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .view-toggle button.active { background: var(--brand); color: #0b111e; font-weight: 600; }
+
+    .status-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .status-pill:hover { border-color: var(--brand); }
+    .status-pill.active { border-color: var(--brand); background: var(--brand-soft); font-weight: 600; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    .claim-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .claim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .claim-head { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
+    .claim-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .status-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
+    .claim-section { margin-left: auto; font-size: 0.78rem; color: var(--text-muted); }
+    .claim-text { font-size: 0.98rem; margin: 0 0 0.65rem; font-weight: 500; }
+    .claim-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .claim-meta strong { color: var(--text); font-weight: 600; }
+    .claim-quote {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface-1);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    table.ledger-table th, table.ledger-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .empty-state { text-align: center; padding: 2rem 1rem; color: var(--text-muted); }
+    .results-count { font-size: 0.84rem; color: var(--text-muted); font-weight: 400; }
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem 0.85rem 3rem; }
+      .card { padding: 1rem; }
+      .claim-section { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-link" href="../index.html">← Back to Essay</a>
+      <span class="results-count" id="mode-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <a class="pill-link" href="./argument-analysis.md">Markdown</a>
+      <a class="pill-link" href="./argument-analysis.json">JSON</a>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="nordic">Nordic</option>
+        <option value="solarized">Solarized</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Argument Analysis &amp; Epistemic Ledger</div>
+      <h1>Sensory Sociology</h1>
+      
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="dist-bar" id="dist-bar" aria-label="Epistemic status distribution"></div>
+    </section>
+
+    <section class="card" id="thesis-card" hidden>
+      <h2>Central Thesis</h2>
+      <div id="thesis-body"></div>
+    </section>
+
+    <section class="card" id="limits-card" hidden>
+      <h2>Limits — Where This Could Be Wrong</h2>
+      <div id="limits-body"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Claim Ledger</span>
+        <span class="results-count" id="results-count"></span>
+      </h2>
+      <div class="filter-bar">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search claims, IDs (e.g. C12), basis, check, section, or quote..." aria-label="Search claims">
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button type="button" id="btn-cards" class="active">Cards</button>
+            <button type="button" id="btn-table">Table</button>
+          </div>
+        </div>
+        <div class="status-pills" id="status-pills"></div>
+      </div>
+      <div id="ledger-container"></div>
+    </section>
+
+    <section class="card" id="unnumbered-card" hidden>
+      <h2>Unnumbered Inline Annotations</h2>
+      <div id="unnumbered-body"></div>
+    </section>
+
+    <section class="card" id="refs-card" hidden>
+      <h2>References Cited in Analysis</h2>
+      <ul class="bullet-list" id="refs-body"></ul>
+    </section>
+  </main>
+
+  <script id="analysis-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "slug": "sensory-sociology",
+  "title": "Sensory Sociology",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T01:25:00Z"
+  },
+  "thesis": {
+    "statement": "The Spicy Food Semiotic Field operates as a 'domestication of the absolute' between two poles—the embodiment anchor and the threshold of semiotic collapse—where society designates involuntary capsaicin distress as 'biological honesty' (a strategic essentialism) and converts it via costly signaling, attribution errors, and pooling equilibria into social status.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "The essay's game-theoretic and semiotic models (Pooling Equilibrium, Prisoner's Dilemma, Sensory Semiotic Triad) are analytical idealizations rather than econometric measurements.",
+      "The boundary of semiotic collapse applies to extreme capsaicin doses that overwhelm cognitive processing, analogous to Elaine Scarry's analysis of world-destroying pain."
+    ],
+    "underlying_assumptions": [
+      "Social semiotic systems require a designated 'honest' anchor where interpretation agrees to stop.",
+      "Polysemic bodily signals invite competing cultural narratives, whereas monosemic signals resist social co-optation."
+    ]
+  },
+  "limits": {
+    "summary": "The essay synthesizes neurobiology, semiotics, and game theory persuasively, but leaves its game-theoretic claims empirically untested, overstates the monosemic privacy of bitterness, and generalizes from Western 'challenge' media to broader culinary culture.",
+    "paragraphs": [
+      "The essay's game-theoretic models—claiming that the 'Mayonnaise Proxy' forces diners into a Pareto-inferior Pooling Equilibrium and a Prisoner's Dilemma—are compelling theoretical lenses but lack empirical behavioral data. In many everyday dining contexts, diners routinely order different spice levels without incurring severe status penalties, suggesting the pooling dynamic is localized to specific peer groups or stunt-food settings rather than universal.",
+      "The Sensory Semiotic Triad asserts that bitterness is a 'monosemic' private signal that generates little social capital. However, craft-beer (high-IBU IPA) culture, black-coffee/espresso snobbery, and dark-chocolate connoisseurship demonstrate that bitterness regularly serves as a status signal of acquired sophistication and endurance.",
+      "Finally, while the neurobiological mechanisms (TRPV1, Substance P depletion, sanshool, TRPA1) and psychological concepts (Rozin's benign masochism, Ross's Fundamental Attribution Error) are accurately described, the essay provides no formal bibliography or inline citations, and its companion narrative and Socratic dialogue tabs explore semiotic collapse dramatistically rather than empirically."
+    ],
+    "rival_accounts": [
+      "Everyday spicy-food consumption in major cuisines is driven primarily by hedonic preference, regional climate/antimicrobial history, and flavor synergy rather than costly status signaling or pooling equilibria.",
+      "Bitter-taste subcultures (craft beer, espresso, amari) show that social status attaches to any acquired 'difficult' taste, not solely to polysemic physiological dramas like spicy or sour."
+    ],
+    "falsifiers": [
+      "Behavioral experiments showing diners in peer groups order the same spice levels as when dining alone, contradicting the Pooling Equilibrium prediction.",
+      "Ethnographic or survey evidence showing bitter-tolerance signaling confers comparable social capital to spice-tolerance signaling."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "What society calls 'biological honesty' is a form of strategic essentialism—a collective decision to treat the body's signals as ground truth in a performative social world.",
+      "status": "interpretation",
+      "basis": "Philosophical and semiotic framing in the Introduction.",
+      "check": "Evaluate as a semiotic framework against Peircean indexicality and Goffmanian dramaturgy.",
+      "section": "The Capsaicin Paradox: Biological Honesty and the Social Poison of the Spicy Food Semiotic Field",
+      "quote": "what we call \"biological honesty\" is itself a form of **strategic essentialism**—a collective decision to treat the body's signals as ground truth so that we have a fixed reference point in an otherwise endlessly performative social world."
+    },
+    {
+      "id": "C2",
+      "claim": "Capsaicin binds to the mammalian TRPV1 receptor (calibrated to fire above 43°C) at room temperature, while birds lack capsaicin-sensitive TRPV1 and disperse Capsicum seeds intact.",
+      "status": "fact",
+      "basis": "Documented molecular and evolutionary biology (Caterina et al. 1997; Tewksbury & Nabhan 2001), uncited in text.",
+      "check": "Verify TRPV1 thermal threshold and avian seed-dispersal studies.",
+      "section": "The Biological Honesty of Heat",
+      "quote": "Capsaicin binds to the TRPV1 vanilloid receptor—a thermosensor calibrated to fire at temperatures above 43°C—and activates it at room temperature... Birds, lacking the specific TRPV1 configuration sensitive to capsaicin, consume the fruit and disperse the seeds intact"
+    },
+    {
+      "id": "C3",
+      "claim": "Nociception is chemical-to-electrical transduction at TRPV1, whereas pain is the brain's context-laden interpretation across a nociceptive-interpretive gap.",
+      "status": "fact",
+      "basis": "Standard modern pain neuroscience distinguishing nociception from subjective pain perception.",
+      "check": "Verify IASP definitions of nociception versus pain.",
+      "section": "The Biological Honesty of Heat",
+      "quote": "The TRPV1 receptor performs *nociception*: a straightforward chemical-to-electrical transduction... But *pain*—the burning, the panic, the urge to reach for milk—is not the signal itself; it is the brain's *interpretation* of that signal"
+    },
+    {
+      "id": "C4",
+      "claim": "Chronic capsaicin stimulation causes 'chili bleaching'—desensitization of TRPV1-expressing neurons via neuropeptide (Substance P) depletion and reversible peripheral terminal degeneration.",
+      "status": "fact",
+      "basis": "Documented neuropharmacology of capsaicin-induced TRPV1 desensitization.",
+      "check": "Verify Substance P depletion and TRPV1 terminal desensitization in neurobiology literature.",
+      "section": "The Biological Honesty of Heat",
+      "quote": "With chronic stimulation, these neurons undergo a depletion of neuropeptides such as Substance P and, in some cases, a reversible degeneration of their peripheral terminals."
+    },
+    {
+      "id": "C5",
+      "claim": "Paul Rozin coined 'benign masochism' to describe deriving pleasure from sensations the body registers as threats when the cortex knows no actual danger exists.",
+      "status": "fact",
+      "basis": "Documented psychological concept from Rozin & Schiller (1980) and Rozin et al. (2013).",
+      "check": "Verify Rozin's publications on benign masochism.",
+      "section": "Benign Masochism and the Psychology of the Acquired Taste",
+      "quote": "it was most precisely articulated by the psychologist Paul Rozin, who coined the term **\"benign masochism\"** to describe the peculiar human capacity to derive pleasure from sensations that the body's alarm systems register as threats."
+    },
+    {
+      "id": "C6",
+      "claim": "The spicy-food performance operates by the Handicap Principle / costly signaling: involuntary pain and flushing cannot be faked, making the display socially credible.",
+      "status": "model",
+      "basis": "Application of Zahavi's Handicap Principle to spice consumption.",
+      "check": "Test whether observers rate involuntary distress signals as more credible status indicators than verbal claims.",
+      "section": "The Performance Hypothesis",
+      "quote": "What gives this performance its peculiar credibility is a dynamic that biologists call the **Handicap Principle** and game theorists call **costly signaling**"
+    },
+    {
+      "id": "C7",
+      "claim": "The TRPV1 gene exhibits polymorphic variation (SNPs) that alters receptor expression levels and activation thresholds across individuals.",
+      "status": "fact",
+      "basis": "Documented human genetics of TRPV1 polymorphisms.",
+      "check": "Check pharmacogenetics studies on TRPV1 SNPs and capsaicin sensitivity.",
+      "section": "The Toughness Hypothesis",
+      "quote": "The *TRPV1* gene exhibits significant **polymorphic variation**: single-nucleotide polymorphisms (SNPs) in and around the TRPV1 locus alter receptor expression levels, ion-channel sensitivity, and downstream signal amplification."
+    },
+    {
+      "id": "C8",
+      "claim": "Conflating spice tolerance with moral grit or masculinity is a Fundamental Attribution Error (Lee Ross, 1977) that rewards sensory deficit or habituation as character.",
+      "status": "interpretation",
+      "basis": "Application of Ross (1977) to TRPV1 genetic variation and desensitization.",
+      "check": "Test whether observers discount genetic and habituation factors when judging spice eaters.",
+      "section": "The Toughness Hypothesis",
+      "quote": "this conflation of tolerance with character is a textbook instance of the **Fundamental Attribution Error**"
+    },
+    {
+      "id": "C9",
+      "claim": "The social life of a sensation is proportional to the polysemy of its signal: spicy and sour are polysemic public dramas, whereas bitterness is a monosemic private signal of rejection.",
+      "status": "model",
+      "basis": "Author's Sensory Semiotic Triad idealization.",
+      "check": "Evaluate against counterexamples like high-IBU craft beer and black espresso status signaling.",
+      "section": "The Sensory Semiotic Triad: Spicy, Sour, and Bitter",
+      "quote": "**the social life of a sensation is proportional to the polysemy of its signal**. Spicy and sour sensations become theaters of identity precisely because their signs are open to multiple readings; bitterness remains a private affair"
+    },
+    {
+      "id": "C10",
+      "claim": "Demanding 'Thai spicy' as a metric of authenticity is a form of culinary orientalism that erases the mild and balanced counterpoints of Thai cuisine.",
+      "status": "interpretation",
+      "basis": "Cultural and culinary critique in Section 4.",
+      "check": "Review canonical Thai culinary texts on flavor balance (hot, sour, sweet, salty, mild).",
+      "section": "Spice as Cultural Capital and Authenticity Policing",
+      "quote": "this gatekeeping mechanism carries a deeper distortion that culinary scholars have identified as **culinary orientalism**: the reduction of an entire cuisine's vast internal diversity to a single painful metric."
+    },
+    {
+      "id": "C11",
+      "claim": "Sichuan peppercorn tingling is produced by hydroxy-alpha-sanshool acting on mechanoreceptors, while wasabi pungency is mediated by allyl isothiocyanate activating TRPA1 receptors.",
+      "status": "fact",
+      "basis": "Documented sensory neurobiology.",
+      "check": "Verify sanshool/mechanoreceptor and AITC/TRPA1 mechanisms in sensory neuroscience literature.",
+      "section": "Spice as Cultural Capital and Authenticity Policing",
+      "quote": "The numbing, electric *mā* (麻) of Sichuan peppercorns—produced by hydroxy-alpha-sanshool acting on mechanoreceptors rather than thermoreceptors... The sharp nasal pungency of wasabi and horseradish, mediated by allyl isothiocyanate activating TRPA1 receptors"
+    },
+    {
+      "id": "C12",
+      "claim": "At extreme levels, capsaicin obliterates flavor nuance like listening to music at 120 decibels, creating a Sophistication Paradox where diners sacrifice flavor utility for status utility.",
+      "status": "interpretation",
+      "basis": "Sensory masking and game-theoretic payoff trade-off analysis.",
+      "check": "Test flavor discrimination thresholds under high-capsaicin conditions.",
+      "section": "The Sophistication Paradox",
+      "quote": "The consumer who orders the hottest item on the menu is executing a strategic trade-off: sacrificing the **utility of flavor**... in order to gain the **utility of status**."
+    },
+    {
+      "id": "C13",
+      "claim": "The 'Mayonnaise Proxy' stigma forces diners into a Pareto-inferior Pooling Equilibrium and Prisoner's Dilemma where players order hotter food than they privately prefer.",
+      "status": "model",
+      "basis": "Game-theoretic idealization in Section 5.",
+      "check": "Test experimentally by comparing solo versus group spice-level choices.",
+      "section": "The Industrialization of Suffering",
+      "quote": "the semiotic field collapses into what game theorists call a **Pooling Equilibrium**... This pooling dynamic generates a **Prisoner's Dilemma** at the heart of every shared meal."
+    },
+    {
+      "id": "C14",
+      "claim": "Hot-sauce producers are locked in a Red Queen arms race, escalating Scoville counts merely to maintain signaling impact against consumer chili bleaching.",
+      "status": "hypothesis",
+      "basis": "Evolutionary-biological analogy applied to commercial sauce escalation.",
+      "check": "Analyze Scoville-rating trajectories and sales of extreme sauces over time.",
+      "section": "The Industrialization of Suffering",
+      "quote": "The commercial arm of the Hot-Wing Industrial Complex is locked into a parallel escalation that evolutionary biologists would recognize as a **Red Queen race**"
+    },
+    {
+      "id": "C15",
+      "claim": "Elaine Scarry argued in The Body in Pain (1985) that intense physical pain is world-destroying, annihilating language and reducing the subject to pre-linguistic cries.",
+      "status": "fact",
+      "basis": "Accurate summary of Scarry (1985).",
+      "check": "Verify Elaine Scarry, The Body in Pain (1985), Chapter 1.",
+      "section": "Conclusion: The Body as a Semiotic Surface",
+      "quote": "Elaine Scarry, in *The Body in Pain* (1985), argued that intense physical pain is fundamentally *world-destroying*: it annihilates language, unmakes the sufferer's capacity for symbolic thought, and reduces the human subject to pre-linguistic cries"
+    },
+    {
+      "id": "C16",
+      "claim": "The spicy food semiotic field operates between the embodiment anchor and the threshold of semiotic collapse, where extreme capsaicin erases social legibility.",
+      "status": "interpretation",
+      "basis": "Synthesizing thesis in the Conclusion.",
+      "check": "Evaluate as an interpretive framework linking sensory physiology to Scarry's pain theory.",
+      "section": "Conclusion: The Body as a Semiotic Surface",
+      "quote": "The entire spicy food semiotic field, then, operates in the narrow space between two poles: the **embodiment anchor**... and the **threshold of semiotic collapse**"
+    }
+  ],
+  "stats": {
+    "total_claims": 16,
+    "by_status": {
+      "interpretation": 5,
+      "fact": 7,
+      "model": 3,
+      "hypothesis": 1
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}</script>
+  <script>
+    (function () {
+      const STATUS_META = {"fact":{"label":"fact","category":"Empirical","color":"#34d399","desc":"Documented in checkable sources"},"estimate":{"label":"estimate","category":"Empirical","color":"#2dd4bf","desc":"Quantity with method or range"},"secondhand":{"label":"secondhand","category":"Empirical","color":"#fbbf24","desc":"Reported by another party, unchecked"},"interpretation":{"label":"interpretation","category":"Analytical","color":"#60a5fa","desc":"Reading of documented facts"},"contested":{"label":"contested","category":"Analytical","color":"#fb923c","desc":"Qualified sources disagree"},"hypothesis":{"label":"hypothesis","category":"Speculative","color":"#a78bfa","desc":"Testable, not yet adequately tested"},"conjecture":{"label":"conjecture","category":"Speculative","color":"#c084fc","desc":"Not currently testable / no evidence"},"guess":{"label":"guess","category":"Speculative","color":"#e879f9","desc":"Author bet with thin support"},"derived":{"label":"derived","category":"Formal","color":"#38bdf8","desc":"Follows from stated premises"},"definition":{"label":"definition","category":"Formal","color":"#818cf8","desc":"Stipulated meaning for this piece"},"model":{"label":"model","category":"Formal","color":"#22d3ee","desc":"Analogy or idealization used as a lens"},"normative":{"label":"normative","category":"Prescriptive","color":"#f472b6","desc":"Claim about what ought to be done/valued"},"in-world":{"label":"in-world","category":"Frame","color":"#94a3b8","desc":"True only inside fictional/persona frame"},"needs-source":{"label":"needs-source","category":"Editorial","color":"#f87171","desc":"Placeholder; needs citation before publish"}};
+      const data = JSON.parse(document.getElementById('analysis-data').textContent);
+
+      const themeSelect = document.getElementById('theme-select');
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ['dark', 'light', 'warm', 'nordic', 'solarized', 'highContrast'];
+      const storedTheme = (() => { try { return localStorage.getItem('cognotik:theme'); } catch { return null; } })();
+      const initialTheme = [params.get('theme'), storedTheme, document.documentElement.dataset.theme]
+        .find((t) => validThemes.includes(t)) || 'dark';
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        themeSelect.value = t;
+        try { localStorage.setItem('cognotik:theme', t); } catch {}
+      }
+      applyTheme(initialTheme);
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      document.getElementById('mode-badge').textContent =
+        data.source && data.source.mode === 'extracted' ? 'Extracted from essay' : 'Authored analysis';
+
+      const total = data.stats?.total_claims ?? (data.claims || []).length;
+      const byStatus = data.stats?.by_status || {};
+      const distinctStatuses = Object.keys(byStatus).length;
+      const needsSource = data.stats?.needs_source_count || 0;
+      const limitsCount = (data.limits?.paragraphs || []).length;
+
+      document.getElementById('kpi-grid').innerHTML = [
+        { label: 'Tracked Claims', value: total },
+        { label: 'Epistemic Categories', value: distinctStatuses },
+        { label: 'Limits Sections', value: limitsCount },
+        { label: 'Needs Source', value: needsSource, warn: needsSource > 0 },
+      ].map((k) =>
+        '<div class="kpi-card"><div class="kpi-label">' + esc(k.label) +
+        '</div><div class="kpi-value' + (k.warn ? ' warn' : '') + '">' + esc(k.value) + '</div></div>'
+      ).join('');
+
+      const sortedStatuses = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
+      let activeStatus = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+
+      const distBar = document.getElementById('dist-bar');
+      distBar.innerHTML = sortedStatuses.map(([st, count]) => {
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<div class="dist-seg" data-status="' + esc(st) + '" style="width:' + pct.toFixed(2) +
+          '%;background:' + color + '" title="' + esc(st + ': ' + count + ' (' + Math.round(pct) + '%)') + '"></div>';
+      }).join('');
+      distBar.addEventListener('click', (e) => {
+        const seg = e.target.closest('.dist-seg');
+        if (!seg) return;
+        const st = seg.dataset.status;
+        activeStatus = activeStatus === st ? 'all' : st;
+        renderPills();
+        renderLedger();
+      });
+
+      if (data.thesis && data.thesis.statement) {
+        const tc = document.getElementById('thesis-card');
+        tc.hidden = false;
+        let html = '<div class="prose"><p>' + esc(data.thesis.statement) + '</p></div>';
+        if (Array.isArray(data.thesis.qualifiers) && data.thesis.qualifiers.length) {
+          html += '<h3>Qualifiers &amp; Scope</h3><ul class="bullet-list">' +
+            data.thesis.qualifiers.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ul>';
+        }
+        if (Array.isArray(data.thesis.underlying_assumptions) && data.thesis.underlying_assumptions.length) {
+          html += '<h3>Underlying Assumptions</h3><ul class="bullet-list">' +
+            data.thesis.underlying_assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('thesis-body').innerHTML = html;
+      }
+
+      const hasLimits = (data.limits?.paragraphs?.length || 0) > 0 ||
+        (data.limits?.rival_accounts?.length || 0) > 0 ||
+        (data.limits?.falsifiers?.length || 0) > 0;
+      if (hasLimits) {
+        const lc = document.getElementById('limits-card');
+        lc.hidden = false;
+        let html = '';
+        if (data.limits.summary) {
+          html += '<p><strong>' + esc(data.limits.summary) + '</strong></p>';
+        }
+        if (data.limits.paragraphs?.length) {
+          html += '<div class="prose">' + data.limits.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+        }
+        if (data.limits.rival_accounts?.length) {
+          html += '<h3>Rival Accounts</h3><ul class="bullet-list">' +
+            data.limits.rival_accounts.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+        }
+        if (data.limits.falsifiers?.length) {
+          html += '<h3>Falsifiers</h3><ul class="bullet-list">' +
+            data.limits.falsifiers.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+        }
+        document.getElementById('limits-body').innerHTML = html;
+      }
+
+      const pillsEl = document.getElementById('status-pills');
+      function renderPills() {
+        const allBtn = '<button type="button" class="status-pill' + (activeStatus === 'all' ? ' active' : '') +
+          '" data-status="all">All (' + total + ')</button>';
+        const btns = sortedStatuses.map(([st, count]) => {
+          const color = STATUS_META[st]?.color || '#94a3b8';
+          const desc = STATUS_META[st]?.desc || '';
+          return '<button type="button" class="status-pill' + (activeStatus === st ? ' active' : '') +
+            '" data-status="' + esc(st) + '" title="' + esc(desc) + '">' +
+            '<span class="dot" style="background:' + color + '"></span>' +
+            esc(st) + ' (' + count + ')</button>';
+        });
+        pillsEl.innerHTML = allBtn + btns.join('');
+      }
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        renderPills();
+        renderLedger();
+      });
+
+      const ledgerEl = document.getElementById('ledger-container');
+      const countEl = document.getElementById('results-count');
+
+      function getFilteredClaims() {
+        const q = searchQuery.trim().toLowerCase();
+        return (data.claims || []).filter((c) => {
+          if (activeStatus !== 'all' && c.status !== activeStatus) return false;
+          if (!q) return true;
+          const hay = [c.id, c.claim, c.status, c.status_note, c.basis, c.check, c.section, c.quote]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBadge(st) {
+        const color = STATUS_META[st]?.color || '#94a3b8';
+        return '<span class="status-badge" style="color:' + color + '">' + esc(st) + '</span>';
+      }
+
+      function renderLedger() {
+        const items = getFilteredClaims();
+        countEl.textContent = items.length === total
+          ? total + ' claims'
+          : 'Showing ' + items.length + ' of ' + total;
+
+        if (items.length === 0) {
+          ledgerEl.innerHTML = '<div class="empty-state">No claims match the current filter.</div>';
+          return;
+        }
+
+        if (viewMode === 'table') {
+          ledgerEl.innerHTML = '<div class="table-wrap"><table class="ledger-table">' +
+            '<thead><tr><th>ID</th><th>Status</th><th>Claim</th><th>Basis</th><th>Check</th></tr></thead><tbody>' +
+            items.map((c) =>
+              '<tr><td><span class="claim-id">' + esc(c.id) + '</span></td>' +
+              '<td>' + renderBadge(c.status) + (c.status_note ? '<div class="status-note">' + esc(c.status_note) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.claim) + (c.section ? '<div class="status-note">' + esc(c.section) + '</div>' : '') + '</td>' +
+              '<td>' + esc(c.basis || '') + '</td>' +
+              '<td>' + esc(c.check || '') + '</td></tr>'
+            ).join('') +
+            '</tbody></table></div>';
+          return;
+        }
+
+        ledgerEl.innerHTML = '<div class="claim-list">' + items.map((c) =>
+          '<article class="claim-card">' +
+            '<div class="claim-head">' +
+              '<span class="claim-id">' + esc(c.id) + '</span>' +
+              renderBadge(c.status) +
+              (c.status_note ? '<span class="status-note">' + esc(c.status_note) + '</span>' : '') +
+              (c.section ? '<span class="claim-section">' + esc(c.section) + '</span>' : '') +
+            '</div>' +
+            '<p class="claim-text">' + esc(c.claim) + '</p>' +
+            '<div class="claim-meta">' +
+              (c.basis ? '<div><strong>Basis:</strong> ' + esc(c.basis) + '</div>' : '') +
+              (c.check ? '<div><strong>Check:</strong> ' + esc(c.check) + '</div>' : '') +
+            '</div>' +
+            (c.quote ? '<blockquote class="claim-quote">“' + esc(c.quote) + '”</blockquote>' : '') +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      if (Array.isArray(data.unnumbered_tags) && data.unnumbered_tags.length) {
+        document.getElementById('unnumbered-card').hidden = false;
+        document.getElementById('unnumbered-body').innerHTML =
+          '<div class="claim-list">' + data.unnumbered_tags.map((u) =>
+            '<article class="claim-card"><div class="claim-head">' + renderBadge(u.status) +
+            '<span class="claim-section">' + esc(u.section) + '</span></div>' +
+            '<blockquote class="claim-quote">“' + esc(u.quote) + '”</blockquote></article>'
+          ).join('') + '</div>';
+      }
+
+      if (Array.isArray(data.references) && data.references.length) {
+        document.getElementById('refs-card').hidden = false;
+        document.getElementById('refs-body').innerHTML = data.references.map((r) =>
+          '<li><code>[@' + esc(r.key) + ']</code> ' + esc(r.citation) + '</li>'
+        ).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLedger();
+      });
+      const btnCards = document.getElementById('btn-cards');
+      const btnTable = document.getElementById('btn-table');
+      btnCards.addEventListener('click', () => {
+        viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        renderLedger();
+      });
+      btnTable.addEventListener('click', () => {
+        viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        renderLedger();
+      });
+
+      renderPills();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

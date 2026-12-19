@@ -8,13 +8,13 @@
   "date_created": "2025-07-06",
   "date_updated": "2026-12-19",
   "classification": {
-    "type": "essay",
-    "secondary_types": ["proposal"],
-    "mode": "explanatory",
+    "type": "technical",
+    "secondary_types": ["essay"],
+    "mode": "expository",
     "voice": "author",
     "persona": null,
-    "numbering": "arabic",
-    "ledger": "external",
+    "numbering": "decimal",
+    "ledger": "none",
     "math": true,
     "code_languages": [],
     "lifecycle": "ingested",
@@ -59,38 +59,43 @@
   "points": [
     {
       "id": "P1",
-      "kind": "premise",
+      "role": "premise",
+      "epistemic_status": "derived",
       "statement": "Feedforward neural networks contain vast parameter-space redundancies because permuting neurons in a hidden layer together with their incoming and outgoing weights yields a functionally identical model.",
       "supports": ["THESIS"],
       "evidence_ids": ["C1", "C2"]
     },
     {
       "id": "P2",
-      "kind": "definition",
+      "role": "definition",
+      "epistemic_status": "derived",
       "statement": "A Co-Inverse Permutation Modifier applies a permutation P and its co-inverse P^-1 (or P^T across adjacent layers) so that f(x; W) = f(x; P W P^-1) holds identically.",
       "supports": ["THESIS"],
       "evidence_ids": ["C3"]
     },
     {
       "id": "P3",
-      "kind": "mechanism",
+      "role": "mechanism",
+      "epistemic_status": "hypothesis",
       "statement": "A trainable meta-analysis layer M(C, theta_meta) maps neuron activation cross-correlation matrices C_ij = corr(h_i(X), h_j(X)) to hierarchical intra-layer, inter-layer, and global permutation policies.",
       "supports": ["THESIS"],
-      "evidence_ids": ["C5", "C6"]
+      "evidence_ids": ["C4"]
     },
     {
       "id": "P4",
-      "kind": "warrant",
+      "role": "warrant",
+      "epistemic_status": "hypothesis",
       "statement": "Clustering functionally correlated neurons into contiguous blocks before pruning ('organize then compress') makes structured pruning more principled than local weight-by-weight removal.",
       "supports": ["THESIS"],
-      "evidence_ids": ["C7"]
+      "evidence_ids": ["C5"]
     },
     {
       "id": "P5",
-      "kind": "inference",
+      "role": "inference",
+      "epistemic_status": "hypothesis",
       "statement": "Canonicalizing networks under permutation symmetry exposes functional modules, isolates pathways for continual and transfer learning, and aligns client models in federated learning.",
       "supports": ["THESIS"],
-      "evidence_ids": ["C8", "C9", "C13"]
+      "evidence_ids": ["C6"]
     }
   ],
   "counterpoints": [
@@ -100,7 +105,7 @@
       "statement": "Computing full neuron cross-correlation matrices scales quadratically with layer width, and direct manipulation of full permutation matrices scales poorly.",
       "targets": ["P3"],
       "author_response": "Proposes differentiable sorting networks, sparse/local permutations, hierarchical decomposition, and running or sparse correlation approximations.",
-      "resolution": "partially_addressed"
+      "resolution": "scoped"
     },
     {
       "id": "K2",
@@ -113,22 +118,24 @@
     {
       "id": "K3",
       "kind": "rival_account",
-      "statement": "Traditional pruning, activation-matching, and model-merging methods (e.g., Git Re-Basin) already address permutation alignment or compression without a separate trainable meta-analysis layer.",
+      "statement": "Traditional pruning, activation-matching, and model-merging methods already address permutation alignment or compression without a separate trainable meta-analysis layer.",
       "targets": ["P3", "P4"],
       "author_response": "Positions CIPMs as a unified, learnable multi-objective framework, though no head-to-head empirical comparison is provided.",
-      "resolution": "unresolved"
+      "resolution": "open"
     }
   ],
   "examples": [
     {
       "id": "E1",
-      "kind": "thought_experiment",
+      "title": "Feedforward Layer Co-Inverse Conjugation",
+      "kind": "formal_derivation",
       "summary": "Feedforward layer weight transformation W_tilde_l = P_{l+1} W_l P_l^T preserving network output exactly.",
       "illustrates": ["P1", "P2"],
       "limitations": "Directly stated only for feedforward layers; non-linearities and residual/attention structures require care."
     },
     {
       "id": "E2",
+      "title": "Lottery Ticket Equivalence Classes",
       "kind": "analogy",
       "summary": "Reinterpreting the Lottery Ticket Hypothesis: winning sparse subnetworks may be equivalence classes under permutation rather than unique sparse topologies.",
       "illustrates": ["P5"],
@@ -136,9 +143,21 @@
     }
   ],
   "falsifiers": [
-    "Controlled benchmarks on CIFAR-10/100 or ImageNet showing that CIPM-reorganized networks achieve no higher pruning ratios or accuracy retention than direct structured pruning without permutation.",
-    "Evidence that meta-layer training and correlation tracking overhead exceeds the computational savings of post-pruning compression.",
-    "Experiments showing that optimal permutation policies fail to transfer across networks of the same architecture."
+    {
+      "criterion": "Controlled benchmarks on CIFAR-10/100 or ImageNet showing that CIPM-reorganized networks achieve no higher pruning ratios or accuracy retention than direct structured pruning without permutation.",
+      "targets": ["THESIS", "P4"],
+      "outcome_status": "untested"
+    },
+    {
+      "criterion": "Evidence that meta-layer training and correlation tracking overhead exceeds the computational savings of post-pruning compression.",
+      "targets": ["P3"],
+      "outcome_status": "untested"
+    },
+    {
+      "criterion": "Experiments showing that optimal permutation policies fail to transfer across networks of the same architecture.",
+      "targets": ["C6"],
+      "outcome_status": "untested"
+    }
   ],
   "definitions": [
     {
@@ -155,37 +174,37 @@
       "id": "C1",
       "claim": "For any feedforward network, hidden-layer neurons and their input/output connections can be reordered to yield a functionally identical model.",
       "status": "derived",
-      "section": "1. Introduction"
+      "ledgered": false
     },
     {
       "id": "C2",
       "claim": "Traditional compression and analysis methods ignore permutation symmetries, leading to suboptimal pruning decisions.",
       "status": "interpretation",
-      "section": "1. Introduction"
+      "ledgered": false
     },
     {
       "id": "C3",
       "claim": "Applying W_tilde_l = P_{l+1} W_l P_l^T preserves f(x; W) = f(x; P W P^-1).",
       "status": "derived",
-      "section": "2. Mathematical Framework"
+      "ledgered": false
     },
     {
       "id": "C4",
       "claim": "A trainable meta-analysis layer can learn permutation policies from cross-correlations to enable principled compression and interpretability without retraining the base network.",
       "status": "hypothesis",
-      "section": "3. Meta-Analysis Layer Architecture"
+      "ledgered": false
     },
     {
       "id": "C5",
       "claim": "Reorganizing redundant neurons into contiguous blocks before pruning achieves higher compression ratios than local pruning.",
       "status": "hypothesis",
-      "section": "4. Applications and Use Cases"
+      "ledgered": false
     },
     {
       "id": "C6",
       "claim": "Optimal permutation policies learned on one network architecture may transfer to other networks of the same structure.",
       "status": "conjecture",
-      "section": "6. Theoretical Analysis"
+      "ledgered": false
     }
   ],
   "argument_graph": [
@@ -201,17 +220,17 @@
     { "from": "K3", "to": "P4", "relation": "attacks" }
   ],
   "sections": [
-    { "index": 0, "heading": "Abstract", "summary": "Introduces Co-Inverse Permutation Modifiers (CIPMs) and the trainable meta-analysis layer for post-training optimization." },
-    { "index": 1, "heading": "1. Introduction", "summary": "Frames permutation symmetries as both an optimization degeneracy and an opportunity for post-training compression." },
-    { "index": 2, "heading": "2. Mathematical Framework", "summary": "Defines layer-wise co-inverse permutations, functional equivalence, and neuron activation cross-correlation matrices." },
-    { "index": 3, "heading": "3. Meta-Analysis Layer Architecture", "summary": "Describes the correlation-driven meta-layer, three permutation scales, and the multi-objective meta-loss." },
-    { "index": 4, "heading": "4. Applications and Use Cases", "summary": "Details applications to structured pruning, model archaeology, transfer learning, and continual learning." },
-    { "index": 5, "heading": "5. Computational Considerations", "summary": "Proposes sorting networks, sparse/hierarchical permutations, and incremental correlation tracking." },
-    { "index": 6, "heading": "6. Theoretical Analysis", "summary": "Connects CIPMs to flat loss-landscape regions, cross-network policy transfer, and the Lottery Ticket Hypothesis." },
-    { "index": 7, "heading": "7. Experimental Validation Framework", "summary": "Outlines proposed benchmarks, evaluation metrics, and ablation studies (without empirical results)." },
-    { "index": 8, "heading": "8. Broader Implications", "summary": "Discusses implications for neural architecture search, federated learning, and 'organize then compress' paradigms." },
-    { "index": 9, "heading": "9. Challenges and Future Directions", "summary": "Identifies quadratic correlation scaling, architecture generalization, and dynamic inference-time permutations as open challenges." },
-    { "index": 10, "heading": "10. Conclusion", "summary": "Summarizes CIPMs as a framework turning neural weight symmetries into practical optimization leverage." }
+    { "index": 1, "heading": "Abstract", "summary": "Introduces Co-Inverse Permutation Modifiers (CIPMs) and the trainable meta-analysis layer for post-training optimization." },
+    { "index": 2, "heading": "1. Introduction", "summary": "Frames permutation symmetries as both an optimization degeneracy and an opportunity for post-training compression." },
+    { "index": 3, "heading": "2. Mathematical Framework", "summary": "Defines layer-wise co-inverse permutations, functional equivalence, and neuron activation cross-correlation matrices." },
+    { "index": 4, "heading": "3. Meta-Analysis Layer Architecture", "summary": "Describes the correlation-driven meta-layer, three permutation scales, and the multi-objective meta-loss." },
+    { "index": 5, "heading": "4. Applications and Use Cases", "summary": "Details applications to structured pruning, model archaeology, transfer learning, and continual learning." },
+    { "index": 6, "heading": "5. Computational Considerations", "summary": "Proposes sorting networks, sparse/hierarchical permutations, and incremental correlation tracking." },
+    { "index": 7, "heading": "6. Theoretical Analysis", "summary": "Connects CIPMs to flat loss-landscape regions, cross-network policy transfer, and the Lottery Ticket Hypothesis." },
+    { "index": 8, "heading": "7. Experimental Validation Framework", "summary": "Outlines proposed benchmarks, evaluation metrics, and ablation studies (without empirical results)." },
+    { "index": 9, "heading": "8. Broader Implications", "summary": "Discusses implications for neural architecture search, federated learning, and 'organize then compress' paradigms." },
+    { "index": 10, "heading": "9. Challenges and Future Directions", "summary": "Identifies quadratic correlation scaling, architecture generalization, and dynamic inference-time permutations as open challenges." },
+    { "index": 11, "heading": "10. Conclusion", "summary": "Summarizes CIPMs as a framework turning neural weight symmetries into practical optimization leverage." }
   ],
   "citations": [],
   "cross_references": {
@@ -219,22 +238,22 @@
     "see_also": [],
     "mentions_missing_works": [
       {
-        "title": "Recursive Subspace Optimization",
-        "author": null,
-        "kind": "internal_link",
-        "notes": "Referenced via relative link ../recursive_subspace_paper.md#algorithm"
+        "label": "Recursive Subspace Optimization (../recursive_subspace_paper.md#algorithm)",
+        "slug": null,
+        "relation": "related-meta-optimization",
+        "section_ref": "3.1 Correlation-Driven Permutation Learning"
       },
       {
-        "title": "Trust Region Methods",
-        "author": null,
-        "kind": "internal_link",
-        "notes": "Referenced via ../portfolio/2025-07-01-trust-regions.md and ../trust_regions.md#orthonormalconstraint"
+        "label": "Trust Region Methods (../portfolio/2025-07-01-trust-regions.md)",
+        "slug": null,
+        "relation": "complementary-compression",
+        "section_ref": "4.1 Structured Pruning Enhancement"
       },
       {
-        "title": "Dual-Constraint Training",
-        "author": null,
-        "kind": "internal_link",
-        "notes": "Referenced via ../dual_constraint_training_paper.md#adaptive-data-classification"
+        "label": "Dual-Constraint Training (../dual_constraint_training_paper.md#adaptive-data-classification)",
+        "slug": null,
+        "relation": "complementary-compression",
+        "section_ref": "4.1 Structured Pruning Enhancement"
       }
     ]
   },
@@ -246,9 +265,9 @@
     { "symbol": "L_meta", "meaning": "Multi-objective meta-loss: lambda_1 L_compression + lambda_2 L_correlation + lambda_3 L_stability" }
   ],
   "open_problems": [
-    { "id": "O1", "problem": "Scaling correlation analysis below O(n^2) in layer width for very wide networks." },
-    { "id": "O2", "problem": "Extending permutation policies beyond feedforward layers to convolutions, attention heads, and normalization layers." },
-    { "id": "O3", "problem": "Evaluating dynamic input-dependent permutation adjustment during inference." }
+    { "id": "O1", "statement": "Scaling correlation analysis below O(n^2) in layer width for very wide networks." },
+    { "id": "O2", "statement": "Extending permutation policies beyond feedforward layers to convolutions, attention heads, and normalization layers." },
+    { "id": "O3", "statement": "Evaluating dynamic input-dependent permutation adjustment during inference." }
   ],
   "source": {
     "original_path": "input/Fractal-Thought-Engine/_posts/learning/2025-07-06-coperm-paper.md",

@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "quantum-gravity-via-retarded-field-theory-a-path-beyond-geometric",
+  "title": "Quantum Gravity via Retarded Field Theory: A Path Beyond Geometric Spacetime",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T01:35:00Z"
+  },
+  "thesis": {
+    "statement": "Reformulating gravity as retarded field interactions in flat Minkowski spacetime eliminates the need to quantize geometry, enabling standard quantum field theory quantization, force unification in 3+1 dimensions, and testable lensing and orbital deviations from General Relativity.",
+    "epistemic_status": "conjecture",
+    "qualifiers": [
+      "Categorized under scifi in source front matter and relies on an external companion orbital-mechanics paper not present in this repository.",
+      "Linearized flat-space wave equations omit non-linear gravitational self-coupling and two-loop ultraviolet divergences."
+    ],
+    "underlying_assumptions": [
+      "All gravitational phenomena, including strong-field collapse and light deflection, can be reproduced on a fixed flat Minkowski background.",
+      "Causal retardation naturally regulates ultraviolet divergences and yields power-counting renormalizability.",
+      "Photons respond to gravitational forces rather than following null geodesics of an effective metric."
+    ]
+  },
+  "limits": {
+    "summary": "The paper's core claims—that flat-spacetime retarded gravity is power-counting renormalizable, resolves dark matter and black hole horizons, and yields distinct lensing—conflict with standard results in perturbative quantum gravity and contain an internal factor-of-2 discrepancy in the lensing appendix.",
+    "paragraphs": [
+      "First, the claim in Section 4.2 that formulating gravity as a tensor field h_mu_nu on flat Minkowski spacetime makes it 'power-counting renormalizable' is false in standard quantum field theory. Regardless of whether the background is flat or curved, the gravitational coupling G/c^4 (equivalently 1/M_Pl^2) has negative mass dimension, meaning loop diagrams generate higher-derivative counterterms at every order in perturbation theory (as established by DeWitt and Weinberg, whom the paper itself cites).",
+      "Second, the paper's centerpiece empirical test—force-based light deflection differing from Einstein's 4GM/(c^2 b)—is underspecified and internally inconsistent. In Section 3.1, the retarded formula multiplies 4GM/(c^2 b) by an unspecified correction [1 + alpha(...)], whereas Appendix A.2's C++ code sets base_deflection = 2*G*mass/(c^2*b) (half of Einstein's value) and calls undefined helper functions. Meanwhile, VLBI and Cassini Shapiro-delay measurements already confirm General Relativity's light-bending and retardation predictions to ~10^-4–10^-5.",
+      "Third, major claims—such as explaining galactic rotation curves without dark matter, eliminating event horizons, and unifying weak, strong, electromagnetic, and gravitational couplings—are either deferred to an unavailable companion post or asserted without solving the coupled non-linear field equations."
+    ],
+    "rival_accounts": [
+      "Linearized General Relativity (and Deser's 1970 self-coupled spin-2 derivation) already uses retarded Green's functions on flat Minkowski space at leading order, but shows that consistent coupling to total stress-energy inevitably recovers curved-spacetime General Relativity.",
+      "Effective Field Theory of Quantum Gravity (Donoghue) treats GR as a predictive low-energy quantum field theory below the Planck scale without requiring perturbative renormalizability at all energies."
+    ],
+    "falsifiers": [
+      "High-precision VLBI and optical gravitational lensing measurements match General Relativity's 4GM/(c^2 b) with zero frequency-dependent or retardation corrections to 10^-6 precision.",
+      "Solar-system spacecraft ranging, GPS timing, and binary-pulsar timing continue to match curved-spacetime GR with zero flat-space retarded deviations.",
+      "Event Horizon Telescope shadow observations and LIGO/Virgo black hole ringdowns confirm horizon-scale photon-ring and quasinormal-mode signatures."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Attempts to quantize Einstein's curved-spacetime formulation of gravity have proven perturbatively non-renormalizable, requiring infinite counterterms.",
+      "status": "fact",
+      "basis": "Established result in perturbative quantum gravity, supported by citations [1] (DeWitt 1967) and [2] (Weinberg 1979).",
+      "check": "Verify against DeWitt (1967), Weinberg (1979), and Goroff & Sagnotti (1986).",
+      "section": "1. Introduction",
+      "quote": "attempts to reconcile general relativity with quantum mechanics have failed because Einstein's geometric formulation requires quantizing spacetime curvature itself—a task that has proven mathematically intractable [1,2]."
+    },
+    {
+      "id": "C2",
+      "claim": "Retarded gravitational interactions in flat spacetime provide superior numerical properties for spacecraft navigation and empirically support the flat-spacetime approach.",
+      "status": "secondhand",
+      "basis": "Deferred to companion paper [3] ('Retarded-Time Relativistic Dynamics for Practical Orbital Mechanics'), which is not in this repository.",
+      "check": "Inspect the companion paper's orbital-mechanics benchmarks against JPL/DE ephemerides.",
+      "section": "1. Introduction",
+      "quote": "The computational success of retarded dynamics in spacecraft navigation provides empirical support for the flat spacetime approach to gravity presented here."
+    },
+    {
+      "id": "C3",
+      "claim": "In flat Minkowski spacetime, gravitational potentials obey the retarded wave equation Box h_mu_nu = -(16*pi*G/c^4) T_mu_nu.",
+      "status": "derived",
+      "basis": "Standard linearized Einstein field equation in harmonic/Lorenz gauge on a flat Minkowski background.",
+      "check": "Verify linearized GR in harmonic gauge (e.g., Carroll or Misner-Thorne-Wheeler).",
+      "section": "2. Theoretical Foundation",
+      "quote": "□h_μν = -16πG/c⁴ T_μν"
+    },
+    {
+      "id": "C4",
+      "claim": "Photons in gravitational fields follow force-based dynamics rather than geometric geodesics, producing measurably different lensing angles than General Relativity.",
+      "status": "hypothesis",
+      "basis": "Proposed in Section 2.2 and 3.1 without deriving the photon-gravity force law F^mu_grav.",
+      "check": "Compare force-based deflection against VLBI radio-interferometric lensing bounds.",
+      "section": "2. Theoretical Foundation",
+      "quote": "This fundamental difference produces measurably different lensing predictions."
+    },
+    {
+      "id": "C5",
+      "claim": "Formulating gravity as retarded fields in flat spacetime makes canonical quantization straightforward, turning gravitons into field excitations rather than geometry fluctuations.",
+      "status": "model",
+      "basis": "Standard Fierz-Pauli linearized graviton quantization in flat space (omitting gauge-fixing and Gupta-Bleuler/ghost constraints).",
+      "check": "Check canonical quantization of massless spin-2 fields in flat Minkowski space.",
+      "section": "2. Theoretical Foundation",
+      "quote": "Gravitons become quantum excitations of retarded gravitational fields rather than fluctuations of spacetime geometry."
+    },
+    {
+      "id": "C6",
+      "claim": "Retarded field theory predicts time-varying, frequency-dependent lensing and gravitational-wave lensing correlations that geometric theory does not predict.",
+      "status": "hypothesis",
+      "basis": "Qualitative predictions in Section 3.2 without quantitative dispersion formulas.",
+      "check": "Test multi-frequency VLBI lensing and pulsar timing/GW-lensing correlations.",
+      "section": "3. Experimental Predictions and Tests",
+      "quote": "Different photon frequencies may experience slightly different deflection angles due to retarded field coupling."
+    },
+    {
+      "id": "C7",
+      "claim": "Retarded field theory in flat spacetime is power-counting renormalizable and its loop integrals converge because retardation regulates UV divergences.",
+      "status": "conjecture",
+      "basis": "Asserted in Section 4.2 without power-counting proof; contradicts the negative mass dimension of G/c^4.",
+      "check": "Compute the superficial degree of divergence for 1-loop and 2-loop diagrams with coupling sqrt(G).",
+      "section": "4. Quantum Field Theory Formulation",
+      "quote": "Power-Counting Renormalizability: Standard dimensional analysis applies without geometric complications."
+    },
+    {
+      "id": "C8",
+      "claim": "Electromagnetic, gravitational, weak, and strong interactions all share the same retarded wave-equation structure and unify at high energies in 3+1 dimensions.",
+      "status": "conjecture",
+      "basis": "Schematic analogy in Section 5 omitting non-Abelian self-interactions, chiral fermions, and Higgs symmetry breaking.",
+      "check": "Verify whether retarded wave equations without non-Abelian gauge structure reproduce QCD confinement and electroweak symmetry breaking.",
+      "section": "5. Unification of Fundamental Interactions",
+      "quote": "All fundamental interactions share the same mathematical structure"
+    },
+    {
+      "id": "C9",
+      "claim": "Cosmological expansion and dark energy may be artifacts of using geometric theory instead of flat-spacetime retarded field dynamics.",
+      "status": "conjecture",
+      "basis": "Asserted in Section 6.1–6.2 without deriving Hubble's law, CMB acoustic peaks, or Type Ia supernova luminosity-distance relations.",
+      "check": "Test whether flat-space retarded gravity reproduces the CMB power spectrum and BAO scale.",
+      "section": "6. Cosmological Implications",
+      "quote": "May be artifacts of using geometric theory instead of retarded field dynamics"
+    },
+    {
+      "id": "C10",
+      "claim": "Galactic rotation curves can be explained through retarded gravity without dark matter.",
+      "status": "secondhand",
+      "basis": "Attributed to companion paper [3] without presenting the rotation-curve calculation here.",
+      "check": "Inspect companion paper [3] and test against Bullet Cluster lensing and Tully-Fisher scaling.",
+      "section": "6. Cosmological Implications",
+      "quote": "galactic rotation curves can be explained through retarded gravity without dark matter"
+    },
+    {
+      "id": "C11",
+      "claim": "Gravitational collapse in retarded field theory creates strong field regions rather than event horizons, preserving unitarity and eliminating firewall paradoxes.",
+      "status": "conjecture",
+      "basis": "Asserted in Section 7 without solving nonlinear strong-field collapse.",
+      "check": "Compare against EHT horizon-scale imaging and LIGO ringdown quasinormal modes.",
+      "section": "7. Information Theory and Black Holes",
+      "quote": "Without geometric horizons, firewall paradoxes become moot—strong field regions create smooth physics transitions."
+    },
+    {
+      "id": "C12",
+      "claim": "String theory requires 10+ dimensions and currently has no testable predictions.",
+      "status": "contested",
+      "basis": "Standard critique of string phenomenology; string theorists contest 'no testable predictions' in principle.",
+      "check": "Review literature on string phenomenology and swampland/cosmological bounds.",
+      "section": "12. Comparison with Alternative Approaches",
+      "quote": "Requires 10+ dimensions... No testable predictions"
+    },
+    {
+      "id": "C13",
+      "claim": "In Einstein's general relativity, the deflection angle for light passing mass M at impact parameter b is 4GM/(c^2 b).",
+      "status": "fact",
+      "basis": "Standard weak-field General Relativity result (note: Appendix A.1 correctly writes 2 * r_s / b = 4GM/(c^2 b), whereas Appendix A.2 writes 2GM/(c^2 b)).",
+      "check": "Verify standard Schwarzschild null-geodesic deflection formula.",
+      "section": "Appendix A: Detailed Lensing Calculations",
+      "quote": "double schwarzschild_radius = 2 * G * mass / (c * c); double deflection_angle = 2 * schwarzschild_radius / impact_parameter;"
+    },
+    {
+      "id": "C14",
+      "claim": "Distinguishing retarded field theory from General Relativity requires lensing precision better than delta theta / theta ~ 10^-6 to 10^-4.",
+      "status": "estimate",
+      "basis": "Stated target precision range in Appendix A.3 without deriving the numerical magnitude of alpha.",
+      "check": "Compare against current VLBI and Gaia astrometric deflection precision (~10^-4 to 10^-5).",
+      "section": "Appendix A: Detailed Lensing Calculations",
+      "quote": "Δθ/θ < |θ_retarded - θ_Einstein|/θ_Einstein ≈ 10^(-6) to 10^(-4)"
+    },
+    {
+      "id": "C15",
+      "claim": "If experimentally validated, retarded field theory would enable graviton lasers, quantum gravity communications, and retarded field propulsion drives.",
+      "status": "conjecture",
+      "basis": "Speculative technological extrapolation in Section 9.",
+      "check": "Assess gravitational radiation cross-sections and power requirements for graviton emission.",
+      "section": "9. Technological Applications",
+      "quote": "Graviton Lasers: Coherent gravitational radiation sources"
+    }
+  ],
+  "references": [
+    {
+      "key": "1",
+      "citation": "DeWitt, B.S. \"Quantum Theory of Gravity.\" *Physical Review*, 160(5):1113-1148, 1967."
+    },
+    {
+      "key": "2",
+      "citation": "Weinberg, S. \"Ultraviolet Divergences in Quantum Theories of Gravitation.\" In *General Relativity: An Einstein Centenary Survey*, pp. 790-831. Cambridge University Press, 1979."
+    },
+    {
+      "key": "3",
+      "citation": "\"Retarded-Time Relativistic Dynamics for Practical Orbital Mechanics: A Novel Framework for High-Precision Space Mission Design.\" 2025."
+    },
+    {
+      "key": "11",
+      "citation": "Will, C.M. \"The Confrontation between General Relativity and Experiment.\" *Living Reviews in Relativity*, 17(1):4, 2014."
+    },
+    {
+      "key": "12",
+      "citation": "Hawking, S.W. \"Particle Creation by Black Holes.\" *Communications in Mathematical Physics*, 43(3):199-220, 1975."
+    },
+    {
+      "key": "13",
+      "citation": "Almheiri, A., et al. \"Black Holes: Complementarity or Firewalls?\" *Journal of High Energy Physics*, 2013(2):62, 2013."
+    }
+  ],
+  "stats": {
+    "total_claims": 15,
+    "by_status": {
+      "fact": 2,
+      "secondhand": 2,
+      "derived": 1,
+      "hypothesis": 2,
+      "model": 1,
+      "conjecture": 5,
+      "contested": 1,
+      "estimate": 1
+    },
+    "needs_source_count": 0,
+    "unnumbered_tag_count": 0
+  }
+}

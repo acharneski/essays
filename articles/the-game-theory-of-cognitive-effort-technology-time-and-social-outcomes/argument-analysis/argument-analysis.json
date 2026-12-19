@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "the-game-theory-of-cognitive-effort-technology-time-and-social-outcomes",
+  "title": "The Game Theory of Cognitive Effort: Technology, Time, and Social Outcomes",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T01:15:00Z"
+  },
+  "thesis": {
+    "statement": "Rational individuals underinvest in cognitive effort and converge on cognitive-offloading equilibria not because technology inevitably 'dumbs down' users, but because temporal discounting, habit-switching costs, public-goods externalities, and degraded signaling incentives shift private returns below social optima when technology's substitution effect outweighs its complementarity.",
+    "epistemic_status": "model",
+    "qualifiers": [
+      "Technology itself is treated as neutral; equilibrium outcomes depend on whether complementarity exceeds marginal substitution.",
+      "Formal proofs and numerical simulations are deferred to placeholder appendices in this draft."
+    ],
+    "underlying_assumptions": [
+      "Individuals optimize a discounted multi-period utility function over cognitive benefits, effort costs, and habit-switching costs.",
+      "Collective intelligence generates positive social externalities (B > b) that private individuals do not internalize."
+    ]
+  },
+  "limits": {
+    "summary": "The paper is an unproved formal sketch with placeholder references and appendices, and its equations contain minor notation inconsistencies that prevent full deductive verification.",
+    "paragraphs": [
+      "Although framed as a formal game-theoretic analysis, the paper's References, Appendix A (Mathematical Proofs), and Appendix B (Numerical Simulations) are all empty placeholders. Consequently, key claims—such as the existence of multiple equilibria in Section 4.2 or the exact conditions under which cognitive offloading dominates—are asserted rather than formally proved.",
+      "Several mathematical details require tightening before proofs can be completed. In Section 2.1, the discount factor $\\delta$ multiplies switching costs $S(h_t, h_{t-1})$ rather than future continuation utility, whereas Section 4.1 suddenly introduces $\\beta$ in front of the continuation value $\\frac{\\partial V_{t+1}}{\\partial h_{t+1}}$ (and $\\beta$ was already used as the exponent $T_t^{\\beta}$ in Section 2.3). Similarly, $f(e_t, T_t) = e_t^{\\alpha} T_t^{\\beta} - \\phi(T_t)e_t$ can become negative if $\\phi(T_t)$ is large, implying technology actively destroys existing cognitive capital rather than merely substituting for effort.",
+      "Empirically, the paper introduces three 'empirical observations' in the Introduction without citing any cognitive-science, education, or labor-economics studies, and treats cognitive effort as a scalar $e_t$ rather than distinguishing between low-value rote effort (which technology productively replaces) and high-value conceptual reasoning."
+    ],
+    "rival_accounts": [
+      "Productivity reallocation: Offloading routine cognitive tasks to technology may free finite human attention for higher-order synthesis, increasing net cognitive output even when raw effort $e_t$ on lower-level tasks falls.",
+      "Bounded rationality and hyperbolic discounting: Underinvestment in learning may be driven more by present bias and attention scarcity than by rational multi-period optimization."
+    ],
+    "falsifiers": [
+      "Empirical studies showing that heavy users of cognitive tools (e.g., LLMs, symbolic solvers) develop stronger metacognitive and analytical skills over time rather than suffering net cognitive capital depreciation.",
+      "Longitudinal data showing no correlation between initial habit-switching costs and age-related declines in new-skill adoption."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Individuals systematically underinvest in thinking, reasoning, and knowledge acquisition despite compounding long-term benefits, and this pattern has intensified with technology.",
+      "status": "needs-source",
+      "basis": "Asserted as an empirical observation in the Introduction with no cited studies (References section is a placeholder).",
+      "check": "Check empirical literature on cognitive offloading, automation bias, and educational skill retention.",
+      "section": "1. Introduction",
+      "quote": "individuals systematically underinvest in thinking, reasoning, and knowledge acquisition. This pattern has intensified with technological advancement"
+    },
+    {
+      "id": "C2",
+      "claim": "Individual cognitive effort utility can be modeled as U_t(e_t, h_t, T_t) = B(e_t, h_t, T_t) - C(e_t) - delta * S(h_t, h_{t-1}).",
+      "status": "model",
+      "basis": "Stipulated multi-period optimization objective.",
+      "check": "Evaluate whether switching costs S belong in current-period utility vs. discounted future periods.",
+      "section": "2.1 Basic Framework",
+      "quote": "The utility function is: $$U_t(e_t, h_t, T_t) = B(e_t, h_t, T_t) - C(e_t) - \\delta \\cdot S(h_t, h_{t-1})$$"
+    },
+    {
+      "id": "C3",
+      "claim": "Technology's dual complementarity and substitution effects on cognitive capital accumulation can be modeled by f(e_t, T_t) = e_t^alpha T_t^beta - phi(T_t) * e_t.",
+      "status": "model",
+      "basis": "Parametric functional form separating multiplicative amplification from linear substitution.",
+      "check": "Check boundary behavior when phi(T_t) * e_t > e_t^alpha T_t^beta (negative f).",
+      "section": "2.3 Technology Integration",
+      "quote": "We model technology's dual nature through: $$f(e_t, T_t) = e_t^{\\alpha} T_t^{\\beta} - \\phi(T_t) \\cdot e_t$$"
+    },
+    {
+      "id": "C4",
+      "claim": "When social returns to collective intelligence exceed private returns (B > b), individual cognitive effort is undersupplied as a classic public goods problem.",
+      "status": "derived",
+      "basis": "Follows from standard externality divergence between private marginal benefit and social marginal benefit.",
+      "check": "Compare the private FOC (Section 4.1) against the social planner condition (Section 5.1).",
+      "section": "3.2 The Public Goods Problem",
+      "quote": "If $B > b$, we have a classic public goods problem where individual cognitive effort is undersupplied."
+    },
+    {
+      "id": "C5",
+      "claim": "If technology makes cognitive shortcuts less detectable, the signaling value of effort falls (partial s_t / partial T_t < 0), reducing incentives for genuine effort.",
+      "status": "model",
+      "basis": "Application of Spence-style signaling logic to AI-assisted outputs.",
+      "check": "Test whether AI-assisted credentialing or writing reduces effort investment in educational settings.",
+      "section": "3.3 Social Signaling",
+      "quote": "If technology makes cognitive shortcuts less detectable, then $\\frac{\\partial s_t}{\\partial T_t} < 0$, further reducing incentives for genuine effort."
+    },
+    {
+      "id": "C6",
+      "claim": "The individual's optimal effort satisfies partial B / partial e_t + beta (partial V_{t+1} / partial h_{t+1})(partial f / partial e_t) = partial C / partial e_t.",
+      "status": "derived",
+      "status_note": "Formal Bellman first-order condition, though beta collides with the exponent in Section 2.3.",
+      "basis": "Dynamic programming first-order condition.",
+      "check": "Differentiate the Bellman equation with respect to e_t assuming interior solution and consistent discount factor notation.",
+      "section": "4.1 Individual Optimization",
+      "quote": "The individual's first-order condition is: $$\\frac{\\partial B}{\\partial e_t} + \\beta \\frac{\\partial V_{t+1}}{\\partial h_{t+1}} \\frac{\\partial f}{\\partial e_t} = \\frac{\\partial C}{\\partial e_t}$$"
+    },
+    {
+      "id": "C7",
+      "claim": "The binary technology adoption game exhibits multiple equilibria: one where everyone uses technology as a complement and another where everyone uses it as a substitute.",
+      "status": "conjecture",
+      "status_note": "Asserted without formal proof (Appendix A is a placeholder).",
+      "basis": "Strategic complementarity argument from network and signaling effects.",
+      "check": "Specify explicit payoff functions for g and Delta s_t and solve for Nash equilibria.",
+      "section": "4.2 Technology Adoption Game",
+      "quote": "Multiple equilibria are possible: one where everyone adopts technology as a cognitive complement, and another where everyone uses it as a substitute."
+    },
+    {
+      "id": "C8",
+      "claim": "Path-dependent switching costs S(h_t, h_{t-1}) explain why cognitive abilities become harder to develop with age and create critical-period effects.",
+      "status": "hypothesis",
+      "basis": "Economic interpretation of habit formation and neuroplasticity.",
+      "check": "Test whether switching-cost proxies predict age-related learning slowdowns better than biological fluid-intelligence decline.",
+      "section": "4.3 Age and Cognitive Rigidity",
+      "quote": "As individuals age and accumulate cognitive capital along particular trajectories, the cost of adopting new thinking patterns increases."
+    },
+    {
+      "id": "C9",
+      "claim": "Comparing the social optimum against individual first-order conditions reveals systematic under-investment in cognitive effort.",
+      "status": "derived",
+      "basis": "Presence of the positive social externality term partial G / partial h_i in Section 5.1.",
+      "check": "Verify under rho > 0 vs. rho < 0 (conformity pressures could alter the sign of partial G / partial h_i).",
+      "section": "5.1 Efficiency Conditions",
+      "quote": "Comparing this to the individual first-order conditions reveals the extent of under-investment in cognitive effort."
+    },
+    {
+      "id": "C10",
+      "claim": "Welfare-maximizing cognitive technology should satisfy partial^2 f / (partial e partial T) > phi'(T), so complementarity exceeds marginal substitution.",
+      "status": "normative",
+      "basis": "Design criterion inferred from the production function in Section 2.3.",
+      "check": "Test whether educational or AI interfaces designed for active scaffolding outperform turnkey answer generators on retention.",
+      "section": "5.2 Technology Design Implications",
+      "quote": "Our model suggests that welfare-maximizing technology should satisfy: $$\\frac{\\partial^2 f}{\\partial e \\partial T} > \\phi'(T)$$"
+    },
+    {
+      "id": "C11",
+      "claim": "Cognitive effort should decline more rapidly with age for individuals with high initial switching costs.",
+      "status": "hypothesis",
+      "basis": "Testable empirical prediction #1.",
+      "check": "Run longitudinal cognitive-effort studies stratified by baseline cognitive rigidity.",
+      "section": "6.1 Testable Predictions",
+      "quote": "Cognitive effort should decline more rapidly with age for individuals with high initial switching costs"
+    },
+    {
+      "id": "C12",
+      "claim": "Societies with stronger social returns to collective intelligence should show more complementary technology use.",
+      "status": "hypothesis",
+      "basis": "Testable empirical prediction #2.",
+      "check": "Compare cross-national AI/tool usage patterns (augmentation vs. automation) against institutional trust and R&D spillovers.",
+      "section": "6.1 Testable Predictions",
+      "quote": "Societies with stronger social returns to collective intelligence should show more complementary technology use"
+    },
+    {
+      "id": "C13",
+      "claim": "Early-life cognitive interventions should have larger long-term effects than later interventions.",
+      "status": "hypothesis",
+      "basis": "Testable empirical prediction #3.",
+      "check": "Compare long-term effect sizes of early-childhood vs. adult cognitive/metacognitive interventions.",
+      "section": "6.1 Testable Predictions",
+      "quote": "Early-life cognitive interventions should have larger long-term effects than later interventions"
+    },
+    {
+      "id": "C14",
+      "claim": "Policy should prioritize metacognitive education, technology regulation favoring complementarity, and social rewards aligned with genuine cognitive effort.",
+      "status": "normative",
+      "basis": "Policy prescriptions derived from the model's externality and signaling failures.",
+      "check": "Evaluate feasibility and side effects of regulating AI interfaces for cognitive friction.",
+      "section": "6.2 Policy Interventions",
+      "quote": "Policy interventions should focus on aligning individual incentives with collective welfare"
+    },
+    {
+      "id": "C15",
+      "claim": "Technology itself is neutral; whether it 'dumbs down' users depends on how it shifts relative returns to effort versus offloading.",
+      "status": "interpretation",
+      "basis": "Synthesis of the model's dual-parameter structure.",
+      "check": "Assess whether architectural affordances of major platforms systematically bias returns toward offloading.",
+      "section": "8. Conclusion",
+      "quote": "The key insight is that technology itself is neutral—the critical factor is how it shifts the relative returns to cognitive effort versus cognitive offloading."
+    }
+  ],
+  "references": [],
+  "stats": {
+    "total_claims": 15,
+    "by_status": {
+      "needs-source": 1,
+      "model": 3,
+      "derived": 3,
+      "conjecture": 1,
+      "hypothesis": 4,
+      "normative": 2,
+      "interpretation": 1
+    },
+    "needs_source_count": 1,
+    "unnumbered_tag_count": 0
+  }
+}

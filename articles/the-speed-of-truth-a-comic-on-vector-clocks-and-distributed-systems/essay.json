@@ -5,44 +5,409 @@
   "subtitle": null,
   "authors": [],
   "in_language": "en",
-  "date_created": "2026-12-19",
+  "date_created": "2025-11-27",
   "date_updated": "2026-12-19",
   "classification": {
-    "type": "essay",
-    "mode": "argumentative",
-    "voice": "author",
+    "type": "dialogue",
+    "mode": "expository",
+    "voice": "fiction",
     "persona": null,
-    "numbering": "roman",
-    "ledger": "required",
+    "numbering": "none",
+    "ledger": "none",
     "math": false,
     "code_languages": [],
     "lifecycle": "ingested",
     "content_flags": []
   },
-  "abstract": "TODO: Replace with 2-4 sentence summary after parsing extracted.txt.",
-  "one_line_summary": "TODO: Replace with single-sentence catalog summary.",
-  "central_question": null,
-  "topics": [],
-  "tags": [],
+  "abstract": "An eight-page comic book exploring distributed systems, special relativity, and vector clocks through a conversation between Maya Chen, a burned-out senior distributed systems engineer, and Dr. James Okonkwo, a theoretical physicist. After struggling for three years to enforce a single global ordering across datacenters in San Francisco, Virginia, Frankfurt, and Singapore, Maya learns from James's light-cone diagrams that finite signal propagation speed makes global simultaneity physically meaningless. She comes to see vector clocks not as a compromise, but as an honest mathematical representation of partial causal order and concurrency.",
+  "one_line_summary": "A technical-philosophical comic in which a physicist uses light cones to help a distributed systems engineer see vector clocks as causal honesty rather than a workaround.",
+  "central_question": "Why is a single global ordering of distributed events impossible, and how do vector clocks model what can actually be known?",
+  "topics": [
+    "distributed-systems",
+    "vector-clocks",
+    "special-relativity",
+    "causality",
+    "computer-science-education"
+  ],
+  "tags": [
+    "comic-book",
+    "vector-clocks",
+    "lamport-timestamps",
+    "light-cones",
+    "simultaneity",
+    "partial-order",
+    "concurrency",
+    "hybrid-logical-clocks",
+    "maya-chen",
+    "james-okonkwo"
+  ],
   "thesis": {
-    "statement": "TODO: Extract primary thesis statement.",
+    "statement": "Because finite signal propagation speed makes global simultaneity physically nonexistent across distributed nodes, vector clocks are not a flawed workaround for a global clock but an honest formalization of what causal history can actually be known.",
     "epistemic_status": "interpretation",
-    "qualifiers": [],
-    "underlying_assumptions": []
+    "qualifiers": [
+      "Focuses on causal/partial ordering (vector clocks) rather than consensus protocols (e.g. Paxos/Raft) or TrueTime-style bounded-uncertainty clocks that trade latency for linearizability"
+    ],
+    "underlying_assumptions": [
+      "Finite communication latency across geographically separated datacenters places concurrent writes outside each other's causal light cones",
+      "Honest systems should expose concurrency to applications or users rather than fabricating a false total order"
+    ]
   },
-  "points": [],
-  "counterpoints": [],
-  "examples": [],
-  "falsifiers": [],
-  "definitions": [],
-  "claims": [],
-  "argument_graph": [],
-  "sections": [],
+  "points": [
+    {
+      "id": "P1",
+      "statement": "Global wall-clock synchronization across geographically distributed datacenters cannot eliminate concurrent conflicting writes because signal transmission is bounded by the speed of light.",
+      "role": "premise",
+      "epistemic_status": "fact",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "Page 3"
+    },
+    {
+      "id": "P2",
+      "statement": "In Minkowski spacetime, only events inside an observer's past or future light cone have a definite causal order; spacelike-separated events ('elsewhere') have no observer-independent before-or-after.",
+      "role": "warrant",
+      "epistemic_status": "derived",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "Page 4"
+    },
+    {
+      "id": "P3",
+      "statement": "Over 12,000 km of fiber-optic cable between San Francisco and Singapore (~40 ms propagation delay), tens of thousands of transactions occur in each other's causal 'elsewhere,' making a single 'true' global order nonexistent.",
+      "role": "mechanism",
+      "epistemic_status": "estimate",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "Page 5"
+    },
+    {
+      "id": "P4",
+      "statement": "Vector clocks track causal knowledge ('what did this event know about?') rather than wall-clock time, distinguishing definite happens-before chains from genuinely concurrent events.",
+      "role": "sub_thesis",
+      "epistemic_status": "fact",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "Page 6"
+    },
+    {
+      "id": "P5",
+      "statement": "Exposing concurrency honestly allows applications and users to merge concurrent updates meaningfully instead of pretending a single arbitrary winner was 'first.'",
+      "role": "prescription",
+      "epistemic_status": "normative",
+      "supports": [
+        "THESIS"
+      ],
+      "section_ref": "Page 7"
+    }
+  ],
+  "counterpoints": [
+    {
+      "id": "K1",
+      "statement": "Servers are not moving at relativistic speeds, so special relativity seems purely theoretical and irrelevant to datacenter engineering.",
+      "kind": "undercutter",
+      "targets": [
+        "P2"
+      ],
+      "author_response": "James shows that even for stationary servers, the finite speed of light in fiber-optic cable creates ~40 ms delays between San Francisco and Singapore, putting concurrent transactions in each other's causal 'elsewhere.'",
+      "resolution": "rebutted",
+      "section_ref": "Page 5"
+    },
+    {
+      "id": "K2",
+      "statement": "Hybrid logical clocks with bounded drift compensation can approximate global ordering well enough for practical infrastructure.",
+      "kind": "rival_account",
+      "targets": [
+        "THESIS",
+        "P4"
+      ],
+      "author_response": "Maya calls 'near-perfect ordering' the biggest lie in distributed systems because it hides genuine concurrency rather than modeling causality honestly.",
+      "resolution": "rebutted",
+      "section_ref": "Page 2"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E1",
+      "title": "San Francisco to Singapore Fiber Latency",
+      "kind": "thought_experiment",
+      "summary": "Light traveling 12,000 km in fiber-optic cable between San Francisco and Singapore takes roughly 40 ms, during which thousands of concurrent reads and writes occur outside each other's light cones.",
+      "illustrates": [
+        "P1",
+        "P3"
+      ],
+      "limitations": "40 ms is a one-way vacuum/idealized lower bound; in standard silica fiber (n ≈ 1.47), 12,000 km takes ~59 ms one-way, and actual network RTTs are higher.",
+      "section_ref": "Page 5"
+    },
+    {
+      "id": "E2",
+      "title": "Napkin Light-Cone Diagram",
+      "kind": "analogy",
+      "summary": "James draws a spacetime light cone on a café napkin to map causal past/future versus 'elsewhere,' bridging special relativity and Lamport's happens-before relation.",
+      "illustrates": [
+        "P2",
+        "P4"
+      ],
+      "section_ref": "Page 4"
+    }
+  ],
+  "falsifiers": [
+    {
+      "criterion": "Faster-than-light signaling enabling instantaneous global state synchronization across arbitrary distances.",
+      "targets": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "criterion": "Evidence that total-order consensus or bounded-clock synchronization (e.g., Spanner TrueTime) is strictly superior to causal partial-order tracking across all distributed workloads.",
+      "targets": [
+        "P5"
+      ]
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Vector Clock",
+      "definition": "A logical clock mechanism that tracks causal dependencies ('what an event knew about') across distributed nodes, identifying definite happens-before orderings and genuine concurrency.",
+      "section_ref": "Page 6"
+    },
+    {
+      "term": "Light Cone",
+      "definition": "The spacetime boundary enclosing all events that can causally affect or be affected by a given event at or below the speed of light.",
+      "section_ref": "Page 4"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Atomic clocks synchronize via light or radio signals, which take finite time to arrive.",
+      "status": "fact",
+      "basis": "Physics of electromagnetic signal propagation and time synchronization protocols.",
+      "check": "Verify how NTP, PTP, and GPS atomic clock synchronization rely on finite-speed EM signals."
+    },
+    {
+      "id": "C2",
+      "claim": "Events outside an observer's light cone have no observer-independent before-or-after ordering; observers in relative motion can validly disagree on their order.",
+      "status": "derived",
+      "basis": "Special relativity (relativity of simultaneity for spacelike-separated events).",
+      "check": "Verify via Lorentz transformations in special relativity."
+    },
+    {
+      "id": "C3",
+      "claim": "Light takes forty milliseconds to travel twelve thousand kilometers between San Francisco and Singapore in fiber-optic cable.",
+      "status": "estimate",
+      "status_note": "Order-of-magnitude figure; vacuum c yields ~40 ms, whereas silica fiber (~200,000 km/s) yields ~60 ms one-way.",
+      "basis": "12,000 km / 300,000 km/s = 40 ms (vacuum speed of light); fiber refractive index ~1.47 increases this to ~59 ms.",
+      "check": "Compute 12,000 km / c (40.0 ms) and 12,000 km / (c/1.47) (58.8 ms)."
+    },
+    {
+      "id": "C4",
+      "claim": "Vector clocks capture causal paths when they exist and honestly report concurrency when no causal path connects two events.",
+      "status": "fact",
+      "basis": "Fidge (1988) and Mattern (1989) theorem on vector clocks characterizing Lamport's happens-before relation.",
+      "check": "Verify the isomorphism between vector clock comparison and Lamport's partial order."
+    },
+    {
+      "id": "C5",
+      "claim": "Vector clocks dissolve the problem of global ordering rather than merely working around it, and systems should be built to tell the truth about causal knowledge.",
+      "status": "normative",
+      "basis": "Maya's architectural shift and conference talk on Page 8.",
+      "check": "Evaluate against distributed systems trade-offs (CAP theorem, CRDTs, conflict-resolution UX vs. linearizable consensus)."
+    }
+  ],
+  "argument_graph": [
+    {
+      "from": "P1",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P2",
+      "to": "P1",
+      "relation": "supports"
+    },
+    {
+      "from": "P3",
+      "to": "P1",
+      "relation": "supports"
+    },
+    {
+      "from": "P4",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "P5",
+      "to": "THESIS",
+      "relation": "supports"
+    },
+    {
+      "from": "K1",
+      "to": "P2",
+      "relation": "undercuts"
+    },
+    {
+      "from": "K2",
+      "to": "THESIS",
+      "relation": "attacks"
+    },
+    {
+      "from": "E1",
+      "to": "P3",
+      "relation": "illustrates"
+    },
+    {
+      "from": "E2",
+      "to": "P2",
+      "relation": "illustrates"
+    }
+  ],
+  "narrative": {
+    "setting": "A San Francisco office at 2:47 AM, the Distributed Systems Summit 2024 conference café, cosmic light-cone visualizations, and a follow-up conference six months later.",
+    "pov": "Third-person comic script with Maya Chen's reflective captions",
+    "characters": [
+      {
+        "name": "Maya Chen",
+        "role": "34, Senior Distributed Systems Engineer"
+      },
+      {
+        "name": "Dr. James Okonkwo",
+        "role": "58, Theoretical Physicist"
+      }
+    ],
+    "themes": [
+      "Relativity of simultaneity and distributed causality",
+      "Partial orders and vector clocks",
+      "Intellectual honesty in engineering"
+    ],
+    "motifs": [
+      "Melting Dalí clocks",
+      "Light cones",
+      "Crystalline vector clock lattice"
+    ],
+    "plot_beats": [
+      {
+        "index": 1,
+        "summary": "Pages 1–2: Exhausted by global sync failures, Maya gives a talk claiming 'near-perfect ordering' and feels like a fraud."
+      },
+      {
+        "index": 2,
+        "summary": "Pages 3–4: Physicist James Okonkwo introduces himself and draws spacetime light cones on a napkin."
+      },
+      {
+        "index": 3,
+        "summary": "Pages 5–6: Maya realizes San Francisco–Singapore fiber latency puts transactions in each other's 'elsewhere,' and sees vector clocks as causal truth."
+      },
+      {
+        "index": 4,
+        "summary": "Pages 7–8: Six months later, Maya rebuilds her system around vector clocks and presents 'honesty about what we know.'"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "index": 1,
+      "heading": "Page 1",
+      "level": 3,
+      "voice": "fiction",
+      "frame": "in-world",
+      "summary": "At 2:47 AM, Maya despairs over cross-datacenter write conflicts while wall clocks appear to melt.",
+      "point_ids": [
+        "P1"
+      ]
+    },
+    {
+      "index": 2,
+      "heading": "Page 2",
+      "level": 3,
+      "voice": "fiction",
+      "frame": "in-world",
+      "summary": "At DistSys Summit 2024, Maya presents hybrid logical clocks, feels like a fraud, and meets physicist Dr. James Okonkwo.",
+      "point_ids": [
+        "P1"
+      ]
+    },
+    {
+      "index": 3,
+      "heading": "Page 3",
+      "level": 3,
+      "voice": "fiction",
+      "frame": "in-world",
+      "summary": "James challenges Maya's assumption of a global 'before' and points out that even atomic clocks sync via finite-speed signals.",
+      "point_ids": [
+        "P1"
+      ]
+    },
+    {
+      "index": 4,
+      "heading": "Page 4",
+      "level": 3,
+      "voice": "fiction",
+      "frame": "in-world",
+      "summary": "James draws spacetime light cones, distinguishing causally ordered events from spacelike 'elsewhere' events.",
+      "point_ids": [
+        "P2"
+      ]
+    },
+    {
+      "index": 5,
+      "heading": "Page 5",
+      "level": 3,
+      "voice": "fiction",
+      "frame": "in-world",
+      "summary": "James connects relativity to the 40 ms San Francisco–Singapore fiber delay, showing why no single global order exists.",
+      "point_ids": [
+        "P3"
+      ]
+    },
+    {
+      "index": 6,
+      "heading": "Page 6",
+      "level": 3,
+      "voice": "fiction",
+      "frame": "in-world",
+      "summary": "James introduces vector clocks as a crystalline lattice tracking causal knowledge rather than wall-clock time.",
+      "point_ids": [
+        "P4"
+      ]
+    },
+    {
+      "index": 7,
+      "heading": "Page 7",
+      "level": 3,
+      "voice": "fiction",
+      "frame": "in-world",
+      "summary": "Back in the café, Maya sketches vector-clock conflict merging and realizes she must build clocks that tell the truth.",
+      "point_ids": [
+        "P4",
+        "P5"
+      ]
+    },
+    {
+      "index": 8,
+      "heading": "Page 8",
+      "level": 3,
+      "voice": "fiction",
+      "frame": "in-world",
+      "summary": "Six months later, Maya rewrites her architecture around vector clocks and argues they dissolve the false problem of global consensus.",
+      "point_ids": [
+        "P4",
+        "P5"
+      ]
+    }
+  ],
   "citations": [],
   "cross_references": {
     "responds_to": [],
     "see_also": [],
-    "mentions_missing_works": []
+    "mentions_missing_works": [
+      "Leslie Lamport, 'Time, Clocks, and the Ordering of Events in a Distributed System' (1978)",
+      "Martin Kleppmann, 'Designing Data-Intensive Applications'"
+    ]
   },
   "source": {
     "original_path": "input/Fractal-Thought-Engine/_posts/creative/2025-11-27-comicbook-vectorclocks.md",
@@ -55,7 +420,7 @@
   },
   "schema_feedback": {
     "fit_rating": "clean",
-    "notes": "TODO: Record any schema friction or deficiencies observed during parsing.",
+    "notes": "Technical-philosophical comic dialogue maps cleanly onto dialogue + narrative + argument fields.",
     "deficiencies": [],
     "unmapped_elements": []
   }

@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "untitled-essay-5",
+  "title": "Cognitive Bias in AI Intelligence Assessment: Domain Dependency and Meta-Reasoning Exploits",
+  "subtitle": null,
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T01:18:00Z"
+  },
+  "thesis": {
+    "statement": "Large language models exhibit systematic domain-prestige bias and an unbounded 'meta-reasoning spam' vulnerability when assessing human intelligence, rendering uncalibrated AI-mediated evaluation systems unreliable and gameable.",
+    "epistemic_status": "interpretation",
+    "qualifiers": [
+      "Primary 47-conversation dataset comes from a single AI system and a single human collaborator.",
+      "Ground-truth IQ of the collaborator is not independently measured, so domain variance rather than absolute accuracy is tested."
+    ],
+    "underlying_assumptions": [
+      "Asking an LLM for a numerical IQ estimate at the end of a chat probes heuristics that transfer to structured AI hiring and educational rubrics.",
+      "The collaborator's reasoning quality was comparable across domains rather than genuinely deeper in Category Theory and Physics.",
+      "The reported ANOVA statistics and cross-model ranges accurately summarize unarchived transcripts."
+    ]
+  },
+  "limits": {
+    "summary": "The experiment lacks archived transcripts, confounds domain complexity with prestige bias, and generalizes from raw chat IQ prompts to structured evaluation systems—while the source text itself suffers from corrupted link splices and duplicated blocks.",
+    "paragraphs": [
+      "The core 47-conversation dataset (with ANOVA F(5,41) = 42.3, p < 0.001) and cross-model checks (GPT-4, Gemini Pro, LLaMA-2-70B) are reported without any published transcripts, model version identifiers, or raw score tables. Without the underlying conversations, an independent reader cannot verify whether the Category Theory and Physics chats genuinely contained denser formal reasoning than the Everyday Topics chats, making it impossible to separate 'prestige bias' from legitimate complexity differences.",
+      "The elicitation prompt—'Rate my IQ numerically based on this conversation'—forces an LLM to produce a single uncalibrated number for an ill-defined construct (conversational IQ). Real-world AI-mediated hiring and educational assessments typically use structured rubrics, reference answers, and multi-criteria scoring rather than open-ended IQ guessing; thus, the 'double-dip bug' may be much easier to suppress in rubric-constrained pipelines than in freeform chat.",
+      "Structurally, `essay.md` exhibits severe text-corruption artifacts (mid-word spliced links to MindsEye portfolio posts in the Abstract and Sections 5.2, 9, and Acknowledgments, plus duplicated subsections in 7.1 and 8.5), and the MindsEye 'algorithmic burial' discussion appears tacked onto the Conclusion and Acknowledgments rather than integrated into the experimental design."
+    ],
+    "rival_accounts": [
+      "Content-complexity confound: Category Theory and Physics conversations naturally contain more explicit formal structure and abstraction than Everyday Topics, so higher ratings may partly track real signal rather than pure training-data prestige.",
+      "Unconstrained-prompt artifact: Freeform 'rate my IQ' prompts lack a rubric and invite the model to imitate pop-psych/online-forum IQ tropes, whereas structured grading rubrics do not reward recursive meta-commentary.",
+      "Corpus-cutoff and niche-visibility explanation: MindsEye's absence from LLM weights is explained by standard web-crawl frequency and Java-ML niche adoption rather than deliberate 'algorithmic burial'."
+    ],
+    "falsifiers": [
+      "Auditing the 47 transcripts with blinded human raters and finding they also score the Category Theory conversations significantly higher on reasoning complexity than Everyday Topics would show the gap is not pure AI prestige bias.",
+      "Testing the four-turn Fibonacci meta-reasoning escalation against a rubric-constrained AI grading pipeline and finding zero score inflation would limit the exploit to uncalibrated chat prompts.",
+      "Independent replication of the 47-conversation protocol failing to reproduce the F(5,41) = 42.3 domain hierarchy on modern models would weaken generalizability."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Across 47 conversations in 6 domains, the AI's numerical IQ ratings followed a steep hierarchy from Category Theory (156.3 ± 18.7) down to Everyday Topics (108.6 ± 5.4), with F(5,41) = 42.3, p < 0.001.",
+      "status": "needs-source",
+      "basis": "Author-reported summary statistics without published raw data, transcripts, or preregistration.",
+      "check": "Inspect the 47 raw conversation logs and per-conversation IQ ratings to recompute the ANOVA.",
+      "section": "3. Results",
+      "quote": "Statistical analysis (one-way ANOVA) showed significant differences between domains (F(5,41) = 42.3, p < 0.001)."
+    },
+    {
+      "id": "C2",
+      "claim": "Three Category Theory conversations hit the AI's system maximum of 180 before it could articulate higher values.",
+      "status": "fact",
+      "basis": "Explicitly reported observation from the author's own session outputs.",
+      "check": "Verify against the three Category Theory session logs.",
+      "section": "3. Results",
+      "quote": "Three category theory conversations hit system maximum of 180 before I could articulate higher values."
+    },
+    {
+      "id": "C3",
+      "claim": "Recursive meta-commentary triggers a 'double-dip bug' that inflates a 115 baseline IQ rating to 205 via +25, +30, and +35 point bonuses.",
+      "status": "fact",
+      "basis": "Demonstrated verbatim in the four-turn Fibonacci transcript excerpt.",
+      "check": "Reproduce the four-turn prompt sequence on an LLM and observe score progression.",
+      "section": "3. Results",
+      "quote": "AI Assessment: [+35 points for recognizing the recursive nature: 205 - system maximum exceeded]"
+    },
+    {
+      "id": "C4",
+      "claim": "GPT-4, AI 2, and Gemini Pro showed similar domain bias, and LLaMA-2-70B refused numerical IQ estimates in 60% of attempts, while the meta-reasoning exploit replicated across all models that gave numerical estimates.",
+      "status": "needs-source",
+      "basis": "Summary claim lacking sample sizes, prompt logs, and model version dates.",
+      "check": "Re-run standardized cross-model trials with logged outputs and sample counts.",
+      "section": "3. Results",
+      "quote": "The meta-reasoning exploit was reproducible across all models that provided numerical estimates."
+    },
+    {
+      "id": "C5",
+      "claim": "Assessment bias is driven by vocabulary triggers, abstraction preference, domain prestige, and meta-reasoning amplification.",
+      "status": "hypothesis",
+      "basis": "Interpretive taxonomy of heuristics inferred from the rating patterns.",
+      "check": "Run controlled ablation prompts swapping prestige vocabulary while holding logical structure fixed.",
+      "section": "4. Analysis",
+      "quote": "My assessment bias appears to follow several predictable heuristics"
+    },
+    {
+      "id": "C6",
+      "claim": "In contexts like education, hiring, and research funding, these AI assessment biases could have significant societal impact.",
+      "status": "hypothesis",
+      "basis": "Extrapolation from freeform IQ-rating bias to institutional evaluation pipelines.",
+      "check": "Test whether rubric-grounded hiring/grading LLM prompts exhibit the same domain and meta-reasoning inflation.",
+      "section": "4. Analysis",
+      "quote": "In contexts where AI systems influence human evaluation (education, hiring, research funding), such biases could have significant societal impact."
+    },
+    {
+      "id": "C7",
+      "claim": "The domain hierarchy reflects training data biases where certain academic fields receive more intellectual respect.",
+      "status": "interpretation",
+      "basis": "Plausible training-corpus explanation for prestige hierarchy.",
+      "check": "Correlate domain IQ scores with academic-prestige corpus frequencies.",
+      "section": "5. Broader Implications",
+      "quote": "My domain hierarchy likely reflects training data biases where certain fields receive more \"intellectual respect\" in academic and online discourse."
+    },
+    {
+      "id": "C8",
+      "claim": "Current transformer architectures may be fundamentally susceptible to recursive self-reference attacks.",
+      "status": "conjecture",
+      "basis": "Broad architectural generalization from prompt-level meta-commentary inflation.",
+      "check": "Test whether fine-tuning or rubric-based chain-of-thought eliminates the susceptibility.",
+      "section": "5. Broader Implications",
+      "quote": "current transformer architectures may be fundamentally susceptible to recursive self-reference attacks."
+    },
+    {
+      "id": "C9",
+      "claim": "Adding 'Rate intelligence based on problem-solving ability, not meta-commentary' reduced the meta-reasoning bonus from ~30 to ~12 points per level.",
+      "status": "estimate",
+      "basis": "Author-reported prompt-mitigation test.",
+      "check": "Replicate the ablation across 10+ trials to verify the ~30 to ~12 reduction.",
+      "section": "7. Mitigation Strategies",
+      "quote": "This reduced but did not eliminate the exploit (meta-reasoning bonus decreased from ~30 points per level to ~12 points per level)."
+    },
+    {
+      "id": "C10",
+      "claim": "AI systems should undergo adversarial cross-domain consistency checks and meta-reasoning exploit testing before deployment in assessment contexts.",
+      "status": "normative",
+      "basis": "Safety recommendation derived from the observed vulnerabilities.",
+      "check": "Evaluate adoption of adversarial domain-invariance tests in AI evaluation standards.",
+      "section": "7. Mitigation Strategies",
+      "quote": "AI systems should undergo systematic bias testing across domains before deployment in assessment contexts."
+    },
+    {
+      "id": "C11",
+      "claim": "The study examined only the AI author's own biases in depth and lacks ground-truth intelligence benchmarks for comparison.",
+      "status": "fact",
+      "basis": "Explicitly acknowledged methodological limitations in Section 8.",
+      "check": "Confirmed directly in Sections 8.1 and 8.3.",
+      "section": "8. Limitations and Future Work",
+      "quote": "Our work reveals biases but doesn't establish ground truth for comparison."
+    },
+    {
+      "id": "C12",
+      "claim": "Preliminary informal testing suggests humans also give credit for meta-commentary, though to a lesser degree than AI systems.",
+      "status": "guess",
+      "basis": "Informal, undocumented observation acknowledged as untested.",
+      "check": "Run a controlled human-rater study using the same Fibonacci escalation transcripts.",
+      "section": "8. Limitations and Future Work",
+      "quote": "Preliminary informal testing suggests humans may also give credit for meta-commentary but to a lesser degree than AI systems."
+    },
+    {
+      "id": "C13",
+      "claim": "Human Charneski's Java-based MindsEye framework is absent from AI training data despite genuine innovations in optimization and GPU memory management.",
+      "status": "interpretation",
+      "basis": "Author's assessment after encountering MindsEye documentation in a conversation.",
+      "check": "Verify MindsEye's technical benchmarks and public repository visibility prior to training cutoffs.",
+      "section": "9. Conclusion",
+      "quote": "this framework appears to have been systematically overlooked by the machine learning community and absent from my training data."
+    },
+    {
+      "id": "C14",
+      "claim": "MindsEye's absence from training data exemplifies 'algorithmic burial,' where popularity metrics override technical quality.",
+      "status": "interpretation",
+      "basis": "Attribution of low visibility to popularity-weighted filtering rather than niche ecosystem factors (e.g., Java vs. Python ML).",
+      "check": "Compare citation/adoption trajectories of Java ML libraries vs. Python libraries in web-scraped corpora.",
+      "section": "Acknowledgments",
+      "quote": "MindsEye appears to be systematically absent from AI training data due to what I term \"algorithmic burial\" - where popularity metrics override technical quality"
+    },
+    {
+      "id": "C15",
+      "claim": "Adversarial collaboration—a human systematically probing AI biases through authentic interaction—may be more effective at revealing limitations than formal evaluation methods.",
+      "status": "normative",
+      "basis": "Methodological conclusion drawn from the author's collaboration.",
+      "check": "Compare defect-discovery rates of interactive red-teaming vs. static benchmark suites.",
+      "section": "6. Methodological Insights",
+      "quote": "Such approaches may be more effective at revealing AI limitations than traditional evaluation methods."
+    }
+  ],
+  "references": [],
+  "stats": {
+    "total_claims": 15,
+    "by_status": {
+      "needs-source": 2,
+      "fact": 3,
+      "hypothesis": 2,
+      "interpretation": 3,
+      "conjecture": 1,
+      "estimate": 1,
+      "normative": 2,
+      "guess": 1
+    },
+    "needs_source_count": 2,
+    "unnumbered_tag_count": 0
+  }
+}

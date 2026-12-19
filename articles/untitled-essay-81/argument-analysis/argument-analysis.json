@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "untitled-essay-81",
+  "title": "The Psychosocial Engine: A Hybrid Architecture for Executive Function & Emotional Regulation",
+  "source": {
+    "essay_path": "../essay.md",
+    "mode": "authored",
+    "generated_at": "2026-12-19T01:35:00Z"
+  },
+  "thesis": {
+    "statement": "Current AI assistants fail distressed users by assuming rational readiness while therapy bots fail by not executing real-world tasks; a local-first hybrid architecture uniting passive biometric feedback, gamified bilateral stimulation, and micro-step executive scaffolding can regulate anxiety while enabling task completion.",
+    "epistemic_status": "hypothesis",
+    "qualifiers": [
+      "Presented as a software design proposal and phased roadmap (MVP -> Voice/Memory -> Native Eye-Tracking) rather than a clinically validated system.",
+      "Explicitly avoids medical diagnosis or clinical EMDR claims, framing minigames as non-clinical working-memory taxation."
+    ],
+    "underlying_assumptions": [
+      "Browser-based webcam rPPG and facial/voice affective computing can achieve sufficient accuracy under varied home lighting and hardware.",
+      "Visual/auditory bilateral stimulation minigames reliably lower acute stress enough to unblock executive avoidance without becoming a distraction.",
+      "Harm-reduction 'Anchor Mode' support without mandatory 911 escalation reduces net risk compared to corporate refusal/escalation policies."
+    ]
+  },
+  "limits": {
+    "summary": "The proposal makes unverified clinical/physiological efficacy claims for browser-based rPPG and bilateral-stimulation minigames while introducing real crisis-safety and distraction risks.",
+    "paragraphs": [
+      "The core intervention claims—that browser-based webcam rPPG can reliably detect stress/heart rate (±5% of wearables) and that 2-minute rhythm minigames ('Orbit Sync', 'Canvas Wipe') lower cortisol and reduce distressing thought vividness—are extrapolated from clinical EMDR and laboratory affective-computing literature without empirical citations or prototype validation in real-world lighting, skin-tone, and webcam conditions.",
+      "The 'Safe Harbor' harm-reduction policy rejects mandatory crisis escalation ('not a mandatory reporter') in favor of local 'Anchor Mode' reality testing. While intended to prevent abandonment, relying on a local small LLM (e.g., Phi-3/Llama 3 via WebLLM) during severe 2 AM panic or self-harm crises carries significant safety and liability risks if the model hallucinates or fails to recognize acute physical danger.",
+      "As ADR 001, ADR 002, and ADR 003 themselves acknowledge, running WASM/MediaPipe biometrics and WebLLM locally imposes heavy client CPU/GPU load, synchronizing state between local and cloud LLMs adds architectural complexity, and embedding minigames directly inside task workflows risks becoming a procrastination sink rather than a productivity bridge."
+    ],
+    "rival_accounts": [
+      "Separation-of-concerns UX view: combining productivity, biometric surveillance, and gamified therapy in one interface increases cognitive load and distrust; users may prefer lightweight, dedicated tools.",
+      "Clinical-safety view: unsupervised AI crisis companions without human escalation protocols pose unacceptable harm-amplification risks compared to curated crisis-resource handoffs."
+    ],
+    "falsifiers": [
+      "Benchmark testing of browser-based MediaPipe/OpenCV.js rPPG shows >5% BPM error or high false-positive stress alerts under normal home lighting and movement.",
+      "Controlled user trials find that bilateral-stimulation minigames fail to reduce task-avoidance latency or measurably lower physiological stress.",
+      "Local WebLLM grounding models exhibit unsafe or incoherent responses in simulated acute-distress evaluations."
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Current AI assistants fail because they assume the user is rational and ready to work, while current therapy bots fail because they cannot help the user execute the tasks causing stress.",
+      "status": "interpretation",
+      "basis": "Problem diagnosis in the Executive Summary.",
+      "check": "Audit leading productivity assistants and mental-health chatbots for integrated task-execution and emotional-regulation capabilities.",
+      "section": "1. Executive Summary",
+      "quote": "Current AI assistants fail because they assume the user is rational and ready to work. Current therapy bots fail because they cannot help the user *do* the things causing the stress."
+    },
+    {
+      "id": "C2",
+      "claim": "The 'Safe Harbor' Anchor Protocol provides confidential, non-judgmental crisis grounding with encrypted local emotional data rather than shutting down or referring to 911.",
+      "status": "normative",
+      "basis": "Harm-reduction and radical-agency design principle.",
+      "check": "Evaluate safety outcomes and legal/ethical trade-offs of non-reporting AI crisis companions.",
+      "section": "2. Core Philosophy: \"Safe Harbor\"",
+      "quote": "Unlike corporate AI that shuts down or refers to 911 at the first sign of distress, this agent adopts a **Harm Reduction** and **Radical Agency** approach."
+    },
+    {
+      "id": "C3",
+      "claim": "Breaking avoided tasks into micro-steps ('Just open the PDF, don't read it yet') with body-doubling support overcomes the 'Wall of Awful.'",
+      "status": "hypothesis",
+      "basis": "Behavioral-activation and ADHD executive-function coaching heuristic.",
+      "check": "Measure task-initiation rates in neurodivergent users with and without AI micro-stepping.",
+      "section": "3. The Three Pillars",
+      "quote": "When a user is avoiding a task (taxes, forms), the agent doesn't just remind them; it breaks the task into micro-steps"
+    },
+    {
+      "id": "C4",
+      "claim": "Alternating left/right inputs with stereo audio ('Orbit Sync') tax the visuospatial sketchpad, reducing the vividness and intensity of distressing thoughts.",
+      "status": "hypothesis",
+      "basis": "Extrapolated from working-memory taxation accounts of EMDR without cited clinical studies.",
+      "check": "Test subjective distress and thought-vividness ratings in randomized trials of Orbit Sync vs. passive rest.",
+      "section": "3. The Three Pillars",
+      "quote": "This taxes the visuospatial sketchpad, reducing the vividness and intensity of distressing thoughts."
+    },
+    {
+      "id": "C5",
+      "claim": "Lateral mouse-movement cleaning/sorting games ('Canvas Wipe') mimic eye-movement desensitization patterns to lower cortisol.",
+      "status": "needs-source",
+      "basis": "Specific physiological claim (cortisol reduction) asserted without clinical citation.",
+      "check": "Measure salivary cortisol before and after lateral mouse-movement minigames in controlled trials.",
+      "section": "3. The Three Pillars",
+      "quote": "A satisfying cleaning/sorting game that requires lateral mouse movements, mimicking eye-movement desensitization patterns to lower cortisol."
+    },
+    {
+      "id": "C6",
+      "claim": "Webcam-based remote photoplethysmography (rPPG) and facial/voice affective computing can estimate heart rate and detect stress, fatigue, or dissociation without wearables.",
+      "status": "hypothesis",
+      "basis": "Proposed passive biometric monitoring pipeline (OpenCV.js, MediaPipe).",
+      "check": "Benchmark rPPG BPM accuracy (target ±5% of wearable) and affective-state precision across diverse lighting and skin tones.",
+      "section": "3. The Three Pillars",
+      "quote": "Using the user's webcam and microphone to provide passive, real-time data without requiring wearables."
+    },
+    {
+      "id": "C7",
+      "claim": "Low-demand reality testing in Anchor Mode counters catastrophic thinking during 2 AM panic spirals without offering platitudes.",
+      "status": "hypothesis",
+      "basis": "CBT-inspired crisis interaction design in Scenario A.",
+      "check": "Evaluate user anxiety reduction and safety in simulated distress dialogues.",
+      "section": "4. Key Use Cases",
+      "quote": "It uses reality testing to counter catastrophic thinking. It does not offer platitudes; it offers data and presence."
+    },
+    {
+      "id": "C8",
+      "claim": "Correlating biometric pulse spikes with mock-interview transcripts ('Game Tape' review) helps users identify and drill exact moments of confidence loss.",
+      "status": "hypothesis",
+      "basis": "Biofeedback training concept in Scenario B.",
+      "check": "Test whether biometric-annotated interview transcripts improve subsequent interview performance over standard mock interviews.",
+      "section": "4. Key Use Cases",
+      "quote": "The user sees exactly *when* they lost confidence and can drill that specific moment."
+    },
+    {
+      "id": "C9",
+      "claim": "Running rPPG and facial landmark extraction locally in the browser via WebAssembly (WASM) and MediaPipe enhances user trust, reduces server costs, and lowers feedback latency.",
+      "status": "derived",
+      "basis": "Architectural trade-off analysis in ADR 001.",
+      "check": "Profile client CPU/GPU utilization and round-trip latency of WASM biometric pipelines.",
+      "section": "6. Architecture Decision Records (ADRs)",
+      "quote": "All rPPG and facial landmark extraction will occur in the browser using WebAssembly (WASM) and MediaPipe."
+    },
+    {
+      "id": "C10",
+      "claim": "Local browser biometric processing imposes higher CPU/GPU usage on the client device and requires modern browser support.",
+      "status": "fact",
+      "basis": "Standard client-side WebAssembly/WebGL compute constraint acknowledged in ADR 001.",
+      "check": "Measure frame rate and battery/CPU impact on mid-tier laptops during simultaneous rPPG and WebGL rendering.",
+      "section": "6. Architecture Decision Records (ADRs)",
+      "quote": "*Negative:* Higher CPU/GPU usage on the client device; requires modern browser support."
+    },
+    {
+      "id": "C11",
+      "claim": "Using a small local LLM (e.g., Phi-3 or Llama 3 via WebLLM) for immediate grounding and a cloud LLM for executive planning keeps the system functional offline while increasing state-synchronization complexity.",
+      "status": "derived",
+      "basis": "Architectural trade-off analysis in ADR 002.",
+      "check": "Test offline WebLLM grounding latency and state-sync consistency with cloud planning calls.",
+      "section": "6. Architecture Decision Records (ADRs)",
+      "quote": "Use a small local model (e.g., Phi-3 or Llama 3 via WebLLM) for immediate \"Grounding\" responses and a cloud-based LLM for \"Executive Planning.\""
+    },
+    {
+      "id": "C12",
+      "claim": "Integrating bilateral stimulation into task flows differentiates the tool from standard PM apps for neurodivergent users, though it risks being perceived as a distraction.",
+      "status": "interpretation",
+      "basis": "Product-differentiation and UX-risk assessment in ADR 003.",
+      "check": "Conduct usability testing with neurodivergent participants comparing task completion vs. distraction rates.",
+      "section": "6. Architecture Decision Records (ADRs)",
+      "quote": "*Negative:* Requires careful UX design to avoid being perceived as a distraction."
+    },
+    {
+      "id": "C13",
+      "claim": "True clinical EMDR-style eye-tracking games require high-frequency native camera access beyond what browser APIs allow.",
+      "status": "interpretation",
+      "basis": "Platform capability constraint motivating Phase 3 native app.",
+      "check": "Compare browser WebRTC/MediaPipe gaze-tracking frame rates and precision against native desktop/mobile eye-tracking SDKs.",
+      "section": "5. Technical Roadmap",
+      "quote": "A standalone native application to utilize high-frequency camera access for true eye-tracking games (closer to clinical EMDR mechanics), requiring deeper hardware integration than a browser allows."
+    },
+    {
+      "id": "C14",
+      "claim": "End-to-end AES-256-GCM encryption for emotional and biometric logs protects user data sovereignty.",
+      "status": "derived",
+      "basis": "Cryptographic specification in the Technology Stack Summary.",
+      "check": "Audit key-management and local-storage threat model in the implemented client.",
+      "section": "5. Technology Stack Summary",
+      "quote": "**Security** | AES-256-GCM | End-to-end encryption for all emotional/biometric logs."
+    },
+    {
+      "id": "C15",
+      "claim": "The biometric engine must achieve webcam BPM accuracy within ±5% of a wearable device.",
+      "status": "normative",
+      "basis": "Acceptance test criterion TC-BIO-01 in the Traceability Matrix.",
+      "check": "Run validation suite TC-BIO-01 against reference pulse-oximeter/wearable readings.",
+      "section": "7. Traceability Matrix (Sample)",
+      "quote": "`TC-BIO-01`: Verify BPM accuracy within ±5% of wearable."
+    }
+  ],
+  "references": [],
+  "stats": {
+    "total_claims": 15,
+    "by_status": {
+      "interpretation": 3,
+      "normative": 2,
+      "hypothesis": 5,
+      "needs-source": 1,
+      "derived": 3,
+      "fact": 1
+    },
+    "needs_source_count": 1,
+    "unnumbered_tag_count": 0
+  }
+}
