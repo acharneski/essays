@@ -18,7 +18,7 @@ function printHelp() {
 
 Options:
   --title <text>              Title of the analysis (required)
-  --out <dir>                 Output directory (default: analyses/<slug>-<YYYY-MM-DD>)
+  --out <dir>                 Output directory (default: articles/<slug>/multiperspective-analysis if input is an article, else analyses/<slug>-<YYYY-MM-DD>)
   --input <path>              Input file or directory path (repeatable)
   --input-text <text>         Inline input text (saved to <out>/input.md)
   --input-stdin               Read inline input text from stdin (saved to <out>/input.md)
@@ -107,6 +107,20 @@ function readStdinSync() {
   return fs.readFileSync(0, 'utf8');
 }
 
+function detectArticleDir(inputs) {
+  for (const inp of inputs) {
+    const abs = path.resolve(inp);
+    const dir = fs.existsSync(abs) && fs.statSync(abs).isDirectory() ? abs : path.dirname(abs);
+    if (
+      path.basename(path.dirname(dir)) === 'articles' &&
+      (fs.existsSync(path.join(dir, 'essay.json')) || fs.existsSync(path.join(dir, 'essay.md')))
+    ) {
+      return dir;
+    }
+  }
+  return null;
+}
+
 function main() {
   let opts;
   try {
@@ -151,7 +165,10 @@ function main() {
   }
 
   const today = new Date().toISOString().slice(0, 10);
-  const defaultOut = path.join('analyses', `${slugify(opts.title)}-${today}`);
+  const articleDir = detectArticleDir(opts.inputs);
+  const defaultOut = articleDir
+    ? path.join(articleDir, 'multiperspective-analysis')
+    : path.join('analyses', `${slugify(opts.title)}-${today}`);
   const outDir = path.resolve(opts.out || defaultOut);
   const perspectivesDir = path.join(outDir, 'perspectives');
 

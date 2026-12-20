@@ -158,6 +158,86 @@ const DOMAINS = [
   },
 ];
 
+const FACET_TYPES = [
+  {
+    id: 'argumentAnalysis',
+    label: 'Argument Analysis',
+    shortLabel: 'Claims',
+    icon: '⚖',
+    description: 'Epistemic claim ledger, thesis decomposition, and limits',
+  },
+  {
+    id: 'presentation',
+    label: 'Interactive Presentation',
+    shortLabel: 'Slides',
+    icon: '◫',
+    description: 'Structured visual slide deck with speaker notes',
+  },
+  {
+    id: 'video',
+    label: 'Narrated Video',
+    shortLabel: 'Video',
+    icon: '▶',
+    description: 'Full-length narrated video walkthrough',
+  },
+  {
+    id: 'quiz',
+    label: 'Interactive Quiz',
+    shortLabel: 'Quiz',
+    icon: '✓',
+    description: 'Graded comprehension quiz with explanations',
+  },
+  {
+    id: 'multiperspective',
+    label: 'Multiperspective Analysis',
+    shortLabel: 'Perspectives',
+    icon: '◈',
+    description: 'Siloed multi-lens critique and synthesis',
+  },
+  {
+    id: 'gameTheory',
+    label: 'Game Theory Analysis',
+    shortLabel: 'Game Theory',
+    icon: '♟',
+    description: 'Formal game model, equilibria, and mechanism design',
+  },
+  {
+    id: 'deepResearch',
+    label: 'Deep Research',
+    shortLabel: 'Research',
+    icon: '⌕',
+    description: 'External fact-checking, citations, and evidence review',
+  },
+  {
+    id: 'steelmanDebate',
+    label: 'Steelman Debate',
+    shortLabel: 'Debate',
+    icon: '⚔',
+    description: 'Multi-round Advocate vs. Adversary dialectic and crux map',
+  },
+  {
+    id: 'causalSystems',
+    label: 'Causal Systems',
+    shortLabel: 'Systems',
+    icon: '⟲',
+    description: 'Stocks, flows, feedback loops, delays, and leverage points',
+  },
+  {
+    id: 'intellectualLineage',
+    label: 'Intellectual Lineage',
+    shortLabel: 'Lineage',
+    icon: '⌘',
+    description: 'Chronological precursors, parallel traditions, and novelty map',
+  },
+  {
+    id: 'interactiveLab',
+    label: 'Interactive Lab',
+    shortLabel: 'Lab',
+    icon: '⚗',
+    description: 'Playable micro-simulation of the essay mechanism',
+  },
+];
+
 const CURATED_ORDER = [
   'divine-apprentice',
   'new-adventures-of-socrates',
@@ -289,6 +369,14 @@ function toRepoRel(absPath) {
   return path.relative(ROOT, absPath).split(path.sep).join('/');
 }
 
+async function readJsonSafe(absPath) {
+  try {
+    return JSON.parse(await fs.readFile(absPath, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 async function resolveCompanionMedia(articleAbsDir) {
   const presDir = path.join(articleAbsDir, 'presentation');
   const videoDir = path.join(presDir, 'video');
@@ -306,22 +394,18 @@ async function resolveCompanionMedia(articleAbsDir) {
   if (!videoAbs) {
     const configAbs = path.join(videoDir, 'video.config.json');
     if (await isFile(configAbs)) {
-      try {
-        const cfg = JSON.parse(await fs.readFile(configAbs, 'utf8'));
-        if (typeof cfg.outputPath === 'string' && cfg.outputPath.trim()) {
-          const candidate = path.resolve(videoDir, cfg.outputPath.trim());
-          const relFromArticle = path.relative(articleAbsDir, candidate);
-          if (
-            !relFromArticle.startsWith('..') &&
-            !path.isAbsolute(relFromArticle) &&
-            candidate.toLowerCase().endsWith('.mp4') &&
-            (await isFile(candidate))
-          ) {
-            videoAbs = candidate;
-          }
+      const cfg = await readJsonSafe(configAbs);
+      if (cfg && typeof cfg.outputPath === 'string' && cfg.outputPath.trim()) {
+        const candidate = path.resolve(videoDir, cfg.outputPath.trim());
+        const relFromArticle = path.relative(articleAbsDir, candidate);
+        if (
+          !relFromArticle.startsWith('..') &&
+          !path.isAbsolute(relFromArticle) &&
+          candidate.toLowerCase().endsWith('.mp4') &&
+          (await isFile(candidate))
+        ) {
+          videoAbs = candidate;
         }
-      } catch {
-        /* ignore malformed video.config.json */
       }
     }
   }
@@ -332,6 +416,270 @@ async function resolveCompanionMedia(articleAbsDir) {
 
   const video = videoAbs ? toRepoRel(videoAbs) : null;
   return { presentation, video };
+}
+
+async function resolveArticleFacets(articleAbsDir, slug, media) {
+  const facets = {};
+
+  // 1. Argument Analysis (articles/<slug>/argument-analysis/)
+  const argDir = path.join(articleAbsDir, 'argument-analysis');
+  const argHtml = path.join(argDir, 'index.html');
+  const argJson = path.join(argDir, 'argument-analysis.json');
+  const argMd = path.join(argDir, 'argument-analysis.md');
+  const argEdits = path.join(argDir, 'suggested-edits.md');
+  const hasArgHtml = await isFile(argHtml);
+  const hasArgMd = await isFile(argMd);
+  if (hasArgHtml || hasArgMd) {
+    const data = await readJsonSafe(argJson);
+    const totalClaims =
+      typeof data?.stats?.total_claims === 'number'
+        ? data.stats.total_claims
+        : Array.isArray(data?.claims)
+          ? data.claims.length
+          : null;
+    const needsSource =
+      typeof data?.stats?.by_status?.['needs-source'] === 'number'
+        ? data.stats.by_status['needs-source']
+        : Array.isArray(data?.claims)
+          ? data.claims.filter((c) => c.status === 'needs-source').length
+          : null;
+    facets.argumentAnalysis = {
+      href: hasArgHtml ? `${toRepoRel(argDir)}/` : toRepoRel(argMd),
+      format: hasArgHtml ? 'html' : 'markdown',
+      ...(await isFile(argJson) ? { data: toRepoRel(argJson) } : {}),
+      ...(hasArgMd ? { markdown: toRepoRel(argMd) } : {}),
+      ...(await isFile(argEdits) ? { suggestedEdits: toRepoRel(argEdits) } : {}),
+      ...(totalClaims !== null ? { summary: { claims: totalClaims, ...(needsSource ? { needsSource } : {}) } } : {}),
+    };
+  }
+
+  // 2. Presentation (articles/<slug>/presentation/presentation.html)
+  if (media.presentation) {
+    facets.presentation = {
+      href: media.presentation,
+      format: 'html',
+    };
+  }
+
+  // 3. Video (articles/<slug>/presentation/*.mp4 or presentation/video/*.mp4)
+  if (media.video) {
+    facets.video = {
+      href: media.video,
+      format: 'video',
+    };
+  }
+
+  // 4. Interactive Quiz (articles/<slug>/quiz.html or articles/<slug>/quiz/index.html)
+  const quizHtmlCandidates = [
+    path.join(articleAbsDir, 'quiz.html'),
+    path.join(articleAbsDir, 'quiz', 'index.html'),
+  ];
+  let quizHtmlAbs = null;
+  for (const c of quizHtmlCandidates) {
+    if (await isFile(c)) {
+      quizHtmlAbs = c;
+      break;
+    }
+  }
+  if (quizHtmlAbs) {
+    const quizJsonCandidates = [
+      path.join(articleAbsDir, 'quiz.json'),
+      path.join(articleAbsDir, `${slug}.quiz.json`),
+      path.join(articleAbsDir, 'quiz', 'quiz.json'),
+    ];
+    let quizJsonAbs = null;
+    for (const c of quizJsonCandidates) {
+      if (await isFile(c)) {
+        quizJsonAbs = c;
+        break;
+      }
+    }
+    const qData = quizJsonAbs ? await readJsonSafe(quizJsonAbs) : null;
+    let qCount = null;
+    let points = null;
+    if (qData) {
+      const qs = Array.isArray(qData.questions)
+        ? qData.questions
+        : Array.isArray(qData.sections)
+          ? qData.sections.flatMap((s) => (Array.isArray(s.questions) ? s.questions : []))
+          : [];
+      if (qs.length > 0) {
+        qCount = qs.length;
+        points = qs.reduce((sum, q) => sum + (Number(q.answerKey?.points) || 1), 0);
+      }
+    }
+    facets.quiz = {
+      href: quizHtmlAbs.endsWith('/index.html')
+        ? `${toRepoRel(path.dirname(quizHtmlAbs))}/`
+        : toRepoRel(quizHtmlAbs),
+      format: 'html',
+      ...(quizJsonAbs ? { data: toRepoRel(quizJsonAbs) } : {}),
+      ...(qCount !== null ? { summary: { questions: qCount, ...(points ? { points } : {}) } } : {}),
+    };
+  }
+
+  // 5. Multiperspective Analysis (articles/<slug>/multiperspective-analysis/)
+  const mpDir = path.join(articleAbsDir, 'multiperspective-analysis');
+  const mpHtml = path.join(mpDir, 'index.html');
+  const mpSummary = path.join(mpDir, 'summary.md');
+  const mpManifest = path.join(mpDir, 'manifest.json');
+  const mpEdits = path.join(mpDir, 'suggested-edits.md');
+  const hasMpHtml = await isFile(mpHtml);
+  const hasMpSummary = await isFile(mpSummary);
+  if (hasMpHtml || hasMpSummary) {
+    const mData = await readJsonSafe(mpManifest);
+    const pCount = Array.isArray(mData?.perspectives) ? mData.perspectives.length : null;
+    facets.multiperspective = {
+      href: hasMpHtml ? `${toRepoRel(mpDir)}/` : toRepoRel(mpSummary),
+      format: hasMpHtml ? 'html' : 'markdown',
+      ...(hasMpSummary ? { markdown: toRepoRel(mpSummary) } : {}),
+      ...(await isFile(mpManifest) ? { data: toRepoRel(mpManifest) } : {}),
+      ...(await isFile(mpEdits) ? { suggestedEdits: toRepoRel(mpEdits) } : {}),
+      ...(pCount !== null ? { summary: { perspectives: pCount } } : {}),
+    };
+  }
+
+  // 6. Game Theory Analysis (articles/<slug>/game-theory-analysis/)
+  const gtDir = path.join(articleAbsDir, 'game-theory-analysis');
+  const gtHtml = path.join(gtDir, 'index.html');
+  const gtSummary = path.join(gtDir, 'summary.md');
+  const gtManifest = path.join(gtDir, 'manifest.json');
+  const gtEdits = path.join(gtDir, 'suggested-edits.md');
+  const hasGtHtml = await isFile(gtHtml);
+  const hasGtSummary = await isFile(gtSummary);
+  if (hasGtHtml || hasGtSummary) {
+    const gData = await readJsonSafe(gtManifest);
+    const modList = Array.isArray(gData?.battery)
+      ? gData.battery
+      : Array.isArray(gData?.modules)
+        ? gData.modules
+        : null;
+    const modCount = modList ? modList.length : null;
+    facets.gameTheory = {
+      href: hasGtHtml ? `${toRepoRel(gtDir)}/` : toRepoRel(gtSummary),
+      format: hasGtHtml ? 'html' : 'markdown',
+      ...(hasGtSummary ? { markdown: toRepoRel(gtSummary) } : {}),
+      ...(await isFile(gtManifest) ? { data: toRepoRel(gtManifest) } : {}),
+      ...(await isFile(gtEdits) ? { suggestedEdits: toRepoRel(gtEdits) } : {}),
+      ...(modCount !== null ? { summary: { modules: modCount } } : {}),
+    };
+  }
+
+  // 7. Deep Research (articles/<slug>/deep-research/ or articles/<slug>/research/)
+  for (const dirName of ['deep-research', 'research']) {
+    const drDir = path.join(articleAbsDir, dirName);
+    const drHtml = path.join(drDir, 'index.html');
+    const drReport = path.join(drDir, 'report.md');
+    const drGuide = path.join(drDir, 'integration-guide.md');
+    const drEdits = path.join(drDir, 'suggested-edits.md');
+    const drAgenda = path.join(drDir, 'research-agenda.json');
+    const hasDrHtml = await isFile(drHtml);
+    const hasDrReport = await isFile(drReport);
+    const hasDrEdits = await isFile(drEdits);
+    const hasDrGuide = await isFile(drGuide);
+    if (hasDrHtml || hasDrReport || hasDrEdits || hasDrGuide) {
+      const aData = await readJsonSafe(drAgenda);
+      const claimCount = Array.isArray(aData?.claims) ? aData.claims.length : null;
+      facets.deepResearch = {
+        href: hasDrHtml
+          ? `${toRepoRel(drDir)}/`
+          : hasDrReport
+            ? toRepoRel(drReport)
+            : toRepoRel(hasDrEdits ? drEdits : drGuide),
+        format: hasDrHtml ? 'html' : 'markdown',
+        ...(hasDrReport ? { markdown: toRepoRel(drReport) } : {}),
+        ...(await isFile(drAgenda) ? { data: toRepoRel(drAgenda) } : {}),
+        ...(hasDrEdits
+          ? { suggestedEdits: toRepoRel(drEdits) }
+          : hasDrGuide
+            ? { suggestedEdits: toRepoRel(drGuide) }
+            : {}),
+        ...(claimCount !== null ? { summary: { claimsChecked: claimCount } } : {}),
+      };
+      break;
+    }
+  }
+
+  // 8. Steelman Debate (articles/<slug>/steelman-debate/)
+  const sdDir = path.join(articleAbsDir, 'steelman-debate');
+  const sdHtml = path.join(sdDir, 'index.html');
+  const sdCruxes = path.join(sdDir, 'cruxes.md');
+  const sdManifest = path.join(sdDir, 'manifest.json');
+  const sdEdits = path.join(sdDir, 'suggested-edits.md');
+  const hasSdHtml = await isFile(sdHtml);
+  const hasSdCruxes = await isFile(sdCruxes);
+  if (hasSdHtml || hasSdCruxes) {
+    const sData = await readJsonSafe(sdManifest);
+    const roundCount = Array.isArray(sData?.rounds) ? sData.rounds.length : null;
+    facets.steelmanDebate = {
+      href: hasSdHtml ? `${toRepoRel(sdDir)}/` : toRepoRel(sdCruxes),
+      format: hasSdHtml ? 'html' : 'markdown',
+      ...(hasSdCruxes ? { markdown: toRepoRel(sdCruxes) } : {}),
+      ...(await isFile(sdManifest) ? { data: toRepoRel(sdManifest) } : {}),
+      ...(await isFile(sdEdits) ? { suggestedEdits: toRepoRel(sdEdits) } : {}),
+      ...(roundCount !== null ? { summary: { rounds: roundCount } } : {}),
+    };
+  }
+
+  // 9. Causal Systems (articles/<slug>/causal-systems/)
+  const csDir = path.join(articleAbsDir, 'causal-systems');
+  const csHtml = path.join(csDir, 'index.html');
+  const csSummary = path.join(csDir, 'summary.md');
+  const csModel = path.join(csDir, 'causal-model.json');
+  const csEdits = path.join(csDir, 'suggested-edits.md');
+  const hasCsHtml = await isFile(csHtml);
+  const hasCsSummary = await isFile(csSummary);
+  if (hasCsHtml || hasCsSummary) {
+    const cData = await readJsonSafe(csModel);
+    const loopCount = Array.isArray(cData?.loops) ? cData.loops.length : null;
+    facets.causalSystems = {
+      href: hasCsHtml ? `${toRepoRel(csDir)}/` : toRepoRel(csSummary),
+      format: hasCsHtml ? 'html' : 'markdown',
+      ...(hasCsSummary ? { markdown: toRepoRel(csSummary) } : {}),
+      ...(await isFile(csModel) ? { data: toRepoRel(csModel) } : {}),
+      ...(await isFile(csEdits) ? { suggestedEdits: toRepoRel(csEdits) } : {}),
+      ...(loopCount !== null ? { summary: { loops: loopCount } } : {}),
+    };
+  }
+
+  // 10. Intellectual Lineage (articles/<slug>/intellectual-lineage/)
+  const ilDir = path.join(articleAbsDir, 'intellectual-lineage');
+  const ilHtml = path.join(ilDir, 'index.html');
+  const ilSummary = path.join(ilDir, 'summary.md');
+  const ilJson = path.join(ilDir, 'lineage.json');
+  const ilEdits = path.join(ilDir, 'suggested-edits.md');
+  const hasIlHtml = await isFile(ilHtml);
+  const hasIlSummary = await isFile(ilSummary);
+  if (hasIlHtml || hasIlSummary) {
+    const lData = await readJsonSafe(ilJson);
+    const precursorCount = Array.isArray(lData?.precursors) ? lData.precursors.length : null;
+    facets.intellectualLineage = {
+      href: hasIlHtml ? `${toRepoRel(ilDir)}/` : toRepoRel(ilSummary),
+      format: hasIlHtml ? 'html' : 'markdown',
+      ...(hasIlSummary ? { markdown: toRepoRel(ilSummary) } : {}),
+      ...(await isFile(ilJson) ? { data: toRepoRel(ilJson) } : {}),
+      ...(await isFile(ilEdits) ? { suggestedEdits: toRepoRel(ilEdits) } : {}),
+      ...(precursorCount !== null ? { summary: { precursors: precursorCount } } : {}),
+    };
+  }
+
+  // 11. Interactive Lab (articles/<slug>/lab.html)
+  const labHtml = path.join(articleAbsDir, 'lab.html');
+  if (await isFile(labHtml)) {
+    const labSpec = path.join(articleAbsDir, 'lab-spec.json');
+    const labEdits = path.join(articleAbsDir, 'lab-suggested-edits.md');
+    const specData = await readJsonSafe(labSpec);
+    const presetCount = Array.isArray(specData?.presets) ? specData.presets.length : null;
+    facets.interactiveLab = {
+      href: toRepoRel(labHtml),
+      format: 'html',
+      ...(await isFile(labSpec) ? { data: toRepoRel(labSpec) } : {}),
+      ...(await isFile(labEdits) ? { suggestedEdits: toRepoRel(labEdits) } : {}),
+      ...(presetCount !== null ? { summary: { presets: presetCount } } : {}),
+    };
+  }
+
+  return facets;
 }
 
 function normalizeText(s) {
@@ -440,6 +788,7 @@ async function main() {
     }
 
     const media = await resolveCompanionMedia(articleAbsDir);
+    const facets = await resolveArticleFacets(articleAbsDir, slug, media);
 
     const wordCount = Number(raw.source?.word_count || 0);
     const readingMinutes = Math.max(1, Math.round(wordCount / 230));
@@ -456,6 +805,7 @@ async function main() {
       format: resolved.format,
       presentation: media.presentation,
       video: media.video,
+      facets,
       title: raw.title,
       subtitle: raw.subtitle || null,
       one_line_summary: raw.one_line_summary || raw.abstract || '',
@@ -513,6 +863,10 @@ async function main() {
   const totalClaims = entries.reduce((sum, e) => sum + (e.counts?.claims || 0), 0);
   const presentationCount = entries.filter((e) => Boolean(e.presentation)).length;
   const videoCount = entries.filter((e) => Boolean(e.video)).length;
+  const facetCounts = {};
+  for (const ft of FACET_TYPES) {
+    facetCounts[ft.id] = entries.filter((e) => Boolean(e.facets?.[ft.id])).length;
+  }
 
   const manifest = {
     version: 1,
@@ -528,7 +882,9 @@ async function main() {
       total_claims: totalClaims,
       presentation_count: presentationCount,
       video_count: videoCount,
+      facets: facetCounts,
     },
+    facetTypes: FACET_TYPES,
     domains: DOMAINS.map(({ id, label, shortLabel, accent, description }) => ({
       id,
       label,
@@ -559,8 +915,12 @@ async function main() {
   }
 
   await fs.writeFile(outAbs, serialized, 'utf8');
+  const facetSummary = Object.entries(facetCounts)
+    .filter(([, count]) => count > 0)
+    .map(([id, count]) => `${count} ${id}`)
+    .join(', ');
   log(
-    `Built ${OUT}: ${entries.length} essays (${totalWords.toLocaleString()} words, ${totalClaims} tracked claims, ${presentationCount} presentations, ${videoCount} videos).`
+    `Built ${OUT}: ${entries.length} essays (${totalWords.toLocaleString()} words, ${totalClaims} tracked claims${facetSummary ? `, facets: ${facetSummary}` : ''}).`
   );
 }
 

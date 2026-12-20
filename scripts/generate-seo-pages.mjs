@@ -275,27 +275,74 @@ function buildDossierHtml(rawEssay) {
       </section>`;
 }
 
-function buildCompanionHtml(entry, rootPrefix) {
-  if (!entry.presentation && !entry.video) return '';
+const DEFAULT_FACET_TYPES = [
+  { id: 'argumentAnalysis', label: 'Argument Analysis', shortLabel: 'Claims', icon: '⚖' },
+  { id: 'presentation', label: 'Interactive Presentation', shortLabel: 'Slides', icon: '◫' },
+  { id: 'video', label: 'Narrated Video', shortLabel: 'Video', icon: '▶' },
+  { id: 'quiz', label: 'Interactive Quiz', shortLabel: 'Quiz', icon: '✓' },
+  { id: 'multiperspective', label: 'Multiperspective Analysis', shortLabel: 'Perspectives', icon: '◈' },
+  { id: 'gameTheory', label: 'Game Theory Analysis', shortLabel: 'Game Theory', icon: '♟' },
+  { id: 'deepResearch', label: 'Deep Research', shortLabel: 'Research', icon: '⌕' },
+  { id: 'steelmanDebate', label: 'Steelman Debate', shortLabel: 'Debate', icon: '⚔' },
+  { id: 'causalSystems', label: 'Causal Systems', shortLabel: 'Systems', icon: '⟲' },
+  { id: 'intellectualLineage', label: 'Intellectual Lineage', shortLabel: 'Lineage', icon: '⌘' },
+  { id: 'interactiveLab', label: 'Interactive Lab', shortLabel: 'Lab', icon: '⚗' },
+];
 
+function buildCompanionHtml(entry, rootPrefix, facetTypes = DEFAULT_FACET_TYPES) {
+  const facets = entry.facets || {};
   const presHref = entry.presentation ? `${rootPrefix}${entry.presentation}` : null;
   const videoHref = entry.video ? `${rootPrefix}${entry.video}` : null;
+  const extraFacets = facetTypes
+    .filter((ft) => ft.id !== 'presentation' && ft.id !== 'video' && facets[ft.id])
+    .map((ft) => ({ meta: ft, data: facets[ft.id] }));
 
-  const eyebrow =
-    presHref && videoHref
-      ? 'Interactive Presentation &amp; Narrated Video'
-      : presHref
-        ? 'Interactive Presentation'
-        : 'Narrated Essay Video';
+  if (!presHref && !videoHref && extraFacets.length === 0) return '';
 
-  const copy =
-    presHref && videoHref
-      ? '<strong>Slide deck &amp; video available.</strong> Explore the interactive presentation or watch the narrated video alongside this essay.'
-      : presHref
-        ? '<strong>Companion slide deck available.</strong> View the structured visual presentation for this essay.'
-        : '<strong>Video edition available.</strong> Watch the narrated video walkthrough of this essay.';
+  let eyebrow = 'Companion Analyses &amp; Facets';
+  let copy = '<strong>Companion modules available.</strong> Explore structured analyses, interactive tools, or media alongside this essay.';
 
-  return `<section class="companion-card" aria-label="Companion presentation and video">
+  if (extraFacets.length === 0) {
+    eyebrow =
+      presHref && videoHref
+        ? 'Interactive Presentation &amp; Narrated Video'
+        : presHref
+          ? 'Interactive Presentation'
+          : 'Narrated Essay Video';
+    copy =
+      presHref && videoHref
+        ? '<strong>Slide deck &amp; video available.</strong> Explore the interactive presentation or watch the narrated video alongside this essay.'
+        : presHref
+          ? '<strong>Companion slide deck available.</strong> View the structured visual presentation for this essay.'
+          : '<strong>Video edition available.</strong> Watch the narrated video walkthrough of this essay.';
+  } else if (!presHref && !videoHref) {
+    eyebrow =
+      extraFacets.length === 1
+        ? escapeHtml(extraFacets[0].meta.label)
+        : 'Companion Analyses &amp; Facets';
+    const names = extraFacets.map((f) => escapeHtml(f.meta.label)).join(' · ');
+    copy = `<strong>${names}.</strong> Open the interactive companion module for this essay.`;
+  }
+
+  const extraButtons = extraFacets
+    .map(({ meta, data }) => {
+      const href =
+        data.format === 'markdown'
+          ? `${rootPrefix}viewer.html?file=${encodeURIComponent(data.href)}`
+          : `${rootPrefix}${data.href}`;
+      let suffix = '';
+      if (data.summary?.claims) suffix = ` (${data.summary.claims})`;
+      else if (data.summary?.questions) suffix = ` (${data.summary.questions}q)`;
+      else if (data.summary?.perspectives) suffix = ` (${data.summary.perspectives})`;
+      else if (data.summary?.modules) suffix = ` (${data.summary.modules})`;
+      else if (data.summary?.rounds) suffix = ` (${data.summary.rounds}r)`;
+      else if (data.summary?.loops) suffix = ` (${data.summary.loops} loops)`;
+      else if (data.summary?.precursors) suffix = ` (${data.summary.precursors})`;
+      return `<a class="companion-btn-secondary" href="${escapeHtml(href)}">${escapeHtml(meta.icon)} ${escapeHtml(meta.label)}${escapeHtml(suffix)} ↗</a>`;
+    })
+    .join('\n            ');
+
+  return `<section class="companion-card" aria-label="Companion analyses and media">
         <div class="companion-row">
           <div>
             <div class="companion-eyebrow">${eyebrow}</div>
@@ -304,6 +351,7 @@ function buildCompanionHtml(entry, rootPrefix) {
           <div class="companion-actions">
             ${presHref ? `<a class="companion-btn-primary" href="${escapeHtml(presHref)}">◫ Open Presentation ↗</a>` : ''}
             ${videoHref ? `<a class="companion-btn-secondary" href="${escapeHtml(videoHref)}" target="_blank" rel="noopener">▶ Open MP4 ↗</a>` : ''}
+            ${extraButtons}
           </div>
         </div>
         ${
@@ -717,6 +765,15 @@ async function generateArchiveHub(manifest) {
               ${e.counts?.claims ? `<span>${e.counts.claims} claims</span>` : ''}
               ${e.presentation ? '<span>◫ Slides</span>' : ''}
               ${e.video ? '<span>▶ Video</span>' : ''}
+              ${e.facets?.argumentAnalysis ? '<span>⚖ Claims</span>' : ''}
+              ${e.facets?.quiz ? '<span>✓ Quiz</span>' : ''}
+              ${e.facets?.multiperspective ? '<span>◈ Perspectives</span>' : ''}
+              ${e.facets?.gameTheory ? '<span>♟ Game Theory</span>' : ''}
+              ${e.facets?.deepResearch ? '<span>⌕ Research</span>' : ''}
+              ${e.facets?.steelmanDebate ? '<span>⚔ Debate</span>' : ''}
+              ${e.facets?.causalSystems ? '<span>⟲ Systems</span>' : ''}
+              ${e.facets?.intellectualLineage ? '<span>⌘ Lineage</span>' : ''}
+              ${e.facets?.interactiveLab ? '<span>⚗ Lab</span>' : ''}
             </div>
           </a>`
         )

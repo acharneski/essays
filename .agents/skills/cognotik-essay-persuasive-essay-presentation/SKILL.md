@@ -31,8 +31,8 @@ Transform an essay (from `articles/<slug>/essay.json`, `markdown/<slug>.md`, or 
 ## Step 1: Discover Sources & Initialize Workspace
 
 1. **Locate all available inputs** for the target essay:
-   - Primary essay: `articles/<slug>/essay.json` + `articles/<slug>/source.md` (preferred when ingested via `cognotik-essay-ingest`), OR `markdown/<slug>.md`.
-   - Optional enrichment: if `cognotik-essay-multiperspective-analysis` or `cognotik-essay-game-theory-analysis` reports exist for the essay, include them via `--analysis` — they supply high-value counterpoints, incentive traps, and stakeholder objections.
+   - Primary essay: `articles/<slug>/essay.json` + `articles/<slug>/essay.md` (preferred; treat both as **read-only** inputs).
+   - Optional enrichment: if `cognotik-essay-multiperspective-analysis`, `cognotik-essay-game-theory-analysis`, or `cognotik-essay-argument-analysis` reports exist under `articles/<slug>/`, include them via `--analysis` — they supply high-value counterpoints, incentive traps, and stakeholder objections.
 2. **Choose output directory**:
    - Default to `articles/<slug>/presentation/` (if an `articles/<slug>/` workspace exists) or `presentations/<slug>/`.
 3. **Run the scaffolding script**:
@@ -119,5 +119,6 @@ node .agents/skills/cognotik-essay-persuasive-essay-presentation/scripts/verify-
 - Audits **narration completeness & step alignment**: verifies `narration.json` exists, every slide's step count matches the rendered progressive reveal steps, and flags slides whose spoken narration is too thin (overview-like instead of full presentation delivery).
 - Audits `1920×1080` stage geometry, step-aware navigation (`window.__presentation`), HTML self-containment, and WCAG semantic landmarks.
 - Fix any reported errors (and address warnings where practical) until exit code is `0`.
+- When output lives under `articles/<slug>/presentation/`, run `npm run build` so `scripts/build-manifest.mjs` registers `presentation` and `entry.facets.presentation` across the UI and sitemap.
 
 Finally, present the user with clickable `file://` links to `presentation.html`, `narration.json`, `strategy.md`, and `storyboard.json`, plus a brief summary of the rhetorical arc, slide/step count, and estimated speaking duration.

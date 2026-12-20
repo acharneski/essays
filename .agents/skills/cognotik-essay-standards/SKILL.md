@@ -4,16 +4,16 @@ description: >-
   Use this skill to audit, normalize, or author essays and companion pages on
   the Cognotik Essays site so they comply with STYLE_GUIDE.md and site
   conventions: kebab-case slugs, YAML front matter, reader notes, heading
-  numbering, inline epistemic claim tags ([fact:C1], etc.), Claim Ledger
-  consistency, citations/math/code formatting, lint rules S001–S026, and
-  registration in manifest.js, viewer.html, and README.md.
+  numbering, epistemic claim ledgers (embedded or externalized via
+  argument-analysis/), citations/math/code formatting, lint rules S001–S026,
+  and registration via articles/<slug>/essay.json and npm run build.
 ---
 
 # Cognotik Essay Standards
 
 Apply the [Site Style and Formatting Guide](../../../STYLE_GUIDE.md) and site
-publishing conventions to any piece under `markdown/` (or root `.md`/`.html`
-pages) on the Cognotik Essays site.
+publishing conventions to any piece under `articles/<slug>/essay.md` on the
+Cognotik Essays site.
 
 ## Reusable Resources
 
@@ -32,11 +32,11 @@ pages) on the Cognotik Essays site.
 
 ## Step 1: Audit the Target Piece
 
-Inspect the target file (typically `markdown/<slug>.md`), plus `manifest.js`,
-`README.md`, and `STYLE_GUIDE.md` Appendix A (if migrating a legacy file):
+Inspect the target file (`articles/<slug>/essay.md` and `articles/<slug>/essay.json`),
+plus `README.md` and `STYLE_GUIDE.md` Appendix A (if migrating a legacy file):
 
-1. **Filename & slug (`S002`):** Must be lowercase ASCII kebab-case `.md`
-   matching the front matter `slug` exactly (e.g., `the-trail-that-learned-to-walk.md`).
+1. **Filename & slug (`S002`):** Directory `articles/<slug>/` must use lowercase
+   ASCII kebab-case matching `slug` in `essay.json` and YAML front matter.
    UTF-8, LF line endings, single trailing newline, single-line unwrapped
    paragraphs (`S020`), straight ASCII quotes/apostrophes (`S019`), and spaced
    em dashes (` — `).
@@ -44,15 +44,15 @@ Inspect the target file (typically `markdown/<slug>.md`), plus `manifest.js`,
    1. YAML front matter (`--- ... ---`)
    2. Exactly one H1 (`# Title`) matching `title` (`S003`)
    3. Single italic subtitle line (`*Subtitle.*`) directly under H1 (`S004`)
-   4. One-line `> Reader note:` blockquote matching Table 2 (`S005`)
+   4. One-line `> Reader note:` blockquote matching Table 2 (`S005`) — omitted or shortened when `ledger: external` via `cognotik-essay-argument-analysis`
    5. Optional epigraph or abstract
    6. Body sections separated by `---` with blank lines before and after (`S009`)
-   7. Optional `## Limits` section (free-form prose on where the piece could be wrong)
-   8. `## Claim Ledger` (required when `ledger: required`)
+   7. Optional `## Limits` section (or externalized into `articles/<slug>/argument-analysis/`)
+   8. `## Claim Ledger` (required when `ledger: required`; externalized when `ledger: external`)
    9. Optional appendices (`## References`, `## Appendix A: Symbol Table`, `## Changelog`)
-3. **Manifest & index registration:** Check whether the piece is listed in
-   `manifest.js` (`ESSAYS`), opens cleanly via `viewer.html?file=<encoded-path>`,
-   and (if part of the curated reading order) appears in `README.md`.
+3. **Manifest & index registration:** Check that `articles/<slug>/essay.json` is
+   valid, `npm run build` registers it in `manifest.json`, and it opens cleanly
+   via `viewer.html?essay=<slug>` and `articles/<slug>/`.
 
 ---
 
@@ -129,15 +129,16 @@ Work through each failing rule in order:
 
 ### 5. Site Publishing, Viewer & URL State
 
-1. Register new or renamed essays in `manifest.js` (`ESSAYS` array) with an
-   accurate display title and path so `index.html` lists them and
-   `viewer.html?file=<encoded-file>` renders them via `markdown2.js`.
+1. Ensure `articles/<slug>/essay.json` conforms to `schema/essay-ingest.schema.json`,
+   then run `npm run build` (`scripts/build-manifest.mjs`, SEO pages, feeds, and
+   `sitemap.xml`) so `index.html` lists the essay and `viewer.html?essay=<slug>`
+   renders it via `markdown2.js`.
 2. Preserve backwards-compatible links if renaming legacy files (check
-   cross-references across `README.md`, `manifest.js`, and other essays).
+   cross-references across `README.md`, `essay.json`, and other essays).
 3. When adding reader settings to `index.html` or `viewer.html` (search query,
    topic filter, reading theme, typography/width), use
    [`resources/url-settings.js`](./resources/url-settings.js) so URLs remain
-   clean, bookmarkable, and preserve `?file=` and `?theme=`.
+   clean, bookmarkable, and preserve `?essay=` and `?theme=`.
 
 ---
 
@@ -147,9 +148,9 @@ Work through each failing rule in order:
    - Confirm zero `E`-severity errors (`S001`–`S016`, `S025`, `S026`) before
      setting `lifecycle: published`.
    - Resolve or intentionally review all `W`-severity warnings (`S017`–`S024`).
-2. Serve the repo locally (e.g. `python3 -m http.server 8766`) and verify:
+2. Run `npm run build && ./validate.sh` and serve the repo locally (`npm run serve`) to verify:
    - The essay appears in `index.html` and filters cleanly.
-   - Opening `viewer.html?file=<file>` renders the H1, subtitle, reader note,
-     headings, math/code blocks, tables, and `## Claim Ledger` cleanly via
+   - Opening `viewer.html?essay=<slug>` renders the H1, subtitle, reader note,
+     headings, math/code blocks, tables, and companion facets cleanly via
      `markdown2.js` with zero console errors.
    - Layout is readable at both desktop (`1280×800`) and mobile (`390×844`).

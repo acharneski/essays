@@ -133,11 +133,13 @@ node .agents/skills/cognotik-essay-argument-analysis/scripts/build-argument-anal
   articles/<slug>/argument-analysis/argument-analysis.json
 ```
 
-### Step B4: Final Verification
+### Step B4: Optional Suggested Edits, Verification & Facet Registration
 
-1. Confirm `validate` exits `0` with zero errors (and review any warnings, such as `needs-source` counts or missing `basis`/`check` fields).
-2. Confirm all three files exist and are non-empty:
+1. **Optional `suggested-edits.md` (Non-Destructive Handoff):** In Mode B, keep `essay.md` and `essay.json` **read-only**. If the audit identifies `needs-source` claims, overclaimed epistemic statuses, or unaddressed rival accounts worth revising in the essay, write `articles/<slug>/argument-analysis/suggested-edits.md` following [BEST_PRACTICES.md](../BEST_PRACTICES.md) §6.2 for follow-up agentic revision.
+2. Confirm `validate` exits `0` with zero errors (and review any warnings, such as `needs-source` counts or missing `basis`/`check` fields).
+3. Confirm all three files exist and are non-empty:
    - `articles/<slug>/argument-analysis/argument-analysis.json`
    - `articles/<slug>/argument-analysis/argument-analysis.md`
    - `articles/<slug>/argument-analysis/index.html`
-3. Report the output paths, total claims, epistemic status breakdown, `needs-source` count, and (for Mode A) a concise summary of what was cleaned from `essay.md`.
+4. Run `npm run build` so `scripts/build-manifest.mjs` detects `entry.facets.argumentAnalysis` and surfaces the module in the 3D Library, Catalog, Dossier, Markdown Reader, and static SEO pages.
+5. Report the output paths, total claims, epistemic status breakdown, `needs-source` count, and (for Mode A) a concise summary of what was cleaned from `essay.md`.

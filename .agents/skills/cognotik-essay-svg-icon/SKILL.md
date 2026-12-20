@@ -3,9 +3,9 @@ name: cognotik-essay-svg-icon
 description: >-
   Use this skill to design, render, and iteratively refine a representative SVG
   emblem, editorial mark, or header illustration for the Cognotik Essays site,
-  an individual essay, or a companion subproject; derive a high-legibility site
-  favicon (SVG + PNG fallbacks); and integrate the assets into index.html,
-  viewer.html, manifest.js, or essay markdown (following STYLE_GUIDE.md §8.8).
+  an individual essay (articles/<slug>/), or a companion subproject; derive a
+  high-legibility site favicon (SVG + PNG fallbacks); and integrate the assets
+  into index.html, viewer.html, or essay markdown (following STYLE_GUIDE.md §8.8).
 ---
 
 # Cognotik Essay SVG & Favicon Designer
@@ -40,16 +40,15 @@ Depending on whether you are designing for the **site / subproject** or an
    layouts) updated with SVG favicon, 32×32 PNG fallback, and 180×180
    `apple-touch-icon` links.
 
-### B. Individual Essay Emblem or Diagram (`markdown/<slug>.md`)
+### B. Individual Essay Emblem or Diagram (`articles/<slug>/essay.md`)
 
-1. **Representative SVG**: `assets/icons/<slug>.svg` (emblem/thumbnail) or
-   `assets/figures/<slug>-<name>.svg` (inline essay figure).
-2. **Markdown & Manifest Integration**:
-   - In `markdown/<slug>.md`, embed figures following `STYLE_GUIDE.md` §8.8:
-     `![Descriptive alt text](../assets/figures/<slug>-<name>.svg)` followed by
+1. **Representative SVG**: `articles/<slug>/emblem.svg` (emblem/thumbnail) or
+   `articles/<slug>/images/<name>.svg` (inline essay figure).
+2. **Markdown Integration**:
+   - In `articles/<slug>/essay.md`, embed figures following `STYLE_GUIDE.md` §8.8:
+     `![Descriptive alt text](./images/<name>.svg)` followed by
      `Figure N: Caption.`
-   - If `manifest.js` or essay cards display icons/thumbnails, reference the
-     relative SVG path cleanly.
+   - Run `npm run build` after adding or updating visual assets so static SEO pages stay in sync.
 
 ---
 
@@ -57,7 +56,7 @@ Depending on whether you are designing for the **site / subproject** or an
 
 Before drawing anything, ground the visual metaphor in the text:
 
-1. Read the target essay (`markdown/<slug>.md`) or site `README.md` to extract
+1. Read the target essay (`articles/<slug>/essay.md`) or site `README.md` to extract
    its **central structural metaphor** (e.g., pheromone trail & branching ant
    paths for *The Trail That Learned to Walk*, causal light-cone order for
    *Embeddings from a Physicist*, uncommitted transaction / B-tree aggregate for

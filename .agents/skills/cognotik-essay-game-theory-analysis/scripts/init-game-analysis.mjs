@@ -58,7 +58,7 @@ function printHelp() {
 
 Options:
   --title <text>              Title of the scenario / analysis (required)
-  --out <dir>                 Output directory (default: analyses/game-theory-<slug>-<YYYY-MM-DD>)
+  --out <dir>                 Output directory (default: articles/<slug>/game-theory-analysis if input is an article, else analyses/game-theory-<slug>-<YYYY-MM-DD>)
   --input <path>              Input file or directory path (repeatable)
   --input-text <text>         Inline input text (saved to <out>/input.md)
   --input-stdin               Read inline input text from stdin (saved to <out>/input.md)
@@ -156,6 +156,20 @@ function parseArgs(argv) {
   return opts;
 }
 
+function detectArticleDir(inputs) {
+  for (const inp of inputs) {
+    const abs = path.resolve(inp);
+    const dir = fs.existsSync(abs) && fs.statSync(abs).isDirectory() ? abs : path.dirname(abs);
+    if (
+      path.basename(path.dirname(dir)) === 'articles' &&
+      (fs.existsSync(path.join(dir, 'essay.json')) || fs.existsSync(path.join(dir, 'essay.md')))
+    ) {
+      return dir;
+    }
+  }
+  return null;
+}
+
 function main() {
   let opts;
   try {
@@ -213,7 +227,10 @@ function main() {
   }
 
   const today = new Date().toISOString().slice(0, 10);
-  const defaultOut = path.join('analyses', `game-theory-${slugify(opts.title)}-${today}`);
+  const articleDir = detectArticleDir(opts.inputs);
+  const defaultOut = articleDir
+    ? path.join(articleDir, 'game-theory-analysis')
+    : path.join('analyses', `game-theory-${slugify(opts.title)}-${today}`);
   const outDir = path.resolve(opts.out || defaultOut);
   const analysesDir = path.join(outDir, 'analyses');
 

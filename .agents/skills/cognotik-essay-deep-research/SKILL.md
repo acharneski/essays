@@ -20,7 +20,8 @@ Extract what an essay **claims**, **assumes**, **leaves open**, and **stakes its
 | :--- | :--- |
 | [`scripts/extract-research-agenda.mjs`](./scripts/extract-research-agenda.mjs) | Extracts prioritized claims, falsifiers, counterpoints, assumptions, open questions, and existing citations from `essay.json` / Markdown / companion analyses into `research-agenda.json`, `research-brief.md`, and `prompt.txt`. |
 | [`scripts/dispatch-deep-research.mjs`](./scripts/dispatch-deep-research.mjs) | Dispatches `gemini-api agent run --agent deep-research-preview-04-2026 --background --stream=false --jq '.id'`, polls `gemini-api agent status` until `completed`, retrieves the report text, and writes `report.md` + `dispatch-meta.json`. |
-| [`scripts/verify-research-pack.mjs`](./scripts/verify-research-pack.mjs) | Validates `research-agenda.json`, `research-brief.md`, `report.md`, and `integration-guide.md` (non-empty, required sections, relative Markdown links, and claim-ID coverage). |
+| [`scripts/render-research-pack.mjs`](./scripts/render-research-pack.mjs) | Compiles `research-agenda.json`, `research-brief.md`, `report.md`, and `suggested-edits.md` (or `integration-guide.md`) into a self-contained, themed interactive HTML viewer (`index.html`). |
+| [`scripts/verify-research-pack.mjs`](./scripts/verify-research-pack.mjs) | Validates `research-agenda.json`, `research-brief.md`, `report.md`, `suggested-edits.md` (or `integration-guide.md`), and `index.html` (non-empty, required sections, relative Markdown links, and claim-ID coverage). |
 | [`references/templates.md`](./references/templates.md) | Canonical templates for `research-brief.md` and `integration-guide.md`. |
 
 ---
@@ -74,29 +75,35 @@ node .agents/skills/cognotik-essay-deep-research/scripts/dispatch-deep-research.
 
 ---
 
-## Step 3: Synthesize the Re-Integration Guide (`<output-dir>/integration-guide.md`)
+## Step 3: Synthesize Suggested Edits (`<output-dir>/suggested-edits.md`)
 
-Once `<output-dir>/report.md` is retrieved, read both `<output-dir>/research-agenda.json` and `<output-dir>/report.md`, and write `<output-dir>/integration-guide.md` following [`references/templates.md`](./references/templates.md):
+Once `<output-dir>/report.md` is retrieved, read both `<output-dir>/research-agenda.json` and `<output-dir>/report.md`, and write `<output-dir>/suggested-edits.md` (legacy alias `integration-guide.md` is also supported by the verifier) following [`references/templates.md`](./references/templates.md) and [BEST_PRACTICES.md](../BEST_PRACTICES.md) §6.2:
 
 1. **Executive Summary of Findings**: What the research confirmed, what it challenged or complicated, and the highest-value additions for the essay.
 2. **Claim Verification & Epistemic Ledger Updates**: Table mapping each researched claim ID (`C1`, `C2`, …) → current status → research verdict (`confirmed`, `nuanced`, `contradicted`, `inconclusive`) → recommended status update + source citation.
 3. **Falsifier & Counterpoint Stress-Test**: Explicit check of whether empirical evidence triggered any stated falsifier or resolved/strengthened any counterpoint (`K1`, …).
 4. **Open Questions Answered**: Direct answers to the essay's central question and extracted open questions, citing specific sections of `[report.md](./report.md)`.
-5. **Actionable Essay Patch Plan**: Concrete, section-by-section editorial recommendations (citations to add, wording adjustments, new examples/data points, caveats to add to `## Limits`, and ready-to-paste `## References` entries).
-   - Do **not** silently overwrite the source essay unless the user explicitly asks you to apply the edits — keep the integration guide as a clean, reviewable patch plan first.
+5. **Prioritized Essay Patch Plan (`E1`, `E2`, …)**: Concrete, anchor-quoted editorial recommendations (`P0`/`P1`/`P2`) with verbatim quotes from `../essay.md`, proposed replacements, ready-to-paste `## References` entries, and `essay.json` / `argument-analysis.json` metadata sync notes.
+   - Do **not** modify `essay.md` or `essay.json` directly during research — keep `suggested-edits.md` as a clean, reviewable handoff for follow-up agentic or human revision.
 
 ---
 
-## Step 4: Verify the Research Pack
+## Step 4: Render the Interactive Viewer, Verify & Register Facet
 
-Run the verification script (offline inside the sandbox):
+1. **Compile the interactive HTML viewer (`<output-dir>/index.html`):**
+   ```bash
+   node .agents/skills/cognotik-essay-deep-research/scripts/render-research-pack.mjs --dir "<output-dir>"
+   ```
+2. **Run the verification script** (offline inside the sandbox):
+   ```bash
+   node .agents/skills/cognotik-essay-deep-research/scripts/verify-research-pack.mjs --dir "<output-dir>"
+   ```
+   - Verifies `research-agenda.json`, `research-brief.md`, `report.md`, and `suggested-edits.md` (or `integration-guide.md`) exist and are non-empty.
+   - Verifies links to `[research-brief.md](./research-brief.md)` and `[report.md](./report.md)` with zero broken relative Markdown links, and checks for `index.html`.
+   - Checks that high-priority claim IDs from `research-agenda.json` are accounted for.
+3. **Register the article facet in the site UI** (when output lives under `articles/<slug>/research/` or `articles/<slug>/deep-research/`):
+   ```bash
+   npm run build
+   ```
 
-```bash
-node .agents/skills/cognotik-essay-deep-research/scripts/verify-research-pack.mjs --dir "<output-dir>"
-```
-
-- Verifies `research-agenda.json`, `research-brief.md`, `report.md`, and `integration-guide.md` exist and are non-empty.
-- Verifies `integration-guide.md` links to `[research-brief.md](./research-brief.md)` and `[report.md](./report.md)` with zero broken relative Markdown links.
-- Checks that high-priority claim IDs from `research-agenda.json` are accounted for in `integration-guide.md`.
-
-Finally, present clickable `file://` links to `integration-guide.md`, `report.md`, and `research-brief.md`, along with a brief summary of the top confirmed/challenged claims and recommended essay updates.
+Finally, present clickable `file://` links to `index.html`, `suggested-edits.md`, `report.md`, and `research-brief.md`, along with a brief summary of the top confirmed/challenged claims and recommended essay updates.

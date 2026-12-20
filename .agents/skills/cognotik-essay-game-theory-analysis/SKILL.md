@@ -19,8 +19,9 @@ Formalize a strategic situation from input data into a structured game model (`m
 
 | File | Purpose |
 | :--- | :--- |
-| [`scripts/init-game-analysis.mjs`](./scripts/init-game-analysis.mjs) | Scaffolds the output directory (`analyses/`), writes `manifest.json` (and `input.md` for inline text), loads the default or custom analysis battery, and prints the JSON execution plan. |
+| [`scripts/init-game-analysis.mjs`](./scripts/init-game-analysis.mjs) | Scaffolds the output directory (defaulting to `articles/<slug>/game-theory-analysis/` for article inputs), writes `manifest.json` (and `input.md` for inline text), loads the default or custom analysis battery, and prints the JSON execution plan. |
 | [`scripts/solve-normal-form.mjs`](./scripts/solve-normal-form.mjs) | Zero-dependency Node.js solver for 2-player normal-form payoff matrices (`game.json`): computes strictly dominated strategies, IEDS, pure Nash equilibria, 2×2 mixed Nash equilibria, Pareto frontier, and maximin security strategies. |
+| [`scripts/render-game-analysis.mjs`](./scripts/render-game-analysis.mjs) | Compiles `manifest.json`, `summary.md`, `model.md`, `analyses/*.md`, and optional `suggested-edits.md` into a self-contained, themed interactive HTML viewer (`index.html`). |
 | [`scripts/verify-game-analysis.mjs`](./scripts/verify-game-analysis.mjs) | Validates `manifest.json`, `model.md`, `summary.md`, and every `analyses/<slug>.md` file, ensuring zero missing or broken relative Markdown links. |
 | [`references/templates.md`](./references/templates.md) | Canonical Markdown templates for `model.md`, `analyses/<slug>.md`, `summary.md`, and `game.json`. |
 
@@ -29,11 +30,13 @@ Formalize a strategic situation from input data into a structured game model (`m
 ## Step 1: Resolve Input Data, Output Directory, and Analysis Battery
 
 1. **Input data**:
-   - Accept one or more workspace file paths (e.g., `markdown/cover-our-ass.md`), a directory, or inline scenario text.
+   - Accept one or more workspace file paths (prefer `articles/<slug>/essay.md` or `articles/<slug>/`), a directory, or inline scenario text.
+   - Treat `essay.md`, `extracted.txt`, and `essay.json` as **read-only inputs** — never modify the source article directly during analysis.
    - Save inline text to `<out>/input.md` via `--input-text` / `--input-stdin` so all subagents read the same canonical source.
 2. **Output directory**:
    - Use the user-specified directory if provided.
-   - Otherwise default to `analyses/game-theory-<topic-slug>-<YYYY-MM-DD>/`.
+   - When the input is inside `articles/<slug>/`, `init-game-analysis.mjs` automatically defaults to `articles/<slug>/game-theory-analysis/`.
+   - For non-article inline inputs, defaults to `analyses/game-theory-<topic-slug>-<YYYY-MM-DD>/`.
 3. **Standard Analysis Battery (Hybrid selection)**:
    - By default, `init-game-analysis.mjs` populates the **6-module standard battery**:
      1. `equilibria-and-dominance` — *Equilibria, Dominance & Efficiency* (dominated strategies, IEDS, pure/mixed Nash, subgame-perfect equilibria, Pareto efficiency, Price of Anarchy)
@@ -88,6 +91,8 @@ Before launching the analysis battery, read the input data thoroughly and write 
 
 ## Step 4: Run the Standard Analysis Battery in Parallel
 
+Use isolated subagents for **cognitive management and epistemic siloing** as well as parallelism: each battery module runs in its own fresh context grounded strictly in the source essay and `model.md`, preventing analytical drift and keeping the coordinator's synthesis window focused via compact structured briefs.
+
 1. **Define the subagent type** once using `define_subagent`:
    - `Name`: `game-theory-analyst`
    - `EnableWriteTools`: `true`
@@ -123,16 +128,24 @@ Once all battery subagents report back:
 
 ---
 
-## Step 6: Verify Structure and Links
+## Step 6: Draft Suggested Edits (When Actionable), Render Viewer & Verify
 
-Run the verification script before finishing:
+1. **Optional `suggested-edits.md` (Non-Destructive Handoff):** If the game-theoretic analysis surfaced hidden incentive traps, unstated payoff assumptions, equilibrium counterexamples, or mechanism-design improvements the essay should address, write `<output-dir>/suggested-edits.md` following [BEST_PRACTICES.md](../BEST_PRACTICES.md) §6.2 (Priority Queue `P0`/`P1`/`P2`, verbatim anchor quotes from `essay.md`, evidence links to `./model.md` and `./analyses/<slug>.md`, and concrete replacement/addition proposals). Do **not** edit `essay.md` directly.
+2. **Compile the interactive HTML viewer (`<output-dir>/index.html`):**
+   ```bash
+   node .agents/skills/cognotik-essay-game-theory-analysis/scripts/render-game-analysis.mjs --dir "<output-dir>"
+   ```
+3. **Run the verification script** before finishing:
+   ```bash
+   node .agents/skills/cognotik-essay-game-theory-analysis/scripts/verify-game-analysis.mjs --dir "<output-dir>"
+   ```
+   - Verifies `manifest.json`, `model.md`, `summary.md`, and every `analyses/<slug>.md` file exist, are non-empty, have H1 headings, and are linked from `summary.md`.
+   - Verifies every relative Markdown link across `summary.md`, `model.md`, and `analyses/*.md` resolves to an existing file.
+   - Fix any reported errors and re-run until exit code is `0`.
+4. **Register the article facet in the site UI** (when output lives under `articles/<slug>/game-theory-analysis/`):
+   ```bash
+   npm run build
+   ```
+   This updates `manifest.json` (`entry.facets.gameTheory`), static SEO pages, and `sitemap.xml` so the analysis surfaces in the 3D Library, Catalog, Dossier, and Markdown Reader.
 
-```bash
-node .agents/skills/cognotik-essay-game-theory-analysis/scripts/verify-game-analysis.mjs --dir "<output-dir>"
-```
-
-- Verifies `manifest.json`, `model.md`, `summary.md`, and every `analyses/<slug>.md` file exist, are non-empty, have H1 headings, and are linked from `summary.md`.
-- Verifies every relative Markdown link across `summary.md`, `model.md`, and `analyses/*.md` resolves to an existing file.
-- Fix any reported errors and re-run until exit code is `0`.
-
-Finally, share clickable `file://` links to `summary.md`, `model.md`, and the battery reports, with a brief summary of the core equilibrium verdict and top mechanism-design takeaways.
+Finally, share clickable `file://` links to `index.html`, `summary.md`, `model.md`, `suggested-edits.md` (if created), and the battery reports, with a brief summary of the core equilibrium verdict and top mechanism-design takeaways.

@@ -18,7 +18,8 @@ Simulate a rigorous multiperspective analysis using **perspective-dedicated suba
 
 | File | Purpose |
 | :--- | :--- |
-| [`scripts/init-analysis.mjs`](./scripts/init-analysis.mjs) | Scaffolds the output directory, writes `manifest.json` (and `input.md` for inline text), normalizes perspective slugs, and emits subagent briefs. |
+| [`scripts/init-analysis.mjs`](./scripts/init-analysis.mjs) | Scaffolds the output directory (defaulting to `articles/<slug>/multiperspective-analysis/` for article inputs), writes `manifest.json` (and `input.md` for inline text), normalizes perspective slugs, and emits subagent briefs. |
+| [`scripts/render-analysis.mjs`](./scripts/render-analysis.mjs) | Compiles `manifest.json`, `summary.md`, `perspectives/*.md`, and optional `suggested-edits.md` into a self-contained, themed interactive HTML viewer (`index.html`). |
 | [`scripts/verify-analysis.mjs`](./scripts/verify-analysis.mjs) | Validates that every perspective report and `summary.md` exist, are non-empty, have required structure, and have zero broken or missing Markdown links. |
 | [`references/templates.md`](./references/templates.md) | Canonical Markdown templates for `perspectives/<slug>.md` and `summary.md`. |
 
@@ -27,11 +28,13 @@ Simulate a rigorous multiperspective analysis using **perspective-dedicated suba
 ## Step 1: Resolve Input Data, Output Directory, and Perspectives
 
 1. **Input data**:
-   - Accept one or more workspace file paths (e.g., `markdown/cover-our-ass.md`), a directory of files, or inline text/prompt from the user.
+   - Accept one or more workspace file paths (prefer `articles/<slug>/essay.md` or `articles/<slug>/`), a directory of files, or inline text/prompt from the user.
+   - Treat `essay.md`, `extracted.txt`, and `essay.json` as **read-only inputs** — never modify the source article directly during analysis.
    - If the user provides inline text rather than files, pass `--input-text` (or save it to `<out>/input.md` via `init-analysis.mjs`) so every subagent reads the exact same canonical source.
 2. **Output directory**:
    - Use the user-specified directory if provided.
-   - Otherwise default to `analyses/<topic-slug>-<YYYY-MM-DD>/` in the workspace.
+   - When the input is inside `articles/<slug>/`, `init-analysis.mjs` automatically defaults to `articles/<slug>/multiperspective-analysis/`.
+   - For non-article inline inputs, defaults to `analyses/<topic-slug>-<YYYY-MM-DD>/`.
 3. **Perspectives (Hybrid selection)**:
    - **User-specified**: If the user lists perspectives (names or `Name: focus` pairs), use them verbatim.
    - **Auto-derived**: Otherwise, read/skim the input data first and derive **4 to 6 genuinely distinct, high-signal perspectives** tailored to the subject matter.
@@ -61,6 +64,8 @@ node .agents/skills/cognotik-essay-multiperspective-analysis/scripts/init-analys
 ---
 
 ## Step 3: Spawn Perspective-Dedicated Subagents in Parallel
+
+Use isolated subagents not only for parallelism, but for **cognitive management and epistemic siloing**: each subagent sees only the source essay and its own lens (never sibling drafts), preventing premature consensus and keeping the coordinator's context clean via compact structured briefs.
 
 1. **Define the subagent type** once using `define_subagent`:
    - `Name`: `perspective-analyst`
@@ -103,18 +108,26 @@ Once all perspective subagents have written their reports and returned their bri
 
 ---
 
-## Step 5: Verify Structure and Links
+## Step 5: Draft Suggested Edits (When Actionable), Render Viewer & Verify
 
-Run the verification script before finishing:
+1. **Optional `suggested-edits.md` (Non-Destructive Handoff):** If the analysis uncovered factual gaps, unaddressed strong objections, broken analogies, or clarity issues worth revising in the essay, write `<output-dir>/suggested-edits.md` following [BEST_PRACTICES.md](../BEST_PRACTICES.md) §6.2 (Priority Queue `P0`/`P1`/`P2`, verbatim anchor quotes from `essay.md`, evidence links to `./perspectives/<slug>.md`, concrete replacement prose, and intentional tensions not to smooth away). Do **not** edit `essay.md` directly.
+2. **Compile the interactive HTML viewer (`<output-dir>/index.html`):**
+   ```bash
+   node .agents/skills/cognotik-essay-multiperspective-analysis/scripts/render-analysis.mjs --dir "<output-dir>"
+   ```
+3. **Run the verification script** before finishing:
+   ```bash
+   node .agents/skills/cognotik-essay-multiperspective-analysis/scripts/verify-analysis.mjs --dir "<output-dir>"
+   ```
+   - Confirms `manifest.json`, `summary.md`, and every `perspectives/<slug>.md` exist and are non-empty.
+   - Confirms every perspective in `manifest.json` is linked from `summary.md`.
+   - Confirms every relative Markdown link in `summary.md` and `perspectives/*.md` resolves to an existing file.
+   - Checks for back-links from each perspective report to `../summary.md`.
+   - If any errors are reported, fix them and re-run until the command exits `0`.
+4. **Register the article facet in the site UI** (when output lives under `articles/<slug>/multiperspective-analysis/`):
+   ```bash
+   npm run build
+   ```
+   This updates `manifest.json` (`entry.facets.multiperspective`), static SEO pages, and `sitemap.xml` so the analysis surfaces in the 3D Library, Catalog, Dossier, and Markdown Reader.
 
-```bash
-node .agents/skills/cognotik-essay-multiperspective-analysis/scripts/verify-analysis.mjs --dir "<output-dir>"
-```
-
-- Confirms `manifest.json`, `summary.md`, and every `perspectives/<slug>.md` exist and are non-empty.
-- Confirms every perspective in `manifest.json` is linked from `summary.md`.
-- Confirms every relative Markdown link in `summary.md` and `perspectives/*.md` resolves to an existing file.
-- Checks for back-links from each perspective report to `../summary.md`.
-- If any errors are reported, fix them and re-run until the command exits `0`.
-
-Finally, present the user with clickable `file://` links to `summary.md` and the individual perspective files, plus a brief highlight of the top convergence points and key tensions.
+Finally, present the user with clickable `file://` links to `index.html`, `summary.md`, `suggested-edits.md` (if created), and the individual perspective files, plus a brief highlight of the top convergence points and key tensions.

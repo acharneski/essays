@@ -88,12 +88,28 @@ async function main() {
       });
     }
 
+    const seenFacetLocs = new Set();
     if (entry.presentation) {
+      const presLoc = `${BASE_URL}/${entry.presentation}`;
+      seenFacetLocs.add(presLoc);
       urls.push({
-        loc: `${BASE_URL}/${entry.presentation}`,
+        loc: presLoc,
         lastmod,
         changefreq: 'monthly',
         priority: '0.7',
+      });
+    }
+
+    for (const [facetId, facet] of Object.entries(entry.facets || {})) {
+      if (!facet || facet.format !== 'html' || !facet.href || facetId === 'presentation') continue;
+      const facetLoc = `${BASE_URL}/${facet.href}`;
+      if (seenFacetLocs.has(facetLoc)) continue;
+      seenFacetLocs.add(facetLoc);
+      urls.push({
+        loc: facetLoc,
+        lastmod,
+        changefreq: 'monthly',
+        priority: '0.6',
       });
     }
   }

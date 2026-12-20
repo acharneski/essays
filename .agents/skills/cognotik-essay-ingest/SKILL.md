@@ -167,5 +167,6 @@ Verify:
 4. _(Optional next step)_ If the user wants the ingested essay normalized and
    published to the site, follow
    [`cognotik-essay-standards`](../cognotik-essay-standards/SKILL.md) to edit
-   `articles/<slug>/essay.md`, copy it to `markdown/<slug>.md`, and register it
-   in `manifest.js`.
+   `articles/<slug>/essay.md`, then run `npm run build` (which runs
+   `scripts/build-manifest.mjs`, generates SEO pages/feeds, and updates
+   `sitemap.xml`).

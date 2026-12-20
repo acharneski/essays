@@ -103,7 +103,11 @@ function main() {
   const agendaPath = path.join(outDir, 'research-agenda.json');
   const briefPath = path.join(outDir, 'research-brief.md');
   const reportPath = path.join(outDir, 'report.md');
-  const guidePath = path.join(outDir, 'integration-guide.md');
+  const suggestedEditsPath = path.join(outDir, 'suggested-edits.md');
+  const legacyGuidePath = path.join(outDir, 'integration-guide.md');
+  const guidePath = fs.existsSync(suggestedEditsPath) ? suggestedEditsPath : legacyGuidePath;
+  const guideLabel = path.basename(guidePath);
+  const indexHtmlPath = path.join(outDir, 'index.html');
 
   const errors = [];
   const warnings = [];
@@ -134,20 +138,20 @@ function main() {
   }
 
   if (!fs.existsSync(guidePath)) {
-    errors.push('Missing integration-guide.md');
+    errors.push('Missing suggested-edits.md (or integration-guide.md)');
   } else {
-    const { content, resolved } = checkLinks(guidePath, 'integration-guide.md', errors);
+    const { content, resolved } = checkLinks(guidePath, guideLabel, errors);
     if (content.length < 100) {
-      errors.push(`integration-guide.md is too short (${content.length} chars).`);
+      errors.push(`${guideLabel} is too short (${content.length} chars).`);
     }
     if (!/^#\s+.+/m.test(content)) {
-      errors.push('integration-guide.md is missing an H1 heading.');
+      errors.push(`${guideLabel} is missing an H1 heading.`);
     }
     if (!resolved.has(briefPath)) {
-      errors.push('integration-guide.md is missing a link to research-brief.md.');
+      errors.push(`${guideLabel} is missing a link to research-brief.md.`);
     }
     if (!resolved.has(reportPath)) {
-      errors.push('integration-guide.md is missing a link to report.md.');
+      errors.push(`${guideLabel} is missing a link to report.md.`);
     }
 
     // Warn on uncovered Priority-1 claims
@@ -157,11 +161,15 @@ function main() {
         const idPattern = new RegExp(`\\b${c.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`);
         if (!idPattern.test(content)) {
           warnings.push(
-            `High-priority claim "${c.id}" (${c.status}) is not referenced in integration-guide.md.`
+            `High-priority claim "${c.id}" (${c.status}) is not referenced in ${guideLabel}.`
           );
         }
       }
     }
+  }
+
+  if (!fs.existsSync(indexHtmlPath)) {
+    warnings.push('Missing index.html interactive viewer (run render-research-pack.mjs --dir <out>).');
   }
 
   const passed = errors.length === 0;

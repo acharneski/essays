@@ -527,6 +527,49 @@ export async function bootViewerPage() {
   }
 
   if (entryIdx === -1) {
+    // Allow viewing companion Markdown facet documents under articles/<slug>/.../*.md
+    if (
+      rawFile &&
+      /^articles\/[a-z0-9-]+\/.+\.md$/i.test(rawFile) &&
+      !rawFile.includes('..')
+    ) {
+      const parentSlug = rawFile.split('/')[1];
+      const parentEntry = entryBySlug.get(parentSlug);
+      const backLink = document.getElementById('back-link');
+      if (backLink && parentEntry) {
+        backLink.href = `viewer.html?essay=${encodeURIComponent(parentEntry.slug)}`;
+        backLink.innerHTML = `<span class="reader-brand-glyph" aria-hidden="true">←</span><span>${esc(parentEntry.title)}</span>`;
+      }
+      const metaEl = document.getElementById('reader-meta');
+      if (metaEl) metaEl.textContent = rawFile.split('/').slice(2).join('/');
+      document.title = `${rawFile.split('/').pop()} — ${parentEntry?.title || 'Cognotik Essays'}`;
+      const encoded = encodeURI(rawFile).replace(/#/g, '%23').replace(/\?/g, '%3F');
+      const res = await fetch(encoded);
+      if (!res.ok) {
+        target.textContent = `Failed to load ${rawFile} (${res.status})`;
+        return;
+      }
+      const md = await res.text();
+      try {
+        const { md2 } = await mountEssayMarkdown({
+          targetEl: target,
+          markdown: md,
+          baseUrl: new URL(encoded, location.href).href,
+          stripFirstH1: false,
+          statusEl,
+          tocListEl,
+          tocContainerEl,
+          onLoadedMd2: (m) => {
+            loadedMd2 = m;
+            typoCtrl.applyLoadedPreset(m);
+          },
+        });
+        loadedMd2 = md2;
+      } catch {
+        target.innerHTML = `<pre style="white-space:pre-wrap;font-family:inherit;background:none;border:none;padding:0">${esc(md)}</pre>`;
+      }
+      return;
+    }
     target.innerHTML = `<p>Essay not found. <a href="index.html">Return to the 3D Library</a> or <a href="articles/">browse all essays</a>.</p>`;
     return;
   }
@@ -594,7 +637,7 @@ export async function bootViewerPage() {
     headerEl.hidden = false;
   }
 
-  // Companion presentation & video
+  // Companion facets (Argument Analysis, Presentation, Video, Quiz, Multiperspective, Game Theory, Deep Research)
   const presBarLink = document.getElementById('presentation-bar-link');
   const companionSection = document.getElementById('companion-media');
   const companionEyebrow = document.getElementById('companion-eyebrow');
@@ -603,6 +646,26 @@ export async function bootViewerPage() {
   const companionVideoToggle = document.getElementById('companion-video-toggle');
   const companionVideoWrap = document.getElementById('companion-video-wrap');
   const companionVideoPlayer = document.getElementById('companion-video-player');
+  const companionActions = companionSection?.querySelector('.companion-actions');
+
+  const facetTypes = Array.isArray(manifest?.facetTypes) ? manifest.facetTypes : [
+    { id: 'argumentAnalysis', label: 'Argument Analysis', shortLabel: 'Claims', icon: '⚖' },
+    { id: 'presentation', label: 'Interactive Presentation', shortLabel: 'Slides', icon: '◫' },
+    { id: 'video', label: 'Narrated Video', shortLabel: 'Video', icon: '▶' },
+    { id: 'quiz', label: 'Interactive Quiz', shortLabel: 'Quiz', icon: '✓' },
+    { id: 'multiperspective', label: 'Multiperspective Analysis', shortLabel: 'Perspectives', icon: '◈' },
+    { id: 'gameTheory', label: 'Game Theory Analysis', shortLabel: 'Game Theory', icon: '♟' },
+    { id: 'deepResearch', label: 'Deep Research', shortLabel: 'Research', icon: '⌕' },
+    { id: 'steelmanDebate', label: 'Steelman Debate', shortLabel: 'Debate', icon: '⚔' },
+    { id: 'causalSystems', label: 'Causal Systems', shortLabel: 'Systems', icon: '⟲' },
+    { id: 'intellectualLineage', label: 'Intellectual Lineage', shortLabel: 'Lineage', icon: '⌘' },
+    { id: 'interactiveLab', label: 'Interactive Lab', shortLabel: 'Lab', icon: '⚗' },
+  ];
+
+  const facets = entry.facets || {};
+  const extraFacets = facetTypes
+    .filter((ft) => ft.id !== 'presentation' && ft.id !== 'video' && facets[ft.id])
+    .map((ft) => ({ meta: ft, data: facets[ft.id] }));
 
   if (entry.presentation) {
     presBarLink.href = entry.presentation;
@@ -620,8 +683,41 @@ export async function bootViewerPage() {
       if (!willShow) companionVideoPlayer.pause();
     });
   }
-  if (entry.presentation || entry.video) {
-    if (entry.presentation && entry.video) {
+
+  if (companionActions && extraFacets.length > 0) {
+    for (const { meta, data } of extraFacets) {
+      const a = document.createElement('a');
+      a.className = 'companion-btn-secondary';
+      a.href =
+        data.format === 'markdown'
+          ? `viewer.html?file=${encodeURIComponent(data.href)}`
+          : data.href;
+      let suffix = '';
+      if (data.summary?.claims) suffix = ` (${data.summary.claims})`;
+      else if (data.summary?.questions) suffix = ` (${data.summary.questions}q)`;
+      else if (data.summary?.perspectives) suffix = ` (${data.summary.perspectives})`;
+      else if (data.summary?.modules) suffix = ` (${data.summary.modules})`;
+      else if (data.summary?.rounds) suffix = ` (${data.summary.rounds}r)`;
+      else if (data.summary?.loops) suffix = ` (${data.summary.loops} loops)`;
+      else if (data.summary?.precursors) suffix = ` (${data.summary.precursors})`;
+      a.textContent = `${meta.icon} ${meta.label}${suffix} ↗`;
+      companionActions.appendChild(a);
+    }
+  }
+
+  const totalFacetCount =
+    (entry.presentation ? 1 : 0) + (entry.video ? 1 : 0) + extraFacets.length;
+  if (totalFacetCount > 0) {
+    if (extraFacets.length > 0 && (entry.presentation || entry.video)) {
+      companionEyebrow.textContent = 'Companion Analyses & Media';
+      companionCopy.innerHTML =
+        '<strong>Multiple companion facets available.</strong> Explore structured analyses, interactive tools, or media alongside this essay.';
+    } else if (extraFacets.length > 0) {
+      const names = extraFacets.map((f) => f.meta.label).join(' · ');
+      companionEyebrow.textContent =
+        extraFacets.length === 1 ? extraFacets[0].meta.label : 'Companion Analyses & Facets';
+      companionCopy.innerHTML = `<strong>${esc(names)}.</strong> Open the interactive companion module for this essay.`;
+    } else if (entry.presentation && entry.video) {
       companionEyebrow.textContent = 'Interactive Presentation & Narrated Video';
       companionCopy.innerHTML =
         '<strong>Slide deck &amp; video available.</strong> Explore the interactive presentation or watch the narrated video alongside this essay.';

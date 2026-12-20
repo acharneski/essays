@@ -67,6 +67,47 @@ function updateUrlParam(key, val) {
   }
 }
 
+function getFacetTypes() {
+  return Array.isArray(manifest?.facetTypes)
+    ? manifest.facetTypes
+    : [
+        { id: 'argumentAnalysis', label: 'Argument Analysis', shortLabel: 'Claims', icon: '⚖', description: 'Epistemic claim ledger, thesis decomposition, and limits' },
+        { id: 'presentation', label: 'Interactive Presentation', shortLabel: 'Slides', icon: '◫', description: 'Structured visual slide deck with speaker notes' },
+        { id: 'video', label: 'Narrated Video', shortLabel: 'Video', icon: '▶', description: 'Full-length narrated video walkthrough' },
+        { id: 'quiz', label: 'Interactive Quiz', shortLabel: 'Quiz', icon: '✓', description: 'Graded comprehension quiz with explanations' },
+        { id: 'multiperspective', label: 'Multiperspective Analysis', shortLabel: 'Perspectives', icon: '◈', description: 'Siloed multi-lens critique and synthesis' },
+        { id: 'gameTheory', label: 'Game Theory Analysis', shortLabel: 'Game Theory', icon: '♟', description: 'Formal game model, equilibria, and mechanism design' },
+        { id: 'deepResearch', label: 'Deep Research', shortLabel: 'Research', icon: '⌕', description: 'External fact-checking, citations, and evidence review' },
+        { id: 'steelmanDebate', label: 'Steelman Debate', shortLabel: 'Debate', icon: '⚔', description: 'Multi-round Advocate vs. Adversary dialectic and crux map' },
+        { id: 'causalSystems', label: 'Causal Systems', shortLabel: 'Systems', icon: '⟲', description: 'Stocks, flows, feedback loops, delays, and leverage points' },
+        { id: 'intellectualLineage', label: 'Intellectual Lineage', shortLabel: 'Lineage', icon: '⌘', description: 'Chronological precursors, parallel traditions, and novelty map' },
+        { id: 'interactiveLab', label: 'Interactive Lab', shortLabel: 'Lab', icon: '⚗', description: 'Playable micro-simulation of the essay mechanism' },
+      ];
+}
+
+function getEntryFacets(entry) {
+  const facets = entry?.facets || {};
+  return getFacetTypes()
+    .filter((ft) => Boolean(facets[ft.id]))
+    .map((ft) => ({ id: ft.id, meta: ft, data: facets[ft.id] }));
+}
+
+function facetHref(data) {
+  if (!data?.href) return '#';
+  return data.format === 'markdown' ? `viewer.html?file=${encodeURIComponent(data.href)}` : data.href;
+}
+
+function renderFacetBadges(entry, { includeMedia = true, max = 4 } = {}) {
+  return getEntryFacets(entry)
+    .filter((f) => includeMedia || (f.id !== 'video' && f.id !== 'presentation'))
+    .slice(0, max)
+    .map(
+      (f) =>
+        `<span class="deck-tag deck-tag-media">${esc(f.meta.icon)} ${esc(f.meta.shortLabel)}</span>`
+    )
+    .join('');
+}
+
 /* ── Inspector Dock ── */
 function renderInspector(entry) {
   selectedEntry = entry;
@@ -92,10 +133,9 @@ function renderInspector(entry) {
   $('inspector-badge').textContent = dom?.shortLabel || entry.type || 'Essay';
 
   const tagsEl = $('inspector-tags');
-  const mediaPills = [
-    entry.video ? `<span class="deck-tag deck-tag-media">▶ Video</span>` : '',
-    entry.presentation ? `<span class="deck-tag deck-tag-media">◫ Presentation</span>` : '',
-  ].filter(Boolean);
+  const facetPills = getEntryFacets(entry).map(
+    (f) => `<span class="deck-tag deck-tag-media">${esc(f.meta.icon)} ${esc(f.meta.shortLabel)}</span>`
+  );
   const metaPills = [
     `${entry.reading_minutes || 10} min read`,
     entry.word_count ? `${entry.word_count.toLocaleString()} words` : null,
@@ -104,7 +144,7 @@ function renderInspector(entry) {
   ]
     .filter(Boolean)
     .map((t) => `<span class="deck-tag">${esc(t)}</span>`);
-  tagsEl.innerHTML = [...mediaPills, ...metaPills].join('');
+  tagsEl.innerHTML = [...facetPills, ...metaPills].join('');
 
   $('inspector-title').textContent = entry.title;
   const subEl = $('inspector-subtitle');
@@ -351,8 +391,7 @@ function renderSearchResults() {
           <div class="search-result-top">
             <div class="search-result-badges">
               <span class="deck-badge">${esc(dom?.shortLabel || e.type)}</span>
-              ${e.video ? `<span class="deck-tag deck-tag-media">▶ Video</span>` : ''}
-              ${e.presentation ? `<span class="deck-tag deck-tag-media">◫ Slides</span>` : ''}
+              ${renderFacetBadges(e, { max: 3 })}
             </div>
             <span class="deck-tag">${esc(e.reading_minutes || 10)} min</span>
           </div>
@@ -424,16 +463,20 @@ function closeCatalog() {
 function renderCatalogFilters() {
   const wrap = $('catalog-filters');
   if (!wrap) return;
-  const videoCount = allEntries.filter((e) => Boolean(e.video)).length;
-  const presCount = allEntries.filter((e) => Boolean(e.presentation)).length;
+  const facetChips = getFacetTypes()
+    .map((ft) => ({
+      id: `has-facet:${ft.id}`,
+      label: `${ft.icon} ${ft.shortLabel} (${allEntries.filter((e) => Boolean(e.facets?.[ft.id])).length})`,
+      count: allEntries.filter((e) => Boolean(e.facets?.[ft.id])).length,
+    }))
+    .filter((c) => c.count > 0);
   const chips = [
     { id: 'all', label: `All (${allEntries.length})` },
     ...(manifest.domains || []).map((d) => ({
       id: d.id,
       label: `${d.shortLabel} (${allEntries.filter((e) => e.domain === d.id).length})`,
     })),
-    ...(videoCount > 0 ? [{ id: 'has-video', label: `▶ Video (${videoCount})` }] : []),
-    ...(presCount > 0 ? [{ id: 'has-presentation', label: `◫ Presentation (${presCount})` }] : []),
+    ...facetChips,
   ];
 
   wrap.innerHTML = chips
@@ -454,7 +497,10 @@ function renderCatalogGrid() {
   const sort = $('catalog-sort')?.value || 'curated';
 
   let domainFiltered = allEntries.filter((e) => {
-    if (catalogDomain === 'has-video') {
+    if (catalogDomain.startsWith('has-facet:')) {
+      const fid = catalogDomain.slice('has-facet:'.length);
+      if (!e.facets?.[fid]) return false;
+    } else if (catalogDomain === 'has-video') {
       if (!e.video) return false;
     } else if (catalogDomain === 'has-presentation') {
       if (!e.presentation) return false;
@@ -481,13 +527,14 @@ function renderCatalogGrid() {
   grid.innerHTML = list
     .map((e) => {
       const dom = domainMap.get(e.domain);
+      const entryFacets = getEntryFacets(e);
+      const nonMediaFacets = entryFacets.filter((f) => f.id !== 'video' && f.id !== 'presentation');
       return `
         <article class="catalog-card${e.video || e.presentation ? ' has-companion-media' : ''}">
           <div class="catalog-card-top">
             <div class="catalog-card-badges">
               <span class="deck-badge" style="--entry-accent:${esc(dom?.accent || '#38bdf8')}">${esc(dom?.shortLabel || e.type)}</span>
-              ${e.video ? `<span class="deck-tag deck-tag-media">▶ Video</span>` : ''}
-              ${e.presentation ? `<span class="deck-tag deck-tag-media">◫ Slides</span>` : ''}
+              ${renderFacetBadges(e, { max: 3 })}
             </div>
             <span class="deck-tag">${esc(e.reading_minutes || 10)} min · ${esc((e.word_count || 0).toLocaleString())}w</span>
           </div>
@@ -523,6 +570,13 @@ function renderCatalogGrid() {
                 ? `<button type="button" class="btn-media-cta btn-video-cta btn-sm" data-video="${esc(e.slug)}">▶ Video</button>`
                 : ''
             }
+            ${nonMediaFacets
+              .slice(0, 2)
+              .map(
+                (f) =>
+                  `<a class="deck-btn" href="${esc(facetHref(f.data))}">${esc(f.meta.icon)} ${esc(f.meta.shortLabel)} ↗</a>`
+              )
+              .join('')}
             <button type="button" class="deck-btn" data-dossier="${esc(e.slug)}">Dossier</button>
             <button type="button" class="deck-btn" data-locate="${esc(e.slug)}">3D</button>
           </div>
@@ -607,6 +661,9 @@ async function openDossier(entry) {
       .join('');
 
     if (activeTab === 'overview') {
+      const otherFacets = getEntryFacets(entry).filter(
+        (f) => f.id !== 'video' && f.id !== 'presentation'
+      );
       body.innerHTML = `
         ${
           entry.video
@@ -624,6 +681,28 @@ async function openDossier(entry) {
                   <div>Explore the companion slide deck with speaker notes and structured visuals.</div>
                 </div>
                 <a class="btn-media-cta btn-presentation-cta" href="${esc(entry.presentation)}">◫ Open Presentation ↗</a>
+              </div>`
+            : ''
+        }
+        ${
+          otherFacets.length
+            ? `<div class="dossier-callout">
+                <div class="dossier-callout-label">Companion Analyses &amp; Facets</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+                  ${otherFacets
+                    .map((f) => {
+                      let stat = '';
+                      if (f.data.summary?.claims) stat = ` (${f.data.summary.claims} claims)`;
+                      else if (f.data.summary?.questions) stat = ` (${f.data.summary.questions}q)`;
+                      else if (f.data.summary?.perspectives) stat = ` (${f.data.summary.perspectives})`;
+                      else if (f.data.summary?.modules) stat = ` (${f.data.summary.modules})`;
+                      else if (f.data.summary?.rounds) stat = ` (${f.data.summary.rounds} rounds)`;
+                      else if (f.data.summary?.loops) stat = ` (${f.data.summary.loops} loops)`;
+                      else if (f.data.summary?.precursors) stat = ` (${f.data.summary.precursors})`;
+                      return `<a class="deck-btn" href="${esc(facetHref(f.data))}">${esc(f.meta.icon)} ${esc(f.meta.label)}${esc(stat)} ↗</a>`;
+                    })
+                    .join('')}
+                </div>
               </div>`
             : ''
         }

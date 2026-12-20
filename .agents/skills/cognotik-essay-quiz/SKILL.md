@@ -25,7 +25,13 @@ For quiz JSON fields, `answerKey` exact-set grading rules, and library embedding
 
 ### 2. Author the Quiz JSON (`mode: "quiz"`)
 
-Write a `.interview.json` quiz file (e.g., `<output-dir>/<slug>.quiz.json`):
+For Cognotik Essays articles under `articles/<slug>/`, write the quiz files directly in the article directory (single-file facet convention):
+- Quiz payload: `articles/<slug>/quiz.json` (or `articles/<slug>/<slug>.quiz.json`)
+- Rendered interactive quiz: `articles/<slug>/quiz.html`
+
+Treat `essay.md` and `essay.json` as **read-only** — do not modify the article prose when authoring a quiz.
+
+Write the quiz JSON file:
 
 - Set `"mode": "quiz"` and `"schemaVersion": "1.0"`.
 - Configure `settings.scoring`:
@@ -81,8 +87,9 @@ Optional flags:
 - `--theme <name>` (`dark`, `light`, `nordic`, `emerald`, `solarized`, etc.; includes a live theme switcher in the header).
 - `--lib-path <path>` to point to a specific `cognotik-interview.iife.js` file in `standalone` mode.
 
-### 5. Verify the Generated Quiz
+### 5. Verify the Generated Quiz & Register Facet
 
 1. Confirm `build-quiz.mjs validate` exited `0` with zero errors (verifying every `correctOptionIds` entry matches an actual option ID and every graded question has an explanation).
-2. Confirm the rendered HTML file exists, is non-empty, and contains the embedded `<cognotik-interview>` element and quiz JSON payload.
-3. Report the output file path, question count, total possible points, and how to open it (directly in a browser for `standalone`, or served over HTTP for `cdn`).
+2. Confirm the rendered HTML file exists, is non-empty, and contains the embedded `<cognotik-interview>` element and quiz JSON payload (pass `--source-title "<Essay Title>" --source-url "./"` so readers have a clean back-link to the essay).
+3. When targeting an article under `articles/<slug>/quiz.html`, run `npm run build` so `scripts/build-manifest.mjs` detects `entry.facets.quiz` and surfaces the quiz across the 3D Library, Catalog, Dossier, Markdown Reader, and static SEO pages.
+4. Report the output file path, question count, total possible points, and how to open it (directly in a browser for `standalone`, or served over HTTP for `cdn`).
