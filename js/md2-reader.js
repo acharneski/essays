@@ -660,6 +660,7 @@ export async function bootViewerPage() {
     { id: 'causalSystems', label: 'Causal Systems', shortLabel: 'Systems', icon: '⟲' },
     { id: 'intellectualLineage', label: 'Intellectual Lineage', shortLabel: 'Lineage', icon: '⌘' },
     { id: 'interactiveLab', label: 'Interactive Lab', shortLabel: 'Lab', icon: '⚗' },
+    { id: 'conceptMap', label: 'Concept & Argument Map', shortLabel: 'Concept Map', icon: '⊞' },
   ];
 
   const facets = entry.facets || {};

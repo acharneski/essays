@@ -236,6 +236,13 @@ const FACET_TYPES = [
     icon: '⚗',
     description: 'Playable micro-simulation of the essay mechanism',
   },
+  {
+    id: 'conceptMap',
+    label: 'Concept & Argument Map',
+    shortLabel: 'Concept Map',
+    icon: '⊞',
+    description: 'Rotatable multidimensional Rotor cube of concepts, roles, and tensions',
+  },
 ];
 
 const CURATED_ORDER = [
@@ -676,6 +683,28 @@ async function resolveArticleFacets(articleAbsDir, slug, media) {
       ...(await isFile(labSpec) ? { data: toRepoRel(labSpec) } : {}),
       ...(await isFile(labEdits) ? { suggestedEdits: toRepoRel(labEdits) } : {}),
       ...(presetCount !== null ? { summary: { presets: presetCount } } : {}),
+    };
+  }
+
+  // 12. Multidimensional Concept & Argument Map (articles/<slug>/concept-map/)
+  const cmDir = path.join(articleAbsDir, 'concept-map');
+  const cmHtml = path.join(cmDir, 'index.html');
+  const cmSummary = path.join(cmDir, 'summary.md');
+  const cmRotor = path.join(cmDir, 'concept-map.rotor');
+  const cmEdits = path.join(cmDir, 'suggested-edits.md');
+  const hasCmHtml = await isFile(cmHtml);
+  const hasCmSummary = await isFile(cmSummary);
+  if (hasCmHtml || hasCmSummary) {
+    const rData = await readJsonSafe(cmRotor);
+    const itemCount = Array.isArray(rData?.items) ? rData.items.length : null;
+    const dimCount = Array.isArray(rData?.dimensions) ? rData.dimensions.length : null;
+    facets.conceptMap = {
+      href: hasCmHtml ? `${toRepoRel(cmDir)}/` : toRepoRel(cmSummary),
+      format: hasCmHtml ? 'html' : 'markdown',
+      ...(hasCmSummary ? { markdown: toRepoRel(cmSummary) } : {}),
+      ...(await isFile(cmRotor) ? { data: toRepoRel(cmRotor) } : {}),
+      ...(await isFile(cmEdits) ? { suggestedEdits: toRepoRel(cmEdits) } : {}),
+      ...(itemCount !== null ? { summary: { items: itemCount, ...(dimCount ? { dimensions: dimCount } : {}) } } : {}),
     };
   }
 
