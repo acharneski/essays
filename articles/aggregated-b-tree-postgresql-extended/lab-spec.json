@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "title": "The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL",
+  "slug": "aggregated-b-tree-postgresql-extended",
+  "mechanism": "Monoidal subtree aggregation inside a height-3 B-tree with synchronous CLEAN/DIRTY MVCC downlink epochs, canonical segment-tree range decomposition, append-only vs. random-churn write propagation, and §7.2 planner cost comparison including fan-out penalty.",
+  "parameters": [
+    {
+      "id": "rangeStart",
+      "label": "Range Start (t₁)",
+      "min": 1,
+      "max": 24,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "id": "rangeEnd",
+      "label": "Range End (t₂)",
+      "min": 1,
+      "max": 24,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "id": "monoid",
+      "label": "Monoid Operator (⊕)",
+      "type": "select",
+      "options": ["sum", "count", "max", "min"],
+      "default": "sum"
+    },
+    {
+      "id": "dirtyChurn",
+      "label": "Mid-Tree MVCC Churn (%)",
+      "min": 0,
+      "max": 100,
+      "step": 12.5,
+      "default": 0
+    },
+    {
+      "id": "scaleExp",
+      "label": "Cost Model Scale (10^x rows)",
+      "min": 3,
+      "max": 7,
+      "step": 0.5,
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "id": "frozen-historical",
+      "label": "Frozen Historical (VACUUM FREEZE)",
+      "values": {
+        "rangeStart": 3,
+        "rangeEnd": 22,
+        "monoid": "sum",
+        "dirtyChurn": 0,
+        "rightmostDirty": false,
+        "scaleExp": 6
+      }
+    },
+    {
+      "id": "append-only-active",
+      "label": "Append-Only Active Partition",
+      "values": {
+        "rangeStart": 3,
+        "rangeEnd": 24,
+        "monoid": "sum",
+        "dirtyChurn": 0,
+        "rightmostDirty": true,
+        "scaleExp": 5
+      }
+    },
+    {
+      "id": "heavy-oltp-churn",
+      "label": "Heavy OLTP Churn (MVCC Fallback)",
+      "values": {
+        "rangeStart": 3,
+        "rangeEnd": 22,
+        "monoid": "sum",
+        "dirtyChurn": 87.5,
+        "rightmostDirty": true,
+        "scaleExp": 5
+      }
+    },
+    {
+      "id": "non-invertible-max",
+      "label": "Non-Invertible Monoid (MAX)",
+      "values": {
+        "rangeStart": 5,
+        "rangeEnd": 20,
+        "monoid": "max",
+        "dirtyChurn": 0,
+        "rightmostDirty": false,
+        "scaleExp": 6
+      }
+    },
+    {
+      "id": "narrow-range-penalty",
+      "label": "Narrow Range (Fan-Out Penalty)",
+      "values": {
+        "rangeStart": 10,
+        "rangeEnd": 11,
+        "monoid": "sum",
+        "dirtyChurn": 25,
+        "rightmostDirty": false,
+        "scaleExp": 3.5
+      }
+    }
+  ],
+  "limits": [
+    "Fixed 3-level toy tree (24–28 leaf tuples across 8 leaf pages, fan-out 3–4) instead of 8 KB PostgreSQL pages holding 200–400 tuples.",
+    "Does not simulate concurrent Lehman-Yao page splits, right-link chasing, or ConditionalLockBuffer contention between multiple backends.",
+    "Models MVCC snapshot visibility as a binary CLEAN/DIRTY downlink flag rather than real xmin/xmax transaction horizons and heap visibility checks.",
+    "The §7.2 optimizer cost comparison uses PostgreSQL default cost constants and a simplified fan-out overhead multiplier (1.18×) rather than empirical benchmarks; actual write-amplification, Generic WAL full-page-write volume, and cache effects are unmeasured.",
+    "Does not simulate IEEE-754 floating-point non-associativity or variable-length NUMERIC tuple relocation hazards."
+  ]
+}

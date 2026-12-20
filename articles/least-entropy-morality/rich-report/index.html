@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-md2-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Alignment Manifesto — Rich Report</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0d1017;
+      --surface: #141923;
+      --surface-2: #1b2230;
+      --border: #283246;
+      --text: #e6ecf5;
+      --muted: #93a1b8;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.14);
+      --ok: #3fb950;
+      --warn: #d29922;
+      --radius: 10px;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --border: #d6dde8;
+      --text: #161d29;
+      --muted: #526075;
+      --accent: #0969da;
+      --accent-soft: rgba(9, 105, 218, 0.1);
+      --ok: #1a7f37;
+      --warn: #9a6700;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      color-scheme: light;
+    }
+    [data-theme="warm"] {
+      --bg: #f6f1e7;
+      --surface: #fcf9f2;
+      --surface-2: #efe7d8;
+      --border: #d9ccb6;
+      --text: #272018;
+      --muted: #695b49;
+      --accent: #9c5221;
+      --accent-soft: rgba(156, 82, 33, 0.12);
+      --ok: #2e6f40;
+      --warn: #9c6500;
+      --shadow: 0 6px 20px rgba(48, 34, 16, 0.08);
+      color-scheme: light;
+    }
+    [data-theme="highContrast"] {
+      --bg: #000000;
+      --surface: #0b0b0b;
+      --surface-2: #161616;
+      --border: #666666;
+      --text: #ffffff;
+      --muted: #d4d4d4;
+      --accent: #ffdf5d;
+      --accent-soft: rgba(255, 223, 93, 0.18);
+      --ok: #56f000;
+      --warn: #ffb300;
+      --shadow: none;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 1.25rem;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-left, .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn, select.theme-select {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.72rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover, select.theme-select:hover {
+      border-color: var(--accent);
+    }
+    .btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero {
+      max-width: 1220px;
+      margin: 1.4rem auto 0;
+      padding: 0 1.25rem;
+    }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .hero-title {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+      line-height: 1.25;
+    }
+    .hero-sub {
+      margin: 0 0 0.85rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .pill-status {
+      margin-left: auto;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .layout {
+      max-width: 1220px;
+      margin: 1.25rem auto 3rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    aside.toc {
+      position: sticky;
+      top: 4.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      max-height: calc(100vh - 5.5rem);
+      overflow-y: auto;
+    }
+    aside.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    aside.toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+    aside.toc a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      display: block;
+      padding: 0.18rem 0.35rem;
+      border-radius: 5px;
+    }
+    aside.toc a:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    aside.toc li.lvl-3 a {
+      padding-left: 1rem;
+      font-size: 0.82rem;
+    }
+
+    main.report-shell {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 2.5vw, 2.25rem);
+      box-shadow: var(--shadow);
+    }
+    .panel[hidden] { display: none !important; }
+    pre.raw-source {
+      margin: 0;
+      padding: 1rem;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .loading-note {
+      color: var(--muted);
+      font-style: italic;
+    }
+    .error-banner {
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--warn);
+      background: color-mix(in srgb, var(--warn) 12%, transparent);
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      aside.toc {
+        position: static;
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <nav class="nav-left" aria-label="Report navigation">
+      <a class="btn" href="../">← Back to Essay</a>
+      <a class="btn" href="../../../index.html">3D Library</a>
+      <button type="button" class="btn active" id="tab-report">Rendered Report</button>
+      <button type="button" class="btn" id="tab-edits">Suggested Edits</button>
+      <button type="button" class="btn" id="tab-source">Markdown2 Source</button>
+    </nav>
+    <div class="nav-right">
+      <a class="btn" href="./report.md" download="report.md">↓ report.md</a>
+      <label for="theme-select" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Theme</label>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="warm">Warm</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Report overview">
+    <div class="hero-card">
+      <h1 class="hero-title">The Alignment Manifesto — Rich Report</h1>
+      <p class="hero-sub">Visual, quantitative, and interactive analytical dossier of Least-Entropy Morality</p>
+      <div class="pills">
+        <span class="pill pill-diag">⬡ 2 Diagrams</span>
+        <span class="pill pill-plot">▤ 2 Plots</span>
+        <span class="pill pill-table">▦ 1 Table</span>
+        <span class="pill pill-int">⚙ 3 Interactive</span>
+        <span class="pill pill-math">∑ 1 Math</span>
+        <span class="pill pill-status" id="md2-status">Loading Markdown2…</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <ul id="toc-list">
+        <li><span class="loading-note">Building outline…</span></li>
+      </ul>
+    </aside>
+
+    <main class="report-shell" role="main">
+      <div id="error-box" class="error-banner" hidden></div>
+      <div id="panel-report" class="panel">
+        <div id="md2-mount"><p class="loading-note">Rendering Markdown2 components…</p></div>
+      </div>
+      <div id="panel-edits" class="panel" hidden><div id="edits-mount"></div></div>
+      <div id="panel-source" class="panel" hidden>
+        <pre class="raw-source" id="raw-source-pre"></pre>
+      </div>
+    </main>
+  </div>
+
+  <script id="report-source-data" type="application/json">"---\ntitle: \"The Alignment Manifesto — Rich Analytical Report\"\nsubtitle: \"Diagrams, Epistemic Data, Toy-Model Plots, and Interactive Calculators for Least-Entropy Morality\"\ndate: \"2026-12-20\"\nsource: \"../essay.md\"\nsummary: \"A multi-modal Markdown2 dossier dissecting The Alignment Manifesto's incentive-coupling thesis, coercion contagion loop, 90-claim epistemic profile, seven-tradition comparison, and interactive institutional accounting models.\"\n---\n\n\u003c!--\n\u003c\u003c\u003cREPORT_CSS type=\"text/css\" rel=\"stylesheet\" title=\"Report Callouts\"\nmd2-resource[class~=\"callout\"] {\n  border-left: 3px solid #58a6ff;\n  padding: 0.8rem 1.05rem;\n  border-radius: 6px;\n  background: color-mix(in srgb, currentColor 5%, transparent);\n}\nmd2-resource[class~=\"caveat\"] {\n  border-left: 3px solid #d29922;\n  padding: 0.8rem 1.05rem;\n  border-radius: 6px;\n  background: color-mix(in srgb, #d29922 8%, transparent);\n}\nREPORT_CSS\n--\u003e\n\n# The Alignment Manifesto — Rich Analytical Report\n\n*An interactive Markdown2 companion dossier for [The Alignment Manifesto](../essay.md) (`least-entropy-morality`), synthesizing its core text and [90-claim Argument Analysis](../argument-analysis/argument-analysis.md).*\n\n## Executive Summary\n\n\u003c\u003c\u003cEXEC_SUMMARY type=\"text/markdown\" md2-class=\"callout\" title=\"Central Thesis \u0026 Structural Architecture\"\n**The Alignment Manifesto** proposes a shift in the order of political questions: rather than beginning with *\"Who is virtuous?\"* or *\"What is the Good?\"*, begin with **incentive coupling**—whether an institution makes each person's success depend on helping others succeed or on blocking them.\n\nIts load-bearing move is the **least-entropy accounting argument** (Section II): excluding a population's interests from the institutional ledger does not erase their optimization pressure; it drives that pressure underground, forcing escalating expenditures in surveillance, censorship, and coercion that eventually consume the liberty and capacity of the insiders themselves. Counting every affected person's interests roughly equally is therefore defended not merely as a moral axiom, but as the configuration that requires the least coercive energy to sustain.\nEXEC_SUMMARY\n\nThe essay deliberately separates three questions that most political philosophies fuse: *(1) What do people want?* (values), *(2) How should competing wants be aggregated?* (social choice), and *(3) How do institutions couple agents' optimization gradients?* (alignment). It positions itself as an **optimizer, not an objective function**—necessary for a coherent society, but not sufficient for a good one.\n\n---\n\n## 1. Structural Architecture: Coercion Contagion \u0026 The Seven Articles\n\n### 1.1 The Coercion Contagion Loop (Section II)\n\nA central claim of Section II (*\"The Whip Does Not Stay with the Slaves\"*) is that adversarial exclusion cannot remain a closed transaction between master and subject. Once an institution discounts a population's interests, four reinforcing spillovers propagate back into the free population: **patrols** (conscripting non-owners), **silence** (censoring free speech and mails), **ideological bleed** (extending the doctrine of ownership to free labor), and **habitual command** (atrophying persuasion and bargaining skills in elites, as Jefferson observed).\n\n\u003c\u003c\u003cCOERCION_LOOP type=\"text/vnd.mermaid\" title=\"Section II: The Coercion Contagion Feedback Loop\"\nflowchart TD\n  E[\"Discounted Population Interests\u003cbr/\u003e(Moved Off Institutional Ledger)\"] --\u003e U[\"Underground Optimization\u003cbr/\u003e(Slowdowns, Flight, Revolt)\"]\n  U --\u003e G[\"Escalating Garrison \u0026\u003cbr/\u003eSurveillance Overhead\"]\n  G --\u003e P[\"Patrol Conscription\u003cbr/\u003e(Draws In Non-Owners)\"]\n  G --\u003e S[\"Censorship \u0026 Silence\u003cbr/\u003e(Policing Free Speech \u0026 Mail)\"]\n  G --\u003e H[\"Household Command Habits\u003cbr/\u003e(Persuasion \u0026 Invention Wither)\"]\n  P --\u003e L[\"Erosion of Insider Liberty\u003cbr/\u003e\u0026 Institutional Fragility\"]\n  S --\u003e L\n  H --\u003e L\n  L --\u003e|\"Narrows Legitimate Feedback\"| E\nCOERCION_LOOP\n\u003c\u003c\u003cCOERCION_LOOP_ALT type=\"text/plain\" rel=\"describedby\"\nDirected feedback flowchart showing how discounting a population's interests drives optimization underground, triggering escalating garrison costs that spill over into patrol conscription, censorship of free citizens, and atrophy of persuasive habits, ultimately eroding insider liberty and closing feedback loops.\nCOERCION_LOOP_ALT\n\n### 1.2 Coupling the Seven Articles to Alignment Technologies (Sections V \u0026 VII)\n\nIn Section V, rights are reframed from top-down axioms into **alignment technologies**—mechanisms repeatedly discovered because they preserve error signals and lower cooperation costs. The network below maps how the essay's **Seven Articles** (Section VII) depend on concrete institutional instruments.\n\n\u003c\u003c\u003cARTICLES_GRAPH type=\"text/vnd.graphviz\" layout=\"neato\" title=\"Coupling Between the Seven Articles and Alignment Technologies\"\ngraph alignment {\n  node [shape=box, style=\"rounded,filled\", fontname=\"Helvetica\", fontsize=10];\n  edge [color=\"#64748b\"];\n\n  A1 [label=\"Art. 1: No Systematic\\nSuppression\", fillcolor=\"#1e293b\", fontcolor=\"#f8fafc\", color=\"#38bdf8\"];\n  A2 [label=\"Art. 2: Internalize\\nExternalities\", fillcolor=\"#1e293b\", fontcolor=\"#f8fafc\", color=\"#38bdf8\"];\n  A3 [label=\"Art. 3: Uninsulated\\nCorrection\", fillcolor=\"#1e293b\", fontcolor=\"#f8fafc\", color=\"#38bdf8\"];\n  A4 [label=\"Art. 4: Predictable\\nRules\", fillcolor=\"#1e293b\", fontcolor=\"#f8fafc\", color=\"#38bdf8\"];\n  A5 [label=\"Art. 5: Distrust\\nRents\", fillcolor=\"#1e293b\", fontcolor=\"#f8fafc\", color=\"#38bdf8\"];\n  A6 [label=\"Art. 6: Real\\nExit\", fillcolor=\"#1e293b\", fontcolor=\"#f8fafc\", color=\"#38bdf8\"];\n  A7 [label=\"Art. 7: Tested \u0026\\nRevisable\", fillcolor=\"#1e293b\", fontcolor=\"#f8fafc\", color=\"#38bdf8\"];\n\n  T1 [label=\"Abolition of\\nBondage\", fillcolor=\"#134e4a\", fontcolor=\"#f0fdfa\", color=\"#2dd4bf\"];\n  T2 [label=\"Property \u0026\\nLiability\", fillcolor=\"#134e4a\", fontcolor=\"#f0fdfa\", color=\"#2dd4bf\"];\n  T3 [label=\"Free Speech \u0026\\nPress\", fillcolor=\"#134e4a\", fontcolor=\"#f0fdfa\", color=\"#2dd4bf\"];\n  T4 [label=\"Due Process \u0026\\nContract Law\", fillcolor=\"#134e4a\", fontcolor=\"#f0fdfa\", color=\"#2dd4bf\"];\n  T5 [label=\"Freedom of\\nMovement\", fillcolor=\"#134e4a\", fontcolor=\"#f0fdfa\", color=\"#2dd4bf\"];\n  T6 [label=\"Elections \u0026\\nAmendment\", fillcolor=\"#134e4a\", fontcolor=\"#f0fdfa\", color=\"#2dd4bf\"];\n\n  A1 -- T1;\n  A2 -- T2;\n  A3 -- T3;\n  A3 -- T6;\n  A4 -- T4;\n  A5 -- T2;\n  A5 -- T3;\n  A6 -- T5;\n  A6 -- T1;\n  A7 -- T6;\n  A7 -- T3;\n}\nARTICLES_GRAPH\n\u003c\u003c\u003cARTICLES_GRAPH_ALT type=\"text/plain\" rel=\"describedby\"\nUndirected network graph connecting the seven Articles of The Alignment Manifesto (blue nodes) to six concrete institutional alignment technologies (teal nodes): Abolition of Bondage, Property and Liability, Free Speech and Press, Due Process and Contract Law, Freedom of Movement, and Elections and Amendment.\nARTICLES_GRAPH_ALT\n\n---\n\n## 2. Empirical Epistemic Profile \u0026 Toy-Model Dynamics\n\n### 2.1 Empirical Claim Ledger Distribution (n = 90 Claims)\n\nFrom the essay's companion [Argument Analysis](../argument-analysis/argument-analysis.json), every load-bearing claim (`C1`–`C90`) has been classified by epistemic status. Notably, **interpretation (27)** and **normative (18)** account for half of all claims, while **historical facts (14)** anchor Section II (slavery, Sparta, British abolition) and Section XI (Ostrom's commons), and **hypotheses (9)** mark explicit empirical checks.\n\n\u003c\u003c\u003cCLAIM_STATUS_CHART type=\"application/vnd.vegalite.v5+json\" title=\"Empirical Data: Epistemic Status Breakdown of All 90 Claims\"\n{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"description\": \"Exact counts of the 90 claims in articles/least-entropy-morality/argument-analysis/argument-analysis.json grouped by epistemic status.\",\n  \"width\": \"container\",\n  \"height\": 260,\n  \"data\": {\n    \"values\": [\n      { \"status\": \"interpretation\", \"count\": 27, \"group\": \"Analytical\" },\n      { \"status\": \"normative\",      \"count\": 18, \"group\": \"Value / Method\" },\n      { \"status\": \"fact\",           \"count\": 14, \"group\": \"Empirical\" },\n      { \"status\": \"hypothesis\",     \"count\": 9,  \"group\": \"Empirical\" },\n      { \"status\": \"model\",          \"count\": 7,  \"group\": \"Analytical\" },\n      { \"status\": \"definition\",     \"count\": 4,  \"group\": \"Analytical\" },\n      { \"status\": \"derived\",        \"count\": 4,  \"group\": \"Analytical\" },\n      { \"status\": \"guess\",          \"count\": 3,  \"group\": \"Speculative\" },\n      { \"status\": \"contested\",      \"count\": 2,  \"group\": \"Speculative\" },\n      { \"status\": \"conjecture\",     \"count\": 2,  \"group\": \"Speculative\" }\n    ]\n  },\n  \"mark\": { \"type\": \"bar\", \"cornerRadiusEnd\": 4, \"tooltip\": true },\n  \"encoding\": {\n    \"x\": {\n      \"field\": \"status\",\n      \"type\": \"nominal\",\n      \"sort\": \"-y\",\n      \"title\": \"Epistemic Status (argument-analysis.json)\"\n    },\n    \"y\": {\n      \"field\": \"count\",\n      \"type\": \"quantitative\",\n      \"title\": \"Number of Claims\"\n    },\n    \"color\": {\n      \"field\": \"group\",\n      \"type\": \"nominal\",\n      \"title\": \"Category\",\n      \"scale\": { \"range\": [\"#38bdf8\", \"#f59e0b\", \"#22c55e\", \"#a855f7\"] }\n    }\n  }\n}\nCLAIM_STATUS_CHART\n\n### 2.2 Illustrative Toy Model: Narrow Books vs. Full Institutional Ledger\n\nIn Section II, the essay resolves the historiographical debate between Eric Williams and Seymour Drescher by distinguishing **narrow owner books** (where plantations can appear profitable) from the **full social ledger** (which accounts for underground resistance, garrison costs, and spillover suppression of free citizens).\n\nMathematically, we can express this illustrative accounting gap as:\n\n\u003c\u003c\u003cLEDGER_EQ type=\"application/x-tex\" title=\"Illustrative Accounting Identity (Narrow Books vs. Full Ledger)\"\n\\Pi_{\\text{full}}(f) = \\Pi_{\\text{narrow}}(f) - C_{\\text{garrison}}(f) - C_{\\text{spillover}}(f)\nLEDGER_EQ\n\nwhere $f \\in [0, 0.7]$ is the fraction of affected agents whose interests are excluded from the ledger, and both $C_{\\text{garrison}}(f)$ and $C_{\\text{spillover}}(f)$ grow superlinearly as the suppression gap widens. *(Epistemic note: the curve below is an **illustrative toy model** demonstrating the essay's structural mechanism, not empirical time-series data.)*\n\n\u003c\u003c\u003cENTROPY_PLOT type=\"application/vnd.plotly.v1+json\" title=\"Illustrative Toy Model: Narrow Owner Profit vs. Full-Ledger Social Coherence\"\n{\n  \"data\": [\n    {\n      \"type\": \"scatter\",\n      \"mode\": \"lines+markers\",\n      \"name\": \"Narrow Books Surplus (Insiders Only)\",\n      \"x\": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7],\n      \"y\": [0.80, 0.86, 0.90, 0.91, 0.88, 0.82, 0.71, 0.55],\n      \"line\": { \"color\": \"#f59e0b\", \"width\": 2.5, \"dash\": \"dash\" }\n    },\n    {\n      \"type\": \"scatter\",\n      \"mode\": \"lines+markers\",\n      \"name\": \"Coercive \u0026 Spillover Overhead\",\n      \"x\": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7],\n      \"y\": [0.04, 0.09, 0.19, 0.34, 0.54, 0.79, 1.09, 1.44],\n      \"line\": { \"color\": \"#ef4444\", \"width\": 2.5 }\n    },\n    {\n      \"type\": \"scatter\",\n      \"mode\": \"lines+markers\",\n      \"name\": \"Full-Ledger Net Coherence\",\n      \"x\": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7],\n      \"y\": [0.76, 0.77, 0.71, 0.57, 0.34, 0.03, -0.38, -0.89],\n      \"line\": { \"color\": \"#22c55e\", \"width\": 3 }\n    }\n  ],\n  \"layout\": {\n    \"title\": { \"text\": \"Illustrative Model: Why Narrow Books Hide Systemic Instability\" },\n    \"xaxis\": { \"title\": { \"text\": \"Excluded Fraction of Affected Interests (f)\" } },\n    \"yaxis\": { \"title\": { \"text\": \"Normalized Index\" } },\n    \"legend\": { \"orientation\": \"h\", \"y\": -0.22 },\n    \"height\": 360\n  }\n}\nENTROPY_PLOT\n\n---\n\n## 3. Comparative Positioning Across Political Traditions (Sections X \u0026 XI)\n\nSort or filter the live table below to compare how **The Alignment Manifesto** borrows from and diverges from seven neighboring traditions plus Elinor Ostrom's empirical commons research.\n\n\u003c\u003c\u003cTRADITIONS_CSV type=\"text/csv\" title=\"Comparative Map of Political Traditions (Sections X \u0026 XI)\"\nTradition,Primary Unit of Analysis,Treatment of Rights,Primary Role,Key Divergence from Alignment Manifesto\n\"Liberalism\",\"Individual persons\",\"Foundational axioms\",\"Normative\",\"Treats rights as inherent foundations rather than alignment technologies\"\n\"Utilitarianism\",\"Aggregate welfare sum\",\"Instrumental to utility\",\"Maximizing\",\"Can in principle justify coercion if aggregate arithmetic is favorable\"\n\"Social Contract\",\"Hypothetical consent\",\"Terms of agreement\",\"Legitimizing\",\"Relies on philosophical contract rather than emergent incentive equilibrium\"\n\"Public Choice\",\"Self-interested officials\",\"Constitutional constraints\",\"Diagnostic\",\"Explains how government fails; Manifesto adds normative design test\"\n\"Libertarianism\",\"Voluntary exchange\",\"Property \u0026 non-aggression\",\"Normative\",\"Stops at voluntariness; Manifesto also asks what incentives exchange sets in motion\"\n\"Marxism\",\"Material class relations\",\"Superstructure\",\"Historical / Teleological\",\"Assumes total class divergence and revolutionary destiny rather than testable coupling\"\n\"Cybernetics / Systems\",\"Coupling between agents\",\"Error-correction channels\",\"Structural\",\"Closest philosophical home; Manifesto applies it to political institutions\"\n\"Ostrom (Commons)\",\"Polycentric user groups\",\"Nested governance rules\",\"Empirical / Inductive\",\"Works inductively from small-group CPRs; disciplines top-down desk design\"\nTRADITIONS_CSV\n\n---\n\n## 4. Interactive Exploration: Institutional Accounting \u0026 Hard-Case Stress Tests\n\n### 4.1 Live Institutional Accounting Calculator\n\nAdjust the four institutional parameters below to explore how **excluded interests**, **exit friction** (Article 6), and **information suppression** (Article 3) drive divergence between narrow insider profit and full-ledger social coherence.\n\n\u003c\u003c\u003cACCOUNTING_CALC type=\"text/vnd.datacalc\" title=\"Interactive Least-Entropy Institutional Accounting Calculator\"\ninput baseCooperation: number = 0.85   { min: 0.2, max: 1.0 }\ninput excludedFraction: number = 0.25  { min: 0.0, max: 0.7 }\ninput exitFriction: number = 0.35      { min: 0.0, max: 1.0 }\ninput infoSuppression: number = 0.20   { min: 0.0, max: 1.0 }\n\nundergroundPressure = excludedFraction * (1 + 1.5 * exitFriction)\ngarrisonOverhead = 0.04 + 1.8 * undergroundPressure * undergroundPressure\nspilloverLibertyLoss = 0.35 * infoSuppression + 0.45 * excludedFraction * infoSuppression\nnarrowBooksProfit = baseCooperation + 0.35 * excludedFraction - 0.55 * excludedFraction * excludedFraction\nfullLedgerCoherence = narrowBooksProfit - garrisonOverhead - spilloverLibertyLoss\n\nview form(baseCooperation, excludedFraction, exitFriction, infoSuppression) -\u003e undergroundPressure, garrisonOverhead, spilloverLibertyLoss, narrowBooksProfit, fullLedgerCoherence\nACCOUNTING_CALC\n\n### 4.2 Hard-Case Evidentiary Stress Test (Section IX)\n\nIn Section IX, the essay refuses to judge closed communities by exit rates alone (since genuine endorsement and coercive foreclosure both produce low exit). Instead, it evaluates **observable rule features** and **state underwriting**: *(1) sanctions on exit/questioning, (2) control of third-party goods (custody, housing, wages), and (3) restriction of outside information*. Adjust the state-underwriting multiplier below to compare the essay's five benchmark cases.\n\n\u003c\u003c\u003cHARDCASE_SHEET type=\"application/vnd.datacalc+json\" title=\"Section IX Benchmark Cases: Practice-Based Scrutiny Model\"\n{\n  \"datacalc\": \"1.0\",\n  \"params\": {\n    \"stateWeight\": { \"input\": true, \"type\": \"number\", \"formula\": \"1.5\", \"opts\": { \"min\": \"0.5\", \"max\": \"3.0\" } },\n    \"meanScore\": { \"formula\": \"AVG(Cases.scrutinyIndex)\" }\n  },\n  \"sheets\": {\n    \"Cases\": {\n      \"columns\": {\n        \"id\": { \"type\": \"string\", \"key\": true },\n        \"institution\": { \"type\": \"string\" },\n        \"exitSanctions\": { \"type\": \"number\" },\n        \"thirdPartyControl\": { \"type\": \"number\" },\n        \"infoRestriction\": { \"type\": \"number\" },\n        \"stateUnderwriting\": { \"type\": \"number\" },\n        \"scrutinyIndex\": { \"formula\": \"(exitSanctions + thirdPartyControl + infoRestriction) * (1 + stateUnderwriting * stateWeight)\" }\n      },\n      \"rows\": [\n        { \"id\": \"c1\", \"institution\": \"Ostrom Alpine Commons\", \"exitSanctions\": 0.1, \"thirdPartyControl\": 0.0, \"infoRestriction\": 0.0, \"stateUnderwriting\": 0.1 },\n        { \"id\": \"c2\", \"institution\": \"Eternity Clause (Free Speech)\", \"exitSanctions\": 0.0, \"thirdPartyControl\": 0.0, \"infoRestriction\": 0.0, \"stateUnderwriting\": 0.2 },\n        { \"id\": \"c3\", \"institution\": \"Monastery (Voluntary Vows, Open Exit)\", \"exitSanctions\": 0.3, \"thirdPartyControl\": 0.0, \"infoRestriction\": 0.2, \"stateUnderwriting\": 0.0 },\n        { \"id\": \"c4\", \"institution\": \"Closed Community (Shunning + State Custody)\", \"exitSanctions\": 0.8, \"thirdPartyControl\": 0.9, \"infoRestriction\": 0.7, \"stateUnderwriting\": 0.8 },\n        { \"id\": \"c5\", \"institution\": \"Antebellum Slave Society\", \"exitSanctions\": 1.0, \"thirdPartyControl\": 1.0, \"infoRestriction\": 1.0, \"stateUnderwriting\": 1.0 }\n      ]\n    }\n  }\n}\nHARDCASE_SHEET\n\n---\n\n## 5. Adversarial Objections \u0026 Responses (Sections IX \u0026 XIII)\n\nUse the tabs below to inspect the strongest steelmanned attacks the essay confronts, what it concedes, and how it responds.\n\n\u003c\u003c\u003cTAB_MARX type=\"text/markdown\" md2-tabs=\"objections\" md2-default=\"on\" title=\"The Marxist Objection\"\n### Critique\nIncentives are not free-floating; they are generated by material relations of production. Speaking of \"aligning\" capital and labor within an existing class order asks the wolf and the lamb to cooperate and pacifies the exploited with technocratic language.\n\n### Concession \u0026 Response\n- **Conceded:** Structural divergence of interests is real and can be masked by harmony rhetoric. Employment without exit, information, or voice fails the Manifesto's own test.\n- **Response:** (1) Empirical wage relations vary dramatically from near-bondage to tightly joined firm/worker prosperity; (2) concentrating power in a vanguard creates its own unchecked incentive divergence; (3) the coupling test applies symmetrically to both capital owners and commissars without requiring historical teleology.\nTAB_MARX\n\n\u003c\u003c\u003cTAB_LIBERAL type=\"text/markdown\" md2-tabs=\"objections\" title=\"The Liberal Objection\"\n### Critique\nGrounding rights like free speech in systemic information flow turns inviolable principles into engineering calculations—inviting a clever planner to claim that suppressing speech in a crisis improves alignment.\n\n### Concession \u0026 Response\n- **Conceded:** This is the stronger objection; grounding rights in alignment makes them contingent on argument rather than immune to it, creating real practical risk.\n- **Response:** (1) Silencing error signals is the paradigm conflict of interest when proposed by those in power; (2) alignment analysis operates at the level of **institutional rules**, not case-by-case exceptions; (3) the starting premise already grants every person standing as a continuing evaluator of their own life.\nTAB_LIBERAL\n\n\u003c\u003c\u003cTAB_TRAD type=\"text/markdown\" md2-tabs=\"objections\" title=\"Traditionalist \u0026 Closed-Community Challenge\"\n### Critique\nRequiring real exit, exposure to alternatives for children, and scrutiny of shunning smuggles in liberal autonomy-perfectionism under the guise of a \"thin\" structural standard.\n\n### Concession \u0026 Response\n- **Conceded:** The core premise is **thin, not neutral**, and practice-targeting has disparate impact on closed communities where information-control touches doctrine.\n- **Response:** The standard differs in **ground** (owed to the child as a future evaluator, not because autonomy is the best life), **success criterion** (outcome-indifferent if the informed adult stays), and **stopping rule** (sufficiency of capacity, not promotion of an autonomous lifestyle).\nTAB_TRAD\n\n---\n\n## 6. Methodology, Epistemic Provenance \u0026 Limits\n\n\u003c\u003c\u003cEPISTEMIC_CAVEAT type=\"text/markdown\" md2-class=\"caveat\" title=\"Data Provenance \u0026 Model Boundaries\"\n- **Empirical Data in This Report:** The 90-claim distribution in Section 2.1 (`CLAIM_STATUS_CHART`) is computed directly from [argument-analysis.json](../argument-analysis/argument-analysis.json). The comparative table in Section 3 reflects the textual claims of Sections X–XI of [essay.md](../essay.md).\n- **Illustrative Toy Models:** The Plotly curve (Section 2.2), DataCalculator accounting form (Section 4.1), and Hard-Case scrutiny sheet (Section 4.2) are **synthetic pedagogical models** translating the essay's qualitative dynamics into explorable equations. Their functional forms and weights are illustrative, not empirically calibrated estimates.\n- **Acknowledged Essay Limits:** Alignment is a question rather than a scalar index; genuine resource scarcities require value-laden aggregation (Arrow's theorem); conformity can mimic alignment if Articles 3 and 6 fail; and \"least-entropy\" is a structural metaphor (`C3`), not a literal thermodynamic law.\nEPISTEMIC_CAVEAT\n\nFor concrete, non-destructive editorial suggestions surfaced while building this dossier, see [suggested-edits.md](./suggested-edits.md).\n"</script>
+  <script id="edits-source-data" type="application/json">"# Suggested Edits — The Alignment Manifesto\n\n- **Source Article:** [`../essay.md`](../essay.md)\n- **Source Analysis:** [`./report.md`](./report.md)\n- **Analysis Facet:** `richReport` (`cognotik-essay-markdown2-report`)\n- **Generated:** `2026-12-20`\n- **Status:** Proposed (not yet applied to `essay.md`)\n\n## Summary of Proposed Changes\n\nTranslating *The Alignment Manifesto* into formal diagrams, toy-model curves, and an interactive accounting calculator confirmed that the essay's core argument is unusually disciplined and self-aware about its thin normative core. Two targeted, low-risk improvements emerged: (1) clarifying the **\"least-entropy\"** metaphor inline so readers trained in statistical mechanics do not stumble over the sign convention (thermodynamic equilibrium maximizes entropy, whereas the essay means minimal coercive maintenance energy / minimal unpriced friction), and (2) recording Section IX's **exit-cost elasticity** test as an explicit falsifier in `argument-analysis.json` (and assigning `C90` its proper `Limits` section label).\n\n## Priority Queue\n\n| ID | Priority | Type | Target Section | Summary |\n| :--- | :--- | :--- | :--- | :--- |\n| `E1` | `P1` | Clarity / Terminology | `## Introduction` \u0026 `## II. Why We Start Here` | Clarify \"least-entropy\" inline as a structural metaphor for minimal coercive maintenance energy rather than literal thermodynamic entropy |\n| `E2` | `P2` | Metadata / Companion Sync | `../argument-analysis/argument-analysis.json` | Populate `falsifiers[]` with Section IX's exit-cost elasticity test and fix `C90`'s missing `section` field |\n\n---\n\n## Detailed Edit Proposals\n\n### E1 (`P1` — Clarity / Terminology): Disambiguate \"Least-Entropy\" Metaphor Inline\n- **Target File:** `../essay.md` (Section: `## II. Why We Start Here: The Case of Slavery`)\n- **Source Evidence:** [`./report.md`](./report.md) §2.2 \u0026 §6; Claim `C3` (`status_note: \"metaphor, not literal thermodynamics\"`)\n- **Anchor Quote (verbatim from `essay.md`):**\n  \u003e \"Counting everyone at roughly face value is the configuration that takes the least energy to hold together. That is what we mean by calling it the least-entropy model.\"\n- **Issue:** In physics, an isolated system spontaneously relaxes toward *maximum* entropy (or minimum free energy), whereas maintaining a low-entropy ordered state requires continuous work. Saying \"takes the least energy to hold together\" is physically closer to a *minimum-dissipation* or *lowest free-energy barrier* configuration than \"least-entropy.\" While `argument-analysis.json` already flags `C3` as a metaphor, a brief parenthetical in the prose prevents technical readers from distracting themselves over the physics sign convention.\n- **Proposed Replacement / Addition:**\n  \u003e \"Counting everyone at roughly face value is the configuration that takes the least energy to hold together—minimal coercive work wasted fighting unpriced internal gradients. In that structural sense (as a metaphor for minimal dissipation, not literal statistical mechanics), we call it the least-entropy model.\"\n- **Metadata / Companion Sync:** Keep `C3` in `argument-analysis/argument-analysis.json` aligned with the clarified phrasing.\n\n### E2 (`P2` — Metadata / Companion Sync): Capture Exit-Cost Elasticity Falsifier \u0026 Fix `C90` Section\n- **Target File:** `../argument-analysis/argument-analysis.json`\n- **Source Evidence:** [`./report.md`](./report.md) §2.1 \u0026 §4.2; `essay.md` §IX (*What Counts as Evidence*)\n- **Anchor Quote (verbatim from `essay.md`):**\n  \u003e \"If the state offers a universal exit-support package, such as housing assistance, legal aid, and a route to contact with children, then the change in exit as costs fall tells us something. Low exit that persists makes endorsement more plausible, and a jump suggests foreclosure was doing the work.\"\n- **Issue:** `argument-analysis.json` currently has `falsifiers: []`, and `C90` (from the Limits section) has `section: undefined` when aggregated by section.\n- **Proposed Replacement / Addition:** Add the exit-cost elasticity check and historical enforcement-cost comparison (`C20`) to `limits.falsifiers[]`, and set `C90.section` to `\"Limits\"`.\n\n---\n\n## Intentional Tensions (Do Not Smooth Away)\n\n- **Refusal to define a scalar alignment index:** Section XII and Limits deliberately treat alignment as a diagnostic question rather than a numeric score. The interactive calculators in `report.md` are explicitly framed as illustrative toy models so they do not undermine the essay's anti-technocratic stance (reinforced by Section XI's Ostrom discipline).\n- **Acknowledged non-neutrality of the thin core (Section III \u0026 IX):** The author's candid concession that the premise and adaptive-preference filter are *thin, not neutral* is an epistemic strength—do not rephrase it to sound strictly value-neutral.\n"</script>
+  <script type="module">
+  window.__MD2_LOAD__ = () => import("https://md2.cognotik.com/lib/markdown2.js");
+  window.__MD2_SANDBOX_BASE__ = null;
+  window.dispatchEvent(new Event('md2-loader-ready'));
+</script>
+  <script>
+    (function () {
+      const VALID_THEMES = ['dark', 'light', 'warm', 'highContrast'];
+      const themeSelect = document.getElementById('theme-select');
+      const statusEl = document.getElementById('md2-status');
+      const errorBox = document.getElementById('error-box');
+      const mountEl = document.getElementById('md2-mount');
+      const tocList = document.getElementById('toc-list');
+      const rawPre = document.getElementById('raw-source-pre');
+
+      const reportSource = JSON.parse(document.getElementById('report-source-data').textContent);
+      const editsDataEl = document.getElementById('edits-source-data');
+      const editsSource = editsDataEl ? JSON.parse(editsDataEl.textContent) : null;
+      rawPre.textContent = reportSource;
+
+      function applyTheme(name, persist) {
+        const safe = VALID_THEMES.includes(name) ? name : "dark";
+        const scheme = safe === 'light' || safe === 'warm' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = safe;
+        document.documentElement.dataset.md2Theme = scheme;
+        if (mountEl) mountEl.dataset.md2Theme = scheme;
+        if (themeSelect) themeSelect.value = safe;
+        if (persist) {
+          try { localStorage.setItem('cognotik:theme', safe); } catch {}
+        }
+      }
+
+      const params = new URLSearchParams(location.search);
+      const urlTheme = params.get('theme');
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('cognotik:theme'); } catch {}
+      applyTheme(urlTheme || savedTheme || "dark", false);
+
+      themeSelect.addEventListener('change', () => applyTheme(themeSelect.value, true));
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === 'cognotik:theme' && ev.newValue) applyTheme(ev.newValue, false);
+      });
+
+      const tabs = [
+        { btn: document.getElementById('tab-report'), panel: document.getElementById('panel-report') },
+        { btn: document.getElementById('tab-edits'), panel: document.getElementById('panel-edits') },
+        { btn: document.getElementById('tab-source'), panel: document.getElementById('panel-source') },
+      ].filter((t) => t.btn && t.panel);
+
+      for (const tab of tabs) {
+        tab.btn.addEventListener('click', () => {
+          for (const other of tabs) {
+            const on = other === tab;
+            other.btn.classList.toggle('active', on);
+            other.panel.hidden = !on;
+          }
+        });
+      }
+
+      function slugify(s) {
+        return String(s || '').toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-') || 'section';
+      }
+
+      function buildToc(root) {
+        const headings = [...root.querySelectorAll('h1, h2, h3')];
+        if (!headings.length) {
+          tocList.innerHTML = '<li><span class="loading-note">No headings</span></li>';
+          return;
+        }
+        const used = new Set();
+        const items = [];
+        for (const h of headings) {
+          const level = Number(h.tagName.slice(1));
+          if (level === 1 && headings.length > 1) continue;
+          let id = h.id || slugify(h.textContent);
+          let n = 2;
+          while (used.has(id)) id = slugify(h.textContent) + '-' + n++;
+          used.add(id);
+          h.id = id;
+          const li = document.createElement('li');
+          li.className = 'lvl-' + level;
+          const a = document.createElement('a');
+          a.href = '#' + id;
+          a.textContent = h.textContent.trim();
+          li.appendChild(a);
+          items.push(li);
+        }
+        tocList.replaceChildren(...items);
+      }
+
+      async function boot() {
+        if (typeof window.__MD2_LOAD__ !== 'function') return;
+        try {
+          const md2 = await window.__MD2_LOAD__();
+          if (md2.defaultCss && !document.getElementById('md2-default-css')) {
+            const style = document.createElement('style');
+            style.id = 'md2-default-css';
+            style.textContent = md2.defaultCss;
+            document.head.appendChild(style);
+          }
+
+          const sandboxOpts = window.__MD2_SANDBOX_BASE__ ? { baseUrl: window.__MD2_SANDBOX_BASE__ } : {};
+          const handlers = typeof md2.sandboxHandlers === 'function' ? md2.sandboxHandlers(sandboxOpts) : undefined;
+
+          const view = md2.mount(mountEl, reportSource, {
+            baseUrl: location.href,
+            handlers,
+            consent: (req) => (md2.defaultConsent ? md2.defaultConsent(req) : Promise.resolve(false)),
+            permissions: { allowOrigins: ['self'], logLevel: 'warn' },
+            onChange: (state) => {
+              const rCount = Array.isArray(state?.resources) ? state.resources.length : 0;
+              const dCount = Array.isArray(state?.diagnostics) ? state.diagnostics.length : 0;
+              statusEl.textContent =
+                'Markdown2 · ' +
+                rCount +
+                ' resource' +
+                (rCount === 1 ? '' : 's') +
+                (dCount ? ' · ' + dCount + ' diagnostic' + (dCount === 1 ? '' : 's') : ' · valid');
+              buildToc(mountEl);
+            },
+          });
+          if (view?.ready) await view.ready;
+          buildToc(mountEl);
+
+          if (editsSource) {
+            const editsMount = document.getElementById('edits-mount');
+            if (editsMount) {
+              md2.mount(editsMount, editsSource, {
+                baseUrl: location.href,
+                handlers,
+                permissions: { allowOrigins: ['self'], logLevel: 'warn' },
+              });
+            }
+          }
+        } catch (err) {
+          errorBox.hidden = false;
+          errorBox.textContent =
+            'Could not load live Markdown2 renderer (' +
+            (err && err.message ? err.message : String(err)) +
+            '). Showing raw source fallback below.';
+          statusEl.textContent = 'Offline fallback';
+          mountEl.innerHTML = '';
+          const pre = document.createElement('pre');
+          pre.className = 'raw-source';
+          pre.textContent = reportSource;
+          mountEl.appendChild(pre);
+        }
+      }
+
+      if (typeof window.__MD2_LOAD__ === 'function') {
+        boot();
+      } else {
+        window.addEventListener('md2-loader-ready', boot, { once: true });
+      }
+    })();
+  </script>
+</body>
+</html>

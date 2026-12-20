@@ -243,6 +243,13 @@ const FACET_TYPES = [
     icon: '⊞',
     description: 'Rotatable multidimensional Rotor cube of concepts, roles, and tensions',
   },
+  {
+    id: 'richReport',
+    label: 'Rich Markdown2 Report',
+    shortLabel: 'Report',
+    icon: '▤',
+    description: 'Interactive Markdown2 report with diagrams, charts, calculators, and live tables',
+  },
 ];
 
 const CURATED_ORDER = [
@@ -705,6 +712,35 @@ async function resolveArticleFacets(articleAbsDir, slug, media) {
       ...(await isFile(cmRotor) ? { data: toRepoRel(cmRotor) } : {}),
       ...(await isFile(cmEdits) ? { suggestedEdits: toRepoRel(cmEdits) } : {}),
       ...(itemCount !== null ? { summary: { items: itemCount, ...(dimCount ? { dimensions: dimCount } : {}) } } : {}),
+    };
+  }
+
+  // 13. Rich Markdown2 Report (articles/<slug>/rich-report/)
+  const repDir = path.join(articleAbsDir, 'rich-report');
+  const repHtml = path.join(repDir, 'index.html');
+  const repMd = path.join(repDir, 'report.md');
+  const repManifest = path.join(repDir, 'manifest.json');
+  const repEdits = path.join(repDir, 'suggested-edits.md');
+  const hasRepHtml = await isFile(repHtml);
+  const hasRepMd = await isFile(repMd);
+  if (hasRepHtml || hasRepMd) {
+    const repData = await readJsonSafe(repManifest);
+    const comp = repData?.components || null;
+    const summary = comp
+      ? {
+          resources: comp.totalResources ?? 0,
+          ...(comp.diagrams ? { diagrams: comp.diagrams } : {}),
+          ...(comp.plots ? { plots: comp.plots } : {}),
+          ...(comp.interactive ? { interactive: comp.interactive } : {}),
+        }
+      : null;
+    facets.richReport = {
+      href: hasRepHtml ? `${toRepoRel(repDir)}/` : toRepoRel(repMd),
+      format: hasRepHtml ? 'html' : 'markdown',
+      ...(hasRepMd ? { markdown: toRepoRel(repMd) } : {}),
+      ...(await isFile(repManifest) ? { data: toRepoRel(repManifest) } : {}),
+      ...(await isFile(repEdits) ? { suggestedEdits: toRepoRel(repEdits) } : {}),
+      ...(summary ? { summary } : {}),
     };
   }
 

@@ -212,6 +212,11 @@ function main() {
   } else {
     const html = fs.readFileSync(indexPath, 'utf8');
     if (!html.includes('<rotor-view')) errors.push('index.html missing <rotor-view> element');
+    const rotorTagIdx = html.indexOf('<rotor-view');
+    const defineIdx = html.indexOf('defineElement(');
+    if (rotorTagIdx !== -1 && defineIdx !== -1 && defineIdx < rotorTagIdx) {
+      errors.push('index.html calls defineElement() before <rotor-view> is parsed (breaks inline JSON loading)');
+    }
     if (!html.includes('cognotik:theme')) errors.push('index.html missing cognotik:theme persistence');
     if (/\/(?:home|Users)\//.test(html)) errors.push('index.html contains absolute filesystem paths');
   }

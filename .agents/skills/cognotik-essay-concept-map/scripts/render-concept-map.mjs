@@ -416,7 +416,6 @@ function main() {
     .prose th{background:var(--s2)}
     .prose hr{border:0;border-top:1px solid var(--bd);margin:1.5em 0}
   </style>
-  ${rotorScriptTag}
 </head>
 <body>
   <header class="topbar">
@@ -455,6 +454,7 @@ function main() {
     ${panelsHtml}
   </main>
 
+  ${rotorScriptTag}
   <script>
     (() => {
       const cube = document.getElementById('concept-cube');

@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>⚗ Interactive Lab — The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL</title>
+  <script>(()=>{try{const p=new URLSearchParams(location.search).get('theme');const t=p||localStorage.getItem('cognotik:theme')||'dark';if(t&&t!=='auto'&&t!=='system')document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
+  <style>
+    :root,[data-theme="dark"]{
+      --bg:#0f1219;--s1:#161b26;--s2:#1e2536;--s3:#263047;--bd:#2e384d;
+      --tx:#e8edf5;--mu:#98a4bc;
+      --ac:#34d399;--ac-s:rgba(52,211,153,.16);
+      --warn:#f59e0b;--warn-s:rgba(245,158,11,.16);
+      --info:#60a5fa;--info-s:rgba(96,165,250,.16);
+      --err:#f87171;--err-s:rgba(248,113,113,.16);
+      --node-bg:#1b2333;--node-bd:#3a4763;
+    }
+    [data-theme="light"]{
+      --bg:#f6f8fb;--s1:#ffffff;--s2:#eef2f8;--s3:#e2e8f2;--bd:#cbd5e1;
+      --tx:#161d2b;--mu:#4b5873;
+      --ac:#059669;--ac-s:rgba(5,150,105,.12);
+      --warn:#b45309;--warn-s:rgba(180,83,9,.12);
+      --info:#2563eb;--info-s:rgba(37,99,235,.12);
+      --err:#dc2626;--err-s:rgba(220,38,38,.12);
+      --node-bg:#ffffff;--node-bd:#94a3b8;
+    }
+    [data-theme="warm"]{
+      --bg:#f7f3eb;--s1:#fdfaf4;--s2:#efe8da;--s3:#e5dbc8;--bd:#d4c6ae;
+      --tx:#27211a;--mu:#635647;
+      --ac:#0f766e;--ac-s:rgba(15,118,110,.12);
+      --warn:#b45309;--warn-s:rgba(180,83,9,.14);
+      --info:#1d4ed8;--info-s:rgba(29,78,216,.12);
+      --err:#b91c1c;--err-s:rgba(185,28,28,.12);
+      --node-bg:#fdfaf4;--node-bd:#b8a88e;
+    }
+    [data-theme="nordic"]{
+      --bg:#1e2736;--s1:#253042;--s2:#2e3c52;--s3:#384963;--bd:#435570;
+      --tx:#edf2f7;--mu:#a6b7cc;
+      --ac:#67e8f9;--ac-s:rgba(103,232,249,.16);
+      --warn:#fbbf24;--warn-s:rgba(251,191,36,.16);
+      --info:#93c5fd;--info-s:rgba(147,197,253,.16);
+      --err:#fda4af;--err-s:rgba(253,164,175,.16);
+      --node-bg:#2a374c;--node-bd:#546a8a;
+    }
+    [data-theme="solarized"]{
+      --bg:#002b36;--s1:#073642;--s2:#0d4554;--s3:#145263;--bd:#2a5d6b;
+      --tx:#eee8d5;--mu:#93a1a1;
+      --ac:#2aa198;--ac-s:rgba(42,161,152,.18);
+      --warn:#b58900;--warn-s:rgba(181,137,0,.20);
+      --info:#268bd2;--info-s:rgba(38,139,210,.18);
+      --err:#dc322f;--err-s:rgba(220,50,47,.18);
+      --node-bg:#083b48;--node-bd:#3c7180;
+    }
+    [data-theme="highContrast"]{
+      --bg:#000000;--s1:#0d0d0d;--s2:#1a1a1a;--s3:#262626;--bd:#ffffff;
+      --tx:#ffffff;--mu:#e0e0e0;
+      --ac:#fde047;--ac-s:rgba(253,224,71,.22);
+      --warn:#fb923c;--warn-s:rgba(251,146,60,.22);
+      --info:#38bdf8;--info-s:rgba(56,189,248,.22);
+      --err:#f87171;--err-s:rgba(248,113,113,.22);
+      --node-bg:#000000;--node-bd:#ffffff;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--tx);
+      font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      line-height:1.55;
+      font-size:15px;
+    }
+    .topbar{
+      position:sticky;top:0;z-index:20;
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+      gap:10px 14px;padding:12px 20px;
+      background:var(--s1);border-bottom:1px solid var(--bd);
+    }
+    .topbar-left{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;min-width:0}
+    .back-link{color:var(--ac);text-decoration:none;font-weight:600;font-size:.88rem;white-space:nowrap}
+    .back-link:hover{text-decoration:underline}
+    .badge{
+      padding:3px 10px;border-radius:999px;
+      background:var(--ac-s);color:var(--ac);
+      font-size:.76rem;font-weight:700;letter-spacing:.02em;white-space:nowrap;
+    }
+    .title-text{font-weight:700;font-size:.95rem}
+    .theme-select{
+      background:var(--s2);color:var(--tx);
+      border:1px solid var(--bd);border-radius:8px;
+      padding:5px 10px;font-size:.82rem;cursor:pointer;
+    }
+
+    .shell{max-width:1200px;margin:0 auto;padding:20px 18px 56px;display:grid;gap:18px}
+    .intro{
+      background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;
+      display:grid;gap:6px;
+    }
+    .intro h1{margin:0;font-size:1.18rem;line-height:1.3}
+    .intro p{margin:0;color:var(--mu);font-size:.92rem}
+
+    .presets-wrap{display:grid;gap:8px}
+    .section-label{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}
+    .presets{display:flex;flex-wrap:wrap;gap:8px}
+    .preset-btn,.action-btn{
+      background:var(--s2);color:var(--tx);
+      border:1px solid var(--bd);border-radius:8px;
+      padding:7px 12px;cursor:pointer;font-weight:600;font-size:.83rem;
+      transition:border-color .15s,background .15s,color .15s;
+    }
+    .preset-btn:hover,.action-btn:hover{border-color:var(--ac)}
+    .preset-btn.is-active{border-color:var(--ac);background:var(--ac-s);color:var(--ac)}
+    .action-btn.freeze{border-color:var(--ac);color:var(--ac);background:var(--ac-s)}
+    .action-btn.churn{border-color:var(--warn);color:var(--warn);background:var(--warn-s)}
+    .preset-desc{font-size:.86rem;color:var(--mu);margin:2px 0 0}
+
+    .workspace{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;align-items:start}
+    .panel,.stage-card,.cost-card,.limits{
+      background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;
+    }
+    .panel{display:grid;gap:14px}
+    .ctrl{display:flex;flex-direction:column;gap:5px}
+    .ctrl-head{display:flex;justify-content:space-between;align-items:baseline;font-size:.86rem;font-weight:600;gap:8px}
+    .ctrl-head output{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ac);font-size:.84rem}
+    .ctrl-hint{font-size:.77rem;color:var(--mu);line-height:1.35}
+    input[type="range"]{width:100%;accent-color:var(--ac);cursor:pointer}
+    select.ctrl-select{
+      width:100%;background:var(--s2);color:var(--tx);
+      border:1px solid var(--bd);border-radius:8px;padding:7px 10px;font-size:.86rem;cursor:pointer;
+    }
+    .divider{height:1px;background:var(--bd);margin:2px 0}
+    .action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .action-grid .full{grid-column:1 / -1}
+
+    .stage-card{display:grid;gap:14px}
+    .stage-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    .legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:.78rem;color:var(--mu)}
+    .legend-item{display:inline-flex;align-items:center;gap:6px}
+    .swatch{width:11px;height:11px;border-radius:3px;display:inline-block;border:1.5px solid transparent}
+    .swatch.clean{background:var(--ac-s);border-color:var(--ac)}
+    .swatch.dirty{background:var(--warn-s);border-color:var(--warn)}
+    .swatch.boundary{background:var(--info-s);border-color:var(--info)}
+    .swatch.skipped{background:var(--s2);border-color:var(--bd)}
+
+    .svg-wrap{
+      background:var(--s2);border:1px solid var(--bd);border-radius:10px;
+      padding:8px;overflow-x:auto;
+    }
+    #sim-svg{width:100%;min-width:600px;height:auto;display:block}
+    .leaf-clickable{cursor:pointer}
+    .leaf-clickable:focus{outline:2px solid var(--ac);outline-offset:2px}
+
+    .metrics{
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+    }
+    .metric{
+      background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;
+      display:grid;gap:2px;
+    }
+    .metric-label{font-size:.74rem;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+    .metric-val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.08rem;font-weight:700;color:var(--tx)}
+    .metric-sub{font-size:.75rem;color:var(--mu)}
+    .metric-val.good{color:var(--ac)}
+    .metric-val.warn{color:var(--warn)}
+
+    .algebra-note{
+      background:var(--s2);border-left:3px solid var(--info);border-radius:0 8px 8px 0;
+      padding:10px 12px;font-size:.84rem;color:var(--tx);
+    }
+    .algebra-note code{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      font-size:.82rem;background:var(--s3);padding:1px 5px;border-radius:4px;
+    }
+
+    .cost-card{display:grid;gap:12px}
+    .cost-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+    .cost-head h2{margin:0;font-size:1rem}
+    .verdict-pill{
+      padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;
+    }
+    .verdict-pill.win{background:var(--ac-s);color:var(--ac)}
+    .verdict-pill.lose{background:var(--err-s);color:var(--err)}
+    .verdict-pill.tie{background:var(--warn-s);color:var(--warn)}
+
+    .bar-group{display:grid;gap:10px}
+    .bar-row{display:grid;gap:4px}
+    .bar-label{display:flex;justify-content:space-between;font-size:.84rem;font-weight:600}
+    .bar-label span:last-child{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .bar-track{height:14px;background:var(--s2);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+    .bar-fill{height:100%;border-radius:999px;transition:width .2s ease}
+    .bar-fill.std{background:var(--info)}
+    .bar-fill.ab{background:var(--ac)}
+    .bar-fill.ab-slow{background:var(--err)}
+    .cost-formula{font-size:.8rem;color:var(--mu);line-height:1.45}
+
+    .limits h2{margin:0 0 8px;font-size:1.02rem}
+    .limits p{margin:0 0 10px;color:var(--mu);font-size:.88rem}
+    .limits ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:.87rem;color:var(--tx)}
+
+    @media(max-width:900px){
+      .workspace{grid-template-columns:1fr}
+      .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:480px){
+      .topbar{padding:10px 12px}
+      .shell{padding:14px 12px 44px}
+      .metrics{grid-template-columns:1fr}
+      .action-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="./">← Back to Essay</a>
+      <a class="back-link" href="../../index.html">3D Library</a>
+      <span class="badge">⚗ Interactive Lab</span>
+      <span class="title-text">The Aggregated B-Tree (abtree)</span>
+    </div>
+    <select id="theme-select" class="theme-select" aria-label="Color theme">
+      <option value="dark">Dark</option>
+      <option value="light">Light</option>
+      <option value="warm">Warm</option>
+      <option value="nordic">Nordic</option>
+      <option value="solarized">Solarized</option>
+      <option value="highContrast">High Contrast</option>
+    </select>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <h1>CLEAN / DIRTY Epoch &amp; Monoidal Range-Aggregate Sandbox</h1>
+      <p>
+        Explore how PostgreSQL's proposed <code>abtree</code> index computes range aggregates in <em>O</em>(log <em>N</em>)
+        by short-circuiting <strong>CLEAN</strong> internal downlinks, when MVCC churn forces <strong>DIRTY</strong> leaf fallbacks,
+        and where reduced fan-out makes a standard B-tree cheaper. Click any leaf page in the tree to toggle its frozen/dirty state.
+      </p>
+    </section>
+
+    <section class="presets-wrap" aria-label="Scenario presets">
+      <div class="section-label">Essay Regimes (Presets)</div>
+      <div class="presets" role="group" aria-label="Scenario presets">
+        <button type="button" class="preset-btn is-active" data-preset="frozen-historical">Frozen Historical (VACUUM FREEZE)</button>
+        <button type="button" class="preset-btn" data-preset="append-only-active">Append-Only Active Partition</button>
+        <button type="button" class="preset-btn" data-preset="heavy-oltp-churn">Heavy OLTP Churn (MVCC Fallback)</button>
+        <button type="button" class="preset-btn" data-preset="non-invertible-max">Non-Invertible Monoid (MAX)</button>
+        <button type="button" class="preset-btn" data-preset="narrow-range-penalty">Narrow Range (Fan-Out Penalty)</button>
+      </div>
+      <p id="preset-desc" class="preset-desc" aria-live="polite"></p>
+    </section>
+
+    <section class="workspace" aria-label="Interactive simulation">
+      <div class="panel">
+        <div class="section-label">Query &amp; Workload Controls</div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="rangeStart">Range Start (t₁)</label>
+            <output id="rangeStart-val" for="rangeStart">3</output>
+          </div>
+          <input id="rangeStart" type="range" min="1" max="24" step="1" value="3">
+          <span class="ctrl-hint">Lower inclusive key bound of <code>WHERE t BETWEEN t₁ AND t₂</code>.</span>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="rangeEnd">Range End (t₂)</label>
+            <output id="rangeEnd-val" for="rangeEnd">22</output>
+          </div>
+          <input id="rangeEnd" type="range" min="1" max="24" step="1" value="22">
+          <span class="ctrl-hint">Upper inclusive key bound (automatically kept ≥ t₁).</span>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="monoid">Monoid Operator (⊕)</label>
+            <output id="monoid-val" for="monoid">SUM</output>
+          </div>
+          <select id="monoid" class="ctrl-select">
+            <option value="sum">SUM — (ℤ, +, 0) [Invertible Group]</option>
+            <option value="count">COUNT — (ℕ₀, +, 0) [Invertible Group]</option>
+            <option value="max">MAX — (ℝ∪{−∞}, max, −∞) [Non-Invertible]</option>
+            <option value="min">MIN — (ℝ∪{+∞}, min, +∞) [Non-Invertible]</option>
+          </select>
+          <span class="ctrl-hint">Fixed-width integer monoid stored in every internal downlink (§1.1–1.2).</span>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="dirtyChurn">Unfrozen Leaf Churn (%)</label>
+            <output id="dirtyChurn-val" for="dirtyChurn">0%</output>
+          </div>
+          <input id="dirtyChurn" type="range" min="0" max="100" step="12.5" value="0">
+          <span class="ctrl-hint">Fraction of leaf pages with uncommitted/unfrozen writes, forcing ancestor downlinks <code>DIRTY</code> (§3.2).</span>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="scaleExp">Cost Model Scale (N rows)</label>
+            <output id="scaleExp-val" for="scaleExp">1,000,000</output>
+          </div>
+          <input id="scaleExp" type="range" min="3" max="7" step="0.5" value="6">
+          <span class="ctrl-hint">Scales the §7.2 planner cost model from 10³ to 10⁷ rows using the same range selectivity and dirty fraction.</span>
+        </div>
+
+        <div class="divider"></div>
+        <div class="section-label">Epoch &amp; Write Operations</div>
+        <div class="action-grid">
+          <button type="button" id="btn-append" class="action-btn">Append to L7</button>
+          <button type="button" id="btn-churn" class="action-btn churn">Mid-Tree Churn</button>
+          <button type="button" id="btn-freeze" class="action-btn freeze">VACUUM FREEZE</button>
+          <button type="button" id="btn-reset" class="action-btn">Reset Tree</button>
+        </div>
+        <span class="ctrl-hint" id="op-log" aria-live="polite">Ready. All 8 leaf pages are frozen (CLEAN).</span>
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-head">
+          <div class="section-label" id="stage-title">Height-3 Aggregated B-Tree Traversal (24 Tuples / 8 Leaf Pages)</div>
+          <div class="legend" aria-label="Tree node color legend">
+            <span class="legend-item"><span class="swatch clean"></span>CLEAN Fast-Path Hit</span>
+            <span class="legend-item"><span class="swatch dirty"></span>DIRTY Fallback Descent</span>
+            <span class="legend-item"><span class="swatch boundary"></span>Boundary Descent / Leaf Scan</span>
+            <span class="legend-item"><span class="swatch skipped"></span>Skipped (Out of Range / Bypassed)</span>
+          </div>
+        </div>
+
+        <div class="svg-wrap">
+          <svg id="sim-svg" viewBox="0 0 820 390" role="img" aria-label="Interactive height-3 Aggregated B-Tree diagram showing CLEAN fast-path hits, DIRTY MVCC fallbacks, and boundary leaf scans">
+            <title>Aggregated B-Tree Traversal and CLEAN/DIRTY Epoch Visualization</title>
+          </svg>
+        </div>
+
+        <div class="metrics" aria-live="polite">
+          <div class="metric">
+            <span class="metric-label">Range Aggregate</span>
+            <span class="metric-val good" id="m-result">—</span>
+            <span class="metric-sub" id="m-verify">Conservation verified</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Pages Read (abtree vs std)</span>
+            <span class="metric-val" id="m-pages">—</span>
+            <span class="metric-sub" id="m-pages-sub">Root + internal + leaf</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Rows Bypassed (CLEAN)</span>
+            <span class="metric-val good" id="m-bypassed">—</span>
+            <span class="metric-sub" id="m-scanned-sub">Leaf rows scanned</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">DIRTY Fallbacks</span>
+            <span class="metric-val" id="m-fallbacks">—</span>
+            <span class="metric-sub" id="m-fallbacks-sub">Subtrees forced to leaf</span>
+          </div>
+        </div>
+
+        <div class="algebra-note" id="algebra-note" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="cost-card" aria-labelledby="cost-heading">
+      <div class="cost-head">
+        <h2 id="cost-heading">§7.2 Optimizer Cost Model Projection (Scaled to <span id="cost-n-label">1,000,000</span> Rows)</h2>
+        <span id="cost-verdict" class="verdict-pill win">abtree faster</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>Standard B-Tree + GroupAggregate (<em>O</em>(<em>K</em>))</span>
+            <span id="cost-std-val">—</span>
+          </div>
+          <div class="bar-track"><div id="bar-std" class="bar-fill std" style="width:100%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>Aggregated B-Tree (<code>abtree</code>: CLEAN fast-path + DIRTY fallback + fan-out overhead)</span>
+            <span id="cost-ab-val">—</span>
+          </div>
+          <div class="bar-track"><div id="bar-ab" class="bar-fill ab" style="width:10%"></div></div>
+        </div>
+      </div>
+      <div class="cost-formula" id="cost-detail"></div>
+    </section>
+
+    <section class="limits" aria-labelledby="limits-heading">
+      <h2 id="limits-heading">What This Toy Model Leaves Out</h2>
+      <p>
+        This sandbox is a conceptual lens on the essay's mechanism—not a PostgreSQL benchmark or formal proof.
+        Key simplifications and omitted dynamics:
+      </p>
+      <ul>
+        <li><strong>Toy fan-out &amp; page geometry:</strong> Uses a fixed 3-level tree (24–26 tuples across 8 leaf pages, 3–5 tuples/page) rather than 8 KB PostgreSQL pages holding 200–400 tuples with intra-page Fenwick/prefix arrays (§2.1, §2.5). For clickability, leaf-level <code>CLEAN</code>/<code>DIRTY</code> badges appear inside leaf headers even though <code>abtree</code> stores those flags on the parent's internal downlink tuples (§2.4).</li>
+        <li><strong>Static topology (no concurrent Lehman-Yao splits or latching):</strong> Appending to <code>L7</code> adds up to 2 tuples without triggering page splits, so the lab does not simulate concurrent readers chasing <code>abto_next</code> right-links during splits (§4.3), <code>ConditionalLockBuffer</code> contention, or backend-private delta batching (§4.2).</li>
+        <li><strong>Binary MVCC abstraction &amp; no heap-fetch I/O:</strong> Represents MVCC visibility as a boolean <code>CLEAN</code>/<code>DIRTY</code> flag rather than real <code>xmin</code>/<code>xmax</code> snapshots, and prices both standard and <code>DIRTY</code> fallback scans as sequential leaf reads without random heap-page fetches for unfrozen tuples (§3.1–3.2).</li>
+        <li><strong>Read-only, unmeasured cost model:</strong> The §7.2 projection compares query-time read cost using PostgreSQL default planner constants (<code>random_page_cost = 4.0</code>, <code>cpu_tuple_cost = 0.01</code>, <code>cpu_operator_cost = 0.0025</code>) and a stylized 20% fan-out penalty (<em>B</em><sub>ab</sub> = 240 vs. <em>B</em><sub>std</sub> = 300). It does not amortize write-path delta propagation, Generic WAL <code>full_page_writes</code> amplification (§5.2), or periodic <code>VACUUM FREEZE</code> I/O (§9.1); all performance figures remain unmeasured hypotheses.</li>
+        <li><strong>No numeric representation hazards:</strong> Operates strictly on small exact integers and does not demonstrate IEEE-754 floating-point non-associativity or variable-length <code>NUMERIC</code> tuple relocation cascades (§1.2).</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      // Theme sync
+      const themeSel = document.getElementById('theme-select');
+      const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      if ([...themeSel.options].some((o) => o.value === curTheme)) themeSel.value = curTheme;
+      themeSel.addEventListener('change', () => {
+        document.documentElement.setAttribute('data-theme', themeSel.value);
+        try { localStorage.setItem('cognotik:theme', themeSel.value); } catch (_) {}
+      });
+
+      // Base deterministic ledger dataset: 24 tuples across 8 leaf pages (3 tuples each)
+      const BASE_VALUES = [
+        120, 85, 240,   // L0: t=1..3
+        60, 195, 310,   // L1: t=4..6
+        45, 150, 275,   // L2: t=7..9
+        90, 180, 420,   // L3: t=10..12
+        65, 210, 130,   // L4: t=13..15
+        340, 75, 260,   // L5: t=16..18
+        110, 185, 390,  // L6: t=19..21
+        95, 160, 225    // L7: t=22..24
+      ];
+
+      // Deterministic churn order (mid-tree first, then spreading outward)
+      const CHURN_ORDER = [7, 3, 5, 2, 6, 1, 4, 0];
+
+      const MONOIDS = {
+        sum:   { name: 'SUM',   short: 'Σ',   id: 0,         invertible: true,  op: (a, b) => a + b,          fromVal: (v) => v, fmt: (v) => v.toLocaleString() },
+        count: { name: 'COUNT', short: 'n',   id: 0,         invertible: true,  op: (a, b) => a + b,          fromVal: () => 1,  fmt: (v) => v.toLocaleString() + ' rows' },
+        max:   { name: 'MAX',   short: 'max', id: -Infinity, invertible: false, op: (a, b) => Math.max(a, b), fromVal: (v) => v, fmt: (v) => v === -Infinity ? 'NULL' : v.toLocaleString() },
+        min:   { name: 'MIN',   short: 'min', id: Infinity,  invertible: false, op: (a, b) => Math.min(a, b), fromVal: (v) => v, fmt: (v) => v === Infinity ? 'NULL' : v.toLocaleString() }
+      };
+
+      const PRESETS = {
+        'frozen-historical': {
+          desc: 'All historical partitions have completed VACUUM FREEZE: every internal downlink is CLEAN, so interior subtrees short-circuit in O(1) and only the two boundary leaves are scanned (§3.2–3.3).',
+          rangeStart: 3, rangeEnd: 22, monoid: 'sum', dirtyLeaves: [], scaleExp: 6
+        },
+        'append-only-active': {
+          desc: 'Active append-only partition: recent inserts touch only the rightmost leaf (L7), flagging the rightmost spine DIRTY while historical left subtrees remain CLEAN and fast-path eligible (§3.3, §5.2).',
+          rangeStart: 3, rangeEnd: 24, monoid: 'sum', dirtyLeaves: [7], scaleExp: 5
+        },
+        'heavy-oltp-churn': {
+          desc: 'Non-append-only OLTP churn: scattered writes mark nearly every downlink DIRTY, forcing MVCC leaf fallback across the range and degrading cost to O(K) plus reduced fan-out overhead (§9.2).',
+          rangeStart: 3, rangeEnd: 22, monoid: 'sum', dirtyLeaves: [1, 2, 3, 4, 5, 6, 7], scaleExp: 5
+        },
+        'non-invertible-max': {
+          desc: 'Non-invertible monoid (MAX): PrefixAgg(t₂) ⊖ PrefixAgg(t₁⁻) is undefined, so abtree evaluates the range via canonical segment-tree decomposition over CLEAN sibling subtrees (§1.1).',
+          rangeStart: 5, rangeEnd: 20, monoid: 'max', dirtyLeaves: [], scaleExp: 6
+        },
+        'narrow-range-penalty': {
+          desc: 'Where abtree loses: on a tiny range (K small) touching a single leaf, reduced internal fan-out from embedded monoid accumulators makes abtree slightly more expensive than a standard B-tree (§9.1–9.2).',
+          rangeStart: 10, rangeEnd: 11, monoid: 'sum', dirtyLeaves: [3], scaleExp: 3.5
+        }
+      };
+
+      const APPEND_POOL = [175, 290];
+      const state = {
+        values: BASE_VALUES.slice(),
+        dirtyLeaves: new Set(),
+        rangeStart: 3,
+        rangeEnd: 22,
+        monoid: 'sum',
+        scaleExp: 6,
+        activePreset: 'frozen-historical',
+        appendCount: 0,
+        refocusLeafIdx: null,
+        log: 'Loaded Frozen Historical preset: all 8 leaf pages are ALL_FROZEN (CLEAN).'
+      };
+
+      // DOM elements
+      const elStart = document.getElementById('rangeStart');
+      const elEnd = document.getElementById('rangeEnd');
+      const elMonoid = document.getElementById('monoid');
+      const elChurn = document.getElementById('dirtyChurn');
+      const elScale = document.getElementById('scaleExp');
+      const outStart = document.getElementById('rangeStart-val');
+      const outEnd = document.getElementById('rangeEnd-val');
+      const outMonoid = document.getElementById('monoid-val');
+      const outChurn = document.getElementById('dirtyChurn-val');
+      const outScale = document.getElementById('scaleExp-val');
+      const elPresetDesc = document.getElementById('preset-desc');
+      const elOpLog = document.getElementById('op-log');
+      const svg = document.getElementById('sim-svg');
+
+      function buildTree() {
+        const M = MONOIDS[state.monoid];
+        const leaves = [];
+        for (let i = 0; i < 8; i++) {
+          const items = [];
+          let agg = M.id;
+          const startIdx = i * 3;
+          const endIdx = i === 7 ? state.values.length : startIdx + 3;
+          for (let idx = startIdx; idx < endIdx; idx++) {
+            const key = idx + 1;
+            const val = state.values[idx];
+            items.push({ key, val });
+            agg = M.op(agg, M.fromVal(val));
+          }
+          leaves.push({
+            id: `L${i}`,
+            index: i,
+            minKey: items[0].key,
+            maxKey: items[items.length - 1].key,
+            items,
+            agg,
+            count: items.length,
+            dirty: state.dirtyLeaves.has(i)
+          });
+        }
+
+        const internals = [0, 1].map((g) => {
+          const children = leaves.slice(g * 4, g * 4 + 4);
+          let agg = M.id;
+          let count = 0;
+          let dirty = false;
+          for (const c of children) {
+            agg = M.op(agg, c.agg);
+            count += c.count;
+            if (c.dirty) dirty = true;
+          }
+          return {
+            id: `I${g}`,
+            index: g,
+            minKey: children[0].minKey,
+            maxKey: children[children.length - 1].maxKey,
+            children,
+            agg,
+            count,
+            dirty
+          };
+        });
+
+        let rootAgg = M.id;
+        let rootCount = 0;
+        let rootDirty = false;
+        for (const c of internals) {
+          rootAgg = M.op(rootAgg, c.agg);
+          rootCount += c.count;
+          if (c.dirty) rootDirty = true;
+        }
+        const root = {
+          id: 'R0',
+          minKey: 1,
+          maxKey: state.values.length,
+          children: internals,
+          agg: rootAgg,
+          count: rootCount,
+          dirty: rootDirty
+        };
+        return { root, internals, leaves };
+      }
+
+      function evaluateRange(tree, t1, t2) {
+        const M = MONOIDS[state.monoid];
+        let acc = M.id;
+        let pagesRead = 1; // Root page R0 is always read
+        let cleanHits = 0;
+        let dirtyFallbacks = 0;
+        let rowsBypassed = 0;
+        let rowsScanned = 0;
+        const terms = [];
+
+        // Status maps for rendering: 'clean-hit' | 'dirty-fallback' | 'boundary' | 'skipped' | 'bypassed'
+        const nodeStatus = { R0: 'boundary' };
+        const edgeStatus = {};
+
+        for (const I of tree.internals) {
+          const eKey = `R0-${I.id}`;
+          if (I.maxKey < t1 || I.minKey > t2) {
+            nodeStatus[I.id] = 'skipped';
+            edgeStatus[eKey] = 'skipped';
+            for (const L of I.children) {
+              nodeStatus[L.id] = 'skipped';
+              edgeStatus[`${I.id}-${L.id}`] = 'skipped';
+            }
+            continue;
+          }
+
+          const fullyInside = I.minKey >= t1 && I.maxKey <= t2;
+          if (fullyInside && !I.dirty) {
+            // CLEAN fast-path at level 1! Bypass I and all 4 leaves beneath it
+            acc = M.op(acc, I.agg);
+            cleanHits++;
+            rowsBypassed += I.count;
+            terms.push(`${I.id}[CLEAN]=${M.fmt(I.agg)}`);
+            nodeStatus[I.id] = 'clean-hit';
+            edgeStatus[eKey] = 'clean-hit';
+            for (const L of I.children) {
+              nodeStatus[L.id] = 'bypassed';
+              edgeStatus[`${I.id}-${L.id}`] = 'bypassed';
+            }
+            continue;
+          }
+
+          // Must read internal page I
+          pagesRead++;
+          if (fullyInside && I.dirty) {
+            dirtyFallbacks++;
+            nodeStatus[I.id] = 'dirty-fallback';
+            edgeStatus[eKey] = 'dirty-fallback';
+          } else {
+            nodeStatus[I.id] = 'boundary';
+            edgeStatus[eKey] = 'boundary';
+          }
+
+          // Inspect downlinks from I to its 4 leaf pages
+          for (const L of I.children) {
+            const leKey = `${I.id}-${L.id}`;
+            if (L.maxKey < t1 || L.minKey > t2) {
+              nodeStatus[L.id] = 'skipped';
+              edgeStatus[leKey] = 'skipped';
+              continue;
+            }
+            const leafInside = L.minKey >= t1 && L.maxKey <= t2;
+            if (leafInside && !L.dirty) {
+              // CLEAN downlink to leaf L: short-circuit without reading leaf page!
+              acc = M.op(acc, L.agg);
+              cleanHits++;
+              rowsBypassed += L.count;
+              terms.push(`${L.id}[CLEAN]=${M.fmt(L.agg)}`);
+              nodeStatus[L.id] = 'clean-hit';
+              edgeStatus[leKey] = 'clean-hit';
+              continue;
+            }
+
+            // Must read leaf page L and scan matching tuples under MVCC snapshot
+            pagesRead++;
+            if (leafInside && L.dirty) {
+              dirtyFallbacks++;
+              nodeStatus[L.id] = 'dirty-fallback';
+              edgeStatus[leKey] = 'dirty-fallback';
+            } else {
+              nodeStatus[L.id] = 'boundary';
+              edgeStatus[leKey] = 'boundary';
+            }
+
+            let leafMatchCount = 0;
+            let leafPartAgg = M.id;
+            for (const item of L.items) {
+              if (item.key >= t1 && item.key <= t2) {
+                acc = M.op(acc, M.fromVal(item.val));
+                leafPartAgg = M.op(leafPartAgg, M.fromVal(item.val));
+                rowsScanned++;
+                leafMatchCount++;
+              }
+            }
+            if (leafMatchCount > 0) {
+              terms.push(`${L.id}[${L.dirty ? 'DIRTY' : 'EDGE'}]=${M.fmt(leafPartAgg)}`);
+            }
+          }
+        }
+
+        // Brute-force verification over raw leaf items
+        let brute = M.id;
+        let stdLeafPages = 0;
+        for (const L of tree.leaves) {
+          if (L.maxKey >= t1 && L.minKey <= t2) stdLeafPages++;
+          for (const item of L.items) {
+            if (item.key >= t1 && item.key <= t2) {
+              brute = M.op(brute, M.fromVal(item.val));
+            }
+          }
+        }
+        // Standard B-tree: root (1) + 1 internal descent + all overlapping leaf pages
+        const stdPagesRead = 2 + stdLeafPages;
+
+        return {
+          result: acc,
+          verified: acc === brute,
+          pagesRead,
+          stdPagesRead,
+          cleanHits,
+          dirtyFallbacks,
+          rowsBypassed,
+          rowsScanned,
+          terms,
+          nodeStatus,
+          edgeStatus
+        };
+      }
+
+      function computeScaledCost(tree, t1, t2) {
+        const N = Math.round(Math.pow(10, state.scaleExp));
+        const totalTuples = state.values.length;
+        const selectivity = (t2 - t1 + 1) / totalTuples;
+        const K = Math.max(1, Math.round(N * selectivity));
+
+        // PostgreSQL default cost constants (§7.2)
+        const randomPageCost = 4.0;
+        const seqPageCost = 1.0;
+        const cpuTupleCost = 0.01;
+        const cpuOpCost = 0.0025;
+
+        // Standard nbtree fan-out (~300) vs abtree reduced fan-out (~240 due to subtree_agg + count + flags)
+        const B_std = 300;
+        const B_ab = 240;
+        const h_std = Math.max(2, Math.ceil(Math.log(N) / Math.log(B_std)));
+        const h_ab = Math.max(2, Math.ceil(Math.log(N) / Math.log(B_ab)));
+
+        // Standard B-tree IndexScan + GroupAggregate: O(K)
+        const stdLeafPages = Math.max(1, Math.ceil(K / B_std));
+        const costStd = (h_std * randomPageCost) + (stdLeafPages * seqPageCost) + (K * (cpuTupleCost + cpuOpCost));
+
+        // Fraction of INTERIOR (fully contained) leaves that are DIRTY — boundary leaves are always scanned
+        let interiorLeaves = 0;
+        let dirtyInterior = 0;
+        for (const L of tree.leaves) {
+          if (L.minKey >= t1 && L.maxKey <= t2) {
+            interiorLeaves++;
+            if (L.dirty) dirtyInterior++;
+          }
+        }
+        const dirtyRatio = interiorLeaves > 0 ? dirtyInterior / interiorLeaves : 0;
+
+        // Boundary tuples on the edge leaf pages (bounded by K); single-point range descends one path
+        const boundaryPaths = t1 === t2 ? 1 : 2;
+        const K_boundary = Math.min(K, boundaryPaths * Math.round(B_ab / 2));
+        const K_interior = Math.max(0, K - K_boundary);
+        const K_dirty = Math.round(K_interior * dirtyRatio);
+        const dirtyLeafPages = Math.ceil(K_dirty / B_ab);
+
+        // §7.2 equation + dirty fallback leaf scan cost (with reduced fan-out B_ab)
+        const baseAbCost = (boundaryPaths * h_ab * randomPageCost) + (boundaryPaths * h_ab * B_ab * cpuOpCost) + (K_boundary * (cpuTupleCost + cpuOpCost));
+        const dirtyFallbackCost = (dirtyLeafPages * seqPageCost) + (K_dirty * (cpuTupleCost + cpuOpCost));
+        const costAb = baseAbCost + dirtyFallbackCost;
+
+        return { N, K, h_std, h_ab, B_std, B_ab, dirtyRatio, interiorLeaves, costStd, costAb };
+      }
+
+      function svgEl(tag, attrs = {}, text = null) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+        if (text !== null) el.textContent = text;
+        return el;
+      }
+
+      function statusColors(st) {
+        switch (st) {
+          case 'clean-hit':      return { stroke: 'var(--ac)',   fill: 'var(--ac-s)',   text: 'var(--ac)' };
+          case 'dirty-fallback': return { stroke: 'var(--warn)', fill: 'var(--warn-s)', text: 'var(--warn)' };
+          case 'boundary':       return { stroke: 'var(--info)', fill: 'var(--info-s)', text: 'var(--info)' };
+          case 'bypassed':       return { stroke: 'var(--bd)',   fill: 'var(--s1)',     text: 'var(--mu)', dash: '4 3', opacity: '0.52' };
+          default:               return { stroke: 'var(--bd)',   fill: 'var(--node-bg)',text: 'var(--mu)', opacity: '0.68' };
+        }
+      }
+
+      function renderSVG(tree, evalRes) {
+        const M = MONOIDS[state.monoid];
+        svg.innerHTML = '';
+        svg.appendChild(svgEl('title', {}, 'Aggregated B-Tree Traversal and CLEAN/DIRTY Epoch Visualization'));
+
+        // Layout coordinates
+        const rootPos = { x: 310, y: 18, w: 200, h: 64 };
+        const intPos = [
+          { x: 105, y: 132, w: 200, h: 68 },
+          { x: 515, y: 132, w: 200, h: 68 }
+        ];
+        const leafW = 92;
+        const leafH = 114;
+        const leafGap = 9;
+        const leafStartX = 12;
+        const leafY = 248;
+        const leafPos = [];
+        for (let i = 0; i < 8; i++) {
+          leafPos.push({ x: leafStartX + i * (leafW + leafGap), y: leafY, w: leafW, h: leafH });
+        }
+
+        // Helper to map a key (1..state.values.length) to its leaf index & fractional x
+        const keyToLeaf = (k) => Math.min(7, Math.floor((k - 1) / 3));
+        const startLeaf = tree.leaves[keyToLeaf(state.rangeStart)];
+        const endLeaf = tree.leaves[keyToLeaf(state.rangeEnd)];
+        const startSlot = state.rangeStart - startLeaf.minKey;
+        const endSlot = state.rangeEnd - endLeaf.minKey;
+        const rangeX1 = leafPos[startLeaf.index].x + (startSlot / startLeaf.items.length) * leafW;
+        const rangeX2 = leafPos[endLeaf.index].x + ((endSlot + 1) / endLeaf.items.length) * leafW;
+        const labelX = Math.max(92, Math.min(728, (rangeX1 + rangeX2) / 2));
+
+        svg.appendChild(svgEl('rect', {
+          x: rangeX1, y: leafY + leafH + 8, width: Math.max(8, rangeX2 - rangeX1), height: 7,
+          rx: 3.5, fill: 'var(--info)'
+        }));
+        svg.appendChild(svgEl('text', {
+          x: labelX, y: leafY + leafH + 28,
+          'text-anchor': 'middle', fill: 'var(--info)', 'font-size': 11.5, 'font-weight': 700
+        }, `Query Range [t₁=${state.rangeStart}, t₂=${state.rangeEnd}]`));
+
+        // Draw edges: Root -> Internals
+        tree.internals.forEach((I, idx) => {
+          const p = intPos[idx];
+          const st = evalRes.edgeStatus[`R0-${I.id}`];
+          const c = statusColors(st);
+          const x1 = rootPos.x + (idx === 0 ? rootPos.w * 0.3 : rootPos.w * 0.7);
+          const y1 = rootPos.y + rootPos.h;
+          const x2 = p.x + p.w / 2;
+          const y2 = p.y;
+          svg.appendChild(svgEl('line', {
+            x1, y1, x2, y2,
+            stroke: c.stroke,
+            'stroke-width': st === 'skipped' ? 1.5 : 2.8,
+            'stroke-dasharray': c.dash || ''
+          }));
+          // Downlink pill on edge midpoint
+          const mx = (x1 + x2) / 2;
+          const my = (y1 + y2) / 2;
+          const flagText = I.dirty ? 'DIRTY' : 'CLEAN';
+          const pillFill = I.dirty ? 'var(--warn-s)' : 'var(--ac-s)';
+          const pillStroke = I.dirty ? 'var(--warn)' : 'var(--ac)';
+          svg.appendChild(svgEl('rect', {
+            x: mx - 26, y: my - 9, width: 52, height: 18, rx: 9,
+            fill: 'var(--s1)', stroke: pillStroke, 'stroke-width': 1.2
+          }));
+          svg.appendChild(svgEl('rect', {
+            x: mx - 26, y: my - 9, width: 52, height: 18, rx: 9,
+            fill: pillFill
+          }));
+          svg.appendChild(svgEl('text', {
+            x: mx, y: my + 3.5, 'text-anchor': 'middle',
+            fill: pillStroke, 'font-size': 9.5, 'font-weight': 700
+          }, flagText));
+        });
+
+        // Draw edges: Internals -> Leaves
+        tree.internals.forEach((I, g) => {
+          const ip = intPos[g];
+          I.children.forEach((L, j) => {
+            const lp = leafPos[L.index];
+            const st = evalRes.edgeStatus[`${I.id}-${L.id}`];
+            const c = statusColors(st);
+            const x1 = ip.x + ((j + 0.5) / 4) * ip.w;
+            const y1 = ip.y + ip.h;
+            const x2 = lp.x + lp.w / 2;
+            const y2 = lp.y;
+            svg.appendChild(svgEl('line', {
+              x1, y1, x2, y2,
+              stroke: c.stroke,
+              'stroke-width': (st === 'skipped' || st === 'bypassed') ? 1.3 : 2.5,
+              'stroke-dasharray': c.dash || '',
+              opacity: c.opacity || '1'
+            }));
+          });
+        });
+
+        // Draw Root Node
+        {
+          const c = statusColors(evalRes.nodeStatus.R0);
+          const g = svgEl('g');
+          g.appendChild(svgEl('rect', {
+            x: rootPos.x, y: rootPos.y, width: rootPos.w, height: rootPos.h, rx: 9,
+            fill: 'var(--node-bg)', stroke: c.stroke, 'stroke-width': 2
+          }));
+          g.appendChild(svgEl('text', {
+            x: rootPos.x + 12, y: rootPos.y + 20, fill: 'var(--tx)', 'font-size': 12, 'font-weight': 700
+          }, 'Root Page (R0)'));
+          g.appendChild(svgEl('text', {
+            x: rootPos.x + rootPos.w - 12, y: rootPos.y + 20, 'text-anchor': 'end',
+            fill: 'var(--mu)', 'font-size': 10.5
+          }, `keys 1..${tree.root.maxKey}`));
+          g.appendChild(svgEl('text', {
+            x: rootPos.x + 12, y: rootPos.y + 40, fill: 'var(--ac)', 'font-size': 11.5, 'font-weight': 700,
+            'font-family': 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'
+          }, `${M.name} = ${M.fmt(tree.root.agg)}`));
+          g.appendChild(svgEl('text', {
+            x: rootPos.x + 12, y: rootPos.y + 55, fill: 'var(--mu)', 'font-size': 10
+          }, `h = 3 · ${tree.root.dirty ? 'has DIRTY child' : 'all subtrees CLEAN'}`));
+          svg.appendChild(g);
+        }
+
+        // Draw Internal Nodes
+        tree.internals.forEach((I, idx) => {
+          const p = intPos[idx];
+          const st = evalRes.nodeStatus[I.id];
+          const c = statusColors(st);
+          const g = svgEl('g', { opacity: c.opacity || '1' });
+          g.appendChild(svgEl('rect', {
+            x: p.x, y: p.y, width: p.w, height: p.h, rx: 9,
+            fill: st === 'clean-hit' ? c.fill : 'var(--node-bg)',
+            stroke: c.stroke, 'stroke-width': st === 'skipped' ? 1.4 : 2.2
+          }));
+          g.appendChild(svgEl('text', {
+            x: p.x + 11, y: p.y + 20, fill: 'var(--tx)', 'font-size': 12, 'font-weight': 700
+          }, `Internal ${I.id}`));
+          g.appendChild(svgEl('text', {
+            x: p.x + p.w - 11, y: p.y + 20, 'text-anchor': 'end',
+            fill: 'var(--mu)', 'font-size': 10.5
+          }, `keys ${I.minKey}..${I.maxKey}`));
+          g.appendChild(svgEl('text', {
+            x: p.x + 11, y: p.y + 40, fill: st === 'clean-hit' ? 'var(--ac)' : 'var(--tx)',
+            'font-size': 11.5, 'font-weight': 700,
+            'font-family': 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'
+          }, `agg: ${M.fmt(I.agg)}`));
+          const tag = st === 'clean-hit'
+            ? '⚡ O(1) FAST-PATH HIT'
+            : st === 'dirty-fallback'
+              ? '⚠ DIRTY → DESCEND'
+              : st === 'boundary'
+                ? '↘ BOUNDARY DESCENT'
+                : 'skipped';
+          g.appendChild(svgEl('text', {
+            x: p.x + 11, y: p.y + 57, fill: c.text, 'font-size': 10, 'font-weight': 700
+          }, tag));
+          svg.appendChild(g);
+        });
+
+        // Draw Leaf Pages (clickable to toggle CLEAN/DIRTY)
+        tree.leaves.forEach((L) => {
+          const p = leafPos[L.index];
+          const st = evalRes.nodeStatus[L.id];
+          const c = statusColors(st);
+          const g = svgEl('g', {
+            class: 'leaf-clickable',
+            tabindex: '0',
+            role: 'button',
+            'data-leaf-idx': L.index,
+            'aria-label': `Leaf ${L.id}, keys ${L.minKey} to ${L.maxKey}, ${L.dirty ? 'DIRTY' : 'CLEAN'}. Click to toggle.`,
+            opacity: c.opacity || '1'
+          });
+
+          const toggleLeaf = (fromKeyboard) => {
+            if (state.dirtyLeaves.has(L.index)) {
+              state.dirtyLeaves.delete(L.index);
+              state.log = `Marked leaf ${L.id} ALL_FROZEN (CLEAN).`;
+            } else {
+              state.dirtyLeaves.add(L.index);
+              state.log = `Marked leaf ${L.id} DIRTY (propagated to ancestor downlinks).`;
+            }
+            state.activePreset = null;
+            state.refocusLeafIdx = fromKeyboard ? L.index : null;
+            render();
+          };
+          g.addEventListener('click', () => toggleLeaf(false));
+          g.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleLeaf(true); }
+          });
+
+          g.appendChild(svgEl('rect', {
+            x: p.x, y: p.y, width: p.w, height: p.h, rx: 8,
+            fill: st === 'clean-hit' ? c.fill : 'var(--node-bg)',
+            stroke: c.stroke,
+            'stroke-width': (st === 'skipped' || st === 'bypassed') ? 1.3 : 2.1,
+            'stroke-dasharray': c.dash || ''
+          }));
+
+          // Header row: L0 + CLEAN/DIRTY status
+          g.appendChild(svgEl('text', {
+            x: p.x + 8, y: p.y + 16, fill: 'var(--tx)', 'font-size': 11, 'font-weight': 700
+          }, L.id));
+          g.appendChild(svgEl('text', {
+            x: p.x + p.w - 8, y: p.y + 16, 'text-anchor': 'end',
+            fill: L.dirty ? 'var(--warn)' : 'var(--ac)', 'font-size': 9.2, 'font-weight': 700
+          }, L.dirty ? 'DIRTY' : 'CLEAN'));
+
+          // Page aggregate (monoid-aware prefix)
+          g.appendChild(svgEl('text', {
+            x: p.x + 8, y: p.y + 30, fill: 'var(--mu)', 'font-size': 9.5,
+            'font-family': 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'
+          }, `${M.short}=${L.agg}`));
+
+          // Individual tuples inside leaf (compact when L7 has appended rows)
+          const rowStep = L.items.length > 3 ? Math.floor(74 / L.items.length) : 20;
+          const rowH = Math.max(12, rowStep - 3);
+          L.items.forEach((item, k) => {
+            const inRange = item.key >= state.rangeStart && item.key <= state.rangeEnd;
+            const scanned = inRange && (st === 'boundary' || st === 'dirty-fallback');
+            const ty = p.y + 37 + k * rowStep;
+            g.appendChild(svgEl('rect', {
+              x: p.x + 6, y: ty, width: p.w - 12, height: rowH, rx: 3,
+              fill: scanned ? 'var(--info-s)' : inRange ? 'var(--ac-s)' : 'var(--s2)',
+              stroke: scanned ? 'var(--info)' : inRange ? 'var(--ac)' : 'transparent',
+              'stroke-width': 0.9
+            }));
+            g.appendChild(svgEl('text', {
+              x: p.x + 10, y: ty + rowH - 3.5,
+              fill: inRange ? 'var(--tx)' : 'var(--mu)',
+              'font-size': L.items.length > 3 ? 8.6 : 9.4,
+              'font-family': 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'
+            }, `t${item.key}:${item.val}`));
+          });
+
+          svg.appendChild(g);
+        });
+
+        if (state.refocusLeafIdx !== null) {
+          const target = svg.querySelector(`[data-leaf-idx="${state.refocusLeafIdx}"]`);
+          state.refocusLeafIdx = null;
+          if (target) target.focus();
+        }
+      }
+
+      function render() {
+        const maxKey = state.values.length;
+        elStart.max = maxKey;
+        elEnd.max = maxKey;
+        if (state.rangeStart > maxKey) state.rangeStart = maxKey;
+        if (state.rangeEnd > maxKey) state.rangeEnd = maxKey;
+        if (state.rangeEnd < state.rangeStart) state.rangeEnd = state.rangeStart;
+
+        document.getElementById('stage-title').textContent =
+          `Height-3 Aggregated B-Tree Traversal (${maxKey} Tuples / 8 Leaf Pages)`;
+
+        // Sync inputs & readouts
+        elStart.value = state.rangeStart;
+        elEnd.value = state.rangeEnd;
+        elMonoid.value = state.monoid;
+        const churnPct = (state.dirtyLeaves.size / 8) * 100;
+        elChurn.value = churnPct;
+        elScale.value = state.scaleExp;
+
+        outStart.textContent = `t = ${state.rangeStart}`;
+        outEnd.textContent = `t = ${state.rangeEnd}`;
+        outMonoid.textContent = MONOIDS[state.monoid].name;
+        outChurn.textContent = `${churnPct.toFixed(churnPct % 1 === 0 ? 0 : 1)}% (${state.dirtyLeaves.size}/8)`;
+        const N = Math.round(Math.pow(10, state.scaleExp));
+        outScale.textContent = N.toLocaleString();
+        elOpLog.textContent = state.log;
+
+        // Preset buttons active state
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.preset === state.activePreset);
+        });
+        elPresetDesc.textContent = state.activePreset
+          ? PRESETS[state.activePreset].desc
+          : 'Custom configuration — adjust sliders or click any leaf page to test CLEAN/DIRTY transitions.';
+
+        const tree = buildTree();
+        const ev = evaluateRange(tree, state.rangeStart, state.rangeEnd);
+        renderSVG(tree, ev);
+
+        // Metrics
+        const M = MONOIDS[state.monoid];
+        document.getElementById('m-result').textContent = M.fmt(ev.result);
+        document.getElementById('m-verify').textContent = ev.verified
+          ? 'Conservation invariant verified ✓'
+          : 'Mismatch detected!';
+
+        const pagesEl = document.getElementById('m-pages');
+        pagesEl.textContent = `${ev.pagesRead} vs ${ev.stdPagesRead}`;
+        pagesEl.className = 'metric-val ' + (ev.pagesRead < ev.stdPagesRead ? 'good' : ev.pagesRead > ev.stdPagesRead ? 'warn' : '');
+        document.getElementById('m-pages-sub').textContent = `${ev.cleanHits} CLEAN fast-path hit(s)`;
+
+        const bypEl = document.getElementById('m-bypassed');
+        bypEl.textContent = `${ev.rowsBypassed} / ${ev.rowsBypassed + ev.rowsScanned}`;
+        bypEl.className = 'metric-val ' + (ev.rowsBypassed > 0 ? 'good' : ev.dirtyFallbacks > 0 ? 'warn' : '');
+        document.getElementById('m-scanned-sub').textContent = `${ev.rowsScanned} leaf row(s) MVCC-scanned`;
+
+        const fbEl = document.getElementById('m-fallbacks');
+        fbEl.textContent = String(ev.dirtyFallbacks);
+        fbEl.className = 'metric-val ' + (ev.dirtyFallbacks > 0 ? 'warn' : 'good');
+        document.getElementById('m-fallbacks-sub').textContent = ev.dirtyFallbacks > 0
+          ? 'Forced descent on DIRTY downlinks'
+          : 'Zero MVCC fallbacks';
+
+        // Algebra note
+        const algEl = document.getElementById('algebra-note');
+        const termsStr = ev.terms.length ? ev.terms.join(' ⊕ ') : '∅';
+        if (M.invertible) {
+          algEl.innerHTML =
+            `<strong>Invertible Abelian Group (${M.name}):</strong> Supports both two-prefix subtraction ` +
+            `<code>PrefixAgg(t₂) ⊖ PrefixAgg(t₁⁻)</code> and canonical subtree accumulation. ` +
+            `Active decomposition: <code>${termsStr}</code>.`;
+        } else {
+          algEl.innerHTML =
+            `<strong>Non-Invertible Monoid (${M.name}):</strong> No inverse <code>⊖</code> exists, so prefix subtraction is invalid. ` +
+            `Evaluated via <strong>canonical segment-tree decomposition</strong> (§1.1): <code>${termsStr}</code>.`;
+        }
+
+        // §7.2 Scaled Optimizer Cost Projection
+        const cost = computeScaledCost(tree, state.rangeStart, state.rangeEnd);
+        document.getElementById('cost-n-label').textContent = cost.N.toLocaleString();
+        document.getElementById('cost-std-val').textContent = `${Math.round(cost.costStd).toLocaleString()} units`;
+        document.getElementById('cost-ab-val').textContent = `${Math.round(cost.costAb).toLocaleString()} units`;
+
+        const maxCost = Math.max(cost.costStd, cost.costAb, 1);
+        document.getElementById('bar-std').style.width = `${Math.max(2, (cost.costStd / maxCost) * 100)}%`;
+        const abBar = document.getElementById('bar-ab');
+        abBar.style.width = `${Math.max(2, (cost.costAb / maxCost) * 100)}%`;
+
+        const ratio = cost.costStd / Math.max(cost.costAb, 0.01);
+        const verdictEl = document.getElementById('cost-verdict');
+        if (ratio >= 1.15) {
+          verdictEl.textContent = `abtree ~${ratio >= 10 ? Math.round(ratio).toLocaleString() : ratio.toFixed(1)}× cheaper`;
+          verdictEl.className = 'verdict-pill win';
+          abBar.className = 'bar-fill ab';
+        } else if (ratio <= 0.95) {
+          verdictEl.textContent = `Standard B-Tree ${(1 / ratio).toFixed(2)}× cheaper`;
+          verdictEl.className = 'verdict-pill lose';
+          abBar.className = 'bar-fill ab-slow';
+        } else {
+          verdictEl.textContent = 'Roughly break-even';
+          verdictEl.className = 'verdict-pill tie';
+          abBar.className = 'bar-fill ab';
+        }
+
+        document.getElementById('cost-detail').textContent =
+          `Range matches K ≈ ${cost.K.toLocaleString()} rows (${((cost.K / cost.N) * 100).toFixed(1)}% of partition); ` +
+          `tree heights h_std = ${cost.h_std} (B=${cost.B_std}) vs h_ab = ${cost.h_ab} (B=${cost.B_ab}); ` +
+          (cost.interiorLeaves > 0
+            ? `${Math.round(cost.dirtyRatio * 100)}% of interior subtrees DIRTY.`
+            : 'no interior subtrees (boundary-only range).');
+      }
+
+      // Event bindings
+      elStart.addEventListener('input', () => {
+        state.rangeStart = Number(elStart.value);
+        if (state.rangeEnd < state.rangeStart) state.rangeEnd = state.rangeStart;
+        state.activePreset = null;
+        render();
+      });
+      elEnd.addEventListener('input', () => {
+        state.rangeEnd = Number(elEnd.value);
+        if (state.rangeStart > state.rangeEnd) state.rangeStart = state.rangeEnd;
+        state.activePreset = null;
+        render();
+      });
+      elMonoid.addEventListener('change', () => {
+        state.monoid = elMonoid.value;
+        state.activePreset = null;
+        render();
+      });
+      elChurn.addEventListener('input', () => {
+        const count = Math.round((Number(elChurn.value) / 100) * 8);
+        state.dirtyLeaves = new Set(CHURN_ORDER.slice(0, count));
+        state.activePreset = null;
+        state.log = count === 0
+          ? 'All 8 leaf pages are CLEAN (frozen).'
+          : `${count} of 8 leaf pages marked DIRTY; ancestor downlinks require MVCC fallback.`;
+        render();
+      });
+      elScale.addEventListener('input', () => {
+        state.scaleExp = Number(elScale.value);
+        state.activePreset = null;
+        render();
+      });
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          state.values = BASE_VALUES.slice();
+          state.appendCount = 0;
+          state.activePreset = btn.dataset.preset;
+          state.rangeStart = p.rangeStart;
+          state.rangeEnd = p.rangeEnd;
+          state.monoid = p.monoid;
+          state.dirtyLeaves = new Set(p.dirtyLeaves);
+          state.scaleExp = p.scaleExp;
+          state.log = `Applied preset: ${btn.textContent}.`;
+          render();
+        });
+      });
+
+      document.getElementById('btn-append').addEventListener('click', () => {
+        if (state.appendCount >= APPEND_POOL.length) {
+          state.log = 'Toy leaf L7 is at max capacity (5 tuples) without triggering a split (§4.3). Click Reset Tree to restore 24 tuples.';
+          render();
+          return;
+        }
+        const newVal = APPEND_POOL[state.appendCount++];
+        state.values.push(newVal);
+        const newKey = state.values.length;
+        state.dirtyLeaves.add(7);
+        state.rangeEnd = newKey;
+        state.activePreset = null;
+        state.log = `Appended new tuple t${newKey}=${newVal} to rightmost leaf L7 (append-only §3.3). Only rightmost spine (R0→I1→L7) flagged DIRTY.`;
+        render();
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        state.values = BASE_VALUES.slice();
+        state.appendCount = 0;
+        state.dirtyLeaves.clear();
+        state.rangeStart = 3;
+        state.rangeEnd = 22;
+        state.monoid = 'sum';
+        state.scaleExp = 6;
+        state.activePreset = 'frozen-historical';
+        state.log = 'Reset tree to baseline 24 tuples with all 8 leaf pages ALL_FROZEN (CLEAN).';
+        render();
+      });
+
+      document.getElementById('btn-churn').addEventListener('click', () => {
+        const nextClean = CHURN_ORDER.find((idx) => !state.dirtyLeaves.has(idx));
+        if (nextClean === undefined) {
+          state.log = 'All 8 leaf pages are already DIRTY. Run VACUUM FREEZE to restore CLEAN fast-path.';
+        } else {
+          state.dirtyLeaves.add(nextClean);
+          state.activePreset = null;
+          state.log = `Unfrozen write hit leaf L${nextClean}; ancestor downlinks flipped to DIRTY (§3.2).`;
+        }
+        render();
+      });
+
+      document.getElementById('btn-freeze').addEventListener('click', () => {
+        state.dirtyLeaves.clear();
+        state.activePreset = null;
+        state.log = 'VACUUM FREEZE completed: all leaf pages ALL_FROZEN, all internal downlinks flipped back to CLEAN (§3.2).';
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

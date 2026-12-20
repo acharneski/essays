@@ -661,6 +661,7 @@ export async function bootViewerPage() {
     { id: 'intellectualLineage', label: 'Intellectual Lineage', shortLabel: 'Lineage', icon: '⌘' },
     { id: 'interactiveLab', label: 'Interactive Lab', shortLabel: 'Lab', icon: '⚗' },
     { id: 'conceptMap', label: 'Concept & Argument Map', shortLabel: 'Concept Map', icon: '⊞' },
+    { id: 'richReport', label: 'Rich Markdown2 Report', shortLabel: 'Report', icon: '▤' },
   ];
 
   const facets = entry.facets || {};

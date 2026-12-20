@@ -288,6 +288,7 @@ const DEFAULT_FACET_TYPES = [
   { id: 'intellectualLineage', label: 'Intellectual Lineage', shortLabel: 'Lineage', icon: '⌘' },
   { id: 'interactiveLab', label: 'Interactive Lab', shortLabel: 'Lab', icon: '⚗' },
   { id: 'conceptMap', label: 'Concept & Argument Map', shortLabel: 'Concept Map', icon: '⊞' },
+  { id: 'richReport', label: 'Rich Markdown2 Report', shortLabel: 'Report', icon: '▤' },
 ];
 
 function buildCompanionHtml(entry, rootPrefix, facetTypes = DEFAULT_FACET_TYPES) {
@@ -776,6 +777,7 @@ async function generateArchiveHub(manifest) {
               ${e.facets?.intellectualLineage ? '<span>⌘ Lineage</span>' : ''}
               ${e.facets?.interactiveLab ? '<span>⚗ Lab</span>' : ''}
               ${e.facets?.conceptMap ? '<span>⊞ Concept Map</span>' : ''}
+              ${e.facets?.richReport ? '<span>▤ Report</span>' : ''}
             </div>
           </a>`
         )

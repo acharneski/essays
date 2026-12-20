@@ -83,6 +83,7 @@ function getFacetTypes() {
         { id: 'intellectualLineage', label: 'Intellectual Lineage', shortLabel: 'Lineage', icon: '⌘', description: 'Chronological precursors, parallel traditions, and novelty map' },
         { id: 'interactiveLab', label: 'Interactive Lab', shortLabel: 'Lab', icon: '⚗', description: 'Playable micro-simulation of the essay mechanism' },
         { id: 'conceptMap', label: 'Concept & Argument Map', shortLabel: 'Concept Map', icon: '⊞', description: 'Rotatable multidimensional Rotor cube of concepts, roles, and tensions' },
+        { id: 'richReport', label: 'Rich Markdown2 Report', shortLabel: 'Report', icon: '▤', description: 'Interactive Markdown2 report with diagrams, charts, calculators, and live tables' },
       ];
 }
 
