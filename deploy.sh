@@ -23,4 +23,4 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
   exit 0
 fi
 
-bash scripts/deploy.sh
+SKIP_BUILD=1 bash scripts/deploy.sh

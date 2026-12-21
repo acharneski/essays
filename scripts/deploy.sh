@@ -1,10 +1,13 @@
 #!/bin/bash
 set -euo pipefail
 
+export AWS_PAGER=""
 pushd "$(dirname "$0")" > /dev/null
 cd ..
 
-npm run build
+if [[ "${SKIP_BUILD:-0}" != "1" ]]; then
+  npm run build
+fi
 
 node scripts/s3-sync.cjs --prune
 
@@ -15,6 +18,7 @@ fi
 
 if [ -n "$DISTRIBUTION_ID" ]; then
   aws cloudfront create-invalidation \
+    --no-cli-pager \
     --distribution-id "$DISTRIBUTION_ID" \
     --paths "/*"
 else
