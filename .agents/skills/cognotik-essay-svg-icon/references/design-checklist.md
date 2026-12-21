@@ -21,15 +21,16 @@ its own visual motif:
 
 ---
 
-## 2. Representative SVG (`logo.svg` / `assets/icons/<slug>.svg`) Critique Rubric
+## 2. Representative SVG (`emblem.svg` / `assets/logo.svg`) Critique Rubric
 
 When inspecting `/tmp/<name>-v*.png` via `read_file`, check every item:
 
 - **Metaphor clarity**: Does the mark capture the essay's or site's structural
   question (systems, incentives, arrows, trails, cones, ledgers) without
   falling back on generic clip-art (quills, lightbulbs, clipboards)?
-- **Silhouette at 128px**: Squint at the 128×128 cell. Does the primary shape
-  hold together without looking busy or muddled?
+- **Silhouette at 128px & catalog thumbnail scale (48–64px)**: Squint at the
+  128×128 cell (and imagine it at 54×54 on a catalog card). Does the primary
+  shape hold together without looking busy or muddled?
 - **Optical balance**: Is the visual center of mass aligned with `(256, 256)`?
   Asymmetric shapes (arrows, triangles, scales, cones) often need slight optical
   offsets beyond mathematical bounding-box centering.
@@ -82,8 +83,9 @@ When inspecting `/tmp/<name>-favicon-v*.png`:
 
 | Target | Where to Put SVG & PNGs | Notes |
 | :--- | :--- | :--- |
-| **Essays site root** (`index.html`, `viewer.html`) | Repo root (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) and `assets/logo.svg` | Wire identical `<link rel="icon">` tags into both `index.html` and `viewer.html`. |
-| **Individual essay figures / emblems** | `assets/icons/<slug>.svg` or `assets/figures/<slug>-<name>.svg` | Reference via relative path from `markdown/<slug>.md` (`../assets/...`) with `Figure N: Caption.` (`STYLE_GUIDE.md` §8.8). |
+| **Individual essay emblem** *(default)* | `articles/<slug>/emblem.svg` | **Non-destructive** — do NOT edit `essay.md`. Auto-detected by `scripts/build-manifest.mjs` (`entry.emblem`) and surfaced in Catalog Drawer, Archive Hub (`articles/index.html`), 3D Library book cover, Inspector Dock, Dossier Modal, and Essay Header via `npm run build`. |
+| **Inline essay figure** *(opt-in only)* | `articles/<slug>/images/<name>.svg` | Only when user explicitly asks for an inline figure inside `essay.md`. Embed via `![Alt text](./images/<name>.svg)` + `Figure N: Caption.` (`STYLE_GUIDE.md` §8.8), then run `npm run build`. |
+| **Essays site root** (`index.html`, `viewer.html`) | Repo root (`favicon.svg`, `favicon-32.png`, `icons/apple-touch-icon.png`) and `assets/logo.svg` | Wire identical `<link rel="icon">` tags into both `index.html` and `viewer.html`. |
 | **Subproject: `Fractal-Thought-Engine/`** | `Fractal-Thought-Engine/assets/` + root `favicon.svg` / `site.webmanifest` | Run `export-favicons.mjs --pwa` if updating `site.webmanifest` icons. |
 | **Subproject: `ohio-family.lawyer/`** | `ohio-family.lawyer/src/` static passthrough directory | Check `eleventy.config.js` passthrough copy paths. |
 

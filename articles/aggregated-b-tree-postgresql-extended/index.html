@@ -157,8 +157,13 @@
               <span class="meta-chip">34 tracked claims</span>
               <time class="meta-chip" datetime="2025-01-01">2025-01-01</time>
             </div>
-            <h1 class="essay-title">The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL</h1>
-            <p class="essay-subtitle">A design for monoidal subtree aggregates in an append-mostly, partition-isolated Index AM</p>
+            <div class="essay-title-row">
+              
+              <div class="essay-title-group">
+                <h1 class="essay-title">The Aggregated B-Tree: Implementing Native Prefix-Aggregate Indexes in PostgreSQL</h1>
+                <p class="essay-subtitle">A design for monoidal subtree aggregates in an append-mostly, partition-isolated Index AM</p>
+              </div>
+            </div>
             <div class="essay-abstract-box">
               <span class="essay-abstract-label">Summary</span>
               This design proposal specifies the Aggregated B-Tree (abtree), a PostgreSQL Index Access Method that embeds fixed-width monoidal subtree aggregates into internal B-tree pages and intra-page headers to compute range aggregates and running totals in O(log N) time. To preserve PostgreSQL&#39;s MVCC snapshot isolation without O(K) Visibility Map scans, abtree introduces a synchronous CLEAN/DIRTY downlink epoch protocol paired with append-only table partitioning and VACUUM FREEZE on historical partitions. It avoids Lehman-Yao lock inversions via top-down DIRTY flagging with backend-private delta batching, and ensures crash safety and standby compatibility through Generic WAL.

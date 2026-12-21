@@ -134,6 +134,18 @@ function renderInspector(entry) {
 
   $('inspector-badge').textContent = dom?.shortLabel || entry.type || 'Essay';
 
+  const emblemEl = $('inspector-emblem');
+  if (emblemEl) {
+    if (entry.emblem) {
+      emblemEl.src = entry.emblem;
+      emblemEl.alt = '';
+      emblemEl.hidden = false;
+    } else {
+      emblemEl.removeAttribute('src');
+      emblemEl.hidden = true;
+    }
+  }
+
   const tagsEl = $('inspector-tags');
   const facetPills = getEntryFacets(entry).map(
     (f) => `<span class="deck-tag deck-tag-media">${esc(f.meta.icon)} ${esc(f.meta.shortLabel)}</span>`
@@ -551,8 +563,17 @@ function renderCatalogGrid() {
                 </button>`
               : ''
           }
-          <h3 class="catalog-card-title">${q ? highlightText(e.title, tokens) : esc(e.title)}</h3>
-          <div class="catalog-card-slug">${q ? highlightText(e.dir || e.slug, tokens) : esc(e.dir || e.slug)}</div>
+          <div class="catalog-card-head${e.emblem ? ' has-emblem' : ''}">
+            ${
+              e.emblem
+                ? `<img class="catalog-card-emblem" src="${esc(e.emblem)}" alt="" width="54" height="54" loading="lazy" decoding="async" />`
+                : ''
+            }
+            <div class="catalog-card-head-text">
+              <h3 class="catalog-card-title">${q ? highlightText(e.title, tokens) : esc(e.title)}</h3>
+              <div class="catalog-card-slug">${q ? highlightText(e.dir || e.slug, tokens) : esc(e.dir || e.slug)}</div>
+            </div>
+          </div>
           <p class="catalog-card-summary">${q ? highlightText(pickDescriptionSnippet(e, tokens), tokens) : esc(e.one_line_summary || e.abstract || '')}</p>
           <div class="catalog-card-meta">
             ${(e.topics || [])
@@ -604,6 +625,17 @@ async function openDossier(entry) {
   modal.hidden = false;
 
   $('dossier-title').textContent = entry.title;
+  const dossierEmblemEl = $('dossier-emblem');
+  if (dossierEmblemEl) {
+    if (entry.emblem) {
+      dossierEmblemEl.src = entry.emblem;
+      dossierEmblemEl.alt = '';
+      dossierEmblemEl.hidden = false;
+    } else {
+      dossierEmblemEl.removeAttribute('src');
+      dossierEmblemEl.hidden = true;
+    }
+  }
   $('dossier-sub').textContent =
     entry.subtitle ||
     `${domainMap.get(entry.domain)?.label || entry.type} · ${entry.reading_minutes} min read · ${(entry.word_count || 0).toLocaleString()} words`;

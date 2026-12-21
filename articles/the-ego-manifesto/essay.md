@@ -33,10 +33,6 @@ To understand ego is to understand that you did not invent yourself. Society iss
 
 This is the deconstruction of that badge.
 
-![Emblem of The Ego Manifesto: an issued bureaucratic shield solid on the left and decompiled into dashed protocol segments on the right, topped by a hollow unseated crown and enclosing a distributed seven-node parliament orbiting an explicitly empty central throne above a three-layer protocol stack.](./emblem.svg)
-
-Figure 1: The Ego Manifesto emblem — a distributed internal parliament orbiting an empty throne, enclosed within an externally issued and decompiled accountability badge.
-
 ---
 
 ## I. Brains Are Not Palaces, They Are Parliaments

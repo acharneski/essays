@@ -625,8 +625,17 @@ export async function bootViewerPage() {
         ${entry.counts?.claims ? `<span class="meta-chip">${entry.counts.claims} tracked claims</span>` : ''}
         ${dateLabel ? `<time class="meta-chip" datetime="${esc(dateLabel)}">${esc(dateLabel)}</time>` : ''}
       </div>
-      <h1 class="essay-title">${esc(entry.title)}</h1>
-      ${entry.subtitle ? `<p class="essay-subtitle">${esc(entry.subtitle)}</p>` : ''}
+      <div class="essay-title-row${entry.emblem ? ' has-emblem' : ''}">
+        ${
+          entry.emblem
+            ? `<img class="essay-header-emblem" src="${esc(entry.emblem)}" alt="" width="76" height="76" decoding="async" />`
+            : ''
+        }
+        <div class="essay-title-group">
+          <h1 class="essay-title">${esc(entry.title)}</h1>
+          ${entry.subtitle ? `<p class="essay-subtitle">${esc(entry.subtitle)}</p>` : ''}
+        </div>
+      </div>
       ${
         entry.abstract || entry.one_line_summary
           ? `<div class="essay-abstract-box"><span class="essay-abstract-label">Summary</span>${esc(entry.abstract || entry.one_line_summary)}</div>`

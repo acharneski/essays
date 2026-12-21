@@ -183,24 +183,26 @@ function createCoverTexture(entry, accentHex) {
     }
   }
 
-  // Geometric emblem near bottom
-  ctx.save();
-  ctx.translate(256, 545);
-  ctx.strokeStyle = accentHex;
-  ctx.globalAlpha = 0.5;
-  ctx.lineWidth = 2;
-  for (let r = 0; r < 3; r++) {
+  // Geometric emblem near bottom (replaced asynchronously when entry.emblem exists)
+  if (!entry.emblem) {
+    ctx.save();
+    ctx.translate(256, 545);
+    ctx.strokeStyle = accentHex;
+    ctx.globalAlpha = 0.5;
+    ctx.lineWidth = 2;
+    for (let r = 0; r < 3; r++) {
+      ctx.beginPath();
+      ctx.arc(0, 0, 26 + r * 14, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     ctx.beginPath();
-    ctx.arc(0, 0, 26 + r * 14, 0, Math.PI * 2);
+    ctx.moveTo(-48, 0);
+    ctx.lineTo(48, 0);
+    ctx.moveTo(0, -48);
+    ctx.lineTo(0, 48);
     ctx.stroke();
+    ctx.restore();
   }
-  ctx.beginPath();
-  ctx.moveTo(-48, 0);
-  ctx.lineTo(48, 0);
-  ctx.moveTo(0, -48);
-  ctx.lineTo(0, 48);
-  ctx.stroke();
-  ctx.restore();
 
   // Footer metadata
   ctx.fillStyle = 'rgba(226, 232, 240, 0.65)';
@@ -217,6 +219,18 @@ function createCoverTexture(entry, accentHex) {
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
+
+  if (entry.emblem && typeof Image !== 'undefined') {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      const size = 132;
+      ctx.drawImage(img, 256 - size / 2, 535 - size / 2, size, size);
+      tex.needsUpdate = true;
+    };
+    img.src = entry.emblem;
+  }
+
   return tex;
 }
 

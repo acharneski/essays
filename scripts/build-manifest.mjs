@@ -854,6 +854,8 @@ async function main() {
 
     const media = await resolveCompanionMedia(articleAbsDir);
     const facets = await resolveArticleFacets(articleAbsDir, slug, media);
+    const emblemAbs = path.join(articleAbsDir, 'emblem.svg');
+    const emblem = (await isFile(emblemAbs)) ? toRepoRel(emblemAbs) : null;
 
     const wordCount = Number(raw.source?.word_count || 0);
     const readingMinutes = Math.max(1, Math.round(wordCount / 230));
@@ -870,6 +872,7 @@ async function main() {
       format: resolved.format,
       presentation: media.presentation,
       video: media.video,
+      emblem,
       facets,
       title: raw.title,
       subtitle: raw.subtitle || null,
@@ -928,6 +931,7 @@ async function main() {
   const totalClaims = entries.reduce((sum, e) => sum + (e.counts?.claims || 0), 0);
   const presentationCount = entries.filter((e) => Boolean(e.presentation)).length;
   const videoCount = entries.filter((e) => Boolean(e.video)).length;
+  const emblemCount = entries.filter((e) => Boolean(e.emblem)).length;
   const facetCounts = {};
   for (const ft of FACET_TYPES) {
     facetCounts[ft.id] = entries.filter((e) => Boolean(e.facets?.[ft.id])).length;
@@ -947,6 +951,7 @@ async function main() {
       total_claims: totalClaims,
       presentation_count: presentationCount,
       video_count: videoCount,
+      emblem_count: emblemCount,
       facets: facetCounts,
     },
     facetTypes: FACET_TYPES,

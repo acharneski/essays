@@ -633,8 +633,17 @@ async function generateEssayPage(entry, idx, entries, entryBySlug, domainMap) {
               ${entry.counts?.claims ? `<span class="meta-chip">${entry.counts.claims} tracked claims</span>` : ''}
               ${dateLabel ? `<time class="meta-chip" datetime="${escapeHtml(dateLabel)}">${escapeHtml(dateLabel)}</time>` : ''}
             </div>
-            <h1 class="essay-title">${escapeHtml(entry.title)}</h1>
-            ${entry.subtitle ? `<p class="essay-subtitle">${escapeHtml(entry.subtitle)}</p>` : ''}
+            <div class="essay-title-row${entry.emblem ? ' has-emblem' : ''}">
+              ${
+                entry.emblem
+                  ? `<img class="essay-header-emblem" src="${escapeHtml(rootPrefix + entry.emblem)}" alt="" width="76" height="76" decoding="async" />`
+                  : ''
+              }
+              <div class="essay-title-group">
+                <h1 class="essay-title">${escapeHtml(entry.title)}</h1>
+                ${entry.subtitle ? `<p class="essay-subtitle">${escapeHtml(entry.subtitle)}</p>` : ''}
+              </div>
+            </div>
             ${
               entry.one_line_summary || entry.abstract
                 ? `<div class="essay-abstract-box">
@@ -758,8 +767,15 @@ async function generateArchiveHub(manifest) {
       const domEntries = entries.filter((e) => e.domain === dom.id);
       const cards = domEntries
         .map(
-          (e) => `<a class="archive-card" style="--entry-accent:${escapeHtml(dom.accent)}" href="${encodeURIComponent(e.slug)}/">
-            <h3 class="archive-card-title">${escapeHtml(e.title)}</h3>
+          (e) => `<a class="archive-card${e.emblem ? ' has-emblem' : ''}" style="--entry-accent:${escapeHtml(dom.accent)}" href="${encodeURIComponent(e.slug)}/">
+            <div class="archive-card-head">
+              ${
+                e.emblem
+                  ? `<img class="archive-card-emblem" src="${encodeURIComponent(e.slug)}/emblem.svg" alt="" width="48" height="48" loading="lazy" decoding="async" />`
+                  : ''
+              }
+              <h3 class="archive-card-title">${escapeHtml(e.title)}</h3>
+            </div>
             <p class="archive-card-summary">${escapeHtml(trimDescription(e.one_line_summary || e.abstract, 155))}</p>
             <div class="archive-card-foot">
               <span>${e.reading_minutes || 10} min</span>

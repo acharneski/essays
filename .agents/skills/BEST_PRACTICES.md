@@ -313,7 +313,7 @@ The table below tracks all existing skills in `essays/.agents/skills/` against t
 | `cognotik-essay-revision-applier` | Yes (`articles/<slug>/`) | Mutates (approval-gated) | **Yes** (Conflict & Voice Guard) | Consumes all `suggested-edits.md` | N/A | N/A | Meta-skill completing the two-stage non-destructive revision loop. |
 | `cognotik-essay-ingest` | Yes (`articles/<slug>/`) | Mutates (by design) | N/A | N/A (logs schema feedback) | N/A (creates core article) | Yes (core `essay.json`) | Uses `npm run build` for manifest/SEO publishing. |
 | `cognotik-essay-standards` | Yes (`articles/<slug>/essay.md`) | Mutates (by design) | N/A | N/A | N/A | N/A | Updated to `articles/<slug>/` + `npm run build` + `ledger: external` conventions. |
-| `cognotik-essay-svg-icon` | Yes (`articles/<slug>/emblem.svg` / `images/`) | Optional embed | N/A | N/A | SVG asset | Optional | Updated to per-article paths and `npm run build`. |
+| `cognotik-essay-svg-icon` | Yes (`articles/<slug>/emblem.svg`) | **Yes** (read-only for emblems; inline `images/` figures opt-in only) | N/A | N/A | SVG emblem asset | **Yes** (`entry.emblem`) | Auto-detected in `manifest.json` and surfaced in Catalog Drawer, Archive Hub, 3D book covers, Inspector, Dossier, and Essay Header. |
 | `hyperframes` | N/A (shared video engine) | Yes | N/A | N/A | N/A | N/A | Utility skill consumed by `cognotik-essay-presentation-to-video`. |
 
 ---
