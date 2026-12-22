@@ -4,7 +4,7 @@ description: >-
   A philosophical comic exploring Thanksgiving's meaning through dialogue
   between two women wrestling with gratitude, history, tradition, and moral
   complexity.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - thanksgiving meaning
   - gratitude and history
@@ -23,47 +23,47 @@ title: >-
   Thanksgiving
 category: creative
 ---
-![Page 1 Row 1](images/page_1_row_1.png)
+![Page 1 Row 1](images/page_1_row_1.webp)
 
-![Page 1 Row 2](images/page_1_row_2.png)
+![Page 1 Row 2](images/page_1_row_2.webp)
 
-![Page 1 Row 3](images/page_1_row_3.png)
+![Page 1 Row 3](images/page_1_row_3.webp)
 
-![Page 1 Row 4](images/page_1_row_4.png)
+![Page 1 Row 4](images/page_1_row_4.webp)
 
-![Page 2 Row 1](images/page_2_row_1.png)
+![Page 2 Row 1](images/page_2_row_1.webp)
 
-![Page 2 Row 2](images/page_2_row_2.png)
+![Page 2 Row 2](images/page_2_row_2.webp)
 
-![Page 2 Row 4](images/page_2_row_4.png)
+![Page 2 Row 4](images/page_2_row_4.webp)
 
-![Page 3 Row 3](images/page_3_row_3.png)
+![Page 3 Row 3](images/page_3_row_3.webp)
 
-![Page 3 Row 4](images/page_3_row_4.png)
+![Page 3 Row 4](images/page_3_row_4.webp)
 
-![Page 4 Row 1](images/page_4_row_1.png)
+![Page 4 Row 1](images/page_4_row_1.webp)
 
-![Page 4 Row 2](images/page_4_row_2.png)
+![Page 4 Row 2](images/page_4_row_2.webp)
 
-![Page 4 Row 3](images/page_4_row_3.png)
+![Page 4 Row 3](images/page_4_row_3.webp)
 
-![Page 4 Row 4](images/page_4_row_4.png)
+![Page 4 Row 4](images/page_4_row_4.webp)
 
-![Page 5 Row 1](images/page_5_row_1.png)
+![Page 5 Row 1](images/page_5_row_1.webp)
 
-![Page 5 Row 2](images/page_5_row_2.png)
+![Page 5 Row 2](images/page_5_row_2.webp)
 
-![Page 5 Row 3](images/page_5_row_3.png)
+![Page 5 Row 3](images/page_5_row_3.webp)
 
-![Page 5 Row 4](images/page_5_row_4.png)
+![Page 5 Row 4](images/page_5_row_4.webp)
 
-![Page 6 Row 1](images/page_6_row_1.png)
+![Page 6 Row 1](images/page_6_row_1.webp)
 
-![Page 6 Row 2](images/page_6_row_2.png)
+![Page 6 Row 2](images/page_6_row_2.webp)
 
-![Page 6 Row 3](images/page_6_row_3.png)
+![Page 6 Row 3](images/page_6_row_3.webp)
 
-![Page 6 Row 4](images/page_6_row_4.png)
+![Page 6 Row 4](images/page_6_row_4.webp)
 
 # Comic Book Generation Task
 
@@ -212,12 +212,12 @@ category: creative
   - *Caption*: Not because we've resolved anything. But because we're still here. Still trying. Together at the table.
 ## Maya Chen
 
-![Maya Chen](images/char_Maya_Chen.png)
+![Maya Chen](images/char_Maya_Chen.webp)
 
 *A woman in her early 30s, a philosophy graduate student home for the holidays. She carries the weight of too much thinking, unable to simply enjoy without examining. Her questions come from genuine searching, not cynicism.*
 
 ## Eleanor 'Ellie' Okonkwo
 
-![Eleanor 'Ellie' Okonkwo](images/char_Eleanor__Ellie__Okonkwo.png)
+![Eleanor 'Ellie' Okonkwo](images/char_Eleanor__Ellie__Okonkwo.webp)
 
 *Maya's partner, late 30s, a high school history teacher. She holds space for complexity without drowning in it. Her responses come from years of teaching difficult histories to young people—she knows how to honor truth while preserving hope.*

@@ -3,7 +3,7 @@ date: '2026-02-24'
 description: >-
   A critical examination of educational frameworks within the context of modern
   social systems and technological advancement.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - education
   - social systems

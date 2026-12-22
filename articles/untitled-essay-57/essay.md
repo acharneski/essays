@@ -4,7 +4,7 @@ description: >-
   A novel framework proposing that collaborative intelligence operates through
   quantum field dynamics, with consciousness as temporary excitations in an
   underlying intelligence field.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - quantum field theory
   - social interactions

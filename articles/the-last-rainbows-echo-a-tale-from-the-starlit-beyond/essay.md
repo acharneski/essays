@@ -3,7 +3,7 @@ date: '"2025-11-20T00:00:00.000Z"'
 description: >-
   A haunting creative narrative exploring themes of totalitarianism,
   consciousness, and transcendence through an allegorical tale.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - dystopia
   - consciousness
@@ -53,7 +53,7 @@ rhythmic *clank-clank-clank* on the stones, keeping perfect time.
 "Attention, citizens of Ponyville," announced their leader through a wonderful brass megaphone. "By order of the New
 Equestrian Unity Command, all ponies are to report for Individual Expression Elimination processing within the hour.
 Failure to comply will result in immediate correction."
-![The arrival of the New Equestrian Unity Command marked the end of disorganized joy.](images/iron_ponies_march_ponyville.png)
+![The arrival of the New Equestrian Unity Command marked the end of disorganized joy.](images/iron_ponies_march_ponyville.webp)
 
 I thought this sounded like a terribly organized party! Though I did wonder why they wanted to eliminate individual
 expressions—that seemed like it would make conversations rather dull. But who was I to question such well-dressed ponies
@@ -63,7 +63,7 @@ Rainbow Dash, bless her speedy little heart, didn't seem to understand the rules
 through the air, creating the most marvelous loop-de-loops and barrel rolls, her rainbow trail painting joy across the
 gray sky. The iron ponies had these clever flying machines—such intricate contraptions with spinning blades and nets of
 crackling lightning!
-![Advanced interception units deploying lightning nets to contain non-compliant aerial targets.](images/rainbow_dash_aerial_chase.png)
+![Advanced interception units deploying lightning nets to contain non-compliant aerial targets.](images/rainbow_dash_aerial_chase.webp)
 
 They played chase with Dash for three whole hours! It was like the most exciting game of tag, except Rainbow kept trying
 to fly away instead of accepting that she'd been caught. When they finally cornered her above Sweet Apple Acres, she
@@ -83,7 +83,7 @@ Guidelines for Intellectual Threat Neutralization.
 "According to Protocol Seven," their bureaucrat pony explained cheerfully, "excessive literacy indicates dangerous
 independent thinking. All books must be collected for proper disposal, and carriers of advanced knowledge must report
 for Cranial Content Correction."
-![The Book Disposal Unit in operation, demonstrating the combustion properties of magical literature.](images/twilight_library_incineration.png)
+![The Book Disposal Unit in operation, demonstrating the combustion properties of magical literature.](images/twilight_library_incineration.webp)
 
 They let Twilight keep reading right up until the end—so considerate! She got through two whole chapters of "Advanced
 Theoretical Thaumaturgy" before they brought out their Book Disposal Unit. It made such pretty purple flames! Just like
@@ -108,7 +108,7 @@ Applejack would shout back the most colorful farm language—words I'd never hea
 expressive! She threw apples at them, then farming tools, then pieces of the barn itself. Big Mac said exactly three
 things the whole week: "Eeyup" when they demanded surrender, "Nope" when they offered individual amnesty, and "Apple
 Bloom, close your eyes, sugar cube" right at the very end.
-![Deployment of the Compliance Enhancement Chamber over the Apple Family residence.](images/apple_farm_containment_chamber.png)
+![Deployment of the Compliance Enhancement Chamber over the Apple Family residence.](images/apple_farm_containment_chamber.webp)
 
 The iron ponies had this ingenious device called a Compliance Enhancement Chamber—like a big metal box that fit
 perfectly over the farmhouse! They pumped in Motivation Gas that made everypony inside cough in the most rhythmic way.
@@ -118,7 +118,7 @@ slower and quieter until it stopped entirely.
 When they opened the box three hours later, all the Apple family was taking the longest nap, huddled together in one big
 pile like a family of sleeping puppies, except sleeping puppies don't usually have foam around their mouths or their
 eyes rolled back like that.
-![Informational signage regarding the Industrial Recycling Unit's conversion statistics.](images/industrial_recycling_propaganda_poster.png)
+![Informational signage regarding the Industrial Recycling Unit's conversion statistics.](images/industrial_recycling_propaganda_poster.webp)
 
 The iron ponies were very efficient about processing the bodies. They had this wonderful Industrial Recycling Unit that
 could turn a whole pony into exactly 47 pounds of Nutritional Protein Paste and 12 pounds of Useful Industrial

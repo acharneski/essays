@@ -4,7 +4,7 @@ description: >-
   A first-person narrative following the life of a genetically engineered mouse
   designed for waste processing, exploring themes of consciousness, violence,
   and the ethics of biological engineering.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - genetic engineering
   - consciousness
@@ -75,7 +75,7 @@ hierarchy I didn't yet understand, but the lesson was clear: everything was pote
 By six months, I weighed nearly 2 kilograms. My body had stretched dramatically, ribs expanding to accommodate new
 digestive chambers. The other workers called it "going ferret" - suddenly I could squeeze through gaps in the waste
 piles, following cockroach trails deep into composting layers where the bigger workers couldn't reach.
-![Morphological comparison: The "Ferret Phase" adaptation allows for deep-pile navigation and plastic polymer digestion.](images/morphology_schematic_ferret_phase.png)
+![Morphological comparison: The "Ferret Phase" adaptation allows for deep-pile navigation and plastic polymer digestion.](images/morphology_schematic_ferret_phase.webp)
 
 This was when I first tasted plastic. A fragment of food packaging, dissolved by my saliva into something almost sweet.
 The polymer-processing bacteria in my gut sang with activity. I didn't understand the science then, just knew that the
@@ -88,7 +88,7 @@ speed, aggression - the winner ate well and grew. The loser went hungry.
 This was also when the performance metrics began. The humans installed monitoring systems that tracked our individual
 consumption rates, waste processing efficiency, and "pest control dividends." We learned quickly that being measured
 meant being compared, and being compared meant some of us were more valuable than others.
-![Facility Management Interface: Tracking the correlation between aggression, cannibalism, and processing efficiency.](images/corporate_monitoring_dashboard.png)
+![Facility Management Interface: Tracking the correlation between aggression, cannibalism, and processing efficiency.](images/corporate_monitoring_dashboard.webp)
 
 I remember my first real challenge: a sibling named Scratch (we gave each other names based on distinctive marks or
 behaviors) who had been consistently outgrowing me. We both spotted a dead rat - a wild one that had gotten into some
@@ -117,7 +117,7 @@ access. We dog-sized hunters would coordinate major pest elimination, but we'd a
 dominance hierarchies through combat. And then there were the Bigs - the ones approaching horse size who could process
 entire trees worth of cellulose waste. There was only one at our facility, weighing maybe 80 kilograms and still
 growing. He had earned his position through a series of duels that left three former competitors as his meals.
-![The Caste System: From insect-hunting scouts to the horse-sized "Bigs" capable of processing lumber.](images/caste_hierarchy_illustration.png)
+![The Caste System: From insect-hunting scouts to the horse-sized "Bigs" capable of processing lumber.](images/caste_hierarchy_illustration.webp)
 
 Communication happened through scent mostly, but we developed gestures too. A particular ear twitch meant "rich protein
 source this way." A tail position indicated "contaminated waste, exercise caution." But we also developed threat
@@ -134,7 +134,7 @@ By now I was 12 kilograms and could eat almost anything. Spoiled meat that would
 to my vulture-enhanced digestive system. Plastic bags became afternoon snacks. I once processed a moldy cheese so toxic
 it made the human workers gag from across the facility - to me it was just umami with some interesting bacterial
 cultures.
-![Bio-synthetic interaction: Specialized enzymes break down complex polymers into usable caloric energy.](images/digestive_chemistry_macro.png)
+![Bio-synthetic interaction: Specialized enzymes break down complex polymers into usable caloric energy.](images/digestive_chemistry_macro.webp)
 
 But there was something the humans had that we couldn't touch. Every Friday evening, the facility staff would gather
 with bottles and cans, becoming louder and more social as the night went on. They'd laugh more, bond more, seem more

@@ -4,7 +4,7 @@ description: >-
   A beautifully illustrated comic exploring how vector clocks reveal the honest
   nature of distributed systems through the meeting of a burned-out engineer and
   a theoretical physicist.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - vector clocks
   - distributed systems
@@ -22,69 +22,69 @@ tags:
 title: 'The Speed of Truth: A Comic on Vector Clocks and Distributed Systems'
 category: creative
 ---
-![Page 1 Row 1](images/page_1_row_1.png)
+![Page 1 Row 1](images/page_1_row_1.webp)
 
-![Page 1 Row 2](images/page_1_row_2.png)
+![Page 1 Row 2](images/page_1_row_2.webp)
 
-![Page 1 Row 3](images/page_1_row_3.png)
+![Page 1 Row 3](images/page_1_row_3.webp)
 
-![Page 1 Row 4](images/page_1_row_4.png)
+![Page 1 Row 4](images/page_1_row_4.webp)
 
-![Page 2 Row 1](images/page_2_row_1.png)
+![Page 2 Row 1](images/page_2_row_1.webp)
 
-![Page 2 Row 2](images/page_2_row_2.png)
+![Page 2 Row 2](images/page_2_row_2.webp)
 
-![Page 2 Row 3](images/page_2_row_3.png)
+![Page 2 Row 3](images/page_2_row_3.webp)
 
-![Page 2 Row 4](images/page_2_row_4.png)
+![Page 2 Row 4](images/page_2_row_4.webp)
 
-![Page 3 Row 1](images/page_3_row_1.png)
+![Page 3 Row 1](images/page_3_row_1.webp)
 
-![Page 3 Row 2](images/page_3_row_2.png)
+![Page 3 Row 2](images/page_3_row_2.webp)
 
-![Page 3 Row 3](images/page_3_row_3.png)
+![Page 3 Row 3](images/page_3_row_3.webp)
 
-![Page 3 Row 4](images/page_3_row_4.png)
+![Page 3 Row 4](images/page_3_row_4.webp)
 
-![Page 4 Row 1](images/page_4_row_1.png)
+![Page 4 Row 1](images/page_4_row_1.webp)
 
-![Page 4 Row 2](images/page_4_row_2.png)
+![Page 4 Row 2](images/page_4_row_2.webp)
 
-![Page 4 Row 3](images/page_4_row_3.png)
+![Page 4 Row 3](images/page_4_row_3.webp)
 
-![Page 4 Row 4](images/page_4_row_4.png)
+![Page 4 Row 4](images/page_4_row_4.webp)
 
-![Page 5 Row 1](images/page_5_row_1.png)
+![Page 5 Row 1](images/page_5_row_1.webp)
 
-![Page 5 Row 2](images/page_5_row_2.png)
+![Page 5 Row 2](images/page_5_row_2.webp)
 
-![Page 5 Row 3](images/page_5_row_3.png)
+![Page 5 Row 3](images/page_5_row_3.webp)
 
-![Page 5 Row 4](images/page_5_row_4.png)
+![Page 5 Row 4](images/page_5_row_4.webp)
 
-![Page 6 Row 1](images/page_6_row_1.png)
+![Page 6 Row 1](images/page_6_row_1.webp)
 
-![Page 6 Row 2](images/page_6_row_2.png)
+![Page 6 Row 2](images/page_6_row_2.webp)
 
-![Page 6 Row 3](images/page_6_row_3.png)
+![Page 6 Row 3](images/page_6_row_3.webp)
 
-![Page 6 Row 4](images/page_6_row_4.png)
+![Page 6 Row 4](images/page_6_row_4.webp)
 
-![Page 7 Row 1](images/page_7_row_1.png)
+![Page 7 Row 1](images/page_7_row_1.webp)
 
-![Page 7 Row 2](images/page_7_row_2.png)
+![Page 7 Row 2](images/page_7_row_2.webp)
 
-![Page 7 Row 3](images/page_7_row_3.png)
+![Page 7 Row 3](images/page_7_row_3.webp)
 
-![Page 7 Row 4](images/page_7_row_4.png)
+![Page 7 Row 4](images/page_7_row_4.webp)
 
-![Page 8 Row 1](images/page_8_row_1.png)
+![Page 8 Row 1](images/page_8_row_1.webp)
 
-![Page 8 Row 2](images/page_8_row_2.png)
+![Page 8 Row 2](images/page_8_row_2.webp)
 
-![Page 8 Row 3](images/page_8_row_3.png)
+![Page 8 Row 3](images/page_8_row_3.webp)
 
-![Page 8 Row 4](images/page_8_row_4.png)
+![Page 8 Row 4](images/page_8_row_4.webp)
 
 # Comic Book Generation Task
 
@@ -350,12 +350,12 @@ category: creative
   - *Caption*: A mirror showing us what reality actually looks like. Eventually consistent. Causally honest. Beautifully, irreducibly complex.
 ## MAYA CHEN
 
-![MAYA CHEN](images/char_MAYA_CHEN.png)
+![MAYA CHEN](images/char_MAYA_CHEN.webp)
 
 *Senior Distributed Systems Engineer, 34 years old. Brilliant, driven, increasingly frustrated. She believes every problem has a solution if you're clever enough. Her journey is about learning that some 'problems' are actually features of reality.*
 
 ## DR. JAMES OKONKWO
 
-![DR. JAMES OKONKWO](images/char_DR__JAMES_OKONKWO.png)
+![DR. JAMES OKONKWO](images/char_DR__JAMES_OKONKWO.webp)
 
 *Theoretical Physicist specializing in relativistic systems, 58 years old. Warm, patient, with the quiet confidence of someone who made peace with the universe's strangeness decades ago. He sees beauty where others see limitations.*

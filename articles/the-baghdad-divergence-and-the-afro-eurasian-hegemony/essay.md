@@ -4,7 +4,7 @@ description: >-
   An exploration of the 'Baghdad Divergence,' an alternate history where the
   preservation of the House of Wisdom leads to an Afro-Eurasian technocratic
   hegemony.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - baghdad divergence
   - mongol empire

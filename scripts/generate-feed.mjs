@@ -10,9 +10,13 @@
  *   node scripts/generate-feed.mjs [--base https://essays.cognotik.com]
  */
 
+import { createRequire } from 'node:module';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { canonicalSlug } = require('./url-routes.cjs');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -56,7 +60,7 @@ async function main() {
 
   const itemsXml = rssEntries
     .map((e) => {
-      const link = `${BASE_URL}/${e.dir}/`;
+      const link = `${BASE_URL}/${canonicalSlug(e.dir)}/`;
       const dom = domainMap.get(e.domain);
       const cats = [dom?.label, ...(e.topics || []).slice(0, 4)].filter(Boolean);
       const catXml = cats.map((c) => `      <category>${xmlEscape(c)}</category>`).join('\n');
@@ -104,7 +108,7 @@ ${itemsXml}
     '> Speculative, structural, and technical essays asking one recurring question: what does a structure reward, and what does it quietly stop counting?',
     '',
     `- Home (3D Library): ${BASE_URL}/`,
-    `- Complete Archive: ${BASE_URL}/articles/`,
+    `- Complete Archive: ${BASE_URL}/archive/`,
     `- Machine-Readable Catalog: ${BASE_URL}/manifest.json`,
     `- RSS Feed: ${BASE_URL}/feed.xml`,
     `- Sitemap: ${BASE_URL}/sitemap.xml`,
@@ -121,7 +125,7 @@ ${itemsXml}
     for (const e of domEntries) {
       const summary = (e.one_line_summary || e.abstract || '').replace(/\s+/g, ' ').trim();
       llmsLines.push(
-        `- [${e.title}](${BASE_URL}/${e.dir}/) (${e.reading_minutes || 10} min, ${(e.word_count || 0).toLocaleString()} words): ${summary}`
+        `- [${e.title}](${BASE_URL}/${canonicalSlug(e.dir)}/) (${e.reading_minutes || 10} min, ${(e.word_count || 0).toLocaleString()} words): ${summary}`
       );
     }
     llmsLines.push('');

@@ -5,7 +5,7 @@ description: >-
   delusions of grandeur, as he documents his dramatic inner life through his
   secret diary. From empty food bowls to cardboard boxes, every moment is an
   epic adventure.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - cat diary
   - comic book
@@ -20,53 +20,53 @@ tags:
 title: 'Diary of a Cat: A Purrfectly Ordinary Week'
 category: creative
 ---
-![Page 1 Row 1](images/page_1_row_1.png)
+![Page 1 Row 1](images/page_1_row_1.webp)
 
-![Page 1 Row 2](images/page_1_row_2.png)
+![Page 1 Row 2](images/page_1_row_2.webp)
 
-![Page 1 Row 3](images/page_1_row_3.png)
+![Page 1 Row 3](images/page_1_row_3.webp)
 
-![Page 1 Row 4](images/page_1_row_4.png)
+![Page 1 Row 4](images/page_1_row_4.webp)
 
-![Page 2 Row 1](images/page_2_row_1.png)
+![Page 2 Row 1](images/page_2_row_1.webp)
 
-![Page 2 Row 2](images/page_2_row_2.png)
+![Page 2 Row 2](images/page_2_row_2.webp)
 
-![Page 2 Row 3](images/page_2_row_3.png)
+![Page 2 Row 3](images/page_2_row_3.webp)
 
-![Page 2 Row 4](images/page_2_row_4.png)
+![Page 2 Row 4](images/page_2_row_4.webp)
 
-![Page 3 Row 1](images/page_3_row_1.png)
+![Page 3 Row 1](images/page_3_row_1.webp)
 
-![Page 3 Row 2](images/page_3_row_2.png)
+![Page 3 Row 2](images/page_3_row_2.webp)
 
-![Page 3 Row 3](images/page_3_row_3.png)
+![Page 3 Row 3](images/page_3_row_3.webp)
 
-![Page 3 Row 4](images/page_3_row_4.png)
+![Page 3 Row 4](images/page_3_row_4.webp)
 
-![Page 4 Row 1](images/page_4_row_1.png)
+![Page 4 Row 1](images/page_4_row_1.webp)
 
-![Page 4 Row 2](images/page_4_row_2.png)
+![Page 4 Row 2](images/page_4_row_2.webp)
 
-![Page 4 Row 3](images/page_4_row_3.png)
+![Page 4 Row 3](images/page_4_row_3.webp)
 
-![Page 4 Row 4](images/page_4_row_4.png)
+![Page 4 Row 4](images/page_4_row_4.webp)
 
-![Page 5 Row 1](images/page_5_row_1.png)
+![Page 5 Row 1](images/page_5_row_1.webp)
 
-![Page 5 Row 2](images/page_5_row_2.png)
+![Page 5 Row 2](images/page_5_row_2.webp)
 
-![Page 5 Row 3](images/page_5_row_3.png)
+![Page 5 Row 3](images/page_5_row_3.webp)
 
-![Page 5 Row 4](images/page_5_row_4.png)
+![Page 5 Row 4](images/page_5_row_4.webp)
 
-![Page 6 Row 1](images/page_6_row_1.png)
+![Page 6 Row 1](images/page_6_row_1.webp)
 
-![Page 6 Row 2](images/page_6_row_2.png)
+![Page 6 Row 2](images/page_6_row_2.webp)
 
-![Page 6 Row 3](images/page_6_row_3.png)
+![Page 6 Row 3](images/page_6_row_3.webp)
 
-![Page 6 Row 4](images/page_6_row_4.png)
+![Page 6 Row 4](images/page_6_row_4.webp)
 
 
 # Comic Book Generation Task
@@ -226,18 +226,18 @@ category: creative
   - *Caption*: Dear Diary, life is good. The servants are adequate. The dog is tolerable. The boxes are plentiful. I am Whiskers. And this is MY house. ...Don't tell the human I said that thing about loving her. I have a reputation to maintain. THE END... until next week's adventures!
 ## WHISKERS
 
-![WHISKERS](images/char_WHISKERS.png)
+![WHISKERS](images/char_WHISKERS.webp)
 
 *A 4-year-old orange tabby cat with delusions of grandeur. Believes he is the true ruler of the household and merely tolerates his human servants. Secretly loves cuddles but would never admit it.*
 
 ## SARAH
 
-![SARAH](images/char_SARAH.png)
+![SARAH](images/char_SARAH.webp)
 
 *Whiskers' primary servant. A kind woman in her 30s who works from home. Whiskers judges her constantly but also secretly adores her.*
 
 ## KEVIN
 
-![KEVIN](images/char_KEVIN.png)
+![KEVIN](images/char_KEVIN.webp)
 
 *A golden retriever who also lives in the house. Whiskers considers him a lovable idiot and beneath his dignity, but occasionally tolerates him.*

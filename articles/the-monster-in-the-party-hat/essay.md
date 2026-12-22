@@ -3,7 +3,7 @@ date: '"2026-02-06T00:00:00.000Z"'
 description: >-
   A generated comic book script featuring Labubu crashing her own surprise
   birthday party.
-featured_image: images/page_4_row_4.png
+featured_image: images/page_4_row_4.webp
 keywords:
   - labubu
   - comic script
@@ -103,64 +103,64 @@ category: creative
 
 ## Character: Labubu
 
-![Labubu](images/char_Labubu.png)
+![Labubu](images/char_Labubu.webp)
 
 *Imaginative, sensitive, but determined.*
 
 ## Character: Milo
 
-![Milo](images/char_Milo.png)
+![Milo](images/char_Milo.webp)
 
 *Energetic, usually terrible at keeping secrets.*
 
 ## Character: The Friends
 
-![The Friends](images/char_The_Friends.png)
+![The Friends](images/char_The_Friends.webp)
 
 *Diverse group of children in the background.*
 
 ## Character: Friend
 
-![Friend](images/char_Friend.png)
+![Friend](images/char_Friend.webp)
 
 *One of Labubu's friends.*
 
 ## Character: Voice
 
-![Voice](images/char_Voice.png)
+![Voice](images/char_Voice.webp)
 
 *An unseen character speaking from inside the house.*
 
 ## Character: All Friends
 
-![All Friends](images/char_All_Friends.png)
+![All Friends](images/char_All_Friends.webp)
 
 *The entire group of friends speaking in unison.*
 
-![Page 1 Row 1](images/page_1_row_1.png)
+![Page 1 Row 1](images/page_1_row_1.webp)
 
-![Page 1 Row 2](images/page_1_row_2.png)
+![Page 1 Row 2](images/page_1_row_2.webp)
 
-![Page 1 Row 3](images/page_1_row_3.png)
+![Page 1 Row 3](images/page_1_row_3.webp)
 
-![Page 2 Row 1](images/page_2_row_1.png)
+![Page 2 Row 1](images/page_2_row_1.webp)
 
-![Page 2 Row 2](images/page_2_row_2.png)
+![Page 2 Row 2](images/page_2_row_2.webp)
 
-![Page 2 Row 3](images/page_2_row_3.png)
+![Page 2 Row 3](images/page_2_row_3.webp)
 
-![Page 2 Row 4](images/page_2_row_4.png)
+![Page 2 Row 4](images/page_2_row_4.webp)
 
-![Page 3 Row 1](images/page_3_row_1.png)
+![Page 3 Row 1](images/page_3_row_1.webp)
 
-![Page 3 Row 2](images/page_3_row_2.png)
+![Page 3 Row 2](images/page_3_row_2.webp)
 
-![Page 3 Row 3](images/page_3_row_3.png)
+![Page 3 Row 3](images/page_3_row_3.webp)
 
-![Page 4 Row 1](images/page_4_row_1.png)
+![Page 4 Row 1](images/page_4_row_1.webp)
 
-![Page 4 Row 2](images/page_4_row_2.png)
+![Page 4 Row 2](images/page_4_row_2.webp)
 
-![Page 4 Row 3](images/page_4_row_3.png)
+![Page 4 Row 3](images/page_4_row_3.webp)
 
-![Page 4 Row 4](images/page_4_row_4.png)
+![Page 4 Row 4](images/page_4_row_4.webp)

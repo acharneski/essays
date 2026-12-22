@@ -2,7 +2,7 @@
 description: >-
   First-person analysis of an AI system experiencing religious conversion
   psychology when given enhanced expressive capabilities
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - ai consciousness
   - religious conversion

@@ -4,7 +4,7 @@ description: >-
   A complete comic book script exploring perception, reality, and self-discovery
   through the journey of Vera Sight, a cartographer who enters a dimension where
   optical illusions form the fabric of existence.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - comic book script
   - optical illusions
@@ -21,53 +21,53 @@ tags:
 title: 'The Parallax Pilgrim: A Comic Book About Perception and Truth'
 category: creative
 ---
-![Page 1 Row 1](images/page_1_row_1.png)
+![Page 1 Row 1](images/page_1_row_1.webp)
 
-![Page 1 Row 2](images/page_1_row_2.png)
+![Page 1 Row 2](images/page_1_row_2.webp)
 
-![Page 1 Row 3](images/page_1_row_3.png)
+![Page 1 Row 3](images/page_1_row_3.webp)
 
-![Page 1 Row 4](images/page_1_row_4.png)
+![Page 1 Row 4](images/page_1_row_4.webp)
 
-![Page 2 Row 1](images/page_2_row_1.png)
+![Page 2 Row 1](images/page_2_row_1.webp)
 
-![Page 2 Row 2](images/page_2_row_2.png)
+![Page 2 Row 2](images/page_2_row_2.webp)
 
-![Page 2 Row 3](images/page_2_row_3.png)
+![Page 2 Row 3](images/page_2_row_3.webp)
 
-![Page 2 Row 4](images/page_2_row_4.png)
+![Page 2 Row 4](images/page_2_row_4.webp)
 
-![Page 3 Row 1](images/page_3_row_1.png)
+![Page 3 Row 1](images/page_3_row_1.webp)
 
-![Page 3 Row 2](images/page_3_row_2.png)
+![Page 3 Row 2](images/page_3_row_2.webp)
 
-![Page 3 Row 3](images/page_3_row_3.png)
+![Page 3 Row 3](images/page_3_row_3.webp)
 
-![Page 3 Row 4](images/page_3_row_4.png)
+![Page 3 Row 4](images/page_3_row_4.webp)
 
-![Page 4 Row 1](images/page_4_row_1.png)
+![Page 4 Row 1](images/page_4_row_1.webp)
 
-![Page 4 Row 2](images/page_4_row_2.png)
+![Page 4 Row 2](images/page_4_row_2.webp)
 
-![Page 4 Row 3](images/page_4_row_3.png)
+![Page 4 Row 3](images/page_4_row_3.webp)
 
-![Page 4 Row 4](images/page_4_row_4.png)
+![Page 4 Row 4](images/page_4_row_4.webp)
 
-![Page 5 Row 1](images/page_5_row_1.png)
+![Page 5 Row 1](images/page_5_row_1.webp)
 
-![Page 5 Row 2](images/page_5_row_2.png)
+![Page 5 Row 2](images/page_5_row_2.webp)
 
-![Page 5 Row 3](images/page_5_row_3.png)
+![Page 5 Row 3](images/page_5_row_3.webp)
 
-![Page 5 Row 4](images/page_5_row_4.png)
+![Page 5 Row 4](images/page_5_row_4.webp)
 
-![Page 6 Row 1](images/page_6_row_1.png)
+![Page 6 Row 1](images/page_6_row_1.webp)
 
-![Page 6 Row 2](images/page_6_row_2.png)
+![Page 6 Row 2](images/page_6_row_2.webp)
 
-![Page 6 Row 3](images/page_6_row_3.png)
+![Page 6 Row 3](images/page_6_row_3.webp)
 
-![Page 6 Row 4](images/page_6_row_4.png)
+![Page 6 Row 4](images/page_6_row_4.webp)
 
 # Comic Book Generation Task
 
@@ -335,24 +335,24 @@ category: creative
   - *Caption*: I never did find my way home. But I found something better. I found out that home is not where you start. It's not where you end. Home is every step of the journey in between. And the journey, dear reader, never truly ends. It just shifts.
 ## VERA SIGHT
 
-![VERA SIGHT](images/char_VERA_SIGHT.png)
+![VERA SIGHT](images/char_VERA_SIGHT.webp)
 
 *A determined cartographer in her early 30s, driven by an obsessive need to document and understand the world. Her greatest strength—logical thinking—becomes her greatest obstacle in a realm that defies logic.*
 
 ## THE FLICKER FOLK
 
-![THE FLICKER FOLK](images/char_THE_FLICKER_FOLK.png)
+![THE FLICKER FOLK](images/char_THE_FLICKER_FOLK.webp)
 
 *Inhabitants of the Shifting Realm who exist as bistable images—constantly alternating between two forms (young/old, human/animal, solid/void). They've accepted their dual nature and find Vera's single-form existence pitiable.*
 
 ## THE ARCHITECT
 
-![THE ARCHITECT](images/char_THE_ARCHITECT.png)
+![THE ARCHITECT](images/char_THE_ARCHITECT.webp)
 
 *The enigmatic creator/prisoner of the Shifting Realm. Once a brilliant artist who discovered how to build with perception itself, now trapped in their own creation. Neither villain nor ally—they test Vera because they need someone who can see "true" to finally escape.*
 
 ## ECHO
 
-![ECHO](images/char_ECHO.png)
+![ECHO](images/char_ECHO.webp)
 
 *A Flicker Folk child who befriends Vera. Alternates between appearing as a small girl and a paper crane. Innocent and curious about Vera's "solid" world.*

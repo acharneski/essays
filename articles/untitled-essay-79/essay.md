@@ -4,7 +4,7 @@ description: >-
   A unified computational framework modeling societies as distributed cognitive
   networks with temporal coherence challenges, explaining echo chambers, social
   movements, and institutional dynamics through information propagation delays.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - social networks
   - temporal coherence

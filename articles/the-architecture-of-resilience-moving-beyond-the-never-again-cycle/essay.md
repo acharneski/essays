@@ -4,7 +4,7 @@ description: >-
   An analysis of systemic resilience, advocating for a shift from reactive
   'Never Again' mandates to proactive architectural principles like
   observability, safe-to-fail boundaries, and restorative accountability.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - resilience
   - safety-ii

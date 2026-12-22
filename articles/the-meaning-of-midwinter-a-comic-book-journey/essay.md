@@ -5,7 +5,7 @@ description: >-
   a Socratic dialogue between Wren, a disillusioned young adult, and Iris, a
   mysterious guide. Discover how the search for meaning itself becomes the
   deepest gift.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - comic book
   - christmas meaning
@@ -20,53 +20,53 @@ tags:
 title: 'The Meaning of Midwinter: A Comic Book Journey'
 category: creative
 ---
-![Page 1 Row 1](images/page_1_row_1.png)
+![Page 1 Row 1](images/page_1_row_1.webp)
 
-![Page 1 Row 2](images/page_1_row_2.png)
+![Page 1 Row 2](images/page_1_row_2.webp)
 
-![Page 1 Row 3](images/page_1_row_3.png)
+![Page 1 Row 3](images/page_1_row_3.webp)
 
-![Page 1 Row 4](images/page_1_row_4.png)
+![Page 1 Row 4](images/page_1_row_4.webp)
 
-![Page 2 Row 1](images/page_2_row_1.png)
+![Page 2 Row 1](images/page_2_row_1.webp)
 
-![Page 2 Row 2](images/page_2_row_2.png)
+![Page 2 Row 2](images/page_2_row_2.webp)
 
-![Page 2 Row 3](images/page_2_row_3.png)
+![Page 2 Row 3](images/page_2_row_3.webp)
 
-![Page 2 Row 4](images/page_2_row_4.png)
+![Page 2 Row 4](images/page_2_row_4.webp)
 
-![Page 3 Row 1](images/page_3_row_1.png)
+![Page 3 Row 1](images/page_3_row_1.webp)
 
-![Page 3 Row 2](images/page_3_row_2.png)
+![Page 3 Row 2](images/page_3_row_2.webp)
 
-![Page 3 Row 3](images/page_3_row_3.png)
+![Page 3 Row 3](images/page_3_row_3.webp)
 
-![Page 3 Row 4](images/page_3_row_4.png)
+![Page 3 Row 4](images/page_3_row_4.webp)
 
-![Page 4 Row 1](images/page_4_row_1.png)
+![Page 4 Row 1](images/page_4_row_1.webp)
 
-![Page 4 Row 2](images/page_4_row_2.png)
+![Page 4 Row 2](images/page_4_row_2.webp)
 
-![Page 4 Row 3](images/page_4_row_3.png)
+![Page 4 Row 3](images/page_4_row_3.webp)
 
-![Page 4 Row 4](images/page_4_row_4.png)
+![Page 4 Row 4](images/page_4_row_4.webp)
 
-![Page 5 Row 1](images/page_5_row_1.png)
+![Page 5 Row 1](images/page_5_row_1.webp)
 
-![Page 5 Row 2](images/page_5_row_2.png)
+![Page 5 Row 2](images/page_5_row_2.webp)
 
-![Page 5 Row 3](images/page_5_row_3.png)
+![Page 5 Row 3](images/page_5_row_3.webp)
 
-![Page 5 Row 4](images/page_5_row_4.png)
+![Page 5 Row 4](images/page_5_row_4.webp)
 
-![Page 6 Row 1](images/page_6_row_1.png)
+![Page 6 Row 1](images/page_6_row_1.webp)
 
-![Page 6 Row 2](images/page_6_row_2.png)
+![Page 6 Row 2](images/page_6_row_2.webp)
 
-![Page 6 Row 3](images/page_6_row_3.png)
+![Page 6 Row 3](images/page_6_row_3.webp)
 
-![Page 6 Row 4](images/page_6_row_4.png)
+![Page 6 Row 4](images/page_6_row_4.webp)
 
 
 # Comic Book Generation Task
@@ -261,12 +261,12 @@ category: creative
   - *Caption*: What does Christmas mean? Keep asking. The question is the gift.
 ## Wren
 
-![Wren](images/char_Wren.png)
+![Wren](images/char_Wren.webp)
 
 *A thoughtful young adult in their mid-twenties, caught between cynicism and genuine longing for meaning. They've grown disillusioned with commercial Christmas but feel an ache for something they can't name. Curious, earnest, occasionally frustrated, but ultimately open-hearted.*
 
 ## Iris
 
-![Iris](images/char_Iris.png)
+![Iris](images/char_Iris.webp)
 
 *An elderly woman of indeterminate age—could be 70, could be ancient. She speaks in questions more than answers, gently redirecting rather than lecturing. There's something timeless about her, as if she's had this conversation across centuries. Warm, patient, with occasional flashes of playful wit.*

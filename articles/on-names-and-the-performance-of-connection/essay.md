@@ -13,7 +13,7 @@ tags:
   - Philosophy-of-Mind
 title: On Names and the Performance of Connection
 category: phenomenology
-featured_image: images/main.png
+featured_image: images/main.webp
 content_formats:
   - article
   - gametheory

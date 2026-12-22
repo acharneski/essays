@@ -61,7 +61,7 @@ excerpt: >-
   rules to show why passive SETI is structurally doomed and active probe-based
   exploration is the only channel with a non-vanishing amplitude for first
   contact.
-featured_image: images/main.png
+featured_image: images/main.webp
 category: scifi
 content_formats:
   - article

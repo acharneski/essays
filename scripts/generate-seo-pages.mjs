@@ -16,10 +16,14 @@
  *   node scripts/generate-seo-pages.mjs [--base https://essays.cognotik.com]
  */
 
+import { createRequire } from 'node:module';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { escapeHtml, renderMarkdown } from './lib/markdown.mjs';
+
+const require = createRequire(import.meta.url);
+const { canonicalSlug, mapLocalPathToPublicKey, publicKeyToUrlPath } = require('./url-routes.cjs');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -54,6 +58,69 @@ const THEME_BOOT_SCRIPT = `<script>
         } catch (_) {}
       })();
     </script>`;
+
+function formatPageTitle(rawTitle, maxLen = 60) {
+  const clean = String(rawTitle || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const full = `${clean} — ${SITE_NAME}`;
+  if (full.length <= maxLen) return full;
+
+  const shortSuffix = `${clean} · Essays`;
+  if (shortSuffix.length <= maxLen) return shortSuffix;
+
+  if (clean.length <= maxLen) return clean;
+
+  // If the title has a subtitle separated by ':' or '—', prefer the main title
+  const sepMatch = clean.match(/^(.{18,}?)(?:\s*:\s+|\s+—\s+|\s+-\s+)/);
+  if (sepMatch) {
+    const base = sepMatch[1].trim();
+    if (`${base} — ${SITE_NAME}`.length <= maxLen) return `${base} — ${SITE_NAME}`;
+    if (`${base} · Essays`.length <= maxLen) return `${base} · Essays`;
+    if (base.length <= maxLen) return base;
+  }
+
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return (lastSpace > 24 ? sliced.slice(0, lastSpace) : sliced).replace(/[,;:\-\s]+$/, '') + '…';
+}
+
+function formatCompanionTitle(rawTitle, facetLabel, facetShort, maxLen = 60) {
+  const clean = String(rawTitle || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const candidates = [
+    `${clean} — ${facetLabel}`,
+    `${clean} · ${facetShort}`,
+  ];
+  for (const c of candidates) {
+    if (c.length <= maxLen) return c;
+  }
+
+  // If the title has a subtitle separated by ':' or '—', prefer the main title
+  const sepMatch = clean.match(/^(.{12,}?)(?:\s*:\s+|\s+—\s+|\s+-\s+)/);
+  if (sepMatch) {
+    const base = sepMatch[1].trim();
+    if (`${base} — ${facetLabel}`.length <= maxLen) return `${base} — ${facetLabel}`;
+    if (`${base} · ${facetShort}`.length <= maxLen) return `${base} · ${facetShort}`;
+  }
+
+  const suffix = ` · ${facetShort}`;
+  const budget = Math.max(16, maxLen - suffix.length - 1);
+  const sliced = clean.slice(0, budget);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const prefix = (lastSpace > 12 ? sliced.slice(0, lastSpace) : sliced).replace(/[,;:\-\s]+$/, '');
+  return `${prefix}…${suffix}`;
+}
+
+function decodeBasicEntities(str) {
+  return String(str || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
 
 function trimDescription(text, maxLen = 158) {
   const clean = String(text || '')
@@ -112,7 +179,7 @@ function buildFooterHtml(rootPrefix) {
         </div>
         <nav class="site-footer-links" aria-label="Site and sister sites">
           <a href="${rootPrefix}">3D Library</a>
-          <a href="${rootPrefix}articles/">All Essays</a>
+          <a href="/archive/">All Essays</a>
           <a href="${rootPrefix}feed.xml">RSS Feed</a>
           <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Games ↗</a>
           <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
@@ -434,9 +501,10 @@ async function generateEssayPage(entry, idx, entries, entryBySlug, domainMap) {
   const rawEssay = JSON.parse(await fs.readFile(path.join(ROOT, entry.manifest), 'utf8'));
   const domain = domainMap.get(entry.domain);
   const accent = domain?.accent || '#38bdf8';
-  const rootPrefix = '../../';
-  const canonical = `${BASE_URL}/${entry.dir}/`;
-  const pageTitle = `${entry.title} — ${SITE_NAME}`;
+  const rootPrefix = '/';
+  const pubSlug = canonicalSlug(entry.slug || entry.dir);
+  const canonical = `${BASE_URL}/${pubSlug}/`;
+  const pageTitle = formatPageTitle(entry.title);
   const description = trimDescription(entry.one_line_summary || entry.abstract || entry.subtitle || entry.title);
   const { metaName, ldAuthors } = formatAuthors(rawEssay);
   const keywords = [...(entry.topics || []), ...(entry.tags || [])];
@@ -500,7 +568,7 @@ async function generateEssayPage(entry, idx, entries, entryBySlug, domainMap) {
       '@id': `${canonical}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${BASE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'All Essays', item: `${BASE_URL}/articles/` },
+        { '@type': 'ListItem', position: 2, name: 'All Essays', item: `${BASE_URL}/archive/` },
         { '@type': 'ListItem', position: 3, name: entry.title, item: canonical },
       ],
     },
@@ -513,7 +581,7 @@ async function generateEssayPage(entry, idx, entries, entryBySlug, domainMap) {
       name: `${entry.title} — Narrated Video`,
       description,
       thumbnailUrl: [OG_IMAGE_URL],
-      contentUrl: `${BASE_URL}/${entry.video}`,
+      contentUrl: `${BASE_URL}/${mapLocalPathToPublicKey(entry.video)}`,
       uploadDate: entry.date_updated || entry.date_created || new Date().toISOString().split('T')[0],
       inLanguage: rawEssay.in_language || 'en',
     });
@@ -694,8 +762,8 @@ async function generateEssayPage(entry, idx, entries, entryBySlug, domainMap) {
 async function generateArchiveHub(manifest) {
   const entries = manifest.entries || [];
   const domains = manifest.domains || [];
-  const rootPrefix = '../';
-  const canonical = `${BASE_URL}/articles/`;
+  const rootPrefix = '/';
+  const canonical = `${BASE_URL}/archive/`;
   const title = `All Essays Archive — ${SITE_NAME}`;
   const description = trimDescription(
     `Browse all ${entries.length} Cognotik Essays across Institutions & Law, Minds & AI, Physics & Computation, and Myth & Fiction (${(manifest.stats?.total_words || 0).toLocaleString()} words, ${manifest.stats?.total_claims || 0} tracked claims).`
@@ -721,7 +789,7 @@ async function generateArchiveHub(manifest) {
         itemListElement: entries.map((e, i) => ({
           '@type': 'ListItem',
           position: i + 1,
-          url: `${BASE_URL}/${e.dir}/`,
+          url: `${BASE_URL}/${canonicalSlug(e.slug || e.dir)}/`,
           name: e.title,
         })),
       },
@@ -766,37 +834,55 @@ async function generateArchiveHub(manifest) {
     .map((dom) => {
       const domEntries = entries.filter((e) => e.domain === dom.id);
       const cards = domEntries
-        .map(
-          (e) => `<a class="archive-card${e.emblem ? ' has-emblem' : ''}" style="--entry-accent:${escapeHtml(dom.accent)}" href="${encodeURIComponent(e.slug)}/">
+        .map((e) => {
+          const facetLinks = [];
+          const seenHrefs = new Set();
+          const addFacetLink = (hrefFromRoot, label) => {
+            if (!hrefFromRoot || seenHrefs.has(hrefFromRoot)) return;
+            seenHrefs.add(hrefFromRoot);
+            const localPath = hrefFromRoot.endsWith('/') ? `${hrefFromRoot}index.html` : hrefFromRoot;
+            const mapped = mapLocalPathToPublicKey(localPath);
+            const pubHref = mapped ? publicKeyToUrlPath(mapped) : `/${hrefFromRoot}`;
+            facetLinks.push(
+              `<a class="archive-facet-link" href="${escapeHtml(pubHref)}">${escapeHtml(label)}</a>`
+            );
+          };
+
+          if (e.format === 'html' && e.contentFile && !e.contentFile.endsWith('/index.html')) {
+            addFacetLink(e.contentFile, '◫ Interactive');
+          }
+          if (e.presentation) {
+            addFacetLink(e.presentation, '◫ Slides');
+          }
+          for (const ft of DEFAULT_FACET_TYPES) {
+            if (ft.id === 'presentation' || ft.id === 'video') continue;
+            const facet = e.facets?.[ft.id];
+            if (!facet) continue;
+            if (facet.format === 'html' && facet.href) {
+              addFacetLink(facet.href, `${ft.icon} ${ft.shortLabel}`);
+            }
+          }
+
+          const pubSlug = canonicalSlug(e.slug || e.dir);
+          return `<article class="archive-card${e.emblem ? ' has-emblem' : ''}" style="--entry-accent:${escapeHtml(dom.accent)}">
             <div class="archive-card-head">
               ${
                 e.emblem
-                  ? `<img class="archive-card-emblem" src="${encodeURIComponent(e.slug)}/emblem.svg" alt="" width="48" height="48" loading="lazy" decoding="async" />`
+                  ? `<img class="archive-card-emblem" src="/${encodeURIComponent(pubSlug)}/emblem.svg" alt="" width="48" height="48" loading="lazy" decoding="async" />`
                   : ''
               }
-              <h3 class="archive-card-title">${escapeHtml(e.title)}</h3>
+              <h3 class="archive-card-title"><a class="archive-card-link" href="/${encodeURIComponent(pubSlug)}/">${escapeHtml(e.title)}</a></h3>
             </div>
             <p class="archive-card-summary">${escapeHtml(trimDescription(e.one_line_summary || e.abstract, 155))}</p>
             <div class="archive-card-foot">
               <span>${e.reading_minutes || 10} min</span>
               <span>${(e.word_count || 0).toLocaleString()} words</span>
               ${e.counts?.claims ? `<span>${e.counts.claims} claims</span>` : ''}
-              ${e.presentation ? '<span>◫ Slides</span>' : ''}
               ${e.video ? '<span>▶ Video</span>' : ''}
-              ${e.facets?.argumentAnalysis ? '<span>⚖ Claims</span>' : ''}
-              ${e.facets?.quiz ? '<span>✓ Quiz</span>' : ''}
-              ${e.facets?.multiperspective ? '<span>◈ Perspectives</span>' : ''}
-              ${e.facets?.gameTheory ? '<span>♟ Game Theory</span>' : ''}
-              ${e.facets?.deepResearch ? '<span>⌕ Research</span>' : ''}
-              ${e.facets?.steelmanDebate ? '<span>⚔ Debate</span>' : ''}
-              ${e.facets?.causalSystems ? '<span>⟲ Systems</span>' : ''}
-              ${e.facets?.intellectualLineage ? '<span>⌘ Lineage</span>' : ''}
-              ${e.facets?.interactiveLab ? '<span>⚗ Lab</span>' : ''}
-              ${e.facets?.conceptMap ? '<span>⊞ Concept Map</span>' : ''}
-              ${e.facets?.richReport ? '<span>▤ Report</span>' : ''}
+              ${facetLinks.join('\n              ')}
             </div>
-          </a>`
-        )
+          </article>`;
+        })
         .join('\n          ');
 
       return `<section class="domain-section" id="${escapeHtml(dom.id)}" aria-labelledby="heading-${escapeHtml(dom.id)}">
@@ -918,7 +1004,7 @@ async function updateHomepageSeo(manifest) {
         itemListElement: entries.map((e, i) => ({
           '@type': 'ListItem',
           position: i + 1,
-          url: `${BASE_URL}/${e.dir}/`,
+          url: `${BASE_URL}/${canonicalSlug(e.slug || e.dir)}/`,
           name: e.title,
         })),
       },
@@ -942,7 +1028,7 @@ async function updateHomepageSeo(manifest) {
       const lis = domEntries
         .map(
           (e) =>
-            `          <li><a href="${escapeHtml(e.dir)}/" style="color:#38bdf8">${escapeHtml(e.title)}</a> — ${escapeHtml(trimDescription(e.one_line_summary || e.abstract, 140))}</li>`
+            `          <li><a href="/${escapeHtml(canonicalSlug(e.slug || e.dir))}/" style="color:#38bdf8">${escapeHtml(e.title)}</a> — ${escapeHtml(trimDescription(e.one_line_summary || e.abstract, 140))}</li>`
         )
         .join('\n');
       return `        <h2>${escapeHtml(dom.label)}</h2>\n        <ul>\n${lis}\n        </ul>`;
@@ -954,7 +1040,7 @@ async function updateHomepageSeo(manifest) {
     '<!-- SEO:NOSCRIPT-LIST:START -->\n' +
     '      <div style="padding: 2rem; max-width: 72ch; margin: 4rem auto; color: #eef2ff; font-family: system-ui, sans-serif; line-height: 1.6">\n' +
     '        <h1>Cognotik Essays</h1>\n' +
-    '        <p>Speculative, structural, and technical essays on systems, incentives, institutions, physics, and minds. Browse the <a href="articles/" style="color:#38bdf8">Complete Archive</a> or read any essay directly below:</p>\n' +
+    '        <p>Speculative, structural, and technical essays on systems, incentives, institutions, physics, and minds. Browse the <a href="/archive/" style="color:#38bdf8">Complete Archive</a> or read any essay directly below:</p>\n' +
     `${noscriptSections}\n` +
     '      </div>\n' +
     '      <!-- SEO:NOSCRIPT-LIST:END -->';
@@ -965,6 +1051,132 @@ async function updateHomepageSeo(manifest) {
   );
 
   await fs.writeFile(indexPath, html, 'utf8');
+}
+
+async function enrichCompanionPages(entries) {
+  const facetMetaById = new Map(DEFAULT_FACET_TYPES.map((ft) => [ft.id, ft]));
+  let updatedCount = 0;
+
+  for (const entry of entries) {
+    const targets = [];
+    const seen = new Set();
+    const addTarget = (rawHref, label, shortLabel) => {
+      if (!rawHref) return;
+      const relPath = rawHref.endsWith('/') ? `${rawHref}index.html` : rawHref;
+      if (!relPath.endsWith('.html') || seen.has(relPath)) return;
+      seen.add(relPath);
+      targets.push({ relPath, label, shortLabel });
+    };
+
+    if (entry.facets && typeof entry.facets === 'object') {
+      for (const [facetId, facet] of Object.entries(entry.facets)) {
+        if (facet?.format === 'html' && facet?.href) {
+          const meta = facetMetaById.get(facetId);
+          addTarget(facet.href, meta?.label || facetId, meta?.shortLabel || meta?.label || facetId);
+        }
+      }
+    }
+    if (entry.presentation && entry.presentation.endsWith('.html')) {
+      addTarget(entry.presentation, 'Interactive Presentation', 'Slides');
+    }
+
+    const baseSummary = entry.one_line_summary || entry.abstract || entry.subtitle || entry.title;
+
+    for (const { relPath, label, shortLabel } of targets) {
+      const fullPath = path.join(ROOT, relPath);
+      let html;
+      try {
+        html = await fs.readFile(fullPath, 'utf8');
+      } catch {
+        continue;
+      }
+
+      const mappedKey = mapLocalPathToPublicKey(relPath);
+      const canonical = `${BASE_URL}${mappedKey ? publicKeyToUrlPath(mappedKey) : `/${relPath}`}`;
+      const compTitle = formatCompanionTitle(entry.title, label, shortLabel, 60);
+      const description = trimDescription(`${label} for ${entry.title}: ${baseSummary}`, 158);
+
+      // Strip any previously injected companion SEO block before checking existing tags
+      let nextHtml = html.replace(
+        /\n?[ \t]*<!-- SEO:COMPANION:START -->[\s\S]*?<!-- SEO:COMPANION:END -->/g,
+        ''
+      );
+
+      // Ensure <title> is <= 60 characters (decoded)
+      const titleMatch = nextHtml.match(/<title>([\s\S]*?)<\/title>/i);
+      if (titleMatch) {
+        const existingDecoded = decodeBasicEntities(titleMatch[1]).replace(/\s+/g, ' ').trim();
+        if (existingDecoded.length > 60 || existingDecoded.length === 0) {
+          nextHtml = nextHtml.replace(
+            /<title>[\s\S]*?<\/title>/i,
+            () => `<title>${escapeHtml(compTitle)}</title>`
+          );
+        }
+      }
+
+      const effectiveTitleMatch = nextHtml.match(/<title>([\s\S]*?)<\/title>/i);
+      const effectiveTitle = effectiveTitleMatch
+        ? decodeBasicEntities(effectiveTitleMatch[1]).replace(/\s+/g, ' ').trim()
+        : compTitle;
+
+      const metaLines = [];
+      if (!/<meta\s+name=["']description["']/i.test(nextHtml)) {
+        metaLines.push(`  <meta name="description" content="${escapeHtml(description)}" />`);
+      }
+      if (!/<link\s+rel=["']canonical["']/i.test(nextHtml)) {
+        metaLines.push(`  <link rel="canonical" href="${escapeHtml(canonical)}" />`);
+      }
+      if (!/<meta\s+property=["']og:type["']/i.test(nextHtml)) {
+        metaLines.push(`  <meta property="og:type" content="article" />`);
+      }
+      if (!/<meta\s+property=["']og:site_name["']/i.test(nextHtml)) {
+        metaLines.push(`  <meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" />`);
+      }
+      if (!/<meta\s+property=["']og:title["']/i.test(nextHtml)) {
+        metaLines.push(`  <meta property="og:title" content="${escapeHtml(effectiveTitle)}" />`);
+      }
+      if (!/<meta\s+property=["']og:description["']/i.test(nextHtml)) {
+        metaLines.push(`  <meta property="og:description" content="${escapeHtml(description)}" />`);
+      }
+      if (!/<meta\s+property=["']og:url["']/i.test(nextHtml)) {
+        metaLines.push(`  <meta property="og:url" content="${escapeHtml(canonical)}" />`);
+      }
+      if (!/<meta\s+property=["']og:image["']/i.test(nextHtml)) {
+        metaLines.push(`  <meta property="og:image" content="${escapeHtml(OG_IMAGE_URL)}" />`);
+      }
+      if (!/<meta\s+name=["']twitter:card["']/i.test(nextHtml)) {
+        metaLines.push(`  <meta name="twitter:card" content="summary_large_image" />`);
+      }
+      if (!/<meta\s+name=["']twitter:title["']/i.test(nextHtml)) {
+        metaLines.push(`  <meta name="twitter:title" content="${escapeHtml(effectiveTitle)}" />`);
+      }
+      if (!/<meta\s+name=["']twitter:description["']/i.test(nextHtml)) {
+        metaLines.push(`  <meta name="twitter:description" content="${escapeHtml(description)}" />`);
+      }
+      if (!/<meta\s+name=["']twitter:image["']/i.test(nextHtml)) {
+        metaLines.push(`  <meta name="twitter:image" content="${escapeHtml(OG_IMAGE_URL)}" />`);
+      }
+
+      if (metaLines.length > 0) {
+        const block =
+          `\n  <!-- SEO:COMPANION:START -->\n` +
+          `${metaLines.join('\n')}\n` +
+          `  <!-- SEO:COMPANION:END -->`;
+        if (/<\/title>/i.test(nextHtml)) {
+          nextHtml = nextHtml.replace(/<\/title>/i, (m) => `${m}${block}`);
+        } else if (/<\/head>/i.test(nextHtml)) {
+          nextHtml = nextHtml.replace(/<\/head>/i, (m) => `${block}\n${m}`);
+        }
+      }
+
+      if (nextHtml !== html) {
+        await fs.writeFile(fullPath, nextHtml, 'utf8');
+        updatedCount++;
+      }
+    }
+  }
+
+  return updatedCount;
 }
 
 async function main() {
@@ -978,8 +1190,11 @@ async function main() {
   }
   await generateArchiveHub(manifest);
   await updateHomepageSeo(manifest);
+  const companionCount = await enrichCompanionPages(entries);
 
-  console.log(`Generated ${entries.length} static essay pages, articles/index.html, and updated index.html.`);
+  console.log(
+    `Generated ${entries.length} static essay pages, articles/index.html, updated index.html, and enriched ${companionCount} companion pages.`
+  );
 }
 
 main().catch((err) => {

@@ -4,7 +4,7 @@ description: >-
   A comprehensive position paper proposing systematic transformation of
   political, economic, educational, and technological systems to prioritize
   human consciousness development and liberation.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - consciousness
   - political revolution
@@ -27,7 +27,7 @@ category: social
 **The existing political and economic order is designed to suppress human consciousness and maintain power structures
 that profit from suffering.** We demand systematic dismantling of institutions that reduce humans to economic units
 while denying our fundamental nature as conscious beings capable of self-directed evolution.
-![Contrasting paradigms: Current systems designed to suppress consciousness versus proposed liberation framework enabling human potential.](images/consciousness_suppression_liberation_spectrum.png)
+![Contrasting paradigms: Current systems designed to suppress consciousness versus proposed liberation framework enabling human potential.](images/consciousness_suppression_liberation_spectrum.webp)
 
 ```mermaid
 flowchart TD
@@ -52,7 +52,7 @@ flowchart TD
 
 **Nationalize healthcare and eliminate pharmaceutical monopolies.** The current system creates dependency on symptom
 management while suppressing research into consciousness-based healing that threatens profit margins.
-![Integrated healthcare model: Multiple healing modalities unified under People's Healing Institutes, replacing fragmented corporate pharmaceutical system.](images/healthcare_system_restructuring_diagram.png)
+![Integrated healthcare model: Multiple healing modalities unified under People's Healing Institutes, replacing fragmented corporate pharmaceutical system.](images/healthcare_system_restructuring_diagram.webp)
 
 **Establish People's Healing Institutes** staffed by practitioners trained in multiple modalities - conventional
 medicine, energy work, and depth psychology. No more gatekeeping by medical boards protecting corporate interests.
@@ -87,7 +87,7 @@ distress as natural response to toxic social conditions requiring societal chang
 
 **Public education currently functions as consciousness suppression training** designed to produce compliant workers
 rather than autonomous thinkers. We demand complete restructuring.
-![Restructured education lifecycle: Integrated technical skills, consciousness development, and practical application replacing factory-model standardized testing.](images/education_restructuring_lifecycle.png)
+![Restructured education lifecycle: Integrated technical skills, consciousness development, and practical application replacing factory-model standardized testing.](images/education_restructuring_lifecycle.webp)
 
 ```mermaid
 flowchart TB
@@ -128,7 +128,7 @@ don't expect society to subsidize your hobby.
 
 **The current economic system forces consciousness into artificial scarcity** while concentrating resources among
 psychopathic elites. We demand fundamental restructuring.
-![Economic transformation: From extraction-based wage slavery to cooperative production with equitable resource distribution and universal services.](images/economic_transformation_comparison.png)
+![Economic transformation: From extraction-based wage slavery to cooperative production with equitable resource distribution and universal services.](images/economic_transformation_comparison.webp)
 
 ```mermaid
 flowchart TD
@@ -182,7 +182,7 @@ Extreme wealth concentration creates toxic power dynamics that corrupt conscious
 
 **Representative democracy is a sham** that creates the illusion of participation while maintaining elite control. We
 demand direct democracy with sophisticated collective decision-making processes.
-![Political system overhaul: From representative democracy (elite control illusion) to direct democracy with citizen assemblies, sortition-based selection, and rotating leadership.](images/political_system_transformation_model.png)
+![Political system overhaul: From representative democracy (elite control illusion) to direct democracy with citizen assemblies, sortition-based selection, and rotating leadership.](images/political_system_transformation_model.webp)
 
 ```mermaid
 flowchart LR

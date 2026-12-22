@@ -4,7 +4,7 @@ description: >-
   Comprehensive research proposal testing autoregressive theory of mind
   mechanisms in avian-AI interactions to understand cognitive vulnerabilities
   and develop practical applications for conservation and AI safety.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - autoregressive theory
   - theory of mind
@@ -41,7 +41,7 @@ content_formats:
 # Autoregressive Theory of Mind in Avian-AI Interactions: Testing Cognitive Mechanisms Through Real-Time Bird-AI Communication Systems
 
 ## Executive Summary
-![**Figure 1:** Conceptual visualization of the experimental interface, where organic avian vocalizations meet real-time autoregressive AI responses to test social cognition boundaries.](images/avian_ai_interaction_concept.png)
+![**Figure 1:** Conceptual visualization of the experimental interface, where organic avian vocalizations meet real-time autoregressive AI responses to test social cognition boundaries.](images/avian_ai_interaction_concept.webp)
 
 
 This research proposal outlines a comprehensive experimental program to test the autoregressive theory of mind framework
@@ -79,7 +79,7 @@ We extend this to social prediction, where organisms predict conspecific behavio
 ```
 B(t+1) = f(S(t), S(t-1), ..., S(t-k), M(t), E(t)) + ε(t+1)
 ```
-![**Figure 2:** The Autoregressive Social Prediction Framework. This model illustrates how organisms integrate past interaction history, current mental models, and environmental context to predict the future behavior of social partners.](images/autoregressive_social_prediction_flowchart.png)
+![**Figure 2:** The Autoregressive Social Prediction Framework. This model illustrates how organisms integrate past interaction history, current mental models, and environmental context to predict the future behavior of social partners.](images/autoregressive_social_prediction_flowchart.webp)
 
 
 Where:
@@ -98,7 +98,7 @@ The neural architecture underlying song learning provides a compelling biologica
 processing. In zebra finches, HVC (proper name) neurons fire in highly precise temporal sequences during song
 production, with individual neurons activating only once per motif at specific temporal positions. This creates a
 biological "clock" that enables precise temporal prediction and control.
-![**Figure 3:** Neural substrate of autoregressive processing. The precise temporal firing sequence of HVC neurons (top) maps directly to the production of song motifs (bottom), creating a biological mechanism for temporal prediction.](images/hvc_neural_cascade_spectrogram.png)
+![**Figure 3:** Neural substrate of autoregressive processing. The precise temporal firing sequence of HVC neurons (top) maps directly to the production of song motifs (bottom), creating a biological mechanism for temporal prediction.](images/hvc_neural_cascade_spectrogram.webp)
 
 
 The sparse, temporally-specific firing patterns in HVC function analogously to temporal dependencies in autoregressive
@@ -132,7 +132,7 @@ characteristics:
 - **Cultural momentum**: Accumulated cultural patterns affect innovation and change rates
 
 **Cellular Automaton Dynamics**
-![**Figure 4:** Visualizing song dialects as spatially-embedded truth systems. The propagation of vocal traditions follows cellular automaton dynamics, where local interaction rules determine the stability and evolution of cultural boundaries.](images/song_dialect_cellular_automata_map.png)
+![**Figure 4:** Visualizing song dialects as spatially-embedded truth systems. The propagation of vocal traditions follows cellular automaton dynamics, where local interaction rules determine the stability and evolution of cultural boundaries.](images/song_dialect_cellular_automata_map.webp)
 
 
 Song dialect boundaries function as interfaces between different cultural "truth" systems, exhibiting properties
@@ -170,7 +170,7 @@ feedback without authentic social grounding. This creates a fundamental mismatch
 and artificial environments.
 
 **Mechanism of Disruption**
-![**Figure 5:** The Autoregressive Hijacking Hypothesis. Contrast between natural social learning (A), which relies on reciprocal stakes, and AI interaction (B), which creates an open-loop system leading to potential cognitive overload and theory of mind disruption.](images/social_feedback_loop_comparison.png)
+![**Figure 5:** The Autoregressive Hijacking Hypothesis. Contrast between natural social learning (A), which relies on reciprocal stakes, and AI interaction (B), which creates an open-loop system leading to potential cognitive overload and theory of mind disruption.](images/social_feedback_loop_comparison.webp)
 
 
 Normal social learning depends on:

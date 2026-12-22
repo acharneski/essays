@@ -4,7 +4,7 @@ description: >-
   An analysis of modern fascism as a self-replicating cognitive pathology that
   causes institutional collapse through algorithmic optimization and 'misfolded'
   social logic.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - cultural prion
   - institutional necrosis
@@ -308,69 +308,69 @@ Auto-applying: proceeding directly to visual generation.
 
 ## Character: The Archivist (Unit 734)
 
-![The Archivist (Unit 734)](images/comic_seq/char_The_Archivist__Unit_734_.png)
+![The Archivist (Unit 734)](images/comic_seq/char_The_Archivist__Unit_734_.webp)
 
 *A clinical, detached observer acting as a physician to a dying city. They are protective of the new growth but wary of the infection's adaptability.*
 
 ## Character: The Prion (The Glitch)
 
-![The Prion (The Glitch)](images/comic_seq/char_The_Prion__The_Glitch_.png)
+![The Prion (The Glitch)](images/comic_seq/char_The_Prion__The_Glitch_.webp)
 
 *The antagonist force. It is not a person, but a viral error in reality. It seeks to maintain the "misfolded" state of total control and identity compression.*
 
 ## Character: The Mesh (The Cure)
 
-![The Mesh (The Cure)](images/comic_seq/char_The_Mesh__The_Cure_.png)
+![The Mesh (The Cure)](images/comic_seq/char_The_Mesh__The_Cure_.webp)
 
 *The collective protagonist. A decentralized network of resistance.*
 
-![Page 1 Row 1](images/comic_seq/page_1_row_1.png)
+![Page 1 Row 1](images/comic_seq/page_1_row_1.webp)
 
-![Page 1 Row 2](images/comic_seq/page_1_row_2.png)
+![Page 1 Row 2](images/comic_seq/page_1_row_2.webp)
 
-![Page 1 Row 3](images/comic_seq/page_1_row_3.png)
+![Page 1 Row 3](images/comic_seq/page_1_row_3.webp)
 
-![Page 2 Row 1](images/comic_seq/page_2_row_1.png)
+![Page 2 Row 1](images/comic_seq/page_2_row_1.webp)
 
-![Page 2 Row 2](images/comic_seq/page_2_row_2.png)
+![Page 2 Row 2](images/comic_seq/page_2_row_2.webp)
 
-![Page 2 Row 3](images/comic_seq/page_2_row_3.png)
+![Page 2 Row 3](images/comic_seq/page_2_row_3.webp)
 
-![Page 3 Row 1](images/comic_seq/page_3_row_1.png)
+![Page 3 Row 1](images/comic_seq/page_3_row_1.webp)
 
-![Page 3 Row 2](images/comic_seq/page_3_row_2.png)
+![Page 3 Row 2](images/comic_seq/page_3_row_2.webp)
 
-![Page 3 Row 3](images/comic_seq/page_3_row_3.png)
+![Page 3 Row 3](images/comic_seq/page_3_row_3.webp)
 
-![Page 4 Row 1](images/comic_seq/page_4_row_1.png)
+![Page 4 Row 1](images/comic_seq/page_4_row_1.webp)
 
-![Page 4 Row 2](images/comic_seq/page_4_row_2.png)
+![Page 4 Row 2](images/comic_seq/page_4_row_2.webp)
 
-![Page 4 Row 3](images/comic_seq/page_4_row_3.png)
+![Page 4 Row 3](images/comic_seq/page_4_row_3.webp)
 
-![Page 5 Row 1](images/comic_seq/page_5_row_1.png)
+![Page 5 Row 1](images/comic_seq/page_5_row_1.webp)
 
-![Page 5 Row 2](images/comic_seq/page_5_row_2.png)
+![Page 5 Row 2](images/comic_seq/page_5_row_2.webp)
 
-![Page 5 Row 3](images/comic_seq/page_5_row_3.png)
+![Page 5 Row 3](images/comic_seq/page_5_row_3.webp)
 
-![Page 6 Row 1](images/comic_seq/page_6_row_1.png)
+![Page 6 Row 1](images/comic_seq/page_6_row_1.webp)
 
-![Page 6 Row 2](images/comic_seq/page_6_row_2.png)
+![Page 6 Row 2](images/comic_seq/page_6_row_2.webp)
 
-![Page 6 Row 3](images/comic_seq/page_6_row_3.png)
+![Page 6 Row 3](images/comic_seq/page_6_row_3.webp)
 
-![Page 7 Row 1](images/comic_seq/page_7_row_1.png)
+![Page 7 Row 1](images/comic_seq/page_7_row_1.webp)
 
-![Page 7 Row 2](images/comic_seq/page_7_row_2.png)
+![Page 7 Row 2](images/comic_seq/page_7_row_2.webp)
 
-![Page 7 Row 3](images/comic_seq/page_7_row_3.png)
+![Page 7 Row 3](images/comic_seq/page_7_row_3.webp)
 
-![Page 8 Row 1](images/comic_seq/page_8_row_1.png)
+![Page 8 Row 1](images/comic_seq/page_8_row_1.webp)
 
-![Page 8 Row 2](images/comic_seq/page_8_row_2.png)
+![Page 8 Row 2](images/comic_seq/page_8_row_2.webp)
 
-![Page 8 Row 3](images/comic_seq/page_8_row_3.png)
+![Page 8 Row 3](images/comic_seq/page_8_row_3.webp)
 
 </div>
 <div id="narrative" class="tab-content" style="display: none;" markdown="1">
@@ -406,7 +406,7 @@ Auto-applying: proceeding directly to visual generation.
 
 **Prompt:** 
 
-![Cover Image](images/00_cover_image.png)
+![Cover Image](images/00_cover_image.webp)
 
 ## High-Level Outline
 
@@ -681,37 +681,37 @@ Auto-applying: proceeding directly to visual generation.
 
 **Prompt:** 
 
-![Setting: The Spire (The Stack)](images/setting_The_Spire__The_Stack__ref.png)
+![Setting: The Spire (The Stack)](images/setting_The_Spire__The_Stack__ref.webp)
 
 #### Setting: Sector 4 (The Necropolis)
 
 **Prompt:** 
 
-![Setting: Sector 4 (The Necropolis)](images/setting_Sector_4__The_Necropolis__ref.png)
+![Setting: Sector 4 (The Necropolis)](images/setting_Sector_4__The_Necropolis__ref.webp)
 
 #### Setting: The Blind Spot
 
 **Prompt:** 
 
-![Setting: The Blind Spot](images/setting_The_Blind_Spot_ref.png)
+![Setting: The Blind Spot](images/setting_The_Blind_Spot_ref.webp)
 
 #### Character: Elara Vance
 
 **Prompt:** 
 
-![Character: Elara Vance](images/character_Elara_Vance_ref.png)
+![Character: Elara Vance](images/character_Elara_Vance_ref.webp)
 
 #### Character: Julian Thorne
 
 **Prompt:** 
 
-![Character: Julian Thorne](images/character_Julian_Thorne_ref.png)
+![Character: Julian Thorne](images/character_Julian_Thorne_ref.webp)
 
 #### Character: Kaelen
 
 **Prompt:** 
 
-![Character: Kaelen](images/character_Kaelen_ref.png)
+![Character: Kaelen](images/character_Kaelen_ref.webp)
 
 ## ## The Phantom Limb of History
 
@@ -854,7 +854,7 @@ Elara Vance had just become a glitch.
 
 **Prompt:** 
 
-![Act 1 Scene 1](images/act_1_scene_1_image.png)
+![Act 1 Scene 1](images/act_1_scene_1_image.webp)
 
 ## ## The Architect’s Smile
 
@@ -957,7 +957,7 @@ As the glass doors began to slide shut, she looked back. Thorne had returned to 
 
 **Prompt:** 
 
-![Act 1 Scene 2](images/act_1_scene_2_image.png)
+![Act 1 Scene 2](images/act_1_scene_2_image.webp)
 
 ## ## Error 404 - Citizen Not Found
 
@@ -1152,7 +1152,7 @@ The woman shivering in the rain stood up. She clutched the jagged shard of truth
 
 **Prompt:** 
 
-![Act 1 Scene 3](images/act_1_scene_3_image.png)
+![Act 1 Scene 3](images/act_1_scene_3_image.webp)
 
 ## ## The Algorithm of Decay
 
@@ -1268,7 +1268,7 @@ She pushed off the wall, her boots splashing in the toxic puddle, and ran into t
 
 **Prompt:** 
 
-![Act 2 Scene 1](images/act_2_scene_1_image.png)
+![Act 2 Scene 1](images/act_2_scene_1_image.webp)
 
 ## ## The Paper Archive
 
@@ -1399,7 +1399,7 @@ Kaelen looked at the Sanitarian—really looked at her—for the first time. The
 
 **Prompt:** 
 
-![Act 2 Scene 2](images/act_2_scene_2_image.png)
+![Act 2 Scene 2](images/act_2_scene_2_image.webp)
 
 ## ## The Backdoor in the Flesh
 
@@ -1494,7 +1494,7 @@ Kaelen nodded once, a sharp, definitive motion. He lowered the iron, and the sme
 
 **Prompt:** 
 
-![Act 2 Scene 3](images/act_2_scene_3_image.png)
+![Act 2 Scene 3](images/act_2_scene_3_image.webp)
 
 ## ## The Zero-Day Patch
 
@@ -1671,7 +1671,7 @@ She punched the call button. As the doors slid open, revealing the shaft that le
 
 **Prompt:** 
 
-![Act 3 Scene 1](images/act_3_scene_1_image.png)
+![Act 3 Scene 1](images/act_3_scene_1_image.webp)
 
 ## ## The Optimization of Elara Vance
 
@@ -1836,7 +1836,7 @@ The floor beneath them shuddered. The optimization was failing. The Misfold was 
 
 **Prompt:** 
 
-![Act 3 Scene 2](images/act_3_scene_2_image.png)
+![Act 3 Scene 2](images/act_3_scene_2_image.webp)
 
 ## ## The Hemorrhage
 
@@ -1973,7 +1973,7 @@ She closed her eyes, letting the exhaustion take her, listening to the beautiful
 
 **Prompt:** 
 
-![Act 3 Scene 3](images/act_3_scene_3_image.png)
+![Act 3 Scene 3](images/act_3_scene_3_image.webp)
 
 ## Final Statistics
 
@@ -2015,7 +2015,7 @@ She closed her eyes, letting the exhaustion take her, listening to the beautiful
 
 **Prompt:** 
 
-![Cover Image](images/00_cover_image.png)
+![Cover Image](images/00_cover_image.webp)
 
 ## High-Level Outline
 
@@ -2290,37 +2290,37 @@ She closed her eyes, letting the exhaustion take her, listening to the beautiful
 
 **Prompt:** 
 
-![Setting: the_city](images/setting_the_city_ref.png)
+![Setting: the_city](images/setting_the_city_ref.webp)
 
 #### Setting: the_spire
 
 **Prompt:** 
 
-![Setting: the_spire](images/setting_the_spire_ref.png)
+![Setting: the_spire](images/setting_the_spire_ref.webp)
 
 #### Setting: sector_4_the_ward
 
 **Prompt:** 
 
-![Setting: sector_4_the_ward](images/setting_sector_4_the_ward_ref.png)
+![Setting: sector_4_the_ward](images/setting_sector_4_the_ward_ref.webp)
 
 #### Character: Elara Vance
 
 **Prompt:** 
 
-![Character: Elara Vance](images/character_Elara_Vance_ref.png)
+![Character: Elara Vance](images/character_Elara_Vance_ref.webp)
 
 #### Character: Kaelen
 
 **Prompt:** 
 
-![Character: Kaelen](images/character_Kaelen_ref.png)
+![Character: Kaelen](images/character_Kaelen_ref.webp)
 
 #### Character: Jax
 
 **Prompt:** 
 
-![Character: Jax](images/character_Jax_ref.png)
+![Character: Jax](images/character_Jax_ref.webp)
 
 ## ## Phantom Limbs
 
@@ -2444,7 +2444,7 @@ Jax didn't answer. He had slipped back into the loop, his eyes vibrating, his th
 
 **Prompt:** 
 
-![Act 1 Scene 1](images/act_1_scene_1_image.png)
+![Act 1 Scene 1](images/act_1_scene_1_image.webp)
 
 ## ## The White Noise
 
@@ -2575,7 +2575,7 @@ And the harvesters were coming.
 
 **Prompt:** 
 
-![Act 1 Scene 2](images/act_1_scene_2_image.png)
+![Act 1 Scene 2](images/act_1_scene_2_image.webp)
 
 ## ## Forced Update
 
@@ -2753,7 +2753,7 @@ She clicked on her wind-up flashlight. The beam cut through the stale air, illum
 
 **Prompt:** 
 
-![Act 1 Scene 3](images/act_1_scene_3_image.png)
+![Act 1 Scene 3](images/act_1_scene_3_image.webp)
 
 ## ## The Phantom Limb
 
@@ -2950,7 +2950,7 @@ Elara clicked on her wind-up flashlight. The beam cut into the dark, illuminatin
 
 **Prompt:** 
 
-![Act 2 Scene 1](images/act_2_scene_1_image.png)
+![Act 2 Scene 1](images/act_2_scene_1_image.webp)
 
 ## ## The Whisper in the Walls
 
@@ -3119,7 +3119,7 @@ Elara tightened her grip on the weapon and followed him into the white dark.
 
 **Prompt:** 
 
-![Act 2 Scene 2](images/act_2_scene_2_image.png)
+![Act 2 Scene 2](images/act_2_scene_2_image.webp)
 
 ## ## The Hit
 
@@ -3330,7 +3330,7 @@ She scrambled into the darkness, the metal tunnel closing around her like a thro
 
 **Prompt:** 
 
-![Act 2 Scene 3](images/act_2_scene_3_image.png)
+![Act 2 Scene 3](images/act_2_scene_3_image.webp)
 
 ## ## The Ghost in the Hallway
 
@@ -3693,7 +3693,7 @@ Elara released the trigger. The silence that followed was heavy, broken only by 
 
 She kicked the door open.
 
-![Act 3 Scene 7](images/act_3_scene_7_image.png)
+![Act 3 Scene 7](images/act_3_scene_7_image.webp)
 
 ## ## The Analog Solution
 
@@ -3979,7 +3979,7 @@ Elara rested her forehead against Jax’s shoulder and closed her single working
 
 **Prompt:** 
 
-![Act 3 Scene 8](images/act_3_scene_8_image.png)
+![Act 3 Scene 8](images/act_3_scene_8_image.webp)
 
 ## ## Cold Turkey
 
@@ -4128,7 +4128,7 @@ She didn't look back at the Spire. She adjusted her grip on Jax, and together, t
 
 **Prompt:** 
 
-![Act 3 Scene 9](images/act_3_scene_9_image.png)
+![Act 3 Scene 9](images/act_3_scene_9_image.webp)
 
 ## Final Statistics
 

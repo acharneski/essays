@@ -5,7 +5,7 @@ description: >-
   destabilize liberal democracies, examining open-source offensives,
   compute-energy infrastructure, and the theory of non-hegemonic power
   transition.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - ai geopolitics
   - us-china ai competition

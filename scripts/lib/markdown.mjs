@@ -69,7 +69,7 @@ function renderInline(raw) {
   s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, alt, url, title) => {
     const safeUrl = escapeHtml(sanitizeUrl(url));
     const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
-    return hold(`<img src="${safeUrl}" alt="${escapeHtml(alt)}" loading="lazy"${titleAttr} />`);
+    return hold(`<img src="${safeUrl}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async"${titleAttr} />`);
   });
 
   // 4. Links [label](url "title")

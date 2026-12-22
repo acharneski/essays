@@ -10,6 +10,8 @@
    ============================================================ */
 
 const MD2_LIB_URL = 'https://md2.cognotik.com/lib/markdown2.js';
+const KATEX_CSS_URL = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';
+const KATEX_JS_URL = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js';
 const PREF_TYPO_KEY = 'cognotik:essay-typography';
 const PREF_SIZE_KEY = 'cognotik:essay-font-size';
 const PREF_WIDTH_KEY = 'cognotik:essay-width';
@@ -19,9 +21,101 @@ const VALID_SIZES = ['sm', 'md', 'lg', 'xl'];
 const VALID_WIDTHS = ['narrow', 'standard', 'wide'];
 
 let md2ModulePromise = null;
+let katexPromise = null;
 let defaultCssInjected = false;
 let activeView = null;
 let activeTypoStyleEl = null;
+
+function ensureKatex() {
+  if (typeof window === 'undefined') return Promise.resolve(null);
+  if (window.katex && typeof window.katex.renderToString === 'function') {
+    return Promise.resolve(window.katex);
+  }
+  if (!katexPromise) {
+    katexPromise = new Promise((resolve) => {
+      if (!document.querySelector('link[href*="katex"]')) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = KATEX_CSS_URL;
+        link.crossOrigin = 'anonymous';
+        document.head.appendChild(link);
+      }
+      const existing = document.querySelector('script[src*="katex.min.js"]');
+      if (existing) {
+        if (window.katex) {
+          resolve(window.katex);
+          return;
+        }
+        existing.addEventListener('load', () => resolve(window.katex || null), { once: true });
+        existing.addEventListener('error', () => resolve(null), { once: true });
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = KATEX_JS_URL;
+      script.crossOrigin = 'anonymous';
+      script.onload = () => resolve(window.katex || null);
+      script.onerror = () => resolve(null);
+      document.head.appendChild(script);
+    });
+  }
+  return katexPromise;
+}
+
+function addLazyToIframes(html) {
+  if (typeof html !== 'string' || !html.includes('<iframe')) return html;
+  return html.replace(/<iframe\b(?![^>]*\bloading=)/gi, '<iframe loading="lazy"');
+}
+
+function buildEssayHandlers(md2) {
+  const baseHandlers = (typeof md2.sandboxHandlers === 'function' ? md2.sandboxHandlers() : []).map(
+    (h) => ({
+      ...h,
+      render(bytes, ctx) {
+        const res = h.render(bytes, ctx);
+        if (res && typeof res.then === 'function') {
+          return res.then(addLazyToIframes);
+        }
+        return addLazyToIframes(res);
+      },
+    })
+  );
+
+  // Render TeX math natively with KaTeX instead of spawning per-equation
+  // cross-origin md2.cognotik.com/sandbox/math.html iframes.
+  const katexMathHandler = {
+    types: ['application/x-tex'],
+    async render(bytes, ctx) {
+      const src = new TextDecoder('utf-8').decode(bytes);
+      const katex = await ensureKatex();
+      if (katex && typeof katex.renderToString === 'function') {
+        const rendered = katex.renderToString(src, {
+          displayMode: ctx?.inline !== true,
+          throwOnError: false,
+          strict: 'ignore',
+        });
+        return ctx?.inline === true
+          ? `<span class="m2-math-inline">${rendered}</span>`
+          : `<div class="m2-math-block">${rendered}</div>`;
+      }
+      return ctx?.inline === true
+        ? `<code class="language-math m2-math-inline">${esc(src)}</code>`
+        : `<pre class="m2-math-block"><code class="language-tex">${esc(src)}</code></pre>`;
+    },
+  };
+
+  return [...baseHandlers, katexMathHandler];
+}
+
+function hardenRenderedMedia(rootEl) {
+  if (!rootEl) return;
+  for (const img of rootEl.querySelectorAll('img')) {
+    if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+    if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+  }
+  for (const iframe of rootEl.querySelectorAll('iframe')) {
+    if (!iframe.hasAttribute('loading')) iframe.setAttribute('loading', 'lazy');
+  }
+}
 
 function esc(str) {
   return String(str ?? '').replace(
@@ -382,7 +476,7 @@ export async function mountEssayMarkdown({
   };
 
   const view = md2.mount(targetEl, source, {
-    handlers: md2.sandboxHandlers(),
+    handlers: buildEssayHandlers(md2),
     consent: (req) => md2.defaultConsent(req),
     baseUrl,
     permissions: {
@@ -391,6 +485,7 @@ export async function mountEssayMarkdown({
     },
     onChange: (state) => {
       updateStatus(state);
+      hardenRenderedMedia(targetEl);
       buildLiveToc(targetEl, tocListEl, tocContainerEl);
     },
   });
@@ -399,6 +494,7 @@ export async function mountEssayMarkdown({
   if (view?.ready) {
     await view.ready;
   }
+  hardenRenderedMedia(targetEl);
   buildLiveToc(targetEl, tocListEl, tocContainerEl);
   if (statusEl && statusEl.hidden) {
     statusEl.textContent = 'Markdown2';
@@ -570,7 +666,7 @@ export async function bootViewerPage() {
       }
       return;
     }
-    target.innerHTML = `<p>Essay not found. <a href="index.html">Return to the 3D Library</a> or <a href="articles/">browse all essays</a>.</p>`;
+    target.innerHTML = `<p>Essay not found. <a href="/">Return to the 3D Library</a> or <a href="/archive/">browse all essays</a>.</p>`;
     return;
   }
 
@@ -586,7 +682,7 @@ export async function bootViewerPage() {
   document.head.appendChild(canonicalLink);
 
   const backLink = document.getElementById('back-link');
-  if (backLink) backLink.href = `index.html?essay=${encodeURIComponent(entry.slug)}`;
+  if (backLink) backLink.href = `./?essay=${encodeURIComponent(entry.slug)}`;
 
   const metaEl = document.getElementById('reader-meta');
   if (metaEl) {
@@ -619,7 +715,7 @@ export async function bootViewerPage() {
     const tags = [...new Set([...(entry.topics || []), ...(entry.tags || [])])].slice(0, 10);
     headerEl.innerHTML = `
       <div class="essay-eyebrow">
-        <a class="domain-badge" href="articles/#${esc(entry.domain)}">${esc(domain?.label || entry.domain)}</a>
+        <a class="domain-badge" href="/archive/#${esc(entry.domain)}">${esc(domain?.label || entry.domain)}</a>
         <span class="meta-chip">${entry.reading_minutes || 10} min read</span>
         <span class="meta-chip">${(entry.word_count || 0).toLocaleString()} words</span>
         ${entry.counts?.claims ? `<span class="meta-chip">${entry.counts.claims} tracked claims</span>` : ''}

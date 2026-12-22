@@ -4,7 +4,7 @@ description: >-
   A multi-modal mathematical framework exploring the relationship between
   economic inequality, narrative perception, and the Agentic OS using SDEs and
   formal logic.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - gini coefficient
   - stochastic differential equations

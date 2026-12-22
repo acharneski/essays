@@ -5,7 +5,7 @@ description: >-
   navigating the complex negotiations of the 1919 Treaty of Versailles. Learn
   about historical figures, key provisions, and lasting consequences through
   engaging storytelling.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - treaty of versailles
   - world war i
@@ -24,41 +24,41 @@ tags:
 title: 'Whisker Diplomacy: The Treaty of Versailles'
 category: creative
 ---
-![Page 1 Row 1](images/page_1_row_1.png)
+![Page 1 Row 1](images/page_1_row_1.webp)
 
-![Page 1 Row 2](images/page_1_row_2.png)
+![Page 1 Row 2](images/page_1_row_2.webp)
 
-![Page 1 Row 3](images/page_1_row_3.png)
+![Page 1 Row 3](images/page_1_row_3.webp)
 
-![Page 2 Row 1](images/page_2_row_1.png)
+![Page 2 Row 1](images/page_2_row_1.webp)
 
-![Page 2 Row 2](images/page_2_row_2.png)
+![Page 2 Row 2](images/page_2_row_2.webp)
 
-![Page 2 Row 3](images/page_2_row_3.png)
+![Page 2 Row 3](images/page_2_row_3.webp)
 
-![Page 3 Row 1](images/page_3_row_1.png)
+![Page 3 Row 1](images/page_3_row_1.webp)
 
-![Page 3 Row 2](images/page_3_row_2.png)
+![Page 3 Row 2](images/page_3_row_2.webp)
 
-![Page 3 Row 3](images/page_3_row_3.png)
+![Page 3 Row 3](images/page_3_row_3.webp)
 
-![Page 4 Row 1](images/page_4_row_1.png)
+![Page 4 Row 1](images/page_4_row_1.webp)
 
-![Page 4 Row 2](images/page_4_row_2.png)
+![Page 4 Row 2](images/page_4_row_2.webp)
 
-![Page 4 Row 3](images/page_4_row_3.png)
+![Page 4 Row 3](images/page_4_row_3.webp)
 
-![Page 5 Row 1](images/page_5_row_1.png)
+![Page 5 Row 1](images/page_5_row_1.webp)
 
-![Page 5 Row 2](images/page_5_row_2.png)
+![Page 5 Row 2](images/page_5_row_2.webp)
 
-![Page 5 Row 3](images/page_5_row_3.png)
+![Page 5 Row 3](images/page_5_row_3.webp)
 
-![Page 6 Row 1](images/page_6_row_1.png)
+![Page 6 Row 1](images/page_6_row_1.webp)
 
-![Page 6 Row 2](images/page_6_row_2.png)
+![Page 6 Row 2](images/page_6_row_2.webp)
 
-![Page 6 Row 3](images/page_6_row_3.png)
+![Page 6 Row 3](images/page_6_row_3.webp)
 
 # Comic Book Generation Task
 
@@ -371,34 +371,34 @@ history.*
 
 ## CLEMENCEAU KITTEN (Georges)
 
-![CLEMENCEAU KITTEN (Georges)](images/char_CLEMENCEAU_KITTEN__Georges_.png)
+![CLEMENCEAU KITTEN (Georges)](images/char_CLEMENCEAU_KITTEN__Georges_.webp)
 
 *A stern, elderly tabby cat with sharp eyes and a determined expression. Prime Minister of France. Tough negotiator who
 wants harsh penalties for Germany and is protective of France.*
 
 ## WILSON KITTEN (Woodrow)
 
-![WILSON KITTEN (Woodrow)](images/char_WILSON_KITTEN__Woodrow_.png)
+![WILSON KITTEN (Woodrow)](images/char_WILSON_KITTEN__Woodrow_.webp)
 
 *An idealistic, intellectual white Persian cat with kind eyes. President of the United States. Believes in fair peace
 and international cooperation, somewhat naive about European politics.*
 
 ## LLOYD GEORGE KITTEN (David)
 
-![LLOYD GEORGE KITTEN (David)](images/char_LLOYD_GEORGE_KITTEN__David_.png)
+![LLOYD GEORGE KITTEN (David)](images/char_LLOYD_GEORGE_KITTEN__David_.webp)
 
 *A clever, diplomatic orange tabby with a charming demeanor. Prime Minister of Great Britain. Pragmatic mediator who
 tries to balance French demands with Wilson's idealism while protecting British interests.*
 
 ## GERMAN KITTEN REPRESENTATIVES
 
-![GERMAN KITTEN REPRESENTATIVES](images/char_GERMAN_KITTEN_REPRESENTATIVES.png)
+![GERMAN KITTEN REPRESENTATIVES](images/char_GERMAN_KITTEN_REPRESENTATIVES.webp)
 
 *Two anxious, younger gray tabby kittens representing defeated Germany. Fearful and defensive, trying to protect their
 nation from harsh penalties.*
 
 ## NARRATOR CAT
 
-![NARRATOR CAT](images/char_NARRATOR_CAT.png)
+![NARRATOR CAT](images/char_NARRATOR_CAT.webp)
 
 *A wise, elderly Siamese cat who appears throughout to provide historical context and educational information.*

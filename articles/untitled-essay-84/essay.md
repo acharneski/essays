@@ -4,7 +4,7 @@ description: >-
   An analysis of the impending collapse of the 'Labor Bubble'—the artificial
   inflation of human labor costs—and how AI acts as a liquidation mechanism for
   bureaucratic complexity.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - labor bubble
   - ai automation
@@ -48,7 +48,7 @@ multi-decade labor bubble. For years, systemic inefficiencies, administrative bl
 sustained by cheap capital and legacy organizational structures.
 
 AI is not a productivity multiplier for legacy workflows; it is a solvent that dissolves them. It acts as a liquidation
-![AI functions as a "universal solvent," dissolving the inefficient administrative structures that have sustained the labor bubble for decades.](images/ai_solvent_corporate_dissolution.png)
+![AI functions as a "universal solvent," dissolving the inefficient administrative structures that have sustained the labor bubble for decades.](images/ai_solvent_corporate_dissolution.webp)
 
 mechanism, exposing and stripping away roles that provide no fundamental value, forcing a brutal but necessary
 recalibration of the global economy. This is not a transition; it is a reckoning. We are moving from an era of labor
@@ -61,7 +61,7 @@ The labor bubble is not a single phenomenon but the convergence of three distinc
 employment from actual value creation.
 
 ### 1. Systemic Entropy: The Complexity Tax
-![The Complexity Tax: How organizational energy is increasingly consumed by internal maintenance rather than external output.](images/systemic_entropy_complexity_tax.png)
+![The Complexity Tax: How organizational energy is increasingly consumed by internal maintenance rather than external output.](images/systemic_entropy_complexity_tax.webp)
 
 
 Modern organizations have become victims of their own scale. As systems grow, they require an exponential increase in
@@ -88,7 +88,7 @@ to pay people to perform redundant tasks than to face the social upheaval of mas
 context, is less about production and more about the management of human time and attention.
 
 ## The Human API and the AI Catalyst
-![The "Human API": A role defined by manually bridging the gap between fragmented, incompatible legacy systems.](images/human_api_biological_adapter.png)
+![The "Human API": A role defined by manually bridging the gap between fragmented, incompatible legacy systems.](images/human_api_biological_adapter.webp)
 
 
 The most pervasive yet invisible component of the labor bubble is the "Human API." For decades, organizations have
@@ -159,7 +159,7 @@ The impact of this liquidation varies across sectors, targeting their specific m
     to interface directly with the "Genuinely Skilled," bypassing the coordination overhead of traditional HR.
 
 ## The Two-Bubble Distinction
-![Comparing the cyclical nature of financial markets with the terminal liquidation of the structural labor bubble.](images/financial_vs_structural_bubble_curves.png)
+![Comparing the cyclical nature of financial markets with the terminal liquidation of the structural labor bubble.](images/financial_vs_structural_bubble_curves.webp)
 
 
 To understand the current era, one must distinguish between two simultaneous but fundamentally different phenomena: the

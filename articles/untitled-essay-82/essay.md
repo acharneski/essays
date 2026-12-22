@@ -3,7 +3,7 @@ date: '"2026-01-01T00:00:00.000Z"'
 description: >-
   An analysis of how historical taboos and the 'Contamination Effect' are being
   hard-coded into AI architectures as a 'Silicon Governor'.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - radioactive data
   - silicon governor

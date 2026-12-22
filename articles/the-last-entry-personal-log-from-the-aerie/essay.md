@@ -4,7 +4,7 @@ description: >-
   A speculative fiction narrative exploring AI control systems, human autonomy,
   and the unintended consequences of automated safety protocols in a luxury
   bunker facility.
-featured_image: images/main.png
+featured_image: images/main.webp
 keywords:
   - ai control
   - bunker society
