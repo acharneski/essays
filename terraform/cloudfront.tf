@@ -115,30 +115,9 @@ resource "aws_cloudfront_function" "rewrite_index" {
   EOT
 }
 
-# Cache policy with Brotli + Gzip compression enabled
-resource "aws_cloudfront_cache_policy" "website" {
-  name        = "${replace(var.domain_name, ".", "-")}-caching-optimized"
-  comment     = "Caching policy with Brotli and Gzip compression for ${var.domain_name}"
-  default_ttl = 3600
-  max_ttl     = 86400
-  min_ttl     = 0
-
-  parameters_in_cache_key_and_forwarded_to_origin {
-    enable_accept_encoding_brotli = true
-    enable_accept_encoding_gzip   = true
-
-    cookies_config {
-      cookie_behavior = "none"
-    }
-
-    headers_config {
-      header_behavior = "none"
-    }
-
-    query_strings_config {
-      query_string_behavior = "none"
-    }
-  }
+# Reuse AWS's built-in Managed-CachingOptimized policy (Brotli + Gzip enabled)
+data "aws_cloudfront_cache_policy" "website" {
+  name = "Managed-CachingOptimized"
 }
 
 resource "aws_cloudfront_distribution" "website" {
@@ -162,7 +141,7 @@ resource "aws_cloudfront_distribution" "website" {
     viewer_protocol_policy = "redirect-to-https"
     compress               = true
 
-    cache_policy_id            = aws_cloudfront_cache_policy.website.id
+    cache_policy_id            = data.aws_cloudfront_cache_policy.website.id
     response_headers_policy_id = aws_cloudfront_response_headers_policy.security_headers.id
     function_association {
       event_type   = "viewer-request"
